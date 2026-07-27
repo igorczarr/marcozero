@@ -7,22 +7,22 @@
 /* 1. MOTOR DE VARIÁVEIS (C-LEVEL THEMES) */
 :root {
   /* TEMA DARK (Orion Dark Matter) */
-  --theme-bg: #020202; 
-  --theme-surface: #0a0a0a;
-  --theme-surface-elevated: #121927;
-  --theme-text-primary: #F8F9FA;
-  --theme-text-muted: #9CA3AF;
+  --theme-bg: #0A0A0A; 
+  --theme-surface: #141414;
+  --theme-surface-elevated: #1F2937;
+  --theme-text-primary: #FFFFFF;
+  --theme-text-muted: #D1D5DB;
   
   /* Refração e Vidro (Glass) */
-  --theme-border-glass: rgba(255, 255, 255, 0.06);
-  --theme-border-glow: rgba(212, 175, 55, 0.2);
-  --theme-panel-glass: rgba(10, 10, 10, 0.65);
+  --theme-border-glass: rgba(255, 255, 255, 0.12);
+  --theme-border-glow: rgba(212, 175, 55, 0.4);
+  --theme-panel-glass: rgba(20, 20, 20, 0.75);
   
   /* Assinatura Energética (Glows) */
-  --theme-glow-gold: rgba(212, 175, 55, 0.15);
-  --theme-glow-blue: rgba(59, 130, 246, 0.15);
-  --theme-glow-emerald: rgba(16, 185, 129, 0.15);
-  --theme-glow-ruby: rgba(239, 68, 68, 0.15);
+  --theme-glow-gold: rgba(212, 175, 55, 0.25);
+  --theme-glow-blue: rgba(59, 130, 246, 0.25);
+  --theme-glow-emerald: rgba(16, 185, 129, 0.25);
+  --theme-glow-ruby: rgba(239, 68, 68, 0.25);
 }
 
 /* 2. INJEÇÃO NO TAILWIND V4 (@theme) */
@@ -31,9 +31,14 @@
   --color-orion-gold: #d4af37;
   --color-orion-gold-light: #ebd074;
   --color-orion-gold-dark: #997a15;
-  --color-orion-black: #020202;
-  --color-orion-surface: #0a0a0a;
+  --color-orion-black: #0A0A0A;
+  --color-orion-surface: #141414;
   
+  /* Sobrescrevendo os tons de cinza do Tailwind para maior legibilidade no Dark Mode */
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #D1D5DB;
+  --color-gray-600: #E5E7EB;
+
   /* Fontes herdadas do Next.js (layout.tsx) */
   --font-abhaya: var(--font-abhaya), serif;
   --font-montserrat: var(--font-montserrat), sans-serif;

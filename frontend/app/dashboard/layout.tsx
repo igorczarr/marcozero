@@ -9,7 +9,7 @@ import {
   ChevronDown, Hexagon, Activity, Users
 } from "lucide-react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { useTenant, TenantProvider } from "@/contexts/TenantContext";
+import { useTenant } from "@/contexts/TenantContext";
 
 // =========================================================================
 // VETOR: LOGOTIPO VRTICE ORION ANIMADO
@@ -69,9 +69,7 @@ const VrticeLogoOriginal = ({ className = "" }: { className?: string }) => (
 // =========================================================================
 export default function DashboardRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <TenantProvider>
-      <DashboardChassis>{children}</DashboardChassis>
-    </TenantProvider>
+    <DashboardChassis>{children}</DashboardChassis>
   );
 }
 
@@ -163,7 +161,7 @@ function DashboardChassis({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-orion-grid bg-[#020202] text-gray-300 font-montserrat">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-orion-grid bg-[#0a0a0a] text-gray-200 font-montserrat">
       
       {/* Luzes de Fundo de Alta Frequência (Depth) */}
       <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-[#d4af37]/5 blur-[120px] rounded-full pointer-events-none mix-blend-screen z-0"></div>

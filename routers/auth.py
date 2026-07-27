@@ -38,17 +38,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
     # 1. Busca o utilizador no Banco de Dados
     user = db.query(User).filter(User.email == form_data.username).first()
     
-    # 2. O AUTO-SEED BLINDADO: Criação dos utilizadores Mestre (admin@vrtice.com.br e igorczarr@gmail.com)
-    if not user and form_data.username in ["admin@vrtice.com.br", "igorczarr@gmail.com"]:
-        print(f"--- [AUTH] Conta nao encontrada. Criando utilizador Seed: {form_data.username} ---")
-        user = User(
-            email=form_data.username, 
-            hashed_password=get_password_hash("admin123"), 
-            role="admin"
-        )
-        db.add(user)
-        db.commit()
-        db.refresh(user)
+    # (O Auto-seed inseguro que permitia criação on-the-fly foi removido na Fase 4)
 
     # 3. Valida a senha
     if not user or not verify_password(form_data.password, user.hashed_password):

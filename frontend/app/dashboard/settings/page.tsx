@@ -10,6 +10,7 @@ import {
   QrCode, AlertTriangle, X
 } from "lucide-react";
 import { useTenant } from "@/contexts/TenantContext";
+import { OrionAPI } from "@/lib/api";
 
 // =========================================================================
 // TIPAGEM DE DADOS (Contratos Estritos)
@@ -46,6 +47,7 @@ export default function SystemSettingsPage() {
   const [mfaMethod, setMfaMethod] = useState<'none' | 'app' | 'email'>('none');
   const [isConfiguringMFA, setIsConfiguringMFA] = useState(false);
   const [mfaCode, setMfaCode] = useState("");
+  const [qrCodeData, setQrCodeData] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // =========================================================================
@@ -53,7 +55,8 @@ export default function SystemSettingsPage() {
   // =========================================================================
   const [clients, setClients] = useState<ClientLead[]>([]);
   const [isAddingClient, setIsAddingClient] = useState(false);
-  const [newClient, setNewClient] = useState({ name: "", niche: "", social_handle: "" });
+  const [isEditingClient, setIsEditingClient] = useState<number | null>(null);
+  const [newClient, setNewClient] = useState({ name: "", niche: "", social_handle: "", personas: "", competitors: "", keywords: "" });
 
   // =========================================================================
   // ESTADOS DA TAB 3: APIs
@@ -109,16 +112,32 @@ export default function SystemSettingsPage() {
     }
   };
 
-  const confirmMFASetup = () => {
+  const startMFASetup = async () => {
+    setIsConfiguringMFA(true);
+    setQrCodeData(null);
+    try {
+      const res = await OrionAPI.setupTotp();
+      setQrCodeData(res.qr_code_base64);
+    } catch (e: any) {
+      showNotify("error", e.message || "Erro ao iniciar o emparelhamento MFA.");
+      setIsConfiguringMFA(false);
+    }
+  };
+
+  const confirmMFASetup = async () => {
     if (mfaCode.length < 6) return showNotify("error", "O token deve ter 6 dígitos.");
     setIsSaving(true);
-    setTimeout(() => {
+    try {
+      await OrionAPI.verifyTotp(mfaCode);
       setMfaMethod('app');
       setIsConfiguringMFA(false);
       setMfaCode("");
-      setIsSaving(false);
       showNotify("success", "Dispositivo de Autenticação (MFA) emparelhado com sucesso.");
-    }, 1500);
+    } catch (e: any) {
+      showNotify("error", e.message || "Código inválido. Tente novamente.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   // =========================================================================
@@ -128,23 +147,42 @@ export default function SystemSettingsPage() {
     e.preventDefault();
     setIsSaving(true);
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
-      const res = await fetch(`${API_URL}/api/tenants`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ ...newClient, personas: "", competitors: "", keywords: [] })
-      });
-      if (!res.ok) throw new Error("Falha ao injetar nova entidade.");
-      showNotify("success", "Lead adicionado. Os robôs iniciarão a varredura nas próximas 24h.");
+      if (isEditingClient) {
+        await OrionAPI.updateTenant(isEditingClient, newClient);
+        showNotify("success", "Lead atualizado com sucesso no Data Lake.");
+      } else {
+        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        const token = localStorage.getItem("orion_token");
+        const res = await fetch(`${API_URL}/api/tenants`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify(newClient)
+        });
+        if (!res.ok) throw new Error("Falha ao injetar nova entidade.");
+        showNotify("success", "Lead adicionado. Os robôs iniciarão a varredura nas próximas 24h.");
+      }
       setIsAddingClient(false);
-      setNewClient({ name: "", niche: "", social_handle: "" });
+      setIsEditingClient(null);
+      setNewClient({ name: "", niche: "", social_handle: "", personas: "", competitors: "", keywords: "" });
       fetchClients();
     } catch (e: any) {
       showNotify("error", e.message);
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleEditClick = (client: ClientLead) => {
+    setIsEditingClient(client.id);
+    setNewClient({
+      name: client.name,
+      niche: client.niche,
+      social_handle: client.social_handle,
+      personas: "", // These might need an API call to fetch, or we leave empty to not update
+      competitors: "",
+      keywords: ""
+    });
+    setIsAddingClient(true);
   };
 
   const handleDeleteClient = async (id: number) => {
@@ -267,7 +305,7 @@ export default function SystemSettingsPage() {
                   
                   {!isConfiguringMFA ? (
                     <div className="flex flex-col md:flex-row gap-4">
-                      <button onClick={() => setIsConfiguringMFA(true)} className={`flex-1 flex flex-col items-center justify-center p-6 border rounded-xl transition-all group ${mfaMethod === 'app' ? 'bg-[#10B981]/5 border-[#10B981]/50 shadow-[0_0_15px_rgba(16,185,129,0.1)]' : 'bg-[#0a0a0a] border-white/10 hover:border-[#10B981]/30'}`}>
+                      <button onClick={startMFASetup} className={`flex-1 flex flex-col items-center justify-center p-6 border rounded-xl transition-all group ${mfaMethod === 'app' ? 'bg-[#10B981]/5 border-[#10B981]/50 shadow-[0_0_15px_rgba(16,185,129,0.1)]' : 'bg-[#0a0a0a] border-white/10 hover:border-[#10B981]/30'}`}>
                         <Smartphone size={32} className={`mb-3 ${mfaMethod === 'app' ? 'text-[#10B981]' : 'text-gray-500 group-hover:text-gray-300'}`} />
                         <span className="text-xs font-bold text-white mb-1">Google Authenticator</span>
                         <span className="text-[9px] font-mono text-gray-500 uppercase tracking-widest text-center">Recomendado (Criptografia Local)</span>
@@ -275,8 +313,12 @@ export default function SystemSettingsPage() {
                     </div>
                   ) : (
                     <div className="flex flex-col md:flex-row items-center gap-8 bg-black/40 p-6 rounded-xl border border-white/5">
-                      <div className="w-40 h-40 bg-white p-2 rounded-lg flex items-center justify-center">
-                        <QrCode size={140} className="text-black" />
+                      <div className="w-40 h-40 bg-white p-2 rounded-lg flex items-center justify-center overflow-hidden">
+                        {qrCodeData ? (
+                          <img src={qrCodeData} alt="QR Code MFA" className="w-full h-full object-contain" />
+                        ) : (
+                          <Activity size={32} className="text-black animate-spin" />
+                        )}
                       </div>
                       <div className="flex-1 flex flex-col gap-4">
                         <h3 className="text-sm font-bold text-white">Emparelhar Dispositivo</h3>
@@ -307,7 +349,15 @@ export default function SystemSettingsPage() {
                     <h2 className="text-[10px] text-blue-400 uppercase tracking-[0.2em] font-bold flex items-center gap-2">
                       <Users size={14} /> Entidades Monitorizadas (Leads)
                     </h2>
-                    <button onClick={() => setIsAddingClient(!isAddingClient)} className="bg-blue-500 text-black px-4 py-2 rounded-lg text-[9px] font-bold uppercase tracking-widest flex items-center gap-1.5 hover:bg-white transition-colors shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                    <button onClick={() => {
+                      if (isAddingClient) {
+                        setIsAddingClient(false);
+                        setIsEditingClient(null);
+                        setNewClient({ name: "", niche: "", social_handle: "", personas: "", competitors: "", keywords: "" });
+                      } else {
+                        setIsAddingClient(true);
+                      }
+                    }} className="bg-blue-500 text-black px-4 py-2 rounded-lg text-[9px] font-bold uppercase tracking-widest flex items-center gap-1.5 hover:bg-white transition-colors shadow-[0_0_15px_rgba(59,130,246,0.3)]">
                       {isAddingClient ? <X size={12}/> : <Plus size={12} strokeWidth={3} />} {isAddingClient ? 'Fechar' : 'Nova Entidade'}
                     </button>
                   </div>
@@ -315,12 +365,25 @@ export default function SystemSettingsPage() {
                   <AnimatePresence>
                     {isAddingClient && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="bg-blue-900/10 border-b border-blue-500/20 overflow-hidden">
-                        <form onSubmit={handleAddClient} className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-                          <InputBlock label="Nome da Operação" value={newClient.name} onChange={(v: string) => setNewClient({...newClient, name: v})} placeholder="Ex: Nexus Finance" />
-                          <InputBlock label="Nicho / Setor" value={newClient.niche} onChange={(v: string) => setNewClient({...newClient, niche: v})} placeholder="Ex: Investimentos B2B" />
-                          <div className="flex gap-3">
-                            <div className="flex-1"><InputBlock label="Instagram Handle (Sem @)" value={newClient.social_handle} onChange={(v: string) => setNewClient({...newClient, social_handle: v})} placeholder="nexus.finance" /></div>
-                            <SaveButton type="submit" isSaving={isSaving} label="Salvar" color="bg-blue-500" />
+                        <div className="p-4 bg-blue-500/10 border-b border-blue-500/20 flex items-center gap-2">
+                            <Activity size={14} className="text-blue-400" />
+                            <span className="text-[10px] uppercase font-bold text-blue-400">{isEditingClient ? 'Editar Entidade Existente' : 'Injetar Novo Lead no Córtex'}</span>
+                        </div>
+                        <form onSubmit={handleAddClient} className="p-6 md:p-8 flex flex-col gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <InputBlock label="Nome da Operação" value={newClient.name} onChange={(v: string) => setNewClient({...newClient, name: v})} placeholder="Ex: Nexus Finance" />
+                            <InputBlock label="Nicho / Setor" value={newClient.niche} onChange={(v: string) => setNewClient({...newClient, niche: v})} placeholder="Ex: Investimentos B2B" />
+                            <InputBlock label="Instagram Handle (Sem @)" value={newClient.social_handle} onChange={(v: string) => setNewClient({...newClient, social_handle: v})} placeholder="nexus.finance" />
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                            <InputBlock label="Personas-alvo (Vírgulas)" value={newClient.personas} onChange={(v: string) => setNewClient({...newClient, personas: v})} placeholder="Ex: Investidor, CEO" />
+                            <InputBlock label="Concorrentes (Vírgulas)" value={newClient.competitors} onChange={(v: string) => setNewClient({...newClient, competitors: v})} placeholder="Ex: empiricus, suno" />
+                            <div className="flex gap-3">
+                              <div className="flex-1">
+                                <InputBlock label="Keywords (Vírgulas)" value={newClient.keywords} onChange={(v: string) => setNewClient({...newClient, keywords: v})} placeholder="Ex: Renda Fixa, Ações" />
+                              </div>
+                              <SaveButton type="submit" isSaving={isSaving} label="Salvar" color="bg-blue-500" />
+                            </div>
                           </div>
                         </form>
                       </motion.div>
@@ -351,7 +414,10 @@ export default function SystemSettingsPage() {
                               </td>
                               <td className="p-4 text-gray-500 font-sans text-[10px] font-bold tracking-widest uppercase">{client.niche}</td>
                               <td className="p-4 text-center text-blue-400">@{client.social_handle}</td>
-                              <td className="p-4 text-right pr-6">
+                              <td className="p-4 text-right pr-6 flex justify-end gap-2">
+                                <button onClick={() => handleEditClick(client)} className="text-gray-600 hover:text-blue-500 p-2 hover:bg-blue-500/10 rounded transition-colors" title="Editar Cliente">
+                                  <Settings size={14} />
+                                </button>
                                 <button onClick={() => handleDeleteClient(client.id)} className="text-gray-600 hover:text-red-500 p-2 hover:bg-red-500/10 rounded transition-colors" title="Expurgar Cliente">
                                   <Trash2 size={14} />
                                 </button>

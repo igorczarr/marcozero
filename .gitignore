@@ -11,3 +11,8 @@ node_modules/
 out/
 build/
 .DS_Store
+database/chroma_db/
+*.mp4
+*.mov
+*.avi
+*.mkv

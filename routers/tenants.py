@@ -213,7 +213,60 @@ def add_new_client(
         raise HTTPException(status_code=400, detail=f"Falha de integridade: {str(relation_error)}")
 
 # =====================================================================
-# ROTA 4: FRONTEND INTERNO - Expurgar Cliente (Hard Delete)
+# ROTA 4: FRONTEND INTERNO - Edição de Cliente (Update)
+# =====================================================================
+from api.schemas import TenantUpdate
+
+@router.put("/tenants/{tenant_id}")
+def update_tenant(
+    tenant_id: int, 
+    data: TenantUpdate, 
+    db: Session = Depends(get_db), 
+    current_user: User = Depends(get_current_user)
+):
+    """Atualiza as informações vitais de um cliente existente."""
+    tenant = db.query(Tenant).filter(Tenant.id == tenant_id, Tenant.owner_id == current_user.id).first()
+    
+    if not tenant:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cliente não encontrado.")
+    
+    try:
+        update_data = data.model_dump(exclude_unset=True)
+        
+        # Atualização dos campos simples
+        if 'name' in update_data: tenant.name = update_data['name']
+        if 'social_handle' in update_data: tenant.social_handle = clean_db_username(update_data['social_handle'])
+        if 'niche' in update_data: tenant.niche = update_data['niche']
+        if 'keywords' in update_data: tenant.keywords = update_data['keywords']
+        
+        # Para atualizações mais complexas como Personas e Competitors,
+        # poderíamos recriar as relações, mas para este MVP de edição,
+        # vamos atualizar apenas se passados.
+        if 'competitors' in update_data and update_data['competitors']:
+            # Limpa e recria concorrentes deste tenant
+            db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account == False).delete()
+            for comp in update_data['competitors'].split(","):
+                comp_clean = clean_db_username(comp)
+                if comp_clean:
+                    db.add(TrackedProfile(tenant_id=tenant.id, username=comp_clean, niche=tenant.niche, is_client_account=False))
+
+        if 'personas' in update_data and update_data['personas']:
+            # Limpa e recria personas
+            db.query(Persona).filter(Persona.tenant_id == tenant.id).delete()
+            for persona in update_data['personas'].split(","):
+                persona_clean = persona.strip()
+                if persona_clean:
+                    db.add(Persona(tenant_id=tenant.id, name=persona_clean))
+
+        db.commit()
+        db.refresh(tenant)
+        return {"status": "success", "message": "Perfil atualizado com sucesso."}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Erro ao atualizar perfil: {str(e)}")
+
+# =====================================================================
+# ROTA 5: FRONTEND INTERNO - Expurgar Cliente (Hard Delete)
 # =====================================================================
 @router.delete("/tenants/{tenant_id}")
 def delete_tenant(tenant_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):

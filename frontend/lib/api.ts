@@ -1,7 +1,7 @@
 // frontend/lib/api.ts
 
 // O endereço do nosso Motor Lógico (Python/FastAPI) com apontamento Cloud-Native
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://orion-9pls.onrender.com";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 // Função tática para resgatar o Crachá de Segurança (Token)
 const getAuthToken = () => {
@@ -74,6 +74,13 @@ export const OrionAPI = {
       method: "POST",
       body: JSON.stringify({ trend_topic: trendTopic, competitor: competitor })
     }),
+
+  // === FLUXO DE 2FA / TOTP ===
+  setupTotp: () =>
+    fetchAPI(`/api/auth/totp/setup`, { method: "POST" }),
+    
+  verifyTotp: (code: string) =>
+    fetchAPI(`/api/auth/totp/verify-enable`, { method: "POST", body: JSON.stringify({ code }) }),
     
   // Garanta que o nome seja 'force-sync' para bater com o backend acima
   // Nota: Rota removida pois não há endpoint de force-sync no backend.
@@ -88,6 +95,12 @@ export const OrionAPI = {
   createTenant: (tenantData: { name: string, social_handle: string, niche: string, personas: string, competitors: string, keywords: string }) => 
     fetchAPI(`/api/tenants`, {
       method: "POST",
+      body: JSON.stringify(tenantData),
+    }),
+
+  updateTenant: (tenantId: number, tenantData: { name?: string, social_handle?: string, niche?: string, personas?: string, competitors?: string, keywords?: string }) => 
+    fetchAPI(`/api/tenants/${tenantId}`, {
+      method: "PUT",
       body: JSON.stringify(tenantData),
     }),
 

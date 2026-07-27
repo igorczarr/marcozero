@@ -95,6 +95,14 @@ class CopyChiefOrchestrator:
             memory_context = self.memory.get_historical_context(tenant_id, request_type)
             print("    ✅ Telemetria histórica processada e enviada para a linha de frente.")
             
+            # NOVO: Busca Referências de Ouro na Swipefile (RAG via ChromaDB)
+            # Passamos o brief do usuário como query semântica
+            swipefile_context = self.memory.get_swipefile_references(query=brief, limit=3)
+            print("    ✅ Referências da Swipefile (RAG) extraídas.")
+            
+            # Combina a memória da empresa (telemetria) com a inteligência do mercado (swipefile)
+            full_memory_context = f"{memory_context}\n\n{swipefile_context}"
+            
             # 3. Delegação Balística (Aciona a Arma Correta)
             generator = self.generators.get(request_type)
             if not generator:
@@ -102,7 +110,7 @@ class CopyChiefOrchestrator:
             
             # 4. Execução da Geração Neural de 8 Dígitos
             print(f"    ⏳ Iniciando síntese neural de conversão através de [{generator.__class__.__name__}]...")
-            final_copy = generator.generate(brand_identity, memory_context, brief, parameters)
+            final_copy = generator.generate(brand_identity, full_memory_context, brief, parameters)
             
             # 5. Fechamento de Ciclo (Registro na Memória)
             if final_copy.get("status") == "success":

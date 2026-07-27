@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError
+import chromadb
+from chromadb.utils import embedding_functions
 
 # Ajuste de PATH
 
@@ -18,6 +20,19 @@ class MemoryCortex:
     """
     def __init__(self, db_session: Session):
         self.db = db_session
+        
+        # Conexão com ChromaDB RAG
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        chroma_path = os.path.join(base_dir, "database", "chroma_db")
+        try:
+            self.chroma_client = chromadb.PersistentClient(path=chroma_path)
+            self.collection = self.chroma_client.get_collection(
+                name="orion_swipefile", 
+                embedding_function=embedding_functions.DefaultEmbeddingFunction()
+            )
+        except Exception as e:
+            print(f"⚠️ [MEMORY CORTEX] Aviso: ChromaDB não inicializado ou coleção ausente. Erro: {e}")
+            self.collection = None
 
     def _calculate_autonomous_truth(self, log: CopyGenerationLog) -> int:
         """
@@ -39,6 +54,43 @@ class MemoryCortex:
             final_score = log.client_score
             
         return int(final_score)
+
+    def get_swipefile_references(self, query: str, limit: int = 3) -> str:
+        """
+        Busca vetorial profunda nos PDFs ingeridos (RAG).
+        Retorna os N chunks mais relevantes da Swipefile (A Bíblia de Copy).
+        """
+        if not self.collection:
+            return "NENHUMA REFERÊNCIA DE SWIPEFILE DISPONÍVEL (Banco vetorial offline)."
+            
+        print(f" 📚 [MEMORY CORTEX] Vasculhando a Swipefile por: '{query}'")
+        try:
+            results = self.collection.query(
+                query_texts=[query],
+                n_results=limit
+            )
+            
+            if not results or not results['documents'] or not results['documents'][0]:
+                return "NENHUMA REFERÊNCIA ENCONTRADA NA SWIPEFILE."
+                
+            docs = results['documents'][0]
+            metadatas = results['metadatas'][0] if 'metadatas' in results and results['metadatas'] else []
+            
+            refs_str = "### REFERÊNCIAS DA SWIPEFILE DE OURO (RAG) ###\n"
+            refs_str += "Estas são transcrições de anúncios e copys que geraram milhões.\n"
+            refs_str += "Estude a ESTRUTURA e a PSICOLOGIA por trás delas:\n\n"
+            
+            for i, doc in enumerate(docs):
+                meta = metadatas[i] if i < len(metadatas) else {}
+                source = meta.get('source', 'Desconhecido')
+                cat = meta.get('category', 'Geral')
+                refs_str += f"--- REFERÊNCIA {i+1} [Categoria: {cat} | Fonte: {source}] ---\n"
+                refs_str += f"{doc}\n\n"
+                
+            return refs_str
+        except Exception as e:
+            print(f" ❌ [ERRO RAG] Falha ao consultar ChromaDB: {e}")
+            return f"ERRO NA SWIPEFILE: {e}"
 
     def get_historical_context(self, tenant_id: int, asset_type: str) -> str:
         """

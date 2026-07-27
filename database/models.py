@@ -82,6 +82,8 @@ class Tenant(Base):
     web_traffic_intel = relationship("WebTrafficIntel", back_populates="tenant", cascade="all, delete-orphan")
     swipe_files = relationship("SwipeFile", back_populates="tenant", cascade="all, delete-orphan")
     ai_reports = relationship("AIExecutionLog", back_populates="tenant", cascade="all, delete-orphan")
+    copy_generation_logs = relationship("CopyGenerationLog", back_populates="tenant", cascade="all, delete-orphan")
+    async_tasks = relationship("AsyncTask", back_populates="tenant", cascade="all, delete-orphan")
 
 
 class Persona(Base):
@@ -558,6 +560,8 @@ class CopyGenerationLog(Base):
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     last_telemetry_sync = Column(DateTime(timezone=True), nullable=True) 
 
+    tenant = relationship("Tenant", back_populates="copy_generation_logs")
+
 # ==============================================================================
 # GAMIFICAÇÃO E GESTÃO DE MISSÕES (Módulo de Produtividade)
 # ==============================================================================
@@ -617,3 +621,26 @@ class CampaignGoal(Base):
     deadline = Column(DateTime(timezone=True), nullable=True)
 
     campaign = relationship("Campaign", back_populates="goals")
+
+# ==============================================================================
+# MÓDULO 11: TAREFAS ASSÍNCRONAS E PROCESSAMENTO EM SEGUNDO PLANO
+# ==============================================================================
+
+class AsyncTask(Base):
+    """Tarefas Assíncronas do Sistema (ex: Ingestão de RAG, Scraping)."""
+    __tablename__ = "async_tasks"
+    __table_args__ = {'extend_existing': True}
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    task_id = Column(String(100), unique=True, nullable=False, index=True)
+    task_type = Column(String(50), nullable=False) # 'rag_ingestion', 'apify_scrape', 'generation'
+    status = Column(String(50), default="pending") # 'pending', 'running', 'completed', 'failed'
+    progress = Column(Integer, default=0) # 0 a 100
+    result_data = Column(JSON, nullable=True)
+    error_message = Column(Text, nullable=True)
+    
+    tenant_id = Column(Integer, ForeignKey('tenants.id', ondelete="CASCADE"), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+    
+    tenant = relationship("Tenant", back_populates="async_tasks")

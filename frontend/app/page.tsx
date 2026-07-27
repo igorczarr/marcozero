@@ -76,6 +76,7 @@ export default function OrionSecurityTerminal() {
   // === ESTADOS DO 2FA ===
   const [requires2FA, setRequires2FA] = useState(false);
   const [twoFactorCode, setTwoFactorCode] = useState("");
+  const [twoFactorMessage, setTwoFactorMessage] = useState("");
   const [isVerifying2FA, setIsVerifying2FA] = useState(false);
 
   // =========================================================================
@@ -146,6 +147,7 @@ export default function OrionSecurityTerminal() {
 
       if (data.requires_2fa) {
         setRequires2FA(true);
+        if (data.message) setTwoFactorMessage(data.message);
         setIsVerifying(false);
         return;
       }
@@ -439,7 +441,7 @@ export default function OrionSecurityTerminal() {
                   >
                     <div className="p-4 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-xl mb-4">
                       <p className="text-xs text-[#d4af37] font-mono leading-relaxed text-center">
-                        Um código de verificação foi enviado para o seu e-mail operacional.
+                        {twoFactorMessage || "Digite o código de 6 dígitos de segurança."}
                       </p>
                     </div>
                     {/* Input: 2FA Code */}

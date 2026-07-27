@@ -9,7 +9,7 @@ from sqlalchemy import text
 from api.dependencies import get_db, get_current_user
 from api.schemas import CopyGenerationRequest, CopyTrackingRequest
 from database.connection import SessionLocal
-from database.models import User, Tenant
+from database.models import User, Tenant, AsyncTask
 
 # O Cérebro do Copy Chief e o Córtex de Memória
 from modules.generation.copy_chief.chief_orchestrator import CopyChiefOrchestrator
@@ -41,10 +41,8 @@ def generate_copy_asset_async(
     
     # 2. Registra a tarefa no banco como "pending" (Proteção Transacional)
     try:
-        db.execute(
-            text("INSERT INTO async_tasks (id, tenant_id, task_type, status) VALUES (:id, :t_id, :type, 'pending')"),
-            {"id": task_id, "t_id": tenant.id, "type": req.request_type}
-        )
+        new_task = AsyncTask(task_id=task_id, tenant_id=tenant.id, task_type=req.request_type, status='pending')
+        db.add(new_task)
         db.commit()
     except Exception as e:
         db.rollback()
@@ -58,8 +56,10 @@ def generate_copy_asset_async(
         db_bg = SessionLocal() 
         try:
             # Atualiza para 'processing'
-            db_bg.execute(text("UPDATE async_tasks SET status='processing' WHERE id=:id"), {"id": tsk_uuid})
-            db_bg.commit()
+            task = db_bg.query(AsyncTask).filter(AsyncTask.task_id == tsk_uuid).first()
+            if task:
+                task.status = 'processing'
+                db_bg.commit()
 
             print(f"⚙️ [COPY CHIEF] Iniciando forja da peça para Task ID: {tsk_uuid}...")
 
@@ -73,27 +73,25 @@ def generate_copy_asset_async(
             )
 
             # Salva o resultado
-            if result.get("status") == "success":
-                print(f"✅ [COPY CHIEF] Peça forjada com sucesso. Salvando Task: {tsk_uuid}")
-                db_bg.execute(
-                    text("UPDATE async_tasks SET status='completed', result_data=:res WHERE id=:id"),
-                    {"res": json.dumps(result), "id": tsk_uuid}
-                )
-            else:
-                error_msg = result.get("message", "Erro fatal na geração da IA.")
-                print(f"❌ [COPY CHIEF] Falha na geração. Task: {tsk_uuid} | Erro: {error_msg}")
-                db_bg.execute(
-                    text("UPDATE async_tasks SET status='failed', error_message=:err WHERE id=:id"),
-                    {"err": error_msg, "id": tsk_uuid}
-                )
-            db_bg.commit()
+            task = db_bg.query(AsyncTask).filter(AsyncTask.task_id == tsk_uuid).first()
+            if task:
+                if result.get("status") == "success":
+                    print(f"✅ [COPY CHIEF] Peça forjada com sucesso. Salvando Task: {tsk_uuid}")
+                    task.status = 'completed'
+                    task.result_data = result
+                else:
+                    error_msg = result.get("message", "Erro fatal na geração da IA.")
+                    print(f"❌ [COPY CHIEF] Falha na geração. Task: {tsk_uuid} | Erro: {error_msg}")
+                    task.status = 'failed'
+                    task.error_message = error_msg
+                db_bg.commit()
             
         except Exception as e:
-            db_bg.execute(
-                text("UPDATE async_tasks SET status='failed', error_message=:err WHERE id=:id"),
-                {"err": str(e), "id": tsk_uuid}
-            )
-            db_bg.commit()
+            task = db_bg.query(AsyncTask).filter(AsyncTask.task_id == tsk_uuid).first()
+            if task:
+                task.status = 'failed'
+                task.error_message = str(e)
+                db_bg.commit()
             print(f"💥 [WORKER CRASH] Erro na geração da Task {tsk_uuid}: {e}")
         finally:
             db_bg.close() # GARANTIA: Fecha a conexão isolada para evitar vazamento (Memory Leak)
@@ -117,24 +115,25 @@ def check_generation_status(task_id: str, db: Session = Depends(get_db), current
     O Frontend faz "Polling" nesta rota a cada 3 ou 5 segundos.
     Quando retornar 'completed', puxa os dados e exibe na tela.
     """
-    res = db.execute(text("SELECT status, result_data, error_message FROM async_tasks WHERE id=:id"), {"id": task_id}).fetchone()
+    task = db.query(AsyncTask).filter(AsyncTask.task_id == task_id).first()
     
-    if not res:
+    if not task:
         raise HTTPException(status_code=404, detail="Tarefa não encontrada no banco de dados.")
 
-    status, result_data, error_message = res
-    
-    if status == "completed":
-        try:
-            data = json.loads(result_data)
-        except json.JSONDecodeError:
-            data = {"error": "JSONDecodeError: o resultado não é um JSON válido."}
-        return {"status": status, "data": data}
-    elif status == "failed":
-        return {"status": status, "error": error_message}
+    if task.status == "completed":
+        # Se result_data já for dict (devido ao JSON do model), pode retornar direto
+        data = task.result_data
+        if isinstance(data, str):
+            try:
+                data = json.loads(data)
+            except:
+                data = {"error": "JSONDecodeError"}
+        return {"status": task.status, "data": data}
+    elif task.status == "failed":
+        return {"status": task.status, "error": task.error_message}
     else:
         # Se for 'pending' ou 'processing', avisamos para o FrontEnd continuar à espera silenciosamente
-        return {"status": status} 
+        return {"status": task.status}
 
 # =====================================================================
 # ROTA 3: TELEMETRIA (Córtex de Memória)

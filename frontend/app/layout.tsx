@@ -72,7 +72,7 @@ export default function RootLayout({
       suppressHydrationWarning 
     >
       <body 
-        className="bg-[#020202] text-[#F8F9FA] font-montserrat antialiased h-screen w-screen overflow-hidden selection:bg-[#d4af37] selection:text-black overscroll-none"
+        className="bg-[#0a0a0a] text-[#F8F9FA] font-montserrat antialiased h-screen w-screen overflow-hidden selection:bg-[#d4af37] selection:text-black overscroll-none"
       >
         {/* A NAVE MÃE: TenantProvider */}
         <TenantProvider>

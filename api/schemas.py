@@ -10,6 +10,14 @@ class TenantCreate(BaseModel):
     competitors: str  
     keywords: str
 
+class TenantUpdate(BaseModel):
+    name: Optional[str] = None
+    social_handle: Optional[str] = None
+    niche: Optional[str] = None
+    personas: Optional[str] = None
+    competitors: Optional[str] = None
+    keywords: Optional[str] = None
+
 class TenantResponse(BaseModel):
     id: int
     name: str
