@@ -37,7 +37,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     // 🛡️ PROTOCOLO DE SEGURANÇA E 2FA: Se a página foi recarregada ou se não há token ativo de sessão,
     // invalida as credenciais salvas e redireciona obrigatoriamente para o login + 2FA.
     const isReload = typeof window !== "undefined" && (
-      (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]?.type === "reload") ||
+      (performance.getEntriesByType && (performance.getEntriesByType("navigation")[0] as any)?.type === "reload") ||
       (performance.navigation && (performance.navigation as any).type === 1)
     );
 
