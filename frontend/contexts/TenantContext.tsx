@@ -34,18 +34,35 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const token = localStorage.getItem("orion_token");
-    if (!token) {
+    // 🛡️ PROTOCOLO DE SEGURANÇA: Se a página foi recarregada (F5 / Refresh / Direct URL reload),
+    // invalida a sessão para exigir novamente as credenciais e o 2FA.
+    const isReload = typeof window !== "undefined" && (
+      (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]?.type === "reload") ||
+      (performance.navigation && (performance.navigation as any).type === 1)
+    );
+
+    if (isReload) {
+      localStorage.removeItem("orion_token");
+      sessionStorage.removeItem("orion_token");
+      setTenantInfo(null);
+      setIsLoading(false);
       router.replace("/");
       return;
     }
 
-    // Busca o primeiro tenant real da API
+    const token = localStorage.getItem("orion_token") || sessionStorage.getItem("orion_token");
+    if (!token) {
+      setIsLoading(false);
+      router.replace("/");
+      return;
+    }
+
+    // Busca o primeiro tenant real da API se nenhum estiver selecionado
     const fetchInitialTenant = async () => {
       try {
         const tenants = await OrionAPI.getTenants();
         if (tenants && tenants.length > 0) {
-          setTenantInfo(tenants[0]);
+          setTenantInfo((current) => current || tenants[0]);
         }
       } catch (err) {
         console.error("Falha ao carregar tenants do backend:", err);

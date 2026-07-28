@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { 
   LayoutDashboard, Radar, BrainCircuit, Swords, Fingerprint, Trophy,
   LogOut, Settings, Bell, Mic, Search, Command, User as UserIcon, 
-  ChevronDown, Hexagon, Activity, Users
+  ChevronDown, Hexagon, Activity, Users, Target, Kanban
 } from "lucide-react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useTenant } from "@/contexts/TenantContext";
@@ -83,8 +83,8 @@ const NAV_ITEMS = [
   { href: "/dashboard/competitors", icon: <Swords size={16} />, label: "Arena" },
   { href: "/dashboard/oracle", icon: <BrainCircuit size={16} />, label: "Oracle Feed" },
   { href: "/dashboard/showrunner", icon: <Trophy size={16} />, label: "Showrunner" },
-  { href: "/dashboard/conversion", icon: <BrainCircuit size={16} />, label: "Fechador" },
-  { href: "/dashboard/tessera", icon: <LayoutDashboard size={16} />, label: "Tessera (Kanban)" },
+  { href: "/dashboard/conversion", icon: <Target size={16} />, label: "Fechador" },
+  { href: "/dashboard/tessera", icon: <Kanban size={16} />, label: "Tessera (Kanban)" },
 ];
 
 function DashboardChassis({ children }: { children: React.ReactNode }) {
@@ -127,19 +127,10 @@ function DashboardChassis({ children }: { children: React.ReactNode }) {
     const fetchClients = async () => {
       setIsLoadingClients(true);
       try {
-        const token = localStorage.getItem("orion_token");
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-        const res = await fetch(`${API_URL}/api/tenants`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        
-        if (res.ok) {
-          const data = await res.json();
-          setClientsList(data);
-          // Se não houver nenhum cliente selecionado no contexto, auto-seleciona o primeiro
-          if (!tenantInfo && data.length > 0 && setTenantInfo) {
-            setTenantInfo(data[0]);
-          }
+        const data = await OrionAPI.getTenants();
+        setClientsList(data || []);
+        if (data && data.length > 0 && setTenantInfo) {
+          setTenantInfo((current: any) => current || data[0]);
         }
       } catch (e) {
         console.error("Falha ao carregar portfólio de clientes.", e);
@@ -148,10 +139,11 @@ function DashboardChassis({ children }: { children: React.ReactNode }) {
       }
     };
     fetchClients();
-  }, [tenantInfo, setTenantInfo]);
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("orion_token");
+    sessionStorage.removeItem("orion_token");
     router.replace("/");
   };
 

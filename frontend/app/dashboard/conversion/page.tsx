@@ -94,7 +94,7 @@ export default function ConversionWarRoomPage() {
     
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
+      const token = sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
 
       // Simulamos um insight pedindo taticamente a análise do concorrente baseado na URL
       const response = await fetch(`${API_URL}/api/ai/generate-tactical-copy/${tenantInfo.id}`, {
@@ -130,7 +130,7 @@ export default function ConversionWarRoomPage() {
     
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
+      const token = sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
 
       const response = await fetch(`${API_URL}/api/copy-chief/generate/${tenantInfo.id}`, {
         method: "POST",
@@ -165,7 +165,7 @@ export default function ConversionWarRoomPage() {
       if (!exportTaskId) return;
       try {
         const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-        const token = localStorage.getItem("orion_token");
+        const token = sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
         
         const res = await fetch(`${API_URL}/api/copy-chief/status/${exportTaskId}`, {
           headers: { "Authorization": `Bearer ${token}` }

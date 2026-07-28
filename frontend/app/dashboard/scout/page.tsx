@@ -62,7 +62,7 @@ export default function ScoutPersonaPage() {
 
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
+      const token = sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
 
       // 1. Busca os Insights de Social Listening (Dores capturadas)
       const resInsights = await fetch(`${API_URL}/api/scout/social-listening/${tenantInfo.id}`, {

@@ -6,22 +6,18 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 // Função tática para resgatar o Crachá de Segurança (Token)
 const getAuthToken = () => {
   if (typeof window !== "undefined") {
-    // CORREÇÃO: Atualizado para o novo padrão de token da arquitetura Orion
-    return localStorage.getItem("orion_token");
+    return sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
   }
   return null;
 };
 
-// O Interceptor Central: Todas as comunicações passam por aqui
-async function fetchAPI(endpoint: string, options: RequestInit = {}) {
+async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 2) {
   const token = getAuthToken();
 
-  // Cabeçalhos padrão (Avisamos o Python que estamos a falar em JSON)
   const defaultHeaders: Record<string, string> = {
     "Content-Type": "application/json",
   };
 
-  // Se o utilizador tem o crachá, prendemos ele na farda (Header de Autorização)
   if (token) {
     defaultHeaders["Authorization"] = `Bearer ${token}`;
   }
@@ -34,29 +30,33 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}) {
     },
   };
 
-  try {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
 
-    // Protocolo de Segurança: Se o token for falso ou expirou (Erro 401)
-    if (response.status === 401) {
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("orion_token"); // CORREÇÃO: Limpa o token correto
-        window.location.href = "/login"; // Expulsa para o Portão
+      if (response.status === 401) {
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("orion_token");
+          sessionStorage.removeItem("orion_token");
+          window.location.href = "/";
+        }
+        throw new Error("Sessão expirada ou acesso negado.");
       }
-      throw new Error("Sessão expirada ou acesso negado.");
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || data.message || "Erro nos satélites do servidor.");
+      }
+
+      return data;
+    } catch (error: any) {
+      if (attempt === retries || error.message?.includes("Sessão expirada")) {
+        console.error(`[Orion API Error] Falha na rota ${endpoint}:`, error);
+        throw error;
+      }
+      await new Promise((res) => setTimeout(res, 300));
     }
-
-    const data = await response.json();
-
-    // Se o Python devolver um erro (ex: 404, 500), nós disparamos o alarme
-    if (!response.ok) {
-      throw new Error(data.detail || data.message || "Erro nos satélites do servidor.");
-    }
-
-    return data;
-  } catch (error) {
-    console.error(`[Orion API Error] Falha na rota ${endpoint}:`, error);
-    throw error;
   }
 }
 

@@ -77,7 +77,7 @@ export default function CompetitorsArenaPage() {
 
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
+      const token = sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
 
       if (!token) throw new Error("Assinatura JWT ausente. Acesso negado.");
 
@@ -118,7 +118,7 @@ export default function CompetitorsArenaPage() {
     
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
+      const token = sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
 
       // Rota IA que analisa O NOSSO cliente vs TODOS os concorrentes
       const response = await fetch(`${API_URL}/api/scout/competitive-intel/${tenantInfo.social_handle}`, {

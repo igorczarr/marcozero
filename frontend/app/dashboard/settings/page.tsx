@@ -98,10 +98,8 @@ export default function SystemSettingsPage() {
   const fetchClients = async () => {
     setIsLoading(true);
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-      const token = localStorage.getItem("orion_token");
-      const res = await fetch(`${API_URL}/api/tenants`, { headers: { Authorization: `Bearer ${token}` } });
-      if (res.ok) setClients(await res.json());
+      const data = await OrionAPI.getTenants();
+      setClients(data || []);
     } catch (e) {
       showNotify("error", "Falha ao carregar o portfólio de clientes.");
     } finally {
@@ -192,14 +190,7 @@ export default function SystemSettingsPage() {
         await OrionAPI.updateTenant(isEditingClient, newClient);
         showNotify("success", "Lead atualizado com sucesso no Data Lake.");
       } else {
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-        const token = localStorage.getItem("orion_token");
-        const res = await fetch(`${API_URL}/api/tenants`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-          body: JSON.stringify(newClient)
-        });
-        if (!res.ok) throw new Error("Falha ao injetar nova entidade.");
+        await OrionAPI.createTenant(newClient);
         showNotify("success", "Lead adicionado. Os robôs iniciarão a varredura nas próximas 24h.");
       }
       setIsAddingClient(false);

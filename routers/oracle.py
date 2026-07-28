@@ -28,10 +28,7 @@ def get_oracle_predictions(tenant_id: int, db: Session = Depends(get_db), curren
         TrackedProfile.is_client_account == True
     ).first()
     
-    if not profile:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Nenhum perfil monitorizado associado a este cliente.")
-
-    username_limpo = clean_db_username(profile.username)
+    username_limpo = clean_db_username(profile.username if profile else tenant.social_handle)
     
     # =====================================================================
     # 1. REGRESSÃO LINEAR PARA PREVISÃO DE CRESCIMENTO (Fator Conservador)
