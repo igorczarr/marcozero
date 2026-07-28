@@ -25,18 +25,6 @@ interface TrendStrategy {
   topicos_analisados: number;
 }
 
-// Matriz Estática (Em uma V4 isto poderia vir de uma API de Influenciadores)
-const authorityMatrix = [
-  { name: "Alex Hormozi", platform: "YouTube / X", influence: "Absoluta (Oferta)", bias: "Lógica / Hard Truths" },
-  { name: "Naval Ravikant", platform: "Podcast", influence: "Alta (Wealth)", bias: "Filosofia / Long-term" },
-  { name: "Russell Brunson", platform: "Instagram", influence: "Média (Funis)", bias: "Resposta Direta" }
-];
-
-const viralVault = [
-  { title: "The TRUTH About Building a $100M Business...", views: "2.4M", platform: "YouTube", hook: "Desmistificação de esforço vs alavancagem." },
-  { title: "Stop doing this if you want to scale.", views: "850K", platform: "Instagram", hook: "Ataque direto à micro-gestão (Delegação)." },
-  { title: "My exact funnel that generated $1M in 30 days.", views: "1.2M", platform: "YouTube", hook: "Prova social + Step-by-step framework." }
-];
 
 export default function ScoutPersonaPage() {
   const { tenantInfo } = useTenant();
@@ -47,6 +35,8 @@ export default function ScoutPersonaPage() {
   
   const [insights, setInsights] = useState<SocialInsight[]>([]);
   const [trendStrategy, setTrendStrategy] = useState<TrendStrategy | null>(null);
+  const [authorityMatrix, setAuthorityMatrix] = useState<any[]>([]);
+  const [viralVault, setViralVault] = useState<any[]>([]);
 
   // Estados do Motor de Scanning
   const [isScanning, setIsScanning] = useState(false);
@@ -86,6 +76,20 @@ export default function ScoutPersonaPage() {
         } catch (trendErr) {
           console.warn("Trend Radar indisponível ou rate-limited.");
         }
+      }
+
+      // 3. Busca Authority Proofs e Viral Vault
+      try {
+        const resAuth = await fetch(`${API_URL}/api/scout/authority-proofs/${tenantInfo.id}`, {
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+        if (resAuth.ok) {
+          const dataAuth = await resAuth.json();
+          setAuthorityMatrix(dataAuth.authorityMatrix || []);
+          setViralVault(dataAuth.viralVault || []);
+        }
+      } catch (authErr) {
+        console.warn("Authority Proofs indisponível.");
       }
 
     } catch (err: any) {
