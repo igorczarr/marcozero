@@ -81,6 +81,12 @@ export const OrionAPI = {
     
   verifyTotp: (code: string) =>
     fetchAPI(`/api/auth/totp/verify-enable`, { method: "POST", body: JSON.stringify({ code }) }),
+
+  getProfile: () =>
+    fetchAPI(`/api/auth/me`, { method: "GET" }),
+
+  updateProfile: (data: { name?: string; email?: string; password?: string; avatar_url?: string }) =>
+    fetchAPI(`/api/auth/profile`, { method: "PUT", body: JSON.stringify(data) }),
     
   // Garanta que o nome seja 'force-sync' para bater com o backend acima
   // Nota: Rota removida pois não há endpoint de force-sync no backend.

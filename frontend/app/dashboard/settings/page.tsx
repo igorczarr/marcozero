@@ -41,7 +41,8 @@ export default function SystemSettingsPage() {
   // =========================================================================
   // ESTADOS DA TAB 1: PERFIL & MFA
   // =========================================================================
-  const [profile, setProfile] = useState({ name: "Admin VRTICE", email: "admin@vrtice.com.br" });
+  const [profile, setProfile] = useState({ name: "", email: "" });
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [passwords, setPasswords] = useState({ current: "", new: "", confirm: "" });
   const [showPass, setShowPass] = useState({ current: false, new: false, confirm: false });
   const [mfaMethod, setMfaMethod] = useState<'none' | 'app' | 'email'>('none');
@@ -76,8 +77,23 @@ export default function SystemSettingsPage() {
   // FETCH DE DADOS INICIAIS
   // =========================================================================
   useEffect(() => {
+    fetchProfile();
+  }, []);
+
+  useEffect(() => {
     if (activeTab === 'leads') fetchClients();
   }, [activeTab]);
+
+  const fetchProfile = async () => {
+    try {
+      const data = await OrionAPI.getProfile();
+      setProfile({ name: data.name || "Admin VRTICE", email: data.email || "admin@vrtice.com" });
+      setAvatarUrl(data.avatar_url || null);
+      if (data.is_totp_enabled) setMfaMethod('app');
+    } catch (e: any) {
+      console.error("Falha ao carregar perfil do operador:", e);
+    }
+  };
 
   const fetchClients = async () => {
     setIsLoading(true);
@@ -98,17 +114,42 @@ export default function SystemSettingsPage() {
   // =========================================================================
   const handleProfileUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (passwords.new && passwords.new !== passwords.confirm) {
+      return showNotify("error", "As senhas não coincidem.");
+    }
     setIsSaving(true);
-    // TODO: Rota PUT /api/auth/profile a ser construída no FastAPI
-    setTimeout(() => {
+    try {
+      const payload: any = {
+        name: profile.name,
+        email: profile.email,
+        avatar_url: avatarUrl
+      };
+      if (passwords.new) {
+        payload.password = passwords.new;
+      }
+      await OrionAPI.updateProfile(payload);
+      setPasswords({ current: "", new: "", confirm: "" });
+      showNotify("success", "Credenciais e foto de perfil salvas com sucesso no Córtex.");
+    } catch (e: any) {
+      showNotify("error", e.message || "Falha ao atualizar a identidade do operador.");
+    } finally {
       setIsSaving(false);
-      showNotify("success", "Credenciais de Operador atualizadas no Córtex.");
-    }, 1500);
+    }
   };
 
   const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      showNotify("success", "Foto de perfil processada e criptografada com sucesso.");
+      const file = e.target.files[0];
+      if (file.size > 5 * 1024 * 1024) {
+        return showNotify("error", "A imagem deve ter no máximo 5MB.");
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        setAvatarUrl(base64String);
+        showNotify("success", "Foto selecionada! Clique em 'Atualizar Identidade' para salvar.");
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -270,7 +311,13 @@ export default function SystemSettingsPage() {
                     {/* Avatar Upload */}
                     <div className="flex flex-col items-center gap-4">
                       <div className="w-24 h-24 rounded-full border border-white/10 bg-black flex items-center justify-center relative overflow-hidden group cursor-pointer" onClick={() => fileInputRef.current?.click()}>
-                        <span className="text-3xl text-gray-500 font-bold group-hover:opacity-0 transition-opacity">A</span>
+                        {avatarUrl ? (
+                          <img src={avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="text-3xl text-gray-500 font-bold group-hover:opacity-0 transition-opacity">
+                            {profile.name ? profile.name.charAt(0).toUpperCase() : "A"}
+                          </span>
+                        )}
                         <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
                           <Camera size={20} className="text-white" />
                         </div>

@@ -18,6 +18,8 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     role = Column(String, default="client") # 'admin', 'analyst', 'client'
+    name = Column(String, nullable=True)
+    avatar_url = Column(Text, nullable=True)
     
     xp_total = Column(Integer, default=0)
     streak_days = Column(Integer, default=0)

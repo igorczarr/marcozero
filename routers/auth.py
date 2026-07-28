@@ -181,3 +181,60 @@ def setup_2fa(req: Setup2FARequest, db: Session = Depends(get_db), current_user:
     db.commit()
     status_msg = "ativado" if req.enable else "desativado"
     return {"status": "success", "message": f"2FA (Email) {status_msg} com sucesso."}
+
+# =====================================================================
+# ENDPOINTS PERFIL & OPERADOR
+# =====================================================================
+
+class ProfileUpdateRequest(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    password: str | None = None
+    avatar_url: str | None = None
+
+@router.get("/me")
+def get_me(current_user: User = Depends(get_current_user)):
+    """Retorna os dados do perfil do operador autenticado."""
+    return {
+        "id": current_user.id,
+        "name": current_user.name or "Admin VRTICE",
+        "email": current_user.email,
+        "role": current_user.role,
+        "avatar_url": current_user.avatar_url,
+        "is_2fa_enabled": current_user.is_2fa_enabled,
+        "is_totp_enabled": current_user.is_totp_enabled
+    }
+
+@router.put("/profile")
+def update_profile(req: ProfileUpdateRequest, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Atualiza o perfil (nome, email, senha e foto de perfil) do operador."""
+    user = db.query(User).filter(User.id == current_user.id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuário não encontrado.")
+        
+    if req.name is not None:
+        user.name = req.name
+    if req.email and req.email != user.email:
+        existing = db.query(User).filter(User.email == req.email, User.id != user.id).first()
+        if existing:
+            raise HTTPException(status_code=400, detail="Este e-mail já está cadastrado para outro operador.")
+        user.email = req.email
+    if req.password:
+        user.hashed_password = get_password_hash(req.password)
+    if req.avatar_url is not None:
+        user.avatar_url = req.avatar_url
+        
+    db.commit()
+    db.refresh(user)
+    
+    return {
+        "status": "success",
+        "message": "Credenciais e foto de perfil salvas com sucesso no Córtex.",
+        "user": {
+            "id": user.id,
+            "name": user.name or "Admin VRTICE",
+            "email": user.email,
+            "role": user.role,
+            "avatar_url": user.avatar_url
+        }
+    }
