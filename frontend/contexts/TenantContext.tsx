@@ -34,24 +34,19 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // 🛡️ PROTOCOLO DE SEGURANÇA: Se a página foi recarregada (F5 / Refresh / Direct URL reload),
-    // invalida a sessão para exigir novamente as credenciais e o 2FA.
+    // 🛡️ PROTOCOLO DE SEGURANÇA E 2FA: Se a página foi recarregada ou se não há token ativo de sessão,
+    // invalida as credenciais salvas e redireciona obrigatoriamente para o login + 2FA.
     const isReload = typeof window !== "undefined" && (
       (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]?.type === "reload") ||
       (performance.navigation && (performance.navigation as any).type === 1)
     );
 
-    if (isReload) {
+    const activeSessionToken = typeof window !== "undefined" ? sessionStorage.getItem("orion_token") : null;
+
+    if (isReload || !activeSessionToken) {
       localStorage.removeItem("orion_token");
       sessionStorage.removeItem("orion_token");
       setTenantInfo(null);
-      setIsLoading(false);
-      router.replace("/");
-      return;
-    }
-
-    const token = localStorage.getItem("orion_token") || sessionStorage.getItem("orion_token");
-    if (!token) {
       setIsLoading(false);
       router.replace("/");
       return;

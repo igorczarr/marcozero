@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useTenant } from "@/contexts/TenantContext";
+import { OrionAPI } from "@/lib/api";
 
 // =========================================================================
 // VETOR: LOGOTIPO VRTICE ORION ANIMADO

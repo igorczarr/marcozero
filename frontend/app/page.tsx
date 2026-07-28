@@ -79,6 +79,14 @@ export default function OrionSecurityTerminal() {
   const [twoFactorMessage, setTwoFactorMessage] = useState("");
   const [isVerifying2FA, setIsVerifying2FA] = useState(false);
 
+  useEffect(() => {
+    // Purga tokens existentes ao entrar na página inicial de autenticação
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("orion_token");
+      sessionStorage.removeItem("orion_token");
+    }
+  }, []);
+
   // =========================================================================
   // 1. COREOGRAFIA DE BOOT CINEMATOGRÁFICO (Typewriter Effect Fluído)
   // =========================================================================
@@ -154,7 +162,8 @@ export default function OrionSecurityTerminal() {
 
       setAuthSuccess(true);
       
-      // 🛡️ O Cofre: Salva o TOKEN JWT REAL
+      // 🛡️ O Cofre: Salva o TOKEN JWT REAL na sessão
+      sessionStorage.setItem("orion_token", data.access_token);
       localStorage.setItem("orion_token", data.access_token);
 
       setTimeout(() => {
@@ -202,6 +211,7 @@ export default function OrionSecurityTerminal() {
       const data = await response.json();
 
       setAuthSuccess(true);
+      sessionStorage.setItem("orion_token", data.access_token);
       localStorage.setItem("orion_token", data.access_token);
 
       setTimeout(() => {
