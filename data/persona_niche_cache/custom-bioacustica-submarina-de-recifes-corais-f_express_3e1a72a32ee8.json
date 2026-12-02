@@ -1,0 +1,169 @@
+{
+  "cache_key": "custom-bioacustica-submarina-de-recifes-corais-f_express_3e1a72a32ee8",
+  "niche": "custom_bioacustica_submarina_de_recifes_corais_f012b3",
+  "keywords": [
+    "bioacustica submarina offshore"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:55:03.718972+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=custom-bioacustica-submarina-de-recifes-corais-f\\signals.parquet",
+    "signals_count": 19,
+    "sample_signals": [
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "lente de contato dental sem desgaste funciona mesmo ou estraga o dente natural",
+        "engagement": 40
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "implante dentário com sedação consciente para quem tem pavor de dentista",
+        "engagement": 58
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "quanto custa protocolo cerâmico sobre implantes sem dor pós-operatória",
+        "engagement": 76
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Morro de medo de desgastar meus dentes saudáveis e ficar com sorriso artificial de chiclete.",
+        "engagement": 40
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Tenho fobia severa de anestesia e motorzinho no dentista, adiei meu implante dentário por cinco anos.",
+        "engagement": 58
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Queria previsibilidade digital do sorriso antes de mexer no esmalte dental.",
+        "engagement": 76
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Fiz facetas numa franquia barata, atendimento apressado sem suporte pós-operatório e infiltrou em seis meses.",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Prometeram implante rápido em 24 horas mas cobraram taxas ocultas de enxerto e demorou oito meses de prazo.",
+        "engagement": 58
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Zero acompanhamento do dentista depois que paguei o pacote, suporte sumiu no WhatsApp.",
+        "engagement": 76
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Alguém fez lente cerâmica ultrafina sem desgaste? Tenho pavor daqueles dentes brancos artificiais.",
+        "engagement": 40
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Procuro clínica odontológica séria com sedação guiada por médico anestesista porque tenho trauma infantil.",
+        "engagement": 58
+      },
+      {
+        "platform": "amazon",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Comprei clareador caseiro tentando fugir do consultório odontológico mas deu sensibilidade aguda na gengiva.",
+        "engagement": 40
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Avaliação 5 estrelas: simulação digital 3D antes de tocar no dente, zero dor com sedação e garantia escrita.",
+        "engagement": 40
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Atendimento pontual no prazo combinado, explicaram cada etapa da reabilitação oral.",
+        "engagement": 58
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Todo anúncio de dentista hoje parece igual prometendo sorriso perfeito da noite pro dia sem falar da manutenção.",
+        "engagement": 40
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Difícil confiar em orçamento odontológico quando cada clínica inventa um valor sem mostrar exame.",
+        "engagement": 58
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Clínica Rival Sorriso Fácil anuncia 10 lentes em resina por preço promocional em sessão única sem planejamento 3D.",
+        "engagement": 40
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Franquia Implantes Express promete dentes fixos milagrosos sem avaliar tomografia óssea com desconto relâmpago.",
+        "engagement": 58
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Vídeo viral com 420 engajamentos mostrando teste de mordida e planejamento reverso digital sem desgaste dental.",
+        "engagement": 40
+      }
+    ]
+  }
+}

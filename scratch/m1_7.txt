@@ -1,0 +1,63 @@
+7 — Identificar segmentos e situações prioritárias de compra
+
+
+
+Objetivo: compreender quais grupos de compradores apresentam maior compatibilidade com o negócio e em quais circunstâncias procuram uma solução.
+
+
+
+O Marco Zero deverá organizar os sinais de mercado e as informações fornecidas pelo empreendedor.
+
+
+
+Não queremos uma persona genérica, composta por idade, gênero e preferências superficiais.
+
+
+
+Queremos compreender:
+
+
+
+- Quem apresenta a necessidade?
+
+- Em que circunstância ela aparece?
+
+- O que desencadeia a procura?
+
+- O que a pessoa está tentando alcançar?
+
+- Quais alternativas considera?
+
+- Quais dúvidas aparecem?
+
+- O que impede a contratação?
+
+- Qual é a urgência ou importância da necessidade?
+
+
+
+O sistema deverá formular segmentos provisórios e compará-los.
+
+
+
+Exemplo:
+
+
+
+Uma empresa de serviços de comunicação pode perceber diferenças entre:
+
+
+
+- Negócios que estão começando.
+
+- Empresas que já vendem, mas não conseguem comunicar seu diferencial.
+
+- Empresas estruturadas que precisam organizar sua presença comercial.
+
+
+
+Cada segmento possui necessidades e condições diferentes. A empresa precisa identificar onde sua oferta tem melhor adequação, sem assumir que deve atender todos igualmente.
+
+
+
+Entrega: Mapa de Segmentos e Situações de Compra, com públicos prioritários provisórios e justificativa.

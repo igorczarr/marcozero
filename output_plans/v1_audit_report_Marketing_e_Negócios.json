@@ -1,0 +1,33 @@
+{
+    "critical_flaws": [
+        {
+            "component": "unique_mechanism",
+            "flaw_description": "O 'Método de Implementação Rápida' carece de diferenciação clara e evidências de eficácia, o que pode levar a uma percepção de superficialidade e falta de credibilidade.",
+            "scientific_reason": "Sem uma base sólida de provas empíricas que demonstrem a eficácia do método, os consumidores podem ser céticos, resultando em baixa conversão e dificuldade em escalar."
+        },
+        {
+            "component": "core_promise",
+            "flaw_description": "A promessa de 'Transforme seu tempo em lucro' é vaga e não quantificável, o que pode gerar desconfiança e frustração entre os clientes.",
+            "scientific_reason": "Promessas não mensuráveis tendem a ser vistas como enganosas, levando a uma alta taxa de churn e insatisfação, o que impacta negativamente o LTV."
+        },
+        {
+            "component": "price_anchor_logic",
+            "flaw_description": "Ancorar o preço em cursos caros que entregam pouco pode não ser suficiente para justificar o valor do seu curso, especialmente se não houver uma proposta de valor clara.",
+            "scientific_reason": "Sem uma diferenciação clara e uma proposta de valor convincente, o CAC pode aumentar, pois os clientes não verão o valor em comparação com alternativas."
+        }
+    ],
+    "missing_empirical_evidence": [
+        "Falta de dados que comprovem a eficácia do 'Método de Implementação Rápida' em gerar resultados tangíveis para os usuários.",
+        "Necessidade de estudos de caso ou depoimentos que demonstrem resultados concretos e mensuráveis de alunos que utilizaram o curso."
+    ],
+    "scale_bottlenecks": [
+        "O CAC pode ser elevado devido à falta de diferenciação clara e provas sociais que justifiquem o investimento no curso.",
+        "O LTV não está claramente justificado, pois não há evidências de que os alunos se tornem clientes recorrentes ou que recomendem o curso a outros."
+    ],
+    "demanded_changes": [
+        "Desenvolver e incluir estudos de caso e depoimentos que demonstrem resultados concretos do curso.",
+        "Revisar a proposta de valor e a promessa central para torná-las mais específicas e mensuráveis.",
+        "Criar um plano de marketing que inclua provas sociais e dados que sustentem a eficácia do 'Método de Implementação Rápida'.",
+        "Implementar um sistema de feedback contínuo para coletar dados sobre a experiência do cliente e ajustar a oferta conforme necessário."
+    ]
+}

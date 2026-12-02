@@ -1,0 +1,1636 @@
+DOSSIÊ DE ESTUDO
+
+CARTA 24
+
+CONTRARIAN TRADER
+
+A rentabilidade de 5 anos na Bolsa em apenas uma operação
+
+Empiricus  |  Sérgio Oba  |  Série Serious Trader
+
+
+IDENTIFICAÇÃO DOCUMENTAL Esta é uma carta de vendas distinta da peça já catalogada como Carta 22. Ambas divulgam a série Serious Trader e utilizam a lógica Contrarian, mas este arquivo possui 31 páginas, quatro mitos como espinha dorsal, outra organização de provas e bônus, e uma cláusula de retorno própria.
+
+
+TRÊS MÓDULOS
+
+1. Transcrição  •  2. Debriefing  •  3. Aplicação prática
+
+Material de estudo baseado no PDF fornecido nesta conversa.
+
+Como utilizar este dossiê
+
+O material preserva a estrutura dos três módulos que estamos utilizando na biblioteca. O Módulo 1 registra a carta página a página. O Módulo 2 desmonta sua arquitetura de persuasão, examina as provas e aponta problemas metodológicos. O Módulo 3 transforma os mecanismos em estruturas reutilizáveis para outros negócios.
+
+
+Módulo | Conteúdo
+1 — Transcrição | 31 páginas de texto organizado na sequência original, com notas para capturas, gráficos e elementos visuais cuja informação não está integralmente legível.
+2 — Debriefing | Big Idea, quatro mitos, mecanismo Contrarian, provas, autoridade, oferta, preço, risco, garantia e crítica das alegações.
+3 — Aplicação | Cinco ganchos, template de anúncio, carrossel de 12 slides, linha editorial, arquitetura de oferta e modelos de compromisso/garantia.
+
+
+Ficha rápida da carta
+
+
+Campo | Registro
+Título | Contrarian Trader — A rentabilidade de 5 anos na Bolsa em apenas uma operação…
+Assinatura | Empiricus Serious Trader
+Autor/porta-voz | Sérgio Oba
+Tese | Operações de curto prazo em direção contrária ao consenso, com compra ou venda e controle por stop loss.
+Estrutura argumentativa | Quatro mitos: longo prazo; tempo; dinheiro; complexidade.
+Oferta | 12 parcelas de R$ 240 por um ano; desconto de 10% para pagamento no cartão, conforme a peça.
+Bônus | Guia de Análise Gráfica; Planilha Serious Trader; Mindset Trader.
+Cláusula de retorno | Se não houver pelo menos 16 operações vencedoras em 12 meses, acesso vitalício à série, sem custo adicional.
+Extensão | 31 páginas.
+
+
+Leitura da condição comercial: a cláusula de retorno não é reembolso, cobertura de perdas ou garantia de rentabilidade líquida. Ela concede acesso vitalício à publicação caso a contagem mínima de operações vencedoras não seja atingida.
+
+MÓDULO 1 — TRANSCRIÇÃO INTEGRAL
+
+Transcrição do conteúdo textual do PDF, página por página. Foram corrigidas apenas fragmentações de palavras causadas pela extração do arquivo e normalizados espaçamentos, sem alterar o raciocínio, os números ou as condições apresentados. As capturas e gráficos são descritos quando sua informação não pode ser transcrita com segurança.
+
+Página original 01
+
+Contrarian Trader
+
+A rentabilidade de 5 anos na Bolsa em apenas uma
+
+operação… com uma estratégia que vai contra tudo o
+
+que você acreditava até hoje.
+
+Caro leitor,
+
+Preciso fazer um importante alerta.
+
+O que estou prestes a revelar vai abalar o mercado financeiro de maneira irreversível. E, consequentemente, sua maneira de investir.
+
+Até mesmo alguns colegas da Empiricus podem se virar contra mim. Mas, tudo bem, é por uma boa causa.
+
+Não posso guardar essa informação comigo.
+
+Afinal, eu tenho um dever fiduciário com você.
+
+Sou obrigado a atuar única e exclusivamente em prol dos investidores, mesmo que isso abale as crenças que são perpetuadas por décadas.
+
+E o resultado tem sido bastante positivo.
+
+Tenho recebido inúmeras mensagens de agradecimento.
+
+Registro dos elementos visuais: Capa tipográfica. O título “Contrarian Trader” aparece sublinhado. O subtítulo destaca a promessa de obter em uma operação a rentabilidade que poderia levar cinco anos na Bolsa. A palavra “contra” recebe destaque em vermelho.
+
+Página original 02
+
+Preparado para quebrar paradigmas comigo?
+
+Então, vamos lá…
+
+E se eu disser que o mercado acredita em 4 grandes mitos?
+
+E que esses dogmas têm impedido 99,7% das pessoas de ganharem dinheiro rápido. Provavelmente, você é uma delas.
+
+Mas a boa notícia é que nunca é tarde para mudar o curso e fazer o certo.
+
+E caso você ainda não tenha começado a investir, poderá iniciar com o pé direito.
+
+Antes de detalhar quais são os quatro mitos que o mercado te conta, permita-me uma breve apresentação.
+
+Meu nome é Sergio Oba.
+
+Registro dos elementos visuais: Imagem de rede social com quatro comentários. Texto legível: (1) Felipe Melo Rocha, 20 nov. 2017: “SAPR4 subindo! Vamos que vamos!”; (2) Ramiro, 26 jan. (ano não legível): “Seu trabalho é muito bacana e seu estilo de tocar as recomendações muito diligente.”; (3) Flavio, 24 ago. 2017: “@oba_sergio tá empolgado hoje! Já são 7% em menos de um mês com o Serious... Já pagou a assinatura! Graças ao @empiricus day...” (final cortado/ilegível); (4) Rogério, 27 dez. 2017: “Gostaria muito de saber qual foi o bônus do Sergio Oba...” (continuação ilegível).
+
+Página original 03
+
+Sou formado em Administração pela Faap, com passagem pelo Santander, onde fui trader de ações, futuros e derivativos.
+
+Também fui gestor de recursos em family office e na asset Albatroz Capital.
+
+Há dois anos, vim para a Empiricus com uma importante missão.
+
+Quebrar de uma vez por todas os principais mitos da Bolsa para você alcançar sua independência financeira em muito menos tempo.
+
+Ou seja, ter lucro rápido.
+
+Agora que você já me conhece melhor, vamos aos 4 mitos.
+
+MITO 1 É melhor investir no longo prazo
+
+Muitas pessoas acreditam que é preciso investir por anos e anos para alcançarem uma boa rentabilidade.
+
+Mas esse mito está prestes a cair agora. Porque contra fatos não há argumentos.
+
+Veja este gráfico.
+
+Se você tivesse investido na Petrobras nos últimos 5 anos, teria uma rentabilidade de apenas +14,78%.
+
+Se você tivesse investido na Vale nos últimos 5 anos, teria um retorno de +45,15%. Melhor que o da Petrobras, é verdade. Mas se você for parar para pensar, são menos de 10% por ano.
+
+Não é o que se pode chamar de um grande negócio, né?
+
+E se você tivesse comprado ações da BRF, dona da Sadia e Perdigão, teria visto seu dinheiro investido derreter -51,97%.
+
+Agora, vamos pegar um prazo ainda maior.
+
+Registro dos elementos visuais: O texto menciona um gráfico comparando Petrobras, Vale e BRF em cinco anos, mas o gráfico não aparece de forma legível na renderização recebida. Os percentuais expressos no texto foram transcritos.
+
+Página original 04
+
+Em vez de 5 anos, vamos ver o que teria acontecido se você tivesse investido nos últimos 10 anos.
+
+A ação da Petrobras se desvalorizou -53,24% desde 2008.
+
+Os papéis da Vale perderam -24,91% de seu valor em 10 anos.
+
+E as ações da BRF se desvalorizaram -10,21% de maio de 2008 a maio de 2018.
+
+No começo, elas até chegaram a subir, mas no fim das contas, caíram.
+
+Dez anos de espera para nada.
+
+Por que usamos esses exemplos?
+
+Porque Petrobras, Vale e BRF eram conhecidos como verdadeiros portos seguros para os investidores.
+
+O que a princípio, parece fazer sentido.
+
+A Petrobras é uma das maiores empresas do Brasil e já foi a maior companhia do Hemisfério Sul.
+
+A Vale é a maior mineradora do País e uma das maiores do mundo.
+
+E a BRF é uma das maiores produtoras de alimentos do mundo.
+
+Mas nem isso impediu a desvalorização dessas gigantes na Bolsa.
+
+Quando menos se esperava, ocorreram imprevistos, alguns deles bem graves.
+
+A Petrobras, por exemplo, sofreu com a queda do preço do petróleo.
+
+O barril que estava cotado a 139 dólares em 2008, chegou a valer menos de 30 dólares em 2016.
+
+Além disso, houve os escândalos de corrupção na Petrobras, que foram responsáveis por um rombo bilionário, que cresce a cada dia.
+
+Registro dos elementos visuais: A carta menciona a comparação de dez anos para Petrobras, Vale e BRF. Os percentuais estão no texto; eventuais gráficos associados não trazem dados adicionais legíveis na cópia recebida.
+
+Página original 05
+
+A Vale, por sua vez, sofreu com a queda do preço do minério de ferro.
+
+O preço da commodity, que passou dos 180 dólares em 2011, hoje vale cerca de um terço desse valor.
+
+Para piorar, em 2015 houve o vazamento da barragem em Mariana, o maior desastre ambiental do Brasil.
+
+Se Petrobras e Vale foram bastante afetadas pelo preço das commodities, a BRF sofreu por motivos ainda menos esperados.
+
+A piora do resultado operacional, a mudança de seu comando, e, principalmente, a Operação Carne Fraca, da Polícia Federal.
+
+Veja bem, não estou aqui criticando os investidores de longo prazo.
+
+Um investimento de longo prazo costuma fazer sentido – até que seus fundamentos venham abaixo sem aviso prévio.
+
+Até porque, mesmo ações tradicionais e historicamente confiáveis podem perder seu status de porto seguro repentinamente.
+
+Em outras palavras, o que era bom ontem pode não ser bom hoje. E o que está subindo agora pode cair amanhã.
+
+Mas ninguém vai te avisar com antecedência porque muitos fatores negativos são simplesmente imprevisíveis.
+
+E geralmente, quando você percebe que algo deu errado, já é tarde demais.
+
+Você vê seu dinheiro virar pó.
+
+Não tem jeito, você acaba pagando caro por seguir a manada, sem se questionar.
+
+Por isso, eu afirmo que investir em uma ação pensando em ter lucro no longo prazo, talvez funcione mais na teoria do que na prática. Pelo menos no Brasil.
+
+Então, qual é a solução?
+
+Você pode estar se perguntando agora.
+
+Registro dos elementos visuais: Continua a explicação dos fatores que afetaram as três empresas. Não há informação visual adicional necessária além dos valores transcritos.
+
+Página original 06
+
+É simples…
+
+Que tal se você pudesse fazer operações rápidas… com eficiência maior que as de longo prazo?
+
+Será que faria sentido para você?
+
+É o que você vai ver agora, com casos reais que eu e minha equipe identificamos.
+
+Caso Real 1
+
+Olha essa ação da Alupar no longo prazo.
+
+Para quem não conhece, a Alupar é uma empresa de energia elétrica.
+
+A ação subiu +27,46% em 5 anos.
+
+O que dá uma média de 5,4% de retorno ao ano.
+
+Um retorno positivo, mas nada de especial para o longo prazo.
+
+Bem ruim, na verdade.
+
+Agora vem o pulo do gato.
+
+E se você pudesse ganhar +31,88% com a mesma ação da Alupar? Mas em vez de 5 anos, seriam necessários apenas 7 meses e 4 dias?
+
+Uma fração do tempo para ter uma rentabilidade maior.
+
+O que você prefere?
+
+Ganhar 27,46% em 5 anos, correndo o risco de algo dar errado no meio do caminho?
+
+Ou realizar uma simples operação com retorno de +31,88% no curto prazo?
+
+Nesse caso, um trade de 7 meses rendeu mais que 5 anos na Bolsa.
+
+Isso é possível com um método que vai na contramão do mercado.
+
+É o que estou chamando de Contrarian Trader.
+
+Registro dos elementos visuais: A seção “Caso Real 1” apresenta Alupar e compara retorno de cinco anos com uma operação de sete meses e quatro dias. O gráfico referido não está legível; os números textuais foram preservados.
+
+Página original 07
+
+Ninguém com resultados acima da média chegou lá fazendo o convencional.
+
+Em nenhuma área…
+
+O Senna só conquistou três títulos mundiais porque foi fora de série a cada corrida. Especialmente em dias de chuva.
+
+O Chaplin só se tornou um ícone da sétima arte porque ousou fazer cinema mudo.
+
+E os Beatles são reconhecidos até hoje porque revolucionaram a história do Rock. Então, se você quiser ter ganhos acima da média é preciso fazer diferente, certo?
+
+Já que concordamos nesse ponto, veja outro caso que desafia a suposta lógica do longo prazo.
+
+Caso Real 2
+
+Se você tivesse investido na Meals, nos últimos 5 anos, teria uma desvalorização de -72,62%.
+
+Já pensou ficar 5 anos apostando na alta, mas acabar perdendo mais de dois terços do seu dinheiro investido?
+
+Além de tempo, você teria um prejuízo significativo.
+
+Agora, se você tivesse seguido minha sugestões de ir na contramão do mercado, teria um retorno de +32,6% em 7 meses e 16 dias.
+
+Isso quer dizer que com o método Contrarian Trader é possível ganhar mesmo quando a ação estiver caindo.
+
+O que é uma grande vantagem, especialmente em momentos de turbulência política e econômica como o atual.
+
+Tem mais.
+
+Com o método Contrarian Trader, você pode ganhar mais de uma vez com a mesma ação. Mesmo que um determinado ativo esteja caindo.
+
+A seguir, você verá outro caso real que comprovará esse benefício.
+
+Caso Real 3
+
+Registro dos elementos visuais: A página utiliza referências visuais a Ayrton Senna, Charlie Chaplin e Beatles para ilustrar a ideia de desempenho fora do convencional. A seção “Caso Real 2” compara Meals e uma operação contrária.
+
+Página original 08
+
+Enquanto as ações da BR Properties caíram -54,5% em 5 anos, consegui identificar oportunidades de trades rápidos no mesmo papel, indo contra a maré.
+
+No primeiro deles, conseguimos um ganho de +16,77% em 42 dias.
+
+No segundo deles, um novo ganho, dessa vez de +16,13%, também em 42 dias.
+
+Curiosamente, as duas operações demoraram o mesmo período. Mas nem sempre será assim.
+
+Algumas levarão dias entre as datas de compra e venda. Outras semanas ou até mesmo alguns meses. Mas sempre, o prazo das operações será curto. Inferior a um ano.
+
+Somando as duas operações, que acabei de mostrar, temos um retorno positivo de +32,90% no curto prazo, enquanto quem apostou na ação para o longo prazo perdeu mais de a metade do patrimônio.
+
+Mas nem seria necessário realizar dois trades para superar a variação de longo prazo.
+
+Ter um retorno de 16,77% em apenas 42 dias já seria muito melhor que perder -54,5% em 5 anos. Não é mesmo?
+
+Mais uma vez, ponto para quem foi contra a corrente.
+
+A suposta lógica de que o “longo prazo é melhor” não faz sentido.
+
+Agora que o mito do longo prazo foi quebrado, vamos ao próximo dogma que impede você de ganhar dinheiro rápido.
+
+MITO 2 Investir na Bolsa exige tempo
+
+Muitos deixam de ganhar na Bolsa por acreditarem que é preciso ficar horas na frente do computador.
+
+E trabalhando ou estudando, isso seria impossível, não é mesmo?
+
+Mas, a verdade é que você não precisa ficar negociando ações das 10 às 17 horas para ter retornos consistentes.
+
+Registro dos elementos visuais: A página apresenta o “Caso Real 3”, com dois trades em BR Properties e a transição para o Mito 2. Os valores e prazos textuais foram preservados.
+
+Página original 09
+
+Sabe por quê?
+
+Porque bastam apenas 5 minutos de dedicação por semana.
+
+Às vezes, até menos.
+
+O Felipe D, por exemplo, realizou a operação em um minuto.
+
+E seu e-mail está aqui para comprovar.
+
+Por que é tão prático?
+
+Eu e minha equipe faremos a parte mais difícil para você.
+
+Pesquisaremos quais são as melhores ações do mercado, dentre as mais de 400 disponíveis.
+
+E assim que identificarmos uma oportunidade, enviaremos um e-mail e SMS para você.
+
+Basta seguir o passo a passo para realizar a operação e investir como um profissional.
+
+Por exemplo, no dia 12 de julho de 2017, o sistema Serious Trader identificou uma oportunidade de compra.
+
+Um e-mail foi enviado aos assinantes do Serious Trader, como você pode ver abaixo.
+
+As instruções eram as seguintes…
+
+O e-mail indica o código da ação (BRPR3), o preço de compra e o stop loss, que é uma medida de segurança em caso de perdas.
+
+Depois, no dia 24 de agosto de 2017, os assinantes do Empiricus Serious Trader receberam outro alerta, dessa vez de venda.
+
+Hora de embolsar os lucros…
+
+Quem comprou e vendeu nas datas indicadas nos alertas, teve um retorno de 16,13% em 42 dias com uma simples operação.
+
+Registro dos elementos visuais: O texto descreve um e-mail de compra de BRPR3 enviado em 12 de julho de 2017, contendo ticker, preço de entrada e stop loss. A captura do e-mail e seus preços específicos não estão legíveis na cópia recebida. A carta registra um alerta de venda em 24 de agosto de 2017 e retorno de 16,13% em 42 dias.
+
+Página original 10
+
+Como você pode ver, esse foi um trade real, assim como todos os demais listados neste material.
+
+A compra não durou mais de 5 minutos. E a venda também.
+
+E quantas vezes você terá que realizar essas operações?
+
+Geralmente, identificamos uma média de 2 a 3 oportunidades de lucrar no curto prazo por mês.
+
+Então, como um mês costuma ter quatro semanas, não é exagero dizer que bastam 5 minutos por semana. Talvez menos.
+
+Cá entre nós, todo mundo tem 5 minutinhos por semana. Especialmente quando o assunto é ganhar dinheiro rápido.
+
+Pode ser numa pequena pausa no trabalho, na fila do banco, no consultório médico ou mesmo em seu horário de almoço.
+
+Já será o suficiente para realizar a operação.
+
+Agora que você viu que o longo prazo é um mito no Brasil…
+
+E que investir na Bolsa não exige muito tempo…
+
+Chegou a hora de saber por que não é preciso de muito dinheiro para investir em ações.
+
+MITO 3 Investir em ações é coisa de rico
+
+Muitos brasileiros acreditam que é preciso ter milhões para investir na Bolsa de Valores.
+
+Alguns filmes ajudam a fortalecer esse mito.
+
+Mas isso não é verdade.
+
+E eu vou provar isso para você.
+
+Olha essas manchetes de jornal.
+
+Registro dos elementos visuais: Continuação da demonstração do tempo de execução e início do Mito 3. A carta afirma que a equipe acompanha mais de 400 ações e costuma identificar duas a três oportunidades por mês.
+
+Página original 11
+
+Fonte: Diário do Grande ABC
+
+Fonte: Folha de SP
+
+Há muito tempo, investir no mercado de capitais deixou de ser privilégio de poucos.
+
+A busca por novas alternativas de aplicações tem levado cada vez mais pessoas a injetar recursos na Bolsa de Valores.
+
+De acordo com Luis Abdal, diretor de Marketing da Bovespa, o público investidor da Bolsa hoje é muito heterogêneo.
+
+Abre aspas…
+
+“Os jovens têm se interessado por esse tipo de aplicação, já que, mesmo com poucos recursos, é possível adquirir títulos e administrá-los.”
+
+Em 2002, os investimentos de pessoa física representavam 21,9% do volume total; atualmente, esse percentual chega a quase 30%.
+
+Agora, outro dado…
+
+Mais de 65% da população dos Estados Unidos investem na Bolsa.
+
+E a população de lá é de 325 milhões de habitantes. Você realmente acha que existem 211 milhões de milionários em apenas um país?
+
+Tá certo que os EUA são conhecidos com a “Terra das Oportunidades”, mas o número de milionários não passa dos 5 milhões de pessoas, de acordo com dados oficiais.
+
+Aqui, no Brasil, o número de pessoas que investem na Bolsa é de aproximadamente 600.000. O que representa apenas 0,3% da população.
+
+Fonte: InfoMoney
+
+Contudo, o número de milionários é de apenas 164.000.
+
+Fonte: O GLOBO
+
+Taí mais uma prova de que a Bolsa não é uma exclusividade dos ricos.
+
+Registro dos elementos visuais: A página cita recortes de imprensa do Diário do Grande ABC e da Folha de S.Paulo, além de dados atribuídos ao InfoMoney e ao O Globo. Os títulos dos recortes não estão legíveis na renderização; as estatísticas reproduzidas no corpo do texto foram transcritas.
+
+Página original 12
+
+Nem nos Estados Unidos, nem no Brasil, nem em qualquer outro lugar no mundo.
+
+E de quanto é preciso para começar a investir em ações na Bovespa?
+
+Com cerca de R$ 5.000 você já consegue operar na Bolsa. Às vezes, até menos.
+
+Geralmente, as ações são negociadas em lotes múltiplos de 100.
+
+Então, se uma ação custa 15 reais, você precisará de R$ 1.500 para investir em um lote.
+
+As ações da holding Itaú SA, por exemplo, estavam cotadas a R$ 12,35 em meados de maio.
+
+Nesse caso, bastariam R$ 1.235 para comprar um lote de ações da Itaú SA.
+
+Com R$ 5.000, você poderia comprar 4 lotes, ou seja, 400 ações.
+
+Agora que você sabe que não é preciso de muito dinheiro para investir na Bolsa, vamos desvendar o próximo mito.
+
+Será que investir em ações é realmente complicado?
+
+MITO 4 Investir em ações é complicado
+
+Tenho total segurança em afirmar que qualquer pessoa pode investir na Bolsa.
+
+Mesmo quem nunca comprou uma ação na vida.
+
+O médico Maurício, por exemplo, que não entende nada de ações está de prova como é possível ganhar mesmo sendo leigo no assunto.
+
+E até mesmo os idosos, que costumam ter menos experiência com computadores, estão entrando na Bolsa.
+
+Fonte: Confederação Nacional de Instituições Financeiras
+
+Por isso, eu digo…
+
+Registro dos elementos visuais: A carta apresenta dado atribuído à Confederação Nacional de Instituições Financeiras e inicia o Mito 4. A imagem estatística não acrescenta texto legível além das afirmações reproduzidas.
+
+Página original 13
+
+Se você tem um CPF válido e acesso à internet, você está qualificado a comprar sua primeira ação.
+
+Em até 2 dias úteis você terá sua primeira ação. Mas não qualquer uma.
+
+Indicaremos as de maior potencial de valorização no curto prazo. Para você ter lucro rápido.
+
+E o melhor é que você já poderá ganhar com a próxima oportunidade de lucro rápido.
+
+Porque basta seguir as instruções para ganhar como um profissional.
+
+Caso nunca tenha comprado uma ação na vida, não tem problema.
+
+Disponibilizaremos um guia prático com tudo o que você precisa para investir na Bolsa.
+
+Guia de Ações (Minha Primeira Ação)
+
+Com o Guia de Ações, você saberá os quatro passos para investir na Bolsa…
+
+– Quais são as melhores corretoras do mercado – Como abrir conta em uma corretora em instantes – Como transferir o dinheiro do seu banco para a conta na corretora de maneira segura – Como comprar e vender uma ação pelo computador, smatphone ou tablet, usando o Home Broker
+
+O Guia de Ações vai ajudá-lo com a parte “burocrática” , digamos assim. Após lê-lo, você estará totalmente apto a negociar na Bolsa.
+
+Agora, chegou a hora de acabar com uma dúvida comum, que talvez seja a sua.
+
+Afinal, quais são as ações que estão prestes a subir na Bolsa?
+
+É aí que a gente entra.
+
+Faremos esse trabalho de identificar as melhores oportunidades de curto prazo para você.
+
+E assim que a próxima estiver disponível, você será o primeiro a saber por SMS e e- mail.
+
+Registro dos elementos visuais: Imagem/identificação do “Guia de Ações (Minha Primeira Ação)”. O texto apresenta os quatro passos operacionais: corretora, abertura de conta, transferência de recursos e negociação pelo Home Broker.
+
+Página original 14
+
+Mas, para isso, você precisa fazer parte do Empiricus Serious Trader…
+
+Empiricus Serious Trader
+
+Uma das assinaturas mais procuradas pelos leitores da maior casa de publicações financeiras do País.
+
+O viés aqui é trading (um dos únicos da Empiricus).
+
+Seremos guiados pela obstinação de fazer dinheiro no curto prazo.
+
+Como por exemplo 15,45% em 20 dias, como comprova o assinante Caio.
+
+E 30% em 56 dias, como ganhou o assinante Paulo…
+
+Aqui fica um esclarecimento: em função dessa característica particular, em alguns momentos esta série poderá entrar em conflito com outras da Empiricus, que focam no longo prazo.
+
+Isso não quer dizer que os fundamentos da série estão certos e os outros errados. Apenas que os objetivos são diferentes.
+
+Enquanto eu, Sergio Oba, vou em busca de ganhos no curto prazo, a maioria dos demais analistas mira retornos no longo prazo.
+
+Aproveite para se beneficiar com essa pluralidade.
+
+Eu e minha equipe buscamos mesclar análise fundamentalista, macroeconômica e aspectos técnicos de cada ativo.
+
+Esse é um dos segredos que faz do método do Serious Trader uma estratégia especial. E contra o senso comum.
+
+Tudo com um único objetivo: ajudar você a ter lucro rápido no curto prazo.
+
+E como fazemos isso?
+
+Buscando gerar retornos superiores à média, seguindo a linha de trading…
+
+Registro dos elementos visuais: Apresentação visual da assinatura Empiricus Serious Trader. A página enfatiza seu viés de trading e a busca de ganhos de curto prazo, distinguindo seus objetivos dos de outras séries da Empiricus.
+
+Página original 15
+
+1) Capturando oportunidades de curto prazo;
+
+2) Preservando seu patrimônio;
+
+3) Lucrando em condições adversas de mercado;
+
+4) Comprando hedge (ativos de proteção) a um custo baixo, apostando em um seguro- catástrofe e buscando um perfil de retorno assimétrico.
+
+Gostaria de frisar ainda nosso estudo não é feita apenas por um profissional. Existe um intenso debate com o time de editores-analistas da Empiricus sobre diversos assuntos:
+
+Gráficos; Fluxos de compra e venda; Fluxo de notícias macro e micro; Fusões e Aquisições (M&A); Eventos; Resultados trimestrais; Dentre outros.
+
+Além disso, eu também utilizo o meu contato com as principais tesourarias, bancos e gestores do País para debater ideias de investimento.
+
+Ou seja, de certo modo você contará com as melhores cabeças do mercado, não só da Empiricus para fazer uma alocação tática…
+
+Lembrando sempre que focaremos em variações de curto prazo, e não em oportunidades de longo prazo.
+
+Aqui é importante ressaltar um ponto.
+
+Não temos prazo de carregamento. Não sabemos quando o mercado nos dará oportunidades.
+
+Mas uma coisa é certa: estaremos preparados quando elas vierem.
+
+Podemos fazer trades que durem alguns dias e podemos carregar as operações por semanas.
+
+Daremos recomendações de compra e de venda.
+
+E utilizaremos toda essa liberdade a favor do seu bolso.
+
+Registro dos elementos visuais: Lista os quatro objetivos táticos e os elementos acompanhados pela equipe: gráficos, fluxos, notícias, fusões e aquisições, eventos e resultados trimestrais.
+
+Página original 16
+
+O objetivo é apenas um: fazer você ganhar dinheiro rápido.
+
+Estas são as rentabilidades positivas alcançadas em 2017…
+
+Aqui vale um esclarecimento.
+
+Um retorno na ordem de 16,13%, que foi o ganho do trade em BR Properties, pode parecer pouco para alguns…
+
+Mas se isso acontecer 20 vezes ao ano, em operações diferentes, você teria aumentado seu capital em 322,6%.
+
+E como cada operação é realizada em no máximo 5 minutos, você levaria no máximo 3 horas e 20 minutos para realizar todos os trades do ano.
+
+3 horas e 20 minutos de dedicação em 12 meses para ganhar 322,6% me parece um ótimo investimento do seu tempo.
+
+Nesse caso, se você investisse 5 mil reais, teria ao final das operações 21.130 reais…
+
+Com 10 mil reais, você faria R$ 42.260 reais.
+
+Com 50 mil reais, você acumularia incríveis 211.300 reais…
+
+E se você tivesse investido 100 mil reais, chegaria a R$ 411.600 em 12 meses.
+
+Claro que você pode começar com menos…
+
+E é óbvio que essa operação que alcançou 16,13% é apenas um exemplo modesto, muitas passam dos 20%, outras ultrapassam os 30%… e por aí vai…
+
+Isso é muito mais do que a maioria dos fundos arrojados conseguem durante um ano inteiro… É mais do que muitas ações conseguem durante 5 ou 10 anos…
+
+Aliás, você não precisa seguir todos os trades identificados. Apenas os que se sentir mais confortável.
+
+O assinante Mario, por exemplo, não se sentiu à vontade para seguir a oportunidade em Natura. Sem problema. Deixou de ganhar em uma operação, mas há muitas pela frente.
+
+Agora imagine poder ter diversos ganhos rápidos por ano.
+
+Registro dos elementos visuais: A carta apresenta uma projeção baseada em 20 operações de 16,13% e converte essa hipótese em valores finais para diferentes capitais. A divergência aritmética no cenário de R$ 100 mil é examinada no Módulo 2.
+
+Página original 17
+
+Retornos na ordem de..
+
++31,73%, + 20,44%, + 31,88%, + 16,13%, + 20,35%, + 16,77%, + 18,71%, + 22,35%. E por aí vai.
+
+É o tipo de retorno que pode mudar seu patamar financeiro.
+
+Ainda mais se considerar que ganhos dessa ordem podem se repetir por 10, 15, 20 vezes por ano… todos os anos.
+
+Vale frisar que nem todos os trades serão vencedores. Aliás, nenhuma estratégia consegue esse desempenho de 100% de acerto. Se alguém prometer isso, desconfie.
+
+Mas com o Serious Trader o risco é sempre muito bem controlado em absolutamente todas as operações.
+
+O stop loss, ferramenta que evita que os trades negativos afetem de maneira significativa seu rendimento total, minimiza os riscos.
+
+Para sua segurança o stop loss é disponibilizado em todas as operações, mas apenas ativado em caso de necessidade.
+
+Todos eles com limite de perdas, mas não de ganhos.
+
+E o stop loss não é a única ferramenta de segurança.
+
+Tem mais…
+
+Por que o método do Serious Trader é seguro?
+
+Como você receberá cerca de duas oportunidades de trade por mês, o risco será diluído. Afinal, serão aproximadamente 24 trades em 12 meses.
+
+Para entender melhor o conceito de segurança, imagine um banquinho de 3 pernas. Se ele perder uma perna, cairá.
+
+Agora, pense num banquinho de 24 pernas. Mesmo que ele perca algumas pernas, continuará estável, certo?
+
+Aqui a lógica é a mesma.
+
+Naturalmente, não vamos acertar todas. Ninguém acerta…
+
+Registro dos elementos visuais: Apresenta uma sequência de retornos e explica o uso de stop loss. A metáfora visual do banco de 3 pernas versus um banco de 24 pernas comunica a diversificação do risco entre operações.
+
+Página original 18
+
+Mas nosso “banquinho” continuará de pé. Sólido. Robusto.
+
+Até aqui vimos que a estratégia é potencialmente rentável e segura…
+
+Entenda por que o Serious Trader é eficiente em qualquer mercado.
+
+Com ele, você não precisará se preocupar com o que acontece por aí.
+
+Pouco importa se o PIB subir ou cair…
+
+Nem sequer quem será o próximo presidente…
+
+E se ele será de direita ou de esquerda.
+
+Sabe por quê?
+
+Com o Serious Trader você poderá ter um ganho equivalente a 5 anos na Bolsa em apenas uma operação.
+
+Tanto faz se se o cenário está otimista ou não para a economia.
+
+Graças a essa flexibilidade, multiplicamos as suas chances de ter lucros expressivos na Bolsa.
+
+Em qualquer mercado.
+
+De alta…
+
+De baixa…
+
+Ou mesmo lateralizado…
+
+Veja, na prática, como é possível ganhar no curto prazo com o Serious Trader. Buscando ganhos rápidos na Bolsa. Sendo um contrarian trader.
+
+Comprando ou vendendo ações.
+
+18,19% em 11 dias…
+
+Registro dos elementos visuais: A página afirma que a estratégia poderia atuar em mercados de alta, baixa ou lateralizados e destaca o exemplo de 18,19% em 11 dias. O gráfico que acompanha o caso não está integralmente legível.
+
+Página original 19
+
+No dia 15 de outubro, por exemplo, os seguidores do Serious Trader receberam uma oportunidade de compra da ação da Gol, por e-mail e SMS.
+
+O que aconteceu no dia 16? A cotação decolou.
+
+Em 25 do mesmo mês, o alerta de venda foi dado assim que o sistema identificou que o preço estava prestes a cair.
+
+Não deu outra… O papel da companhia de aviação entrou em queda livre na mesma velocidade em que subiu.
+
+Mas quem seguiu os alertas do Serious Trader nada sofreu pois já estava com o lucro de 18,19% no bolso.
+
+Outro exemplo de ganhos expressivos no curto prazo pode ser observado no gráfico abaixo…
+
+20,14% em 44 dias…
+
+Em 15 de agosto, a sugestão de compra das ações da Braskem foi enviada para quem tem acesso ao Serious Trader.
+
+Quem seguiu a estratégia capturou um ganho de 20% em apenas duas semanas.
+
+Agora veja como é possível lucrar mesmo quando as ações de uma empresa caem…
+
+13,74% em 17 dias…
+
+Após um longo período de lateralização, quando parecia que nada iria acontecer, a ação da Natura tentou romper o topo anterior sem sucesso.
+
+Sem força para subir, o papel desabou rompendo a resistência anterior.
+
+Bom para quem seguiu a indicação de vendê-la (quando se aposta na queda do papel).
+
+Enquanto as ações caíam, quem seguiu o Serious Trader ganhava.
+
+Registro dos elementos visuais: Apresenta os casos Gol (18,19% em 11 dias), Braskem (20,14% em 44 dias) e Natura (13,74% em 17 dias). Os gráficos de preços não exibem na cópia dados suficientes para transcrição adicional.
+
+Página original 20
+
+13,74% em 17 dias para ser mais exato.
+
+Como você pode ver, o método do Serious Trader é tão flexível e eficiente que não compensa você tentar se arriscar a ganhar por conta própria na Bolsa.
+
+Veja a diferença entre fazer trades sozinho na comparação com o método Serious Trader, que vai contra os mitos do mercado.
+
+Operar sozinho X Serious Trader
+
+É importante ter em mente que quem opera por conta própria na Bolsa enfrenta alguns obstáculos:
+
+X Retornos negativos acima da média X Risco de perder quantias significativas por falta de controle de risco X Estar exposto a um crash na Bolsa X Regras e regulamentos complexos X Competir com verdadeiros tubarões do mercado X Falta de acesso a informações de qualidade
+
+Mas com o método do Serious Trader, os obstáculos são derrubados….
+
+√ Média de acerto maior que aqueles que operam por conta própria √ Controle de risco em todas as operações √ Retornos potencialmente superiores que a média por trade √ Pelo menos 16 trades positivos em 12 meses √ Duas a três oportunidade de ganho por mês, na média √ Você poderá ter ganhos expressivos mesmo em mercados considerados “caros” e sem fôlego √ A estratégia é eficaz até mesmo em momentos de queda na Bolsa e turbulência econômica
+
+Mas se os benefícios do Serious Trader são tantos, por que todo mundo não está negociando da mesma maneira?
+
+Você pode pensar.
+
+Eu também me fiz a mesma pergunta.
+
+Sem resposta, fui pesquisar.
+
+E depois de muito estudo descobri um artigo do premiado professor de Harvard…
+
+Registro dos elementos visuais: Quadro comparativo “Operar sozinho X Serious Trader”. A página apresenta, em vermelho, obstáculos de quem opera por conta própria e, em verde, benefícios atribuídos ao método.
+
+Página original 21
+
+Simplificando, os investidores comuns não têm um método para rastrear as melhores oportunidades.
+
+Essa constatação é do professor Eugene Soltes, professor de Administração da Harvard Business School.
+
+“A maioria das pessoas não pode acessar” as informações necessárias para ter ganhos consistentes na Bolsa…
+
+Soltes ainda complementa dizendo que “é preciso dinheiro” para acessar os dados necessários.
+
+E ele está certo, na minha opinião.
+
+Para que os investidores comuns identifiquem as próprias oportunidades com a mesma assertividade de um método profissional, teriam que gastar dezenas de milhares de dólares…
+
+Seriam necessárias grandes máquinas de computação…
+
+E pagar equipes de pesquisa em tempo integral.
+
+É por isso que a estratégia do Serious Trader é tão valiosa.
+
+Para você ter ideia, o método levou 8 anos para ser aprimorado.
+
+Sua estratégia já nasceu inovadora e apresentava bons resultados no começo. Mas para conseguir gerar ganhos consistentes na Bolsa, precisava de alguns ajustes.
+
+E assim foi feito.
+
+Nossa equipe dedicou tempo, esforço e recursos para aperfeiçoar o sistema do Serious Trader…
+
+Até que encontrou o modelo ideal há cerca de um ano e meio… que será detalhado para você nas próximas linhas.
+
+Daquele momento em diante, o Serious Trader estava pronto para ser lançado para um grupo restrito de pessoas.
+
+Registro dos elementos visuais: Atribui ao professor Eugene Soltes, da Harvard Business School, a observação de que a maioria das pessoas não acessa informações necessárias para ganhos consistentes. O artigo citado não é identificado bibliograficamente no documento.
+
+Página original 22
+
+E assim foi feito.
+
+Seus retornos recentes estão aí para comprovar sua eficácia…
+
+Você está interessado em ter ganhos dessa ordem repetidas vezes? Ano após ano?
+
+Então, você precisa se juntar ao Serious Trader.
+
+Lembrando que sempre que uma nova oportunidade de curto prazo for identificada, você será o primeiro a saber por SMS e e-mail.
+
+E isso não é tudo…
+
+Ao realizar sua assinatura do Serious Trader, você terá acesso a uma publicação periódica, às segundas-feiras, com o racional de cada operação sugerida.
+
+E se houver alguma dúvida, poderá enviar perguntas no Encontro das Respostas on- line.
+
+Que é um plantão de dúvidas que eu faço com o David Har-Zahav, editores-analista da minha equipe.
+
+Agora que você tem motivos de sobra, veja o que os assinantes do Empiricus Serious Trader têm falado da série….
+
+Junte-se a um grupo exclusivo de assinantes satisfeitos
+
+Destacamos alguns dos agradecimentos.
+
+Como você pode ver abaixo, esse não é um caso isolado. Os novos assinantes já estão começando com o pé direito…
+
+E quem está há mais tempo na série, resume a satisfação em uma frase…
+
+Registro dos elementos visuais: A página apresenta o acompanhamento semanal, o Encontro das Respostas e uma área destinada a depoimentos de assinantes. As capturas de depoimentos não estão legíveis na renderização recebida.
+
+Página original 23
+
+Veja bem, essas são apenas algumas das grandes oportunidades que eu e minha equipe identificamos com a estratégia do Serious Trader.
+
+Nas próximas publicações mensais com atualizações semanais, você ficará por dentro das novas oportunidades de trades com alto potencial de ganho que estamos preparando neste exato momento.
+
+Tudo de maneira bem simples, didática e detalhada, acessível até mesmo aos investidores iniciantes.
+
+Antes de dar o próximo passo, esteja ciente destes pontos:
+
+✓ Investimento em ações envolve riscos, ainda que controlados;
+
+✓ Não invista um valor que comprometa seu patrimônio;
+
+✓ Siga as instruções para minimizar o risco de perdas e ganhar como profissional.
+
+Agora que você já sabe que o método Serious Trader é eficiente em qualquer cenário…
+
+Que é possível ganhar tanto na alta quanto na baixa…
+
+Comprando ou vendendo…
+
+E que você pode utilizá-lo com sucesso mesmo sem nunca ter operado na Bolsa…
+
+…fica a pergunta:
+
+Quer ter os ganhos de 5 anos na Bolsa em apenas uma operação?
+
+Quem não quer, não é mesmo?
+
+Mas, afinal, quanto custa para ter acesso às oportunidades de lucro rápido do Serious Trader?
+
+Nesta oferta especial, quem quiser experimentar na prática os ganhos da série Empiricus Serious Trader pagará apenas 12x R$ 240 por um ano inteiro de assinatura.
+
+Quem optar pelo pagamento no cartão de crédito ainda ganha 10% de desconto.
+
+Registro dos elementos visuais: Apresenta avisos de risco, a promessa de pelo menos 16 trades positivos em 12 meses, preço, condições de pagamento e o começo da oferta de bônus.
+
+Página original 24
+
+Se você parar para fazer as contas, um ano de assinatura do Serious Trader custa apenas R$ 8 por dia.
+
+O custo de um suco.
+
+Ou seja, um preço irrelevante para os ganhos rápidos que você conseguirá.
+
+Muitos assinantes conseguem pagar um ano inteiro de assinatura do Serious Trader com apenas uma operação. É o caso do Mauricio.
+
+Depois, o mesmo Mauricio enviou um e-mail com outra boa notícia.
+
+Mais de R$ 40.000 de lucro em apenas uma operação.
+
+Vale destacar que se você procurar essa mesma assinatura em nossa loja online, não sairá por menos de 290 reais. E, você nem terá acesso a alguns bônus exclusivos.
+
+Mas, exclusivamente hoje, você poderá ter acesso a um ano de trades certeiros e fáceis de aplicar por apenas 12 parcelas de R$ 240.
+
+Uma economia de 880 reais, pagando agora no cartão de crédito.
+
+É só clicar no botão abaixo e garantir sua vaga no Serious Trader.
+
+Aproveite seu desconto especial para ganhar no curto prazo.
+
+QUERO MINHA VAGA COM DESCONTO QUERO MINHA VAGA COM DESCONTO
+
+Em poucas semanas você poderá colher lucros que pagarão a assinatura e, dali para frente, é só alegria.
+
+Como comprova o assinante Flavio, que conseguiu pagar um ano inteiro de recomendações do Empiricus Serious Trader com apenas um trade.
+
+Assinando o Empiricus Serious Trader hoje, você ainda terá acesso a três bônus…
+
+Registro dos elementos visuais: Página de preço e CTA. O botão vermelho “QUERO MINHA VAGA COM DESCONTO” recebe destaque. A carta compara a assinatura ao custo diário de um suco.
+
+Página original 25
+
+Bônus #1 Guia de Análise Gráfica: Cinco passos para se tornar um trader profissional
+
+Imagine poder antecipar os próximos movimentos do mercado…
+
+Para isso, é preciso, antes, entender como a Bolsa funciona… Como as forças do mercado interferem nos preços dos ativos… E como você pode usar essas informações para ganhar com as ações que estão prestes a subir.
+
+Isso é o que você vai passar a dominar com este guia de Análise Gráfica, acessível a todas as pessoas. De iniciante a quem já opera na Bolsa.
+
+Gostou?
+
+Tem mais bônus para você.
+
+Bônus #2 Planilha Serious Trader
+
+Para facilitar o modo que você acompanha seus trades, estamos disponibilizando uma planilha de operações.
+
+Essa ferramenta ajudará você a calcular sua rentabilidade nos trades.
+
+E, por fim, o melhor bônus, na minha opinião.
+
+Bônus #3 Mindset Trader
+
+Mindset Trader é um bate-papo com os tubarões do mercado. Aqueles traders que operam milhões… e até mesmo bilhões na Bolsa há anos.
+
+Registro dos elementos visuais: Apresenta os bônus 1 e 2: Guia de Análise Gráfica e Planilha Serious Trader. A hierarquia visual usa títulos centralizados para separar os bônus.
+
+Página original 26
+
+Nesse evento online exclusivo, que vai durar em média 45 minutos, você saberá como os tubarões da Bolsa se preparam para o pregão….
+
+Como eles identificam as melhores oportunidades…
+
+Como os profissionais se comportam em cenários positivos e negativos…
+
+E qual é o pulo do gato para vender na Bolsa.
+
+É algo realmente exclusivo.
+
+Quem são esses tubarões?
+
+É algo que você vai descobrir na hora. Mas uma coisa é certa, você vai gostar.
+
+Sabe por quê?
+
+Porque você só teria acesso a esse tipo de profissional se tivesse trabalhado nas maiores instituições financeiras.
+
+Como eu tive o privilégio de dividir mesa com eles, fiz algumas ligações e quatro tubarões da Bolsa toparam revelar seus segredos para você.
+
+É realmente uma oportunidade única, que você não pode perder.
+
+Vale destacar mais uma vez que ao assinar o Serious Trader, você não precisará identificar os trades. Nem sequer ter conhecimento na área.
+
+Nós faremos isso por você. Basta seguir as operações que identificarmos.
+
+Sempre que uma oportunidade surgir, você saberá em tempo real por SMS e e-mail.
+
+Ou seja, você só precisa comprar quando receber um alerta de compra. E embolsar os lucros quando receber o alerta de venda.
+
+Simples assim.
+
+E o melhor é que você não precisa ficar na frente do computador durante todo o pregão para lucrar rápido. Sua rotina não mudará. Você só precisa de 5 minutos.
+
+Quando receber um alerta, poderá realizar a operação via computador, smartphone ou tablet. De onde estiver.
+
+Registro dos elementos visuais: Apresenta o bônus 3, Mindset Trader, descrito como conversa online de aproximadamente 45 minutos com quatro traders experientes. A identidade dos convidados seria revelada na hora.
+
+Página original 27
+
+E o pacote de benefícios não para por aí.
+
+Acreditamos tanto na performance do Serious Trader, que preparamos uma segurança adicional para você…
+
+Cláusula de Retorno
+
+Caso não receba pelo menos 16 operações vencedoras nos próximos 12 meses, você poderá acionar a Cláusula de Retorno.
+
+Por operações vencedoras, entenda trades fechados no positivo. Ou seja, no azul, independentemente do percentual de ganho.
+
+Mas, você poderá ter livre acesso a todas elas, sem qualquer custo.
+
+Inclusive aos seus bônus, special reports, publicações extras, eventos, plantão de dúvidas. Tudo. Sem custo adicional.
+
+O que acontece se você receber “apenas” 15 trades vencedores ou menos nos próximos 12 meses?
+
+Caso a meta de 16 trades positivos não seja atingida, basta entrar em contato com nossa equipe de Relacionamento com o Assinante para ter o Serious Trader vitalício. Sem pagar nada a mais por isso.
+
+Os telefones da Central de Relacionamento Empiricus são 4003-3117 e 4003-3118. Não use o DDD. A ligação é local.
+
+Cá entre nós, vai ter muita gente torcendo para receber apenas 15 operações positivas e ter livre acesso ao Serious Trader, para sempre.
+
+Em suma, você não perde em assinar o Empiricus Serious Trader agora mesmo.
+
+O que você tem a ganhar é infinitamente maior do que tem a perder.
+
+Aliás, mesmo “perdendo”, você irá ganhar: um bônus no valor de 720, que é quanto pagaria pela assinatura vitalícia do Serious Trader. Isso que é “derrota”, hein?
+
+Mas, atenção, nós só poderemos ajudá-lo a ganhar dinheiro se você estiver entre os assinantes do Empiricus Serious Trader.
+
+Por isso, clique no botão abaixo e confirme sua inscrição.
+
+Registro dos elementos visuais: Quadro visual da “Cláusula de Retorno”. O texto define o critério como pelo menos 16 operações encerradas no positivo em 12 meses e promete acesso vitalício à série se a meta não for alcançada.
+
+Página original 28
+
+Nos próximos dias você começará a receber trades com ganhos expressivos.
+
+Duas a três oportunidades de lucrar por mês, na média.
+
+Comece agora a faturar com o Serious Trader e seja mais um assinante satisfeito.
+
+ASSINE O SERIOUS TRADER E TENHA LUCROS ASSINE O SERIOUS TRADER E TENHA LUCROS RÁPIDOS RÁPIDOS
+
+Por fim, gostaria de destacar que os trades que você viu hoje são operações reais já realizadas.
+
+Para ter acesso às próximas oportunidades de ganhos você terá que acessar as publicações da série Serious Trader. Elas são restritas somente aos assinantes – e você poderá se tornar um agora mesmo, clicando no botão que está aparecendo abaixo.
+
+Somente podemos ser cobrados pelos trades presentes nas publicações acessíveis no portal de assinantes da série Empiricus Serious Trader.
+
+Temos dias decisivos pela frente.
+
+Se você quiser ter 5 anos de rentabilidade na Bolsa em apenas uma operação, assine o Empiricus Serious Trader agora mesmo por uma condição especial.
+
+Assim, você terá acesso às próximas oportunidades de lucro rápido…
+
+Por fim, gostaria de propor uma reflexão para você que nunca investiu na Bolsa antes.
+
+Hoje, você viu diversos depoimentos de pessoas comuns ganhando dinheiro com esse produto exclusivo.
+
+A maioria delas não sabia absolutamente nada sobre o mercado de ações, quando começaram.
+
+Mas isso não as impediu de ter ganhos rápidos na Bolsa.
+
+Por isso, eu afirmo que até mesmo quem nunca investiu antes poderá lucrar alto com operações de curto prazo.
+
+Registro dos elementos visuais: Página de fechamento e CTA vermelho “ASSINE O SERIOUS TRADER E TENHA LUCROS RÁPIDOS”. A carta delimita que só podem ser cobrados os trades publicados na área de assinantes.
+
+Página original 29
+
+Para isso, basta você seguir um passo a passo simples elaborado por mim e minha equipe.
+
+Quando eu identificar uma oportunidade, direi o que comprar por SMS e e-mail.
+
+Como por exemplo esse caso real de M. Dias Branco.
+
+O alerta de compra foi enviado no dia 06 de julho de 2017.
+
+E o de venda em 27 de fevereiro de 2018.
+
+Quem seguiu essa operação, teve um retorno de 21,46% em apenas uma operação.
+
+Realmente é muito simples, e leva menos de 5 minutos para negociar uma ação. De onde você estiver. Tudo é feito online. Pelo smatphone, comptuador ou tablet.
+
+Sabe o que mais essas pessoas que ganharam rápido com o Serious Trader tinham em comum?
+
+Além de serem leigas no assunto, elas ficaram com vontade de experimentar nosso método exclusivo. E também de ter retornos expressivos no curto prazo.
+
+Assim como você provavelmente está agora.
+
+E, ao se depararem com a proposta do Serious Trader, elas perceberam uma grande oportunidade de ganhar muito em pouco tempo.
+
+Então, elas agiram assinando a série.
+
+Agora, chegou a sua vez de dar o primeiro passo para ter ganhos rápidos.
+
+Para fazer parte desse grupo de assinantes satisfeitos, basta clicar no botão abaixo e garanta sua vaga agora mesmo.
+
+A próxima oportunidade do Serious Trader será enviada para seu e-mail nos próximos dias. Mas, antes, você precisa se tornar um assinante. Chegou a hora de você agir. Clique no botão abaixo e ganhe rápido, na contramão do mercado.
+
+Registro dos elementos visuais: Apresenta o caso M. Dias Branco, com alerta de compra em 6 de julho de 2017 e venda em 27 de fevereiro de 2018, atribuindo retorno de 21,46%. A caixa final repete o convite para agir.
+
+Página original 30
+
+ASSINE POR 1 ANO – 12X R$ 240 ASSINE POR 1 ANO – 12X R$ 240
+
+Um abraço, Sergio Oba
+
+Informações Importantes:
+
+Os conteúdos da Empiricus visam informar o seu destinatário sobre matérias relacionadas a economia, finanças e investimentos. A Empiricus se exime de qualquer responsabilidade sobre eventuais prejuízos que o destinatário de seus conteúdos tiver em decorrência da sua tomada de decisão. Embora a Empiricus forneça informações sobre investimentos, fundamentadas sob avaliação criteriosa, não se pode antecipar comportamentos. Padrões, histórico e análise de retornos passados não garantem rentabilidade futura. Todo investimento financeiro, em maior ou menor grau, embute riscos que podem ser mitigados mas não eliminados. A Empiricus alerta para que nunca sejam alocados em renda variável aqueles recursos destinados a despesas imediatas ou de emergência, bem como valores que comprometam o patrimônio do assinante. A Empiricus é uma publicadora de conteúdos, totalmente dissociada do sistema de distribuição de valores mobiliários, e, por conseguinte, não obtém nenhum tipo de receita advinda de comissões, corretagens ou emolumentos sobre montantes eventualmente aplicados. A Empiricus zela pelo direito de privacidade dos seus leitores.
+
+A Empiricus foi fundada em 2009 com um objetivo: levar conteúdos financeiros independentes
+
+e de qualidade para a pessoa física.
+
+Registro dos elementos visuais: CTA vermelho “ASSINE POR 1 ANO — 12X R$ 240”, assinatura de Sérgio Oba e início das informações legais.
+
+Página original 31
+
+Hoje, nossa equipe conta com mais de 200 colaboradores.
+
+Afinal, somos uma empresa de pessoas e produzir conteúdo relevante para a sua vida financeira não é tarefa fácil.
+
+Mas a Empiricus não é apenas a sua equipe, somos os mais de 180 mil assinantes das publicações.
+
+Para conhecer algumas dessas histórias, acesse https://www.empiricus.com.br/depoimentos
+
+Se quiser saber mais sobre a Empiricus, acesse nosso site em www.empiricus.com.br ou envie um email para
+
+relacionamento@empiricus.com.br.
+
+A Empiricus apoia Uma empresa associada à Agora Companies
+
+Maior grupo de publicações financeiras do mundo, com
+
+mais de 2.700.000 assinantes
+
+Av. Brigadeiro Faria Lima, 3.477 Empiricus Relacionamento com o assinante
+
+CNPJ 11.431.155/0001-07 Torre B - 10º Andar Telefone(s): 4003-3117 | 4003-3118
+
+Copyright © 2009 – 2019 CEP 04538-133 - Itaim Bibi - São Paulo (ligação local)
+
+Registro dos elementos visuais: Informações institucionais da Empiricus, Agora Companies, endereço, CNPJ e contatos de relacionamento.
+
+MÓDULO 2 — DEBRIEFING ESTRATÉGICO
+
+O objetivo deste módulo é desmontar a carta como sistema de persuasão: o que promete, qual crença combate, como explica o mecanismo, quais provas escolhe, quais objeções antecipa e quais riscos ou inconsistências precisam ser reconhecidos. As afirmações sobre resultados são tratadas como alegações da campanha, não como desempenho verificado independentemente.
+
+1. Diagnóstico: o que a carta realmente vende
+
+A carta vende a assinatura Empiricus Serious Trader, mas o produto percebido é o acesso a uma equipe que identifica operações de curto prazo e comunica pontos de entrada e saída por e-mail e SMS. O cliente não compra apenas conteúdo: compra uma forma de terceirizar parte do trabalho de pesquisa e receber alertas operacionais, com o argumento de que poderá executar cada operação em poucos minutos.
+
+A promessa emocional é ganhar tempo e dinheiro: em vez de manter uma ação por anos e depender de sua valorização, o leitor acompanharia operações de dias, semanas ou alguns meses, inclusive na direção contrária ao movimento predominante do ativo. A campanha apresenta essa possibilidade como uma alternativa à crença de que o longo prazo é sempre superior.
+
+
+Camada | O que a carta apresenta | O que o leitor percebe
+Produto formal | Assinatura Serious Trader por um ano. | Acesso a oportunidades identificadas por especialistas.
+Mecanismo | Trading de curto prazo, compra e venda, análise fundamentalista, macroeconômica e técnica. | Uma maneira diferente de agir na Bolsa.
+Entrega | Alertas por e-mail/SMS, publicações semanais, explicação do racional e plantão online. | Orientação prática, sem precisar pesquisar tudo sozinho.
+Promessa | Capturar movimentos de curto prazo e buscar ganhos em diferentes cenários. | Possibilidade de lucro rápido com pouco tempo de dedicação.
+Redução de risco comercial | Cláusula de Retorno: acesso vitalício se não houver 16 operações vencedoras em 12 meses. | Se o critério de quantidade não for cumprido, a assinatura continua sem custo.
+
+
+
+SÍNTESE A carta não vende a tese de que toda ação sobe no longo prazo. Vende a ideia de que movimentos menores e táticos podem ser explorados por operações planejadas de entrada, stop e saída.
+
+
+2. Big Idea: quatro mitos impedem o investidor de capturar oportunidades
+
+
+BIG IDEA EXTRAÍDA O investidor comum foi condicionado a acreditar em quatro barreiras — prazo longo, tempo excessivo, capital elevado e complexidade. Com um método de trading contrário ao consenso, pesquisa especializada e alertas operacionais, a carta propõe que seja possível buscar oportunidades de curto prazo sem acompanhar o pregão continuamente.
+
+
+A Big Idea é organizada como uma quebra de paradigmas. O autor começa com a afirmação de que o mercado acredita em quatro mitos que impedem 99,7% das pessoas de ganhar dinheiro rápido. Em seguida, apresenta Sergio Oba como alguém cuja missão é desmistificar essas crenças. Esse formato dá uma coluna vertebral clara à carta: cada mito vira uma objeção que será desmontada e substituída por uma crença favorável ao produto.
+
+
+Mito anunciado | Crença alternativa da carta | Função persuasiva
+1. É melhor investir no longo prazo. | Operações curtas e contrárias podem capturar movimentos mais rápidos. | Quebrar a regra dominante e introduzir a diferenciação.
+2. Investir na Bolsa exige tempo. | Alertas e instruções permitiriam executar trades em cerca de cinco minutos por semana. | Reduzir a objeção de falta de tempo.
+3. Investir em ações é coisa de rico. | A carta afirma que se pode começar com valores menores, citando lotes de ações. | Reduzir a objeção financeira.
+4. Investir em ações é complicado. | O especialista faz a pesquisa; o assinante segue alertas e um guia de iniciação. | Reduzir a objeção de conhecimento e execução.
+
+
+3. Mecanismo central: Contrarian Trader
+
+O mecanismo Contrarian parte da ideia de que o consenso do mercado pode estar errado ou exagerado em determinados momentos. A equipe procura movimentos de curto prazo em que a operação contrária à percepção predominante tenha uma relação risco-retorno considerada favorável. A série pode recomendar compra ou venda; portanto, não está limitada a ganhar apenas quando o preço sobe.
+
+A carta associa esse mecanismo à combinação de três frentes de análise: fundamentalista, macroeconômica e técnica. Também cita acompanhamento de gráficos, fluxos de compra e venda, notícias macro e micro, fusões e aquisições, eventos e resultados trimestrais. O método é apresentado como trabalho coletivo e não como palpite isolado do autor.
+
+Fluxo operacional alegado
+
+
+Etapa | Operação descrita na carta
+1. Monitoramento | A equipe acompanha mais de 400 ações e diferentes sinais do mercado.
+2. Identificação | Quando encontra uma oportunidade, define a tese e o lado da operação.
+3. Alerta | O assinante recebe e-mail e SMS com ativo, preço de entrada e stop loss.
+4. Execução | O assinante decide se segue a recomendação e realiza a operação por corretora.
+5. Acompanhamento | A equipe monitora o cenário e envia alerta de venda/saída.
+6. Aprendizado | A publicação semanal explica o racional; o Encontro das Respostas oferece espaço para dúvidas.
+
+
+A carta insiste que o prazo de carregamento não é fixo: algumas operações durariam dias, outras semanas ou meses, mas seriam inferiores a um ano. Afirma uma média de duas a três oportunidades por mês e utiliza a frequência como argumento de praticidade e diversificação entre trades.
+
+4. A primeira grande frente de persuasão: desmontar o mito do longo prazo
+
+O autor seleciona Petrobras, Vale e BRF para questionar a crença de que manter uma ação por muitos anos necessariamente produz bom resultado. As comparações são apresentadas para cinco e dez anos, com exemplos de valorização modesta ou desvalorização. Em seguida, a carta contrapõe essas séries históricas a operações mais curtas em Alupar, Meals e BR Properties.
+
+
+Ativo/caso | Comparação de longo prazo apresentada | Operação de curto prazo apresentada
+Petrobras | +14,78% em 5 anos; -53,24% em 10 anos. | Não é apresentado trade comparável neste bloco.
+Vale | +45,15% em 5 anos; -24,91% em 10 anos. | Não é apresentado trade comparável neste bloco.
+BRF | -51,97% em 5 anos; -10,21% entre maio de 2008 e maio de 2018. | Não é apresentado trade comparável neste bloco.
+Alupar | +27,46% em 5 anos. | +31,88% em 7 meses e 4 dias.
+Meals | -72,62% em 5 anos. | +32,6% em 7 meses e 16 dias, segundo a carta.
+BR Properties | -54,5% em 5 anos. | +16,77% em 42 dias e +16,13% em outros 42 dias; soma aritmética divulgada: +32,90%.
+
+
+A técnica de persuasão é o contraste de horizontes: o leitor compara anos de espera e resultado desfavorável com trades de semanas ou meses. A pergunta “o que você prefere?” força a avaliação por tempo e retorno, não apenas pelo ativo. A narrativa procura deslocar o foco de “qual empresa é boa para sempre?” para “qual movimento existe agora e qual é a saída planejada?”.
+
+Limitações da comparação
+
+Os exemplos de longo prazo e os trades curtos não são comparações homogêneas: os períodos, critérios de seleção e riscos assumidos são diferentes.
+
+A carta escolhe ações e janelas que ilustram a tese. Isso cria risco de seleção retrospectiva: exemplos vencedores são mais visíveis do que operações que não funcionaram.
+
+Não fica demonstrado se os retornos de longo prazo incluem dividendos, custos, impostos ou reinvestimentos, nem se os trades incluem corretagem, emolumentos, spread, slippage e custos de aluguel/short quando aplicáveis.
+
+Os exemplos não provam que investimento de longo prazo seja sempre ruim. Provam apenas que ações individuais podem perder valor mesmo em horizontes longos e que existem operações curtas com retornos positivos.
+
+Um trade que ganhou em uma janela específica não estabelece uma taxa de sucesso futura nem torna a estratégia automaticamente superior em risco ajustado.
+
+5. Segunda frente: tempo de execução versus tempo de decisão
+
+O segundo mito é “investir na Bolsa exige tempo”. A carta responde com a promessa de cinco minutos por semana, às vezes menos. A equipe faria a pesquisa, identificaria a oportunidade e enviaria um alerta. O assinante teria apenas que executar a compra e, depois, a venda conforme as instruções.
+
+O exemplo descrito usa BRPR3: alerta de compra em 12 de julho de 2017 e alerta de venda em 24 de agosto de 2017, com retorno anunciado de 16,13% em 42 dias. A carta afirma que a compra e a venda não levariam mais de cinco minutos cada.
+
+O argumento não demonstra que análise e investimento sejam atividades sem tempo. Ele separa o tempo de pesquisa — atribuído à equipe — do tempo de execução — atribuído ao assinante. Essa distinção é comercialmente eficaz: o cliente compra a pesquisa especializada para não precisar fazer sozinho o trabalho de monitoramento.
+
+
+PONTO CEGO Cinco minutos para enviar uma ordem não equivalem a cinco minutos para compreender o risco. O assinante ainda precisa avaliar adequação, tamanho da posição, liquidez, execução, monitoramento e possíveis perdas. O tempo de clique é diferente do tempo de responsabilidade.
+
+
+6. Terceira frente: reduzir a barreira do capital
+
+O terceiro mito afirma que ações são coisa de rico. A carta apresenta estatísticas históricas sobre participação de pessoas físicas na Bolsa no Brasil e nos Estados Unidos, além de manchetes de imprensa. Depois informa que seria possível começar com cerca de R$ 5.000 ou menos, utilizando como exemplo ações do Itaú SA cotadas a R$ 12,35 e um lote de 100 ações no valor de R$ 1.235.
+
+A técnica é reduzir o tamanho psicológico da entrada. Em vez de associar Bolsa a grandes fortunas, o texto apresenta o lote de ações como algo acessível e mensurável. O leitor deixa de pensar “isso não é para mim” e passa a considerar um primeiro passo.
+
+A carta usa dados antigos e regras de negociação do período histórico. Esses números não devem ser reaproveitados como retrato atual da participação de investidores, preços, lotes ou custos de negociação sem nova verificação. A alegação de acessibilidade também não elimina o risco de perda do capital.
+
+7. Quarta frente: reduzir a complexidade percebida
+
+O quarto mito afirma que investir em ações é complicado. A resposta comercial combina três elementos: a possibilidade de abrir conta com CPF e internet, um guia operacional de quatro passos e a promessa de que a equipe fará a seleção das oportunidades e enviará alertas por SMS e e-mail.
+
+
+Passo do guia | Ação indicada na carta
+1 | Escolher uma corretora.
+2 | Abrir uma conta.
+3 | Transferir dinheiro do banco para a corretora.
+4 | Comprar e vender ações pelo Home Broker, computador, smartphone ou tablet.
+
+
+O que a carta simplifica é a operação técnica de colocar uma ordem. O que não deveria ser simplificado é a compreensão do risco. Comprar uma ação pode ser operacionalmente simples; avaliar uma tese, lidar com volatilidade, executar stops e administrar o tamanho da posição exige conhecimento e disciplina.
+
+8. Autoridade: Sergio Oba, equipe e método de trabalho
+
+Sergio Oba é apresentado como formado em Administração pela Faap, com passagem pelo Santander como trader de ações, futuros e derivativos; gestor de recursos em family office e na asset Albatroz Capital; e integrante da Empiricus há dois anos no momento da carta. O texto também menciona contato com tesourarias, bancos e gestores do País.
+
+A autoridade é construída pela combinação de biografia profissional, equipe de análise e comparação com traders profissionais. O texto cita ainda um artigo de Eugene Soltes, da Harvard Business School, para sustentar a ideia de que investidores comuns não dispõem de informações e recursos para rastrear oportunidades com a mesma capacidade profissional. O artigo, porém, não é identificado com título, data ou referência bibliográfica completa.
+
+A carta usa também analogias culturais: Ayrton Senna, Charlie Chaplin e Beatles são apresentados como exemplos de pessoas que alcançaram resultados acima da média por romper convenções. A analogia associa o comportamento contrarian à inovação e à excelência, ainda que não constitua evidência de eficácia financeira.
+
+9. A composição do método e a promessa de controle de risco
+
+O Serious Trader afirma combinar análise fundamentalista, macroeconômica e técnica. A carta descreve quatro objetivos: capturar oportunidades de curto prazo; preservar o patrimônio; lucrar em condições adversas; e comprar hedge de proteção a baixo custo, buscando retorno assimétrico.
+
+O principal instrumento de controle explicitado é o stop loss, definido como limite de perda disponibilizado nas operações e ativado quando necessário. A publicação afirma que cada trade possui limite de perdas, mas não de ganhos. Também utiliza a diversificação entre aproximadamente 24 trades por ano como metáfora do banquinho de 24 pernas: mesmo que algumas operações falhem, o conjunto permaneceria estável.
+
+O que essa explicação demonstra — e o que não demonstra
+
+O stop loss é uma regra de saída, não uma garantia de que a perda ficará exatamente no limite planejado. Em gaps, baixa liquidez ou execução desfavorável, o preço efetivo pode diferir do nível indicado.
+
+Aumentar o número de operações não garante diluição do risco se elas forem correlacionadas, concentradas no mesmo setor ou expostas ao mesmo fator de mercado.
+
+“Limite de perdas, mas não de ganhos” descreve a assimetria desejada, não uma propriedade automática de toda operação.
+
+A carta reconhece que nem todos os trades serão vencedores. Isso é relevante, mas deveria ser acompanhado por taxa de acerto, ganho médio, perda média, drawdown, custos, exposição e resultado líquido agregado.
+
+10. As provas: resultados, depoimentos e exemplos
+
+A carta combina prova histórica de ativos, exemplos pontuais de trades, comentários de assinantes e a afirmação de que o sistema foi aperfeiçoado ao longo de oito anos. Os casos são apresentados como operações reais e incluem GOL, Braskem, Natura, BR Properties, Alupar, Meals e M. Dias Branco.
+
+
+Caso citado | Resultado alegado | Janela indicada
+Alupar | +31,88% | 7 meses e 4 dias
+Meals | +32,6% | 7 meses e 16 dias
+BR Properties — trade 1 | +16,77% | 42 dias
+BR Properties — trade 2 | +16,13% | 42 dias
+GOL | +18,19% | 11 dias
+Braskem | +20,14% | 44 dias (o texto também menciona ganho em duas semanas; inconsistência a conferir)
+Natura | +13,74% | 17 dias
+M. Dias Branco | +21,46% | 6 jul. 2017 a 27 fev. 2018
+
+
+A página 17 lista ainda retornos de +31,73%, +20,44%, +31,88%, +16,13%, +20,35%, +16,77%, +18,71% e +22,35%. O conjunto de percentuais funciona como prova de variedade e repetição. No entanto, a lista não vem acompanhada de um relatório de todas as operações, incluindo as perdedoras e os custos.
+
+11. Problemas aritméticos e metodológicos identificados
+
+
+Afirmação da carta | Verificação | Implicação
+16,13% em 20 operações = 322,6% de aumento do capital. | É a soma simples de 20 retornos de 16,13%, assumindo base de cálculo fixa. Não é uma simulação composta. | O resultado não pode ser apresentado como crescimento composto garantido.
+R$ 5.000 virariam R$ 21.130. | Isso equivale a capital inicial mais 322,6% de ganho: R$ 5.000 × 4,226. | A conta corresponde à soma simples alegada.
+R$ 10.000 virariam R$ 42.260; R$ 50.000 virariam R$ 211.300. | Ambos seguem a multiplicação por 4,226. | Consistência com a hipótese aritmética simples.
+R$ 100.000 virariam R$ 411.600. | Com ganho de 322,6%, o resultado seria R$ 422.600. R$ 411.600 corresponde a 311,6% de ganho. | Há diferença de R$ 11.000 na conta publicada.
+16,13% + 16,77% = 32,90% em dois trades BR Properties. | A soma simples é 32,90%; a composição sequencial sobre capital atualizado seria aproximadamente 35,62%, antes de custos. | A carta soma percentuais sem explicar a base de capital de cada operação.
+Preço regular de R$ 290/mês versus oferta de R$ 240/mês: economia de R$ 880. | A diferença é R$ 50 por mês; em 12 meses, R$ 600. | O desconto anunciado não coincide com a comparação de preços apresentada.
+
+
+Há ainda uma divergência de cronologia ou duração no caso Braskem: a página 19 destaca 20,14% em 44 dias, enquanto o texto diz que o ganho foi de 20% “em apenas duas semanas”. A carta também declara que as operações são inferiores a um ano; o exemplo M. Dias Branco, de julho de 2017 a fevereiro de 2018, dura cerca de oito meses, ainda dentro desse limite, mas é bastante maior que os exemplos de dias ou semanas.
+
+12. O produto e as entregas recorrentes
+
+
+Entrega | Função comercial
+Alertas de compra e venda por e-mail e SMS | Tornar a recomendação acionável e reduzir a necessidade de monitoramento contínuo.
+Publicação periódica às segundas-feiras | Explicar o racional de cada operação recomendada.
+Encontro das Respostas online | Oferecer um plantão para perguntas com Sergio Oba e David Har-Zahav.
+Relatórios, special reports e publicações extras | Aumentar o valor percebido e o volume de acompanhamento.
+Bônus 1 — Guia de Análise Gráfica | Ensinar conceitos de gráficos e leitura de movimentos.
+Bônus 2 — Planilha Serious Trader | Ajudar a acompanhar operações e calcular rentabilidade.
+Bônus 3 — Mindset Trader | Encontro online de cerca de 45 minutos com quatro traders experientes, apresentados como “tubarões” do mercado.
+
+
+13. Preço, ancoragem e garantia
+
+A carta apresenta preço regular de R$ 290 mensais e preço promocional de 12 parcelas de R$ 240 por um ano. Para pagamento no cartão, anuncia mais 10% de desconto. O custo é traduzido em aproximadamente R$ 8 por dia e comparado ao preço de um suco. O CTA aparece repetidamente, reforçando a ação imediata.
+
+A oferta também utiliza o depoimento de assinantes que afirmam ter pago a assinatura com uma única operação. Essa prova procura transformar o preço em um custo pequeno diante dos ganhos possíveis, mas não comprova que a experiência seja típica ou replicável.
+
+
+CLÁUSULA DE RETORNO — LEITURA CORRETA Se a série não entregar pelo menos 16 operações vencedoras em 12 meses, o assinante poderá solicitar acesso vitalício ao Serious Trader e aos benefícios descritos, sem pagar a mais. “Operação vencedora” significa trade encerrado no positivo, independentemente do percentual. Não é reembolso, não cobre perdas nas operações e não assegura rentabilidade líquida da carteira.
+
+
+A carta afirma que a assinatura vitalícia equivaleria a um bônus de R$ 720, mas essa referência não é explicada de maneira suficiente em relação ao preço anual de 12 × R$ 240. A condição também não considera a magnitude dos ganhos ou perdas, apenas a contagem de trades positivos.
+
+14. Principais riscos da promessa
+
+Confundir taxa de trades positivos com lucratividade total: muitas pequenas vitórias podem coexistir com poucas perdas grandes.
+
+Ignorar o tamanho das posições: a mesma porcentagem de ganho ou perda produz efeitos diferentes quando o capital alocado muda.
+
+Ignorar custos, impostos, spread, slippage, aluguel de ações e liquidez, especialmente em estratégias de venda/short.
+
+Confundir execução em cinco minutos com ausência de trabalho de análise e gestão de risco.
+
+Tratar exemplos selecionados como evidência estatística de desempenho repetível.
+
+Interpretar o stop loss como proteção absoluta, quando ele não elimina o risco de execução a preço pior.
+
+Apresentar “eficiência em qualquer mercado” como certeza, embora a estratégia possa falhar em cenários de gap, tendência persistente ou baixa liquidez.
+
+15. O que preservar e o que reconstruir
+
+
+Preservar | Reconstruir ou evitar
+Estrutura por mitos/objeções. | Não afirmar que todo investimento de longo prazo é inadequado.
+Mecanismo nomeado: Contrarian Trader. | Não prometer ganhos rápidos ou desempenho em qualquer cenário.
+Demonstração passo a passo dos alertas. | Apresentar histórico completo, ganhos e perdas, custos e metodologia.
+Stop loss como parte de uma disciplina operacional. | Não tratar stop como blindagem garantida.
+Acompanhamento e racional das operações. | Não reduzir o investimento a “cinco minutos” sem contextualizar o risco.
+Garantia baseada em uma entrega mensurável. | Definir critérios claros e não confundir quantidade de trades vencedores com retorno líquido.
+
+
+
+DIAGNÓSTICO PROFISSIONAL A força da carta está em organizar uma tese contrária ao consenso em quatro objeções simples e conectar a tese a alertas operacionais, exemplos e acompanhamento. A fragilidade está na extrapolação dos resultados pontuais para promessas de repetição, nas comparações não equivalentes e nas contas que não fecham.
+
+
+MÓDULO 3 — EXTRAÇÃO E APLICAÇÃO PRÁTICA
+
+O objetivo deste módulo é preservar a engenharia de persuasão sem copiar promessas financeiras indevidas. As adaptações abaixo transformam os mecanismos da carta em estruturas para negócios diversos: consultorias, agências, educação, serviços especializados e produtos de assinatura.
+
+1. Big Idea e linhas argumentativas para reutilização
+
+
+BIG IDEA ADAPTÁVEL A maioria segue uma regra dominante sem questionar se ela ainda serve ao contexto atual. Uma metodologia estruturada pode identificar oportunidades ignoradas, testar hipóteses e definir ações com critérios claros de entrada, acompanhamento e saída.
+
+
+
+Linha argumentativa | Pergunta que desperta | Papel na campanha
+Quebra de consenso | E se a prática que todos repetem não for a melhor para sua situação? | Abrir curiosidade e diferenciar.
+Contraste de horizontes | O que custa continuar esperando pelo resultado de uma estratégia que não está funcionando? | Tornar o custo da inércia visível.
+Eficiência de execução | Como reduzir o esforço operacional sem eliminar o rigor da análise? | Diminuir objeção de tempo.
+Acessibilidade | O que realmente é necessário para começar? | Reduzir barreira de entrada.
+Método | Quais critérios orientam cada decisão? | Construir autoridade e confiança.
+Controle de risco | Como definir limites e saber quando interromper? | Mostrar maturidade e responsabilidade.
+Acompanhamento | Como o cliente recebe a próxima ação no momento adequado? | Justificar recorrência.
+Prova documentada | O que aconteceu, em que período, com qual base e quais custos? | Tornar prova verificável.
+
+
+2. Cinco variações de gancho
+
+Gancho 1 — Quebra de consenso
+
+“E se a regra que todo mundo repete sobre [tema] estiver fazendo você deixar oportunidades importantes passarem?”
+
+Mecanismo: questionar uma crença dominante e prometer uma análise contrária, sem afirmar que a regra é sempre errada.
+
+Gancho 2 — Contraste entre tempo e resultado
+
+“Quanto tempo você está disposto a continuar seguindo um caminho que já não está entregando o que você precisa?”
+
+Mecanismo: custo da permanência e necessidade de reavaliar a estratégia.
+
+Gancho 3 — Decisão com critérios
+
+“O diferencial não está em agir mais rápido. Está em saber exatamente por que entrar, o que acompanhar e quando parar.”
+
+Mecanismo: substitui velocidade impulsiva por processo estruturado.
+
+Gancho 4 — Simplicidade operacional
+
+“Você não precisa acompanhar cada movimento do mercado para tomar decisões melhores — mas precisa de critérios para não agir no escuro.”
+
+Mecanismo: reduz a objeção de tempo sem minimizar a necessidade de análise.
+
+Gancho 5 — Oportunidade contrária
+
+“Quando todo mundo olha para a mesma direção, vale perguntar: o que os outros estão deixando de considerar?”
+
+Mecanismo: curiosidade contrarian e investigação de hipóteses alternativas.
+
+3. Template de anúncio — contrarie o consenso com método
+
+
+ESTRUTURA Crença dominante → tensão → evidência → mecanismo alternativo → critérios → prova → oferta → CTA.
+
+
+BLOCO 01 — GANCHO
+
+Existe uma ideia sobre [tema] que quase todo mundo repete: [crença dominante]. Mas será que ela continua fazendo sentido no seu contexto?
+
+BLOCO 02 — PROBLEMA
+
+Quando todos seguem a mesma lógica, algumas oportunidades ficam fora do radar. E insistir em uma estratégia sem revisar seus fundamentos pode custar tempo, dinheiro ou margem de crescimento.
+
+BLOCO 03 — CONTRASTE
+
+Em vez de seguir automaticamente [caminho convencional], vale investigar [alternativa], medir os sinais e decidir com base em critérios.
+
+BLOCO 04 — MECANISMO
+
+Nossa metodologia [nome] organiza o processo em: monitoramento, identificação de oportunidade, definição de ação, limite de risco e revisão dos resultados.
+
+BLOCO 05 — PROVA
+
+Apresente um caso real com contexto, período, ponto inicial, decisão, resultado, custos e limitações. Não selecione somente os casos vencedores.
+
+BLOCO 06 — AUTORIDADE
+
+Explique quem realiza a análise, qual experiência é relevante e quais fontes de informação sustentam o método.
+
+BLOCO 07 — OFERTA
+
+Ao entrar em [produto], você recebe [entregável principal], [acompanhamento], [materiais] e [suporte]. Explique exatamente a frequência e os limites de cada entrega.
+
+BLOCO 08 — RISCO E EXPECTATIVA
+
+Explique o que o método pode e não pode garantir, quais riscos existem e o que continua sob responsabilidade do cliente.
+
+BLOCO 09 — CTA
+
+Conheça [nome do produto] e veja como funciona a metodologia antes de decidir se ela faz sentido para você.
+
+4. Template de carrossel — 12 slides
+
+
+Slide | Conteúdo sugerido
+01 — CAPA | “E se a regra que todos seguem estiver fazendo você perder oportunidades?”
+02 — CRENÇA | Apresente a ideia convencional: [crença]. Explique por que ela parece lógica à primeira vista.
+03 — TENSÃO | Mostre o limite dessa crença: em quais situações ela pode falhar ou deixar de ser adequada?
+04 — EVIDÊNCIA | Traga um dado ou caso documentado. Informe fonte, período e contexto.
+05 — QUEBRA DE PARADIGMA | Apresente uma hipótese alternativa, sem tratar uma exceção como regra universal.
+06 — MECANISMO | Explique o método em etapas simples: observar, selecionar, agir, limitar e revisar.
+07 — CRITÉRIOS | Mostre os critérios que orientam a escolha e quais sinais indicam que não se deve agir.
+08 — EXEMPLO | Demonstre uma aplicação completa, inclusive o que poderia dar errado.
+09 — CONTROLE | Explique limites, custos, riscos e responsabilidades.
+10 — AUTORIDADE | Apresente o especialista e como a análise é produzida.
+11 — OFERTA | Mostre entregáveis, frequência, suporte e condições.
+12 — CTA | “Conheça o método e avalie se ele faz sentido para o seu momento.”
+
+
+Direção visual: editorial e analítica. Utilize gráficos simples, comparações com a mesma base, destaques tipográficos para percentuais e linhas do tempo. Evite tabelas de rentabilidade sem fonte, datas e explicação de custos. O slide de prova deve ser verificável; o slide de risco não deve ficar escondido no rodapé.
+
+5. Linha editorial — oito pilares
+
+1. Mitos e crenças do mercado
+
+Conteúdos que questionam ideias repetidas e mostram quando uma regra pode não servir. Exemplos: “Longo prazo é sempre melhor?”; “Preciso acompanhar o mercado todos os dias?”; “Só quem tem muito capital pode começar?”
+
+2. Leitura contrarian
+
+Como identificar consenso, exagero, pessimismo ou otimismo excessivo. Exemplos: “O que o mercado está precificando?”; “Quando uma notícia já está no preço?”; “Como formular uma hipótese contrária sem confundir contrarian com teimosia?”
+
+3. Método e critérios
+
+Explicação do processo de seleção. Exemplos: “O que avaliamos antes de uma operação?”; “Como definir entrada e saída?”; “O que invalida uma tese?”
+
+4. Gestão de risco
+
+Conteúdos sobre stop, tamanho de posição, diversificação, liquidez e perdas. Exemplos: “Stop loss não é seguro absoluto”; “Por que uma taxa de acerto alta pode esconder risco?”; “O que é drawdown?”
+
+5. Estudos de caso
+
+Análises detalhadas de casos, incluindo decisões bem-sucedidas e malsucedidas. Exemplos: “O trade explicado do início ao fim”; “O que teria invalidado a operação?”; “Resultado bruto versus líquido.”
+
+6. Educação operacional
+
+Passos básicos para entender a execução. Exemplos: “Como funciona uma ordem?”; “O que verificar na corretora?”; “Como acompanhar uma operação sem confundir alerta com garantia?”
+
+7. Bastidores e especialistas
+
+Como a equipe analisa informações. Exemplos: “Como uma tese é debatida?”; “O que monitoramos na semana?”; “Como especialistas discordam e testam hipóteses?”
+
+8. Produto e assinatura
+
+Demonstração honesta das entregas. Exemplos: “Como chegam os alertas?”; “O que contém a publicação semanal?”; “Como funciona o plantão de dúvidas?”
+
+6. Calendário editorial sugerido — 24 conteúdos
+
+
+Nº | Pilar | Tema sugerido
+01 | Mito | Longo prazo é sempre a melhor escolha?
+02 | Mito | A diferença entre investir e fazer trading.
+03 | Mito | Quanto tempo realmente exige uma decisão financeira?
+04 | Mito | Começar pequeno: capital mínimo e custos reais.
+05 | Contrarian | O que significa operar contra o consenso?
+06 | Contrarian | Contrarian não é comprar qualquer ativo que caiu.
+07 | Método | Cinco perguntas antes de abrir uma operação.
+08 | Método | Como uma equipe transforma informação em alerta.
+09 | Risco | Stop loss: o que protege e o que não protege.
+10 | Risco | Por que tamanho da posição importa tanto quanto a tese.
+11 | Risco | Taxa de acerto não é rentabilidade líquida.
+12 | Risco | Custos, liquidez e slippage em operações curtas.
+13 | Caso | Estudo de uma operação: tese, entrada, saída e custos.
+14 | Caso | Um exemplo de operação perdedora e o que se aprendeu.
+15 | Caso | Como comparar operações de durações diferentes.
+16 | Educação | Como funciona uma ordem de compra e venda.
+17 | Educação | O que é uma operação vendida?
+18 | Bastidor | Como a equipe monitora mais de um ativo.
+19 | Bastidor | O debate entre análise técnica, macro e fundamentalista.
+20 | Bastidor | Como se decide que uma tese deixou de fazer sentido.
+21 | Produto | O que contém o relatório semanal.
+22 | Produto | Como funciona o envio de alertas.
+23 | Produto | O que o assinante recebe além das recomendações.
+24 | Conversão | Para quem o Serious Trader pode ou não fazer sentido.
+
+
+7. Arquitetura de oferta extraída da carta
+
+
+MECANISMO DE OFERTA Assinatura principal + alertas operacionais + explicação do racional + acompanhamento + plantão de dúvidas + três bônus + cláusula de retorno.
+
+
+
+Componente | Função | Como apresentar com precisão
+Assinatura Serious Trader | Entrega principal e acesso às oportunidades. | Especificar duração, canais e conteúdo incluído.
+Alertas por e-mail/SMS | Informar entrada e saída. | Definir horários, condições de envio e limitações técnicas.
+Racional semanal | Ensinar por que a operação foi indicada. | Mostrar metodologia, hipótese e fatores de invalidação.
+Encontro das Respostas | Suporte e esclarecimento. | Informar frequência, participantes e disponibilidade.
+Guia de Análise Gráfica | Educação complementar. | Listar capítulos, escopo e nível de conhecimento.
+Planilha Serious Trader | Acompanhamento das operações. | Demonstrar campos e modo de uso.
+Mindset Trader | Contato com traders experientes. | Explicar formato, duração e identidade dos convidados, quando divulgada.
+Cláusula de Retorno | Garantia comercial ligada à quantidade de operações vencedoras. | Definir “vencedora”, período, processo de solicitação e benefício, sem confundir com retorno líquido.
+
+
+8. Template de garantia e compromisso
+
+A carta original usa uma cláusula de continuidade gratuita, não um reembolso. Para adaptar a lógica sem criar uma promessa financeira imprudente, a garantia deve se referir a uma entrega que o fornecedor controla: relatórios, alertas, encontros, suporte ou extensão de acesso.
+
+
+MODELO ADAPTÁVEL “Se, ao longo de [prazo], não entregarmos [quantidade e definição objetiva de entregáveis] conforme o escopo contratado, você poderá solicitar [extensão de acesso/entrega complementar/reembolso previsto], seguindo o procedimento [canal e prazo]. Esta condição não garante resultados econômicos externos nem cobre decisões tomadas pelo cliente.”
+
+
+Checklist para uma cláusula séria
+
+Definir exatamente o que conta como entrega, operação, encontro ou resultado.
+
+Definir o período de apuração e o marco inicial.
+
+Definir o que o cliente precisa fazer para estar elegível, sem requisitos impossíveis ou ocultos.
+
+Explicar o benefício: reembolso, extensão de acesso, serviço adicional ou outra compensação.
+
+Distinguir o compromisso comercial da rentabilidade ou do resultado externo.
+
+Indicar canal, prazo e documentos necessários para solicitar a garantia.
+
+Não prometer cobertura de perdas que o fornecedor não controla ou não pode honrar.
+
+9. Aplicações para outros segmentos
+
+Consultoria de negócios
+
+Mecanismo: questionar a crença de que “crescer é apenas vender mais”. Apresentar um diagnóstico que identifica gargalos de margem, operação, capacidade e aquisição. A oferta pode incluir auditoria, mapa de oportunidades, plano de ação, acompanhamento e revisão de indicadores.
+
+Branding e posicionamento
+
+Mecanismo: questionar a ideia de que “uma marca cresce apenas publicando mais”. Apresentar a leitura contrarian de que a comunicação pode estar amplificando um posicionamento mal definido. A oferta pode incluir diagnóstico, análise de concorrência, plataforma de marca, identidade e acompanhamento de aplicação.
+
+Educação e mentorias
+
+Mecanismo: questionar a crença de que “mais conteúdo resolve”. Mostrar que execução e feedback são necessários. A oferta pode combinar módulos, tarefas, revisão, plantões e critérios claros de conclusão.
+
+Agências e serviços recorrentes
+
+Mecanismo: questionar a dependência de entregas avulsas. Mostrar a importância de monitoramento, aprendizado e ciclos de melhoria. A oferta pode organizar diagnóstico inicial, plano mensal, execução, análise e revisão.
+
+10. Comparação com a Carta 22
+
+A peça atual deve ser catalogada separadamente, mesmo divulgando o mesmo produto Serious Trader. A Carta 22 analisada anteriormente tinha 20 páginas e outra construção de abertura. Esta Carta 24 possui 31 páginas e se organiza em quatro mitos, quatro demonstrações de objeção, comparação “operar sozinho x Serious Trader”, três bônus e cláusula de retorno baseada em 16 trades positivos. O produto é o mesmo universo comercial; a carta, a sequência narrativa e o mecanismo de garantia desta versão são diferentes.
+
+
+Dimensão | Carta 22 (peça anterior) | Carta 24 (arquivo atual)
+Estrutura | Outra versão de carta Serious Trader, mais curta. | 31 páginas; quatro mitos como coluna vertebral.
+Abertura | Promessa/argumento próprios da peça anterior. | “Rentabilidade de 5 anos na Bolsa em apenas uma operação”.
+Organização | Mecanismo Contrarian apresentado em outra sequência. | Longo prazo, tempo, capital e complexidade.
+Garantia | A versão anterior estudada usava outra formulação. | 16 operações vencedoras em 12 meses ou acesso vitalício.
+Bônus | Conforme documento anterior. | Guia de Análise Gráfica, Planilha e Mindset Trader.
+
+
+11. Ficha final para a biblioteca
+
+
+Elemento | Registro de inteligência
+Big Idea | O consenso pode ignorar oportunidades de curto prazo; um método contrarian pode identificar operações táticas.
+Mecanismo | Análise fundamentalista + macroeconômica + técnica; operações compradas e vendidas; alertas de entrada/saída.
+Antagonismo | Quatro mitos e o investidor que opera sozinho sem pesquisa ou controle de risco.
+Prova | Casos Alupar, Meals, BR Properties, GOL, Braskem, Natura e M. Dias Branco; depoimentos e alertas.
+Autoridade | Sérgio Oba, histórico profissional e equipe de analistas.
+Oferta | Serious Trader anual, alertas, relatório semanal, plantão e três bônus.
+Preço | 12 × R$ 240; 10% adicional no cartão segundo a carta.
+Garantia | Acesso vitalício se não houver 16 trades positivos em 12 meses.
+Riscos de comunicação | Provas selecionadas, comparações não homogêneas, projeção de 322,6%, promessa de cinco minutos e stop loss tratado como proteção muito ampla.
+Uso recomendado | Estudar arquitetura contrarian, objeções, mecanismo de alertas, demonstrações e compromisso de entrega.
+
+
+Conclusão — o que guardar desta carta
+
+A Carta 24 é uma aula de estrutura argumentativa: apresenta uma tese contrária ao consenso e a divide em quatro crenças que o público precisa reconsiderar. Cada mito é acompanhado por casos, comparações e uma objeção específica. Em seguida, a carta apresenta um método, demonstra alertas operacionais, mostra a equipe, organiza a oferta e reduz a resistência com uma cláusula de retorno.
+
+A melhor contribuição para a biblioteca não é a promessa de ganhos rápidos, mas a forma de organizar um mecanismo em torno de uma crença contrariada, explicar o processo e tornar a entrega tangível. O ponto que exige maior cautela é a conversão de trades selecionados em projeções de rentabilidade anual e a confusão entre quantidade de operações vencedoras e resultado líquido do investidor.
+
+
+NOVO MECANISMO CATALOGADO Quebra de quatro mitos + método contrário ao consenso + alertas executáveis + prova por casos + garantia por continuidade de serviço.
+
+
+Registro da biblioteca
+
+Carta 24 concluída. Módulo 1: transcrição das 31 páginas, com registro dos elementos visuais. Módulo 2: anatomia, Big Idea, quatro mitos, mecanismo Contrarian, provas, autoridade, oferta, preço, garantia e crítica matemática. Módulo 3: cinco ganchos, templates de anúncio e carrossel, oito pilares, calendário editorial, arquitetura da oferta e modelos de compromisso.
+
+Observação documental: esta é uma nova carta de vendas da linha Serious Trader, distinta da Carta 22, embora comercialize o mesmo produto e compartilhe o posicionamento Contrarian.

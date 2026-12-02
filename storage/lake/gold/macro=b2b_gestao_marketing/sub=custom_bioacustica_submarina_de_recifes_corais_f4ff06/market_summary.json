@@ -1,0 +1,56 @@
+{
+  "macro_slug": "b2b_gestao_marketing",
+  "subniche_slug": "custom_bioacustica_submarina_de_recifes_corais_f4ff06",
+  "subniche_name": "Bioacústica Submarina de Recifes Corais f4ff06",
+  "studies_contributed_count": 2,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.689,
+      "positive_rate": 0.135,
+      "mentions": 4
+    },
+    "suporte": {
+      "negative_rate": 0.807,
+      "positive_rate": 0.101,
+      "mentions": 6
+    },
+    "resultado": {
+      "negative_rate": 0.711,
+      "positive_rate": 0.204,
+      "mentions": 4
+    },
+    "prazo": {
+      "negative_rate": 0.743,
+      "positive_rate": 0.138,
+      "mentions": 6
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.652,
+      "positive_rate": 0.215,
+      "mentions": 4
+    },
+    "confianca": {
+      "negative_rate": 0.675,
+      "positive_rate": 0.231,
+      "mentions": 2
+    }
+  },
+  "reference_competitors_count": 5,
+  "public_lexicon_top": [
+    "dentista",
+    "implante dentário",
+    "dental",
+    "implante",
+    "sedação",
+    "dentes",
+    "clínica",
+    "sorriso",
+    "implantes",
+    "dor",
+    "prazo",
+    "lente"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-11-27T21:00:15.504971+00:00"
+}

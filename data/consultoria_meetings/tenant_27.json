@@ -1,0 +1,21 @@
+{
+  "tenant_id": 27,
+  "status": "agendada",
+  "status_label": "Reunião Estratégica Confirmada",
+  "scheduled_at": "2026-11-27T15:00:00-03:00",
+  "scheduled_date_formatted": "Quinta-feira, 27 de Novembro de 2026 às 15:00 (Horário de Brasília)",
+  "meet_url": "https://meet.google.com/mz-estrategia-marcozero",
+  "strategist_name": "Igor Czarr",
+  "strategist_role": "Consultor & Estrategista Chefe Marco Zero",
+  "duration_minutes": 60,
+  "meeting_type": "Consultoria Individual de Alinhamento dos 4 Dossiês",
+  "agenda": [
+    "1. Apresentação do Raio-X de Persona VoC e Dores Viscerais Mineradas",
+    "2. Validação do Posicionamento de Marca, Category POV e Inimigo Comum",
+    "3. Definição da Linha Editorial 60/40 e Esteira de Publicação",
+    "4. Entrega da Big Idea, Ganchos Magnéticos e Estrutura de Carta de Vendas",
+    "5. Plano Tático de Execução para os Próximos 90 Dias"
+  ],
+  "reschedule_url": "https://cal.com/marcozero/consultoria-estrategica",
+  "updated_at": "2026-11-24T02:12:54.875899+00:00"
+}

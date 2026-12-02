@@ -1,0 +1,61 @@
+8 — Auditar a arquitetura da oferta atual
+
+
+
+Objetivo: descobrir se aquilo que a empresa vende corresponde às necessidades e expectativas identificadas.
+
+
+
+O Marco Zero deverá analisar cada oferta prioritária.
+
+
+
+A auditoria deverá responder:
+
+
+
+- O que está sendo vendido?
+
+- Para quem?
+
+- Qual problema atende?
+
+- Qual transformação plausível proporciona?
+
+- Quais são os entregáveis?
+
+- O que está incluído?
+
+- Quais são os limites?
+
+- Qual é o processo de execução?
+
+- Quais são as condições de contratação?
+
+- Quais provas sustentam as promessas?
+
+- Quais diferenças existem em relação às alternativas?
+
+
+
+O sistema também deverá comparar a oferta com aquilo que foi identificado no estudo competitivo.
+
+
+
+Isso permite descobrir, por exemplo:
+
+
+
+- Uma necessidade que nenhum concorrente aborda claramente.
+
+- Uma entrega comum apresentada de maneira confusa.
+
+- Uma promessa que todos utilizam e que não diferencia ninguém.
+
+- Um complemento útil que poderia aumentar o valor percebido.
+
+- Um serviço que consome recursos sem contribuir para a proposta principal.
+
+
+
+Entrega: Auditoria da Oferta, com composição, adequação, promessas, provas, limitações e oportunidades de melhoria.

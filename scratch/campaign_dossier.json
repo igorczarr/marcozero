@@ -1,0 +1,816 @@
+{
+  "campaign": {
+    "id": 2,
+    "name": "Lançamento Q4 - Dominação Orion 8D",
+    "objective": "Construir um ecossistema de aquisição e retenção autônoma capaz de gerar R$ 100k a R$ 500k/mês em lucro líquido previsível sem depender de postagens diárias exaustivas.",
+    "budget": 50000.0,
+    "status": "blueprint_ready"
+  },
+  "briefing": {
+    "offer_name": "Mentoria Ecossistema Orion 8D",
+    "offer_type": "mentoria",
+    "price_point": 15000.0,
+    "price_anchor": 35000.0,
+    "unique_mechanism": "Método do Fosso Competitivo Algorítmico: Engenharia reversa de retenção + Automação de inteligência preditiva que neutraliza concorrentes",
+    "transformation_promise": "Construir um ecossistema de aquisição e retenção autônoma capaz de gerar R$ 100k a R$ 500k/mês em lucro líquido previsível sem depender de postagens diárias exaustivas.",
+    "persona_name": "Dr. Arquiteto de Negócios / Infoprodutor de Alto Ticket",
+    "revenue_goal": 300000.0,
+    "bonus_stack": [
+      {
+        "name": "Cofre Secreto de 500 Swipe Files Mapeados",
+        "perceived_value": 9997.0
+      },
+      {
+        "name": "Templates de VSL Cinematográfica Prontos",
+        "perceived_value": 4997.0
+      },
+      {
+        "name": "Script de Atendimento Automatizado para WhatsApp",
+        "perceived_value": 3997.0
+      },
+      {
+        "name": "Imersão Presencial de 2 Dias para o Especialista",
+        "perceived_value": 12000.0
+      }
+    ],
+    "guarantee": "Garantia de Duplo Risco: Se em 90 dias aplicando o método você não recuperar 100% do investimento, devolvemos todo o dinheiro e pagamos R$ 2.000 pelo seu tempo."
+  },
+  "blueprint": {
+    "big_idea": {
+      "rationale": "Essa tese desafia a narrativa superficial e cansativa do mercado que promove a produção incessante de conteúdo vazio. Ao conectar a dor da exaustão com a promessa de um sistema autônomo e lucrativo, a campanha convence o Dr. Arquiteto de Negócios a repensar sua estratégia e abraçar um método que realmente funciona e que não exige esforço desmedido.",
+      "statement": "A verdadeira liberdade no marketing não vem da quantidade, mas da profundidade: construa um ecossistema que transforma leads em lucros sólidos sem a tirania das dancinhas.",
+      "emotional_arc": "Início (Desconfiança/Ceticismo) - O prospect se sente preso em um ciclo exaustivo de conteúdo sem resultados. Meio (Iluminação/Tensão) - A descoberta de que existe uma abordagem mais inteligente e estruturada provoca uma mudança de mentalidade. Fim (Certeza/Ação) - A certeza de que o investimento em um método robusto e funcional é a chave para a liberdade operacional e o sucesso financeiro.",
+      "hero_mechanism": "O Método do Fosso Competitivo Algorítmico utiliza engenharia reversa para criar um sistema automatizado que não só atrai, mas retém clientes, permitindo que o infoprodutor opere como um verdadeiro arquiteto de seu negócio, focando em dados e estratégias inteligentes em vez de conteúdo raso.",
+      "enemy_narrative": "O mercado insiste que a única forma de atrair clientes é por meio de postagens diárias cansativas e genéricas, que atraem apenas a atenção de curiosos e não convertem em vendas reais.",
+      "core_intent_tags": [
+        "MACRO_DIRECT_SALES",
+        "MACRO_RETENTION",
+        "PSY_COMMON_ENEMY",
+        "ARC_OBJECTION_KILLER",
+        "TONE_POLARIZING"
+      ]
+    },
+    "funnel_blueprint": {
+      "stages": [
+        {
+          "kpis": {
+            "target_value": "R$ 12,00",
+            "primary_metric": "CPL"
+          },
+          "objective": "Captar leads qualificados e gerar consciência sobre a abordagem inovadora de marketing.",
+          "copy_brief": "Utilizar um tom provocativo e intrigante para desafiar a sabedoria convencional do marketing. Enfatizar a frustração com métodos tradicionais e provocar curiosidade sobre a solução inovadora.",
+          "stage_name": "Interrupção e Doutrinação Topo",
+          "stage_number": 1,
+          "assets_required": [
+            {
+              "type": "ad_creative_video",
+              "quantity": 3,
+              "description": "Vídeos curtos que abordam a frustração de conteúdo genérico e introduzem a ideia do Método do Fosso Competitivo."
+            },
+            {
+              "type": "landing_page",
+              "quantity": 1,
+              "description": "Página de captura com uma headline contrarian que provoca curiosidade e captura leads."
+            }
+          ],
+          "awareness_level": "Funnel_Unaware",
+          "traffic_sources": [
+            "Meta Ads (Instagram/Facebook)",
+            "YouTube In-Stream"
+          ],
+          "psychological_triggers": [
+            "PSY_COMMON_ENEMY",
+            "PSY_CURIOSITY"
+          ]
+        },
+        {
+          "kpis": {
+            "target_value": "5%",
+            "primary_metric": "CTR"
+          },
+          "objective": "Educar leads sobre o Método do Fosso Competitivo e suas vantagens.",
+          "copy_brief": "Usar um tom inspirador e motivacional, contando histórias de sucesso de clientes que usaram o método e obtiveram resultados significativos.",
+          "stage_name": "Engajamento e Iluminação Meio",
+          "stage_number": 2,
+          "assets_required": [
+            {
+              "type": "vsl_video",
+              "quantity": 1,
+              "description": "Vídeo de vendas longo que detalha o Método do Fosso Competitivo e casos de sucesso."
+            },
+            {
+              "type": "email_sequence",
+              "quantity": 5,
+              "description": "Sequência de e-mails que educa sobre o método e compartilha provas sociais."
+            }
+          ],
+          "awareness_level": "Funnel_Problem_Aware",
+          "traffic_sources": [
+            "Meta Ads (Instagram/Facebook)",
+            "YouTube In-Stream"
+          ],
+          "psychological_triggers": [
+            "ARC_CASE_STUDY",
+            "PSY_SOCIAL_PROOF"
+          ]
+        },
+        {
+          "kpis": {
+            "target_value": "3%",
+            "primary_metric": "CR"
+          },
+          "objective": "Converter leads em clientes através de uma oferta irresistível.",
+          "copy_brief": "Adotar um tom agressivo e direto ao ponto, enfatizando a urgência e a escassez da oferta. Incluir provas sociais e depoimentos para reforçar a credibilidade.",
+          "stage_name": "Conversão e Certeza Fundo",
+          "stage_number": 3,
+          "assets_required": [
+            {
+              "type": "sales_page",
+              "quantity": 1,
+              "description": "Página de vendas otimizada com uma oferta clara e benefícios do produto."
+            },
+            {
+              "type": "testimonials_video",
+              "quantity": 1,
+              "description": "Vídeo com depoimentos de clientes satisfeitos."
+            }
+          ],
+          "awareness_level": "Funnel_Product_Aware",
+          "traffic_sources": [
+            "Retargeting Google Display",
+            "Meta Ads"
+          ],
+          "psychological_triggers": [
+            "PSY_URGENCY",
+            "PSY_SCARCITY"
+          ]
+        },
+        {
+          "kpis": {
+            "target_value": "R$ 3000,00",
+            "primary_metric": "LTV"
+          },
+          "objective": "Reengajar leads que não converteram e aumentar a taxa de retenção.",
+          "copy_brief": "Usar um tom que destaque a exclusividade da oferta e a reciprocidade, oferecendo bônus adicionais para aqueles que estão indecisos.",
+          "stage_name": "Retargeting e Fidelização Remarketing",
+          "stage_number": 4,
+          "assets_required": [
+            {
+              "type": "retargeting_ads",
+              "quantity": 4,
+              "description": "Anúncios de retargeting com diferentes ângulos para reengajar leads."
+            },
+            {
+              "type": "nurture_email_sequence",
+              "quantity": 3,
+              "description": "Sequência de e-mails para nutrir leads e oferecer bônus adicionais."
+            }
+          ],
+          "awareness_level": "Funnel_Most_Aware",
+          "traffic_sources": [
+            "Retargeting Google Display",
+            "Meta Ads"
+          ],
+          "psychological_triggers": [
+            "PSY_EXCLUSIVITY",
+            "PSY_RECIPROCITY"
+          ]
+        }
+      ],
+      "funnel_summary": "Este funil de vendas perpetuo_vsl visa transformar leads em clientes de alta qualidade através de um ecossistema automatizado que prioriza a profundidade sobre a quantidade. A campanha se concentra em desmistificar as abordagens tradicionais de marketing e apresentar um método inovador que promove a liberdade operacional e resultados financeiros significativos.",
+      "total_estimated_reach": "Estimativa de alcance total com o orçamento de R$ 50,000.00 é de aproximadamente 500,000 pessoas."
+    }
+  },
+  "assets": [
+    {
+      "id": 14,
+      "asset_name": "Ad #01 - Quebra de Padrão Contra Dancinhas",
+      "asset_type": "ad_creative_video",
+      "funnel_stage": "Topo de Funil - Tráfego Frio",
+      "awareness_level": "FUNNEL_UNAWARE",
+      "intent_tags": [
+        "MACRO_DIRECT_SALES",
+        "ARC_ANTI_HERO",
+        "PSY_COMMON_ENEMY"
+      ],
+      "copy_brief": "Gancho agressivo atacando a futilidade das dancinhas e introduzindo a engenharia de retenção. CTA: Baixar o diagnóstico.",
+      "content": {
+        "caption": "🚫 Chega de dancinhas! 🚫\n\nVocê ainda acredita que dançar na internet vai fazer seu negócio bombar? \n\nA maioria dos infoprodutores está presa em um ciclo exaustivo de conteúdo vazio. \n\nDescubra como construir um ecossistema lucrativo com o Método do Fosso Competitivo Algorítmico. \n\n👉 Baixe seu diagnóstico agora e mude sua estratégia para algo que realmente funcione! 👈",
+        "hook_3s": "Você ainda acredita que dançar na internet vai fazer seu negócio bombar?",
+        "cta_button": "Baixar Diagnóstico",
+        "visual_cues": [
+          "Cena 1 (0-3s): Close em uma tela de celular mostrando um feed cheio de dancinhas, com uma música animada. Texto: 'Você ainda acredita nisso?'",
+          "Cena 2 (3-15s): Corte para gráficos de vendas em queda e pessoas exaustas trabalhando. Texto: 'A maioria falha porque segue gurus.'",
+          "Cena 3 (15-45s): Especialista em um ambiente de escritório, explicando com confiança o Método do Fosso Competitivo. Texto: 'Construa um ecossistema lucrativo.'",
+          "Cena 4 (45-60s): Call to action visual com overlay: 'Baixe seu diagnóstico agora!' e link destacado."
+        ],
+        "video_script": "Você ainda acredita que dançar na internet vai fazer seu negócio bombar? A verdade é que a maioria dos infoprodutores está presa em um ciclo exaustivo de conteúdo vazio. Enquanto isso, os verdadeiros arquitetos de negócios estão construindo um ecossistema lucrativo sem depender de postagens diárias cansativas. O Método do Fosso Competitivo Algorítmico transforma leads em lucros sólidos, permitindo que você opere como um verdadeiro arquiteto. Chega de dancinhas! É hora de focar em uma estratégia que realmente funciona. Pronto para mudar o jogo? Clique no link e baixe seu diagnóstico agora.",
+        "hook_variants": [
+          "Variação 1 (Ataque ao Inimigo Comum): Pare de se tornar um palhaço digital! O mercado está cheio de gurus que prometem sucesso com dancinhas vazias.",
+          "Variação 2 (Dado / Estatística Provocativa): 90% dos infoprodutores falham porque seguem tendências superficiais. Você vai ser mais um?",
+          "Variação 3 (Desconstrução de Crença Limitante): Acha que precisa de 100k seguidores para vender? Isso é uma ilusão que te aprisiona."
+        ],
+        "carousel_slides": [
+          {
+            "body": "Você realmente acha que isso vai ajudar seu negócio?",
+            "title": "Chega de Dancinhas!",
+            "slide_number": 1
+          },
+          {
+            "body": "Seguir gurus e perder tempo com conteúdo vazio é uma armadilha.",
+            "title": "O Erro Comum",
+            "slide_number": 2
+          },
+          {
+            "body": "Construa um ecossistema de retenção e aquisição com inteligência.",
+            "title": "A Nova Lógica",
+            "slide_number": 3
+          },
+          {
+            "body": "Baixe seu diagnóstico e descubra como mudar sua estratégia.",
+            "title": "Próximo Passo",
+            "slide_number": 4
+          }
+        ],
+        "headline_display": "Chega de Dancinhas! O Que Realmente Funciona?",
+        "target_retention_time": "60-90 segundos"
+      },
+      "status": "review"
+    },
+    {
+      "id": 15,
+      "asset_name": "Ad #02 - A Frustração do Conteúdo Genérico",
+      "asset_type": "ad_creative_video",
+      "funnel_stage": "Topo de Funil - Tráfego Frio",
+      "awareness_level": "FUNNEL_UNAWARE",
+      "intent_tags": [
+        "MACRO_DIRECT_SALES",
+        "PSY_COMMON_ENEMY",
+        "PSY_CURIOSITY"
+      ],
+      "copy_brief": "Explorar a frustração dos infoprodutores com conteúdo genérico, apresentando o Método do Fosso Competitivo como solução. CTA: Saiba mais.",
+      "content": {
+        "caption": "Você está cansado de criar conteúdo que não gera resultados? \n\nÉ hora de mudar sua abordagem e deixar de lado as promessas vazias do mercado. \n\nConheça o Método do Fosso Competitivo Algorítmico e transforme sua estratégia de marketing. \n\n👉 Clique em 'Saiba mais' e descubra como construir um ecossistema autônomo que gera lucros reais!",
+        "hook_3s": "Você está preso em um ciclo de conteúdo vazio que não vende? É hora de mudar isso!",
+        "cta_button": "Saiba mais",
+        "visual_cues": [
+          "Cena 1 (0-3s): Close em uma tela de computador cheia de gráficos decepcionantes. Texto na tela: 'Pronto para mudar isso?'",
+          "Cena 2 (3-15s): Cortes rápidos de infoprodutores frustrados, olhando para o celular sem sucesso. Gráficos mostrando quedas de vendas.",
+          "Cena 3 (15-45s): Especialista em marketing em um ambiente profissional, explicando com gráficos de crescimento e dados sobre retenção. Transição com palavras-chave como 'Fosso Competitivo' e 'Engenharia Reversa'.",
+          "Cena 4 (45-60s): Chamada para ação visual com um link para saber mais. Texto: 'Transforme sua estratégia agora!'"
+        ],
+        "video_script": "Você se sente exausto, criando conteúdo que não traz resultados? A verdade é que o mercado está saturado de promessas vazias. O que você realmente precisa é de um método que funcione. Conheça o Método do Fosso Competitivo Algorítmico. Ele transforma a forma como você atrai e retém clientes, sem depender de postagens diárias. Vamos deixar de lado as dancinhas e focar no que realmente importa: criar um ecossistema autônomo que gera lucros sólidos. Está pronto para sair dessa armadilha?",
+        "hook_variants": [
+          "Variação 1 (Ataque ao Inimigo Comum): O mercado diz que você precisa de dancinhas e posts diários para vender. E se eu te dissesse que isso é uma armadilha?",
+          "Variação 2 (Dado / Estatística Provocativa): 90% dos infoprodutores falham por seguir fórmulas de conteúdo genérico. Você está entre eles?",
+          "Variação 3 (Desconstrução de Crença Limitante): Pense bem: seguidores não pagam suas contas. O que realmente importa é um sistema que converte."
+        ],
+        "carousel_slides": [
+          {
+            "body": "Você não está sozinho. A maioria dos infoprodutores se sente presa em um ciclo sem fim.",
+            "title": "A Frustração do Conteúdo Genérico",
+            "slide_number": 1
+          },
+          {
+            "body": "Seguir as mesmas fórmulas de conteúdo que não geram resultados reais.",
+            "title": "O Erro Comum",
+            "slide_number": 2
+          },
+          {
+            "body": "Descubra o Método do Fosso Competitivo: uma solução que transforma sua abordagem.",
+            "title": "A Nova Lógica",
+            "slide_number": 3
+          },
+          {
+            "body": "Saiba mais sobre como construir um ecossistema de sucesso sem dancinhas.",
+            "title": "Próximo Passo",
+            "slide_number": 4
+          }
+        ],
+        "headline_display": "Chega de Conteúdo Genérico!",
+        "target_retention_time": "60-90 segundos"
+      },
+      "status": "review"
+    },
+    {
+      "id": 16,
+      "asset_name": "Ad #03 - O Método do Fosso Competitivo",
+      "asset_type": "ad_creative_video",
+      "funnel_stage": "Topo de Funil - Tráfego Frio",
+      "awareness_level": "FUNNEL_UNAWARE",
+      "intent_tags": [
+        "MACRO_DIRECT_SALES",
+        "ARC_OBJECTION_KILLER",
+        "PSY_CURIOSITY"
+      ],
+      "copy_brief": "Introduzir o conceito do Método do Fosso Competitivo e como ele transforma leads em lucros. CTA: Baixar o material gratuito.",
+      "content": {
+        "caption": "Você está cansado de criar conteúdo que não gera resultados? É hora de parar e repensar sua estratégia. O Método do Fosso Competitivo transforma leads em lucros de forma autônoma, sem depender de postagens diárias exaustivas. \n\nBaixe nosso material gratuito e comece a construir o seu ecossistema de sucesso agora mesmo! \n\n#MétodoFossoCompetitivo #MarketingInteligente #RetençãoEstrutural",
+        "hook_3s": "Você está preso em um ciclo exaustivo de conteúdo sem resultados reais?",
+        "cta_button": "Baixar Material Gratuito",
+        "visual_cues": [
+          "Cena 1 (0-3s): Close em um empresário frustrado olhando para a tela do computador, com gráficos de desempenho ruins ao fundo.",
+          "Cena 2 (3-15s): Gráficos animados mostrando a queda de vendas e a saturação do mercado, com uma mensagem de alerta.",
+          "Cena 3 (15-45s): O especialista aparece em um ambiente de trabalho organizado, explicando o conceito do Método do Fosso Competitivo enquanto gráficos de resultados positivos surgem ao lado.",
+          "Cena 4 (45-60s): Tela final com o CTA em destaque: 'Baixe o material gratuito e comece a transformação agora mesmo!'"
+        ],
+        "video_script": "Você se sente exausto com a pressão de criar conteúdo que não converte? Você não está sozinho. O mercado está saturado de gurus que prometem resultados milagrosos, mas a verdade é que a liberdade no marketing vem da profundidade, não da quantidade. Apresento a você o Método do Fosso Competitivo: uma abordagem que transforma leads em lucros de forma autônoma, sem depender do barulho social. Com o uso de engenharia reversa e automação inteligente, você pode criar um ecossistema de aquisição e retenção que realmente funciona. Chega de esforço desmedido. É hora de operar como um verdadeiro arquiteto do seu negócio.",
+        "hook_variants": [
+          "Variação 1 (Ataque ao Inimigo Comum): Chega de dancinhas e postagens genéricas! É hora de construir um verdadeiro fosso competitivo.",
+          "Variação 2 (Dado / Estatística Provocativa): 90% dos negócios falham por falta de uma estratégia de retenção sólida. Você está entre eles?",
+          "Variação 3 (Desconstrução de Crença Limitante): Acreditar que precisa de 100k seguidores para vender alto ticket é o que está te segurando."
+        ],
+        "carousel_slides": [
+          {
+            "body": "O que é o Método do Fosso Competitivo?",
+            "title": "Capa do Carrossel",
+            "slide_number": 1
+          },
+          {
+            "body": "Criar conteúdo sem estratégia é a receita para o fracasso.",
+            "title": "O Erro Comum",
+            "slide_number": 2
+          },
+          {
+            "body": "Construa um ecossistema que converte leads em lucros de forma autônoma.",
+            "title": "A Nova Lógica",
+            "slide_number": 3
+          },
+          {
+            "body": "Baixe nosso material gratuito e descubra como aplicar o método!",
+            "title": "Próximo Passo",
+            "slide_number": 4
+          }
+        ],
+        "headline_display": "Transforme Leads em Lucros com o Fosso Competitivo",
+        "target_retention_time": "60-90 segundos"
+      },
+      "status": "review"
+    },
+    {
+      "id": 17,
+      "asset_name": "Landing Page - Captura de Leads",
+      "asset_type": "landing_page",
+      "funnel_stage": "Topo de Funil - Captura",
+      "awareness_level": "FUNNEL_UNAWARE",
+      "intent_tags": [
+        "MACRO_LEAD_GEN",
+        "PSY_CURIOSITY"
+      ],
+      "copy_brief": "Página de captura com uma headline provocativa e um formulário de inscrição para leads interessados no Método do Fosso Competitivo.",
+      "content": {
+        "cta_text": "GARANTIR MEU ACESSO ANTECIPADO",
+        "headline": "PARE DE ALIMENTAR O ALGORITMO. CONSTRUA UM FOSSO COMPETITIVO INTRANSPONÍVEL.",
+        "subheadline": "A engenharia exata para infoprodutores escalarem para 8 dígitos com previsibilidade e retenção de LTV.",
+        "bullet_points": [
+          "Como transformar leads céticos em compradores de alto ticket em menos de 18 minutos.",
+          "O fim da dependência de dancinhas: o protocolo de retenção baseado em dados.",
+          "A anatomia dos 500+ scripts testados em campo."
+        ],
+        "guarantee_badge": "Garantia Incondicional de 30 Dias"
+      },
+      "status": "review"
+    },
+    {
+      "id": 18,
+      "asset_name": "VSL - Método do Fosso Competitivo",
+      "asset_type": "vsl_script",
+      "funnel_stage": "Meio de Funil - Educação",
+      "awareness_level": "FUNNEL_PROBLEM_AWARE",
+      "intent_tags": [
+        "MACRO_DIRECT_SALES",
+        "ARC_CASE_STUDY",
+        "PSY_SOCIAL_PROOF"
+      ],
+      "copy_brief": "Script detalhando o Método do Fosso Competitivo, incluindo histórias de sucesso e como ele resolve problemas comuns.",
+      "content": {
+        "page_type": "vsl_script",
+        "the_offer": "Agora, você pode ter acesso à nossa Mentoria Ecossistema Orion 8D, onde vamos te guiar passo a passo na implementação do Método do Fosso Competitivo. O investimento é de R$ 15,000.00, mas a verdadeira âncora de valor é a promessa de que você poderá gerar lucros reais e previsíveis, sem depender de postagens diárias exaustivas.",
+        "bonus_stack": "E não para por aí. Ao se inscrever hoje, você também receberá um pacote incrível de bônus, incluindo: 1) Cofre Secreto de 500 Swipe Files Mapeados (R$ 9,997), 2) Templates de VSL Cinematográfica Prontos (R$ 4,997), 3) Script de Atendimento Automatizado para WhatsApp (R$ 3,997), e 4) Imersão Presencial de 2 Dias para o Especialista (R$ 12,000). Isso é um total de R$ 30,991 em bônus que vão acelerar ainda mais seus resultados.",
+        "lead_section": "Você está cansado de se sentir preso em um ciclo interminável de conteúdo sem resultados? Você já se perguntou por que, apesar de todo o seu esforço, suas vendas não decolam? É hora de parar de seguir as regras do mercado que só trazem exaustão e começar a construir um verdadeiro fosso competitivo. Hoje, vou te mostrar como você pode transformar sua abordagem e alcançar lucros sólidos sem depender de postagens diárias cansativas.",
+        "mechanism_reveal": "Apresento a você o Método do Fosso Competitivo Algorítmico. Este não é apenas mais um truque; é uma abordagem revolucionária que utiliza engenharia reversa para criar um ecossistema autônomo de aquisição e retenção. Com este método, você será capaz de operar como um verdadeiro arquiteto de seu negócio, focando em dados e estratégias inteligentes, em vez de conteúdo raso. Imagine gerar entre R$ 100k e R$ 500k por mês em lucro líquido previsível, sem a pressão de criar conteúdo exaustivo diariamente.",
+        "problem_agitation": "O mercado está saturado de promessas vazias. Gurus que vendem fórmulas mágicas e conteúdo genérico, como se isso fosse a resposta para todos os seus problemas. A verdade é que essa abordagem está te fazendo perder tempo e dinheiro. Você já queimou dinheiro em tráfego, se sentindo frustrado com a falta de resultados reais. Você não está sozinho; muitos infoprodutores de alto ticket estão lutando com a mesma exaustão. O que você realmente precisa é de um sistema que não só atraia, mas retenha clientes, gerando lucros previsíveis.",
+        "call_to_action_close": "Então, o que você está esperando? Essa é a sua chance de sair do ciclo exaustivo e construir um verdadeiro fosso competitivo. As vagas são limitadas e a oportunidade de transformar seu negócio está passando. Clique no link abaixo e garanta sua vaga na Mentoria Ecossistema Orion 8D agora mesmo!",
+        "proof_and_case_studies": "Deixe-me compartilhar a história de um dos nossos alunos, que estava exatamente na sua posição. Ele investiu R$ 500k em tráfego usando métodos tradicionais, mas os resultados eram desastrosos. Após implementar o Método do Fosso Competitivo, ele não apenas recuperou seu investimento, mas começou a gerar lucros consistentes, transformando seu negócio em uma máquina de vendas. Esse é apenas um exemplo de como este método já mudou vidas e negócios.",
+        "full_teleprompter_script": "Você está cansado de se sentir preso em um ciclo interminável de conteúdo sem resultados? Você já se perguntou por que, apesar de todo o seu esforço, suas vendas não decolam? É hora de parar de seguir as regras do mercado que só trazem exaustão e começar a construir um verdadeiro fosso competitivo. Hoje, vou te mostrar como você pode transformar sua abordagem e alcançar lucros sólidos sem depender de postagens diárias cansativas.\n\nO mercado está saturado de promessas vazias. Gurus que vendem fórmulas mágicas e conteúdo genérico, como se isso fosse a resposta para todos os seus problemas. A verdade é que essa abordagem está te fazendo perder tempo e dinheiro. Você já queimou dinheiro em tráfego, se sentindo frustrado com a falta de resultados reais. Você não está sozinho; muitos infoprodutores de alto ticket estão lutando com a mesma exaustão. O que você realmente precisa é de um sistema que não só atraia, mas retenha clientes, gerando lucros previsíveis.\n\nApresento a você o Método do Fosso Competitivo Algorítmico. Este não é apenas mais um truque; é uma abordagem revolucionária que utiliza engenharia reversa para criar um ecossistema autônomo de aquisição e retenção. Com este método, você será capaz de operar como um verdadeiro arquiteto de seu negócio, focando em dados e estratégias inteligentes, em vez de conteúdo raso. Imagine gerar entre R$ 100k e R$ 500k por mês em lucro líquido previsível, sem a pressão de criar conteúdo exaustivo diariamente.\n\nDeixe-me compartilhar a história de um dos nossos alunos, que estava exatamente na sua posição. Ele investiu R$ 500k em tráfego usando métodos tradicionais, mas os resultados eram desastrosos. Após implementar o Método do Fosso Competitivo, ele não apenas recuperou seu investimento, mas começou a gerar lucros consistentes, transformando seu negócio em uma máquina de vendas. Esse é apenas um exemplo de como este método já mudou vidas e negócios.\n\nAgora, você pode ter acesso à nossa Mentoria Ecossistema Orion 8D, onde vamos te guiar passo a passo na implementação do Método do Fosso Competitivo. O investimento é de R$ 15,000.00, mas a verdadeira âncora de valor é a promessa de que você poderá gerar lucros reais e previsíveis, sem depender de postagens diárias exaustivas.\n\nE não para por aí. Ao se inscrever hoje, você também receberá um pacote incrível de bônus, incluindo: 1) Cofre Secreto de 500 Swipe Files Mapeados (R$ 9,997), 2) Templates de VSL Cinematográfica Prontos (R$ 4,997), 3) Script de Atendimento Automatizado para WhatsApp (R$ 3,997), e 4) Imersão Presencial de 2 Dias para o Especialista (R$ 12,000). Isso é um total de R$ 30,991 em bônus que vão acelerar ainda mais seus resultados.\n\nE para que você se sinta totalmente seguro em sua decisão, oferecemos a Garantia de Duplo Risco. Se em 90 dias aplicando o método você não recuperar 100% do seu investimento, devolveremos todo o seu dinheiro e ainda pagaremos R$ 2,000 pelo seu tempo. É uma garantia incondicional que elimina qualquer risco da sua parte.\n\nEntão, o que você está esperando? Essa é a sua chance de sair do ciclo exaustivo e construir um verdadeiro fosso competitivo. As vagas são limitadas e a oportunidade de transformar seu negócio está passando. Clique no link abaixo e garanta sua vaga na Mentoria Ecossistema Orion 8D agora mesmo!",
+        "estimated_duration_minutes": 18,
+        "guarantee_and_risk_reversal": "E para que você se sinta totalmente seguro em sua decisão, oferecemos a Garantia de Duplo Risco. Se em 90 dias aplicando o método você não recuperar 100% do seu investimento, devolveremos todo o seu dinheiro e ainda pagaremos R$ 2,000 pelo seu tempo. É uma garantia incondicional que elimina qualquer risco da sua parte."
+      },
+      "status": "review"
+    },
+    {
+      "id": 19,
+      "asset_name": "Email Sequence - Nutrição de Leads",
+      "asset_type": "email_sequence",
+      "funnel_stage": "Meio de Funil - Educação",
+      "awareness_level": "FUNNEL_PROBLEM_AWARE",
+      "intent_tags": [
+        "MACRO_RETENTION",
+        "PSY_SOCIAL_PROOF"
+      ],
+      "copy_brief": "Sequência de e-mails que educa sobre o método e compartilha provas sociais, visando aumentar o engajamento.",
+      "content": {
+        "cta_text": "Descubra como transformar sua estratégia",
+        "body_html": "<p><strong>Você já se pegou pensando</strong>: \"Por que tanto esforço e tão poucos resultados?\" A verdade é que muitos profissionais estão presos em um ciclo exaustivo, produzindo conteúdo diário que não gera conversões reais. Essa frustração é comum entre infoprodutores, e você não está sozinho nessa jornada.</p>\n<p><strong>O que você precisa saber</strong> é que a liberdade no marketing não vem da quantidade, mas da profundidade. Existe um método que transforma leads em lucros sólidos, e não envolve a tirania de postagens constantes. É aqui que entra o <em>Método do Fosso Competitivo Algorítmico</em>.</p>\n<p><strong>Imagine uma abordagem que utiliza engenharia reversa</strong> para criar um sistema automatizado que não só atrai, mas retém clientes. Um método que permite que você opere como um verdadeiro arquiteto do seu negócio, focando em dados e estratégias inteligentes, ao invés de conteúdo raso que só atrai curiosos.</p>\n<p><strong>Se você já se cansou de promessas vazias de gurus</strong> e está pronto para mudar sua estratégia, este é o momento. O investimento em um método robusto e funcional pode ser a chave para a sua liberdade operacional e sucesso financeiro.</p>\n<p><strong>A boa notícia?</strong> Você não precisa fazer isso sozinho. Nossa mentoria oferece um suporte contínuo e as ferramentas necessárias para que você implemente essa transformação em seu negócio. Não deixe que a exaustão te impeça de alcançar o sucesso que você merece.</p>\n<p>Vamos juntos construir um ecossistema que não apenas atrai, mas retém clientes, e transforma seu trabalho em resultados tangíveis.</p>\n<p><strong>Clique no link abaixo e descubra como podemos ajudar você a transformar sua abordagem de marketing.</strong></p>",
+        "postscript": "P.S.: Lembre-se, você tem 90 dias com nossa garantia de duplo risco. Se não recuperar seu investimento, devolvemos tudo e ainda pagamos R$ 2.000 pelo seu tempo. Não perca essa oportunidade.",
+        "salutation": "Olá, [Primeiro Nome],",
+        "preview_text": "Descubra como construir um ecossistema de retenção sem esforço excessivo.",
+        "body_markdown": "**Você já se pegou pensando**: \"Por que tanto esforço e tão poucos resultados?\" A verdade é que muitos profissionais estão presos em um ciclo exaustivo, produzindo conteúdo diário que não gera conversões reais. Essa frustração é comum entre infoprodutores, e você não está sozinho nessa jornada. \n\n**O que você precisa saber** é que a liberdade no marketing não vem da quantidade, mas da profundidade. Existe um método que transforma leads em lucros sólidos, e não envolve a tirania de postagens constantes. É aqui que entra o *Método do Fosso Competitivo Algorítmico*. \n\n**Imagine uma abordagem que utiliza engenharia reversa** para criar um sistema automatizado que não só atrai, mas retém clientes. Um método que permite que você opere como um verdadeiro arquiteto do seu negócio, focando em dados e estratégias inteligentes, ao invés de conteúdo raso que só atrai curiosos. \n\n**Se você já se cansou de promessas vazias de gurus** e está pronto para mudar sua estratégia, este é o momento. O investimento em um método robusto e funcional pode ser a chave para a sua liberdade operacional e sucesso financeiro. \n\n**A boa notícia?** Você não precisa fazer isso sozinho. Nossa mentoria oferece um suporte contínuo e as ferramentas necessárias para que você implemente essa transformação em seu negócio. Não deixe que a exaustão te impeça de alcançar o sucesso que você merece. \n\nVamos juntos construir um ecossistema que não apenas atrai, mas retém clientes, e transforma seu trabalho em resultados tangíveis. \n\n**Clique no link abaixo e descubra como podemos ajudar você a transformar sua abordagem de marketing.**",
+        "subject_lines": [
+          {
+            "text": "o que os gurus não contam sobre retenção de clientes",
+            "type": "curiosity"
+          },
+          {
+            "text": "cansado de conteúdo que não converte? você não está sozinho.",
+            "type": "pain_driven"
+          },
+          {
+            "text": "menos postagens, mais lucro: a verdade que ninguém te diz",
+            "type": "contrarian"
+          }
+        ],
+        "cta_url_placeholder": "{campaign_link}"
+      },
+      "status": "review"
+    },
+    {
+      "id": 20,
+      "asset_name": "Sales Page - Conversão",
+      "asset_type": "sales_page",
+      "funnel_stage": "Fundo de Funil - Conversão",
+      "awareness_level": "FUNNEL_PRODUCT_AWARE",
+      "intent_tags": [
+        "MACRO_DIRECT_SALES",
+        "PSY_URGENCY",
+        "PSY_SCARCITY"
+      ],
+      "copy_brief": "Página de vendas otimizada com uma oferta clara e benefícios do produto, enfatizando a urgência e escassez.",
+      "content": {
+        "page_type": "sales_page",
+        "faq_section": [
+          {
+            "answer": "Esta mentoria é ideal para infoprodutores de alto ticket que desejam construir um negócio sustentável e lucrativo sem depender de estratégias superficiais.",
+            "question": "Para quem é?"
+          },
+          {
+            "answer": "O método é estruturado para ser implementado de forma eficiente, mesmo para quem tem uma agenda cheia. A automação torna possível obter resultados sem um esforço desmedido.",
+            "question": "E se eu não tiver tempo?"
+          }
+        ],
+        "hero_headline": "Liberte-se da Tirania do Conteúdo: Construa um Ecossistema de Sucesso Autônomo",
+        "price_and_terms": "Por apenas R$ 15.000, você terá acesso a toda a mentoria e ao nosso método exclusivo. Com a âncora de valor de R$ 35.000, você verá que este é um investimento que se paga rapidamente ao gerar lucros previsíveis.",
+        "problem_section": "Você se sente preso em um ciclo exaustivo de criação de conteúdo que não traz resultados reais? O mercado está saturado de gurus que prometem o impossível, mas você ainda não viu um retorno significativo. A verdade é que a quantidade de postagens não é sinônimo de sucesso. O que você realmente precisa é de um sistema que atraia e retenha clientes de forma autônoma, permitindo que você, como um verdadeiro Arquiteto de Negócios, opere com inteligência e estratégia. A exaustão de replicar formatos genéricos não apenas drena sua energia, mas também compromete sua autoridade e reputação no mercado.",
+        "final_cta_button": "Garantir Minha Vaga Agora",
+        "hero_subheadline": "Descubra como o Método do Fosso Competitivo Algorítmico pode gerar de R$ 100k a R$ 500k/mês em lucro líquido sem depender de postagens diárias exaustivas.",
+        "guarantee_section": "Estamos tão confiantes em nosso método que oferecemos uma Garantia de Duplo Risco. Se em 90 dias, aplicando o método, você não recuperar 100% do seu investimento, devolveremos todo o seu dinheiro e pagaremos R$ 2.000 pelo seu tempo.",
+        "bonus_stack_section": [
+          {
+            "bonus_name": "Cofre Secreto de 500 Swipe Files Mapeados",
+            "description": "Acesso a um acervo exclusivo de modelos testados e comprovados que acelerarão sua implementação.",
+            "anchor_value": "R$ 9.997"
+          },
+          {
+            "bonus_name": "Templates de VSL Cinematográfica Prontos",
+            "description": "Modelos de vídeos de vendas de alta conversão que podem ser adaptados ao seu nicho.",
+            "anchor_value": "R$ 4.997"
+          },
+          {
+            "bonus_name": "Script de Atendimento Automatizado para WhatsApp",
+            "description": "Automatize o atendimento e aumente a conversão com scripts de vendas otimizados.",
+            "anchor_value": "R$ 3.997"
+          },
+          {
+            "bonus_name": "Imersão Presencial de 2 Dias para o Especialista",
+            "description": "Experiência prática e aprofundada para aplicar o Método do Fosso Competitivo em seu negócio.",
+            "anchor_value": "R$ 12.000"
+          }
+        ],
+        "mechanism_breakdown": "O Método do Fosso Competitivo Algorítmico é uma abordagem inovadora que utiliza engenharia reversa para criar um sistema automatizado. Ao analisar mais de 500 cartas de vendas históricas e conectá-las a modelos de IA de alta precisão, desenvolvemos um método que não apenas atrai, mas também retém clientes. Esse ecossistema permite que você opere como um verdadeiro arquiteto de seu negócio, focando em dados e estratégias inteligentes em vez de conteúdo raso e cansativo. Com esta metodologia, você poderá construir um fosso competitivo que torna sua concorrência irrelevante.",
+        "deliverables_modules": [
+          {
+            "description": "Desenvolvimento do seu ecossistema: como estruturar a aquisição e retenção de clientes de forma automatizada.",
+            "module_name": "Módulo 1 / Fase 1"
+          },
+          {
+            "description": "Implementação da inteligência preditiva: como utilizar dados para otimizar seu funil de vendas e maximizar lucros.",
+            "module_name": "Módulo 2 / Fase 2"
+          }
+        ]
+      },
+      "status": "review"
+    },
+    {
+      "id": 21,
+      "asset_name": "Testimonials Video - Provas Sociais",
+      "asset_type": "ad_creative_video",
+      "funnel_stage": "Fundo de Funil - Conversão",
+      "awareness_level": "FUNNEL_PRODUCT_AWARE",
+      "intent_tags": [
+        "PSY_SOCIAL_PROOF",
+        "MACRO_RETENTION"
+      ],
+      "copy_brief": "Vídeo com depoimentos de clientes satisfeitos que usaram o Método do Fosso Competitivo e obtiveram resultados.",
+      "content": {
+        "caption": "🚫 Chega de danças e conteúdo sem propósito! \n\n🔍 Descubra como nossos clientes transformaram suas estratégias de marketing com o Método do Fosso Competitivo Algorítmico. \n\n📈 Resultados reais, sem esforço excessivo. \n\n👉 Assista ao vídeo e veja a diferença! \n\n#MarketingInteligente #ResultadosReais #FossoCompetitivo",
+        "hook_3s": "Você está cansado de conteúdos que não convertem? Então escute isso.",
+        "cta_button": "Transforme sua estratégia agora",
+        "visual_cues": [
+          "Cena 1 (0-3s): Close em um infoprodutor frustrado olhando para gráficos de vendas em queda, com uma música de fundo tensa.",
+          "Cena 2 (3-15s): Corte rápido para depoimentos de clientes, mostrando resultados tangíveis (gráficos de crescimento, screenshots de vendas).",
+          "Cena 3 (15-45s): Foco em um especialista explicando o Método do Fosso Competitivo, com dados e imagens de suporte que reforçam a autoridade.",
+          "Cena 4 (45-60s): Tela final com um forte call to action, mostrando um botão de inscrição e texto: 'Transforme seu marketing agora'."
+        ],
+        "video_script": "Você já se perguntou por que tantos infoprodutores se sentem exaustos e frustrados? Eles estão presos em um ciclo de conteúdos sem resultados. Mas e se eu te disser que existe uma solução? O Método do Fosso Competitivo Algorítmico transforma essa realidade. Escute o que nossos clientes têm a dizer. (inserir depoimentos de clientes satisfeitos com resultados concretos). Não perca mais tempo. A verdadeira liberdade no marketing não vem da quantidade, mas da profundidade. Venha descobrir como construir um ecossistema que não apenas atrai, mas retém clientes. O seu sucesso começa aqui.",
+        "hook_variants": [
+          "Variação 1 (Ataque ao Inimigo Comum): A verdade é que o mercado está cheio de gurus que vendem ilusões. É hora de parar de dançar e começar a lucrar.",
+          "Variação 2 (Dado / Estatística Provocativa): 90% dos infoprodutores falham por seguir fórmulas vazias. Não seja mais um.",
+          "Variação 3 (Desconstrução de Crença Limitante): Não, você não precisa de 100k seguidores para vender alto ticket. O que você precisa é de um método que realmente funcione."
+        ],
+        "carousel_slides": [
+          {
+            "body": "Cansado de dançar para vender?",
+            "title": "Capa do Carrossel",
+            "slide_number": 1
+          },
+          {
+            "body": "A maioria acredita que precisa de seguidores para vender. Isso é um mito.",
+            "title": "O Erro Comum",
+            "slide_number": 2
+          },
+          {
+            "body": "O Método do Fosso Competitivo foca em retenção e não em volume.",
+            "title": "A Nova Lógica",
+            "slide_number": 3
+          },
+          {
+            "body": "Descubra como transformar sua abordagem e gerar resultados reais.",
+            "title": "Próximo Passo",
+            "slide_number": 4
+          }
+        ],
+        "headline_display": "Transforme sua estratégia de marketing com resultados reais.",
+        "target_retention_time": "60-90 segundos"
+      },
+      "status": "review"
+    },
+    {
+      "id": 22,
+      "asset_name": "Retargeting Ads - Reengajamento",
+      "asset_type": "retargeting_ads",
+      "funnel_stage": "Remarketing - Retargeting",
+      "awareness_level": "Funnel_Most_Aware",
+      "intent_tags": [
+        "PSY_EXCLUSIVITY",
+        "PSY_RECIPROCITY"
+      ],
+      "copy_brief": "Anúncios de retargeting com diferentes ângulos para reengajar leads que não converteram, destacando ofertas exclusivas.",
+      "content": {
+        "caption": "Se você está cansado de estratégias que não trazem resultados, é hora de mudar o jogo. 🔑\n\nApresentamos o Método do Fosso Competitivo Algorítmico: a solução que transforma leads em lucros reais, sem a necessidade de dancinhas ou conteúdo genérico.\n\n👉 Entre na Mentoria Ecossistema Orion 8D e construa um negócio autônomo e lucrativo. \n\nVocê está pronto para essa mudança? Comente abaixo e vamos conversar! 🔥",
+        "hook_3s": "Cansado de conteúdo que não converte? Descubra o que realmente funciona.",
+        "cta_button": "Descubra o Método Agora",
+        "visual_cues": [
+          "Cena 1 (0-3s): Close em um infoprodutor frustrado olhando para a tela do computador, com gráficos de vendas em queda.",
+          "Cena 2 (3-15s): Transição para dados mostrando a taxa de falha de infoprodutores, intercalando com imagens de conteúdo genérico sendo postado.",
+          "Cena 3 (15-45s): Foco no especialista explicando a importância da retenção, com gráficos de crescimento e depoimentos de sucesso ao fundo.",
+          "Cena 4 (45-60s): Tela final com o logo da mentoria e um forte call to action: 'Transforme seu negócio hoje.'"
+        ],
+        "video_script": "Você está preso em um ciclo de conteúdo sem resultados? O que você precisa é de um ecossistema que não apenas atraia, mas retenha. O Método do Fosso Competitivo Algorítmico é a chave para transformar seus leads em lucros sólidos. Ao invés de se perder em postagens diárias, aprenda a operar como um arquiteto do seu negócio. Vamos construir um sistema que trabalha para você, não o contrário. Não perca tempo com fórmulas mágicas. Invista em uma estrutura que funcione de verdade.",
+        "hook_variants": [
+          "Variação 1 (Ataque ao Inimigo Comum): Chega de dancinhas que não vendem! É hora de construir um negócio sólido.",
+          "Variação 2 (Dado / Estatística Provocativa): 90% dos infoprodutores falham por não terem um ecossistema de retenção eficaz.",
+          "Variação 3 (Desconstrução de Crença Limitante): Você não precisa de 100k seguidores. O que importa é a estratégia que retém."
+        ],
+        "carousel_slides": [
+          {
+            "body": "O que falta no seu marketing?",
+            "title": "Capa do Carrossel",
+            "slide_number": 1
+          },
+          {
+            "body": "A maioria acha que mais conteúdo significa mais vendas. Errado.",
+            "title": "O Erro Comum",
+            "slide_number": 2
+          },
+          {
+            "body": "Construa um ecossistema autônomo que converte leads em lucros. É possível.",
+            "title": "A Nova Lógica",
+            "slide_number": 3
+          },
+          {
+            "body": "Entre para a Mentoria Ecossistema Orion 8D e descubra o método que funciona.",
+            "title": "Próximo Passo",
+            "slide_number": 4
+          }
+        ],
+        "headline_display": "Transforme Leads em Lucros: O Método do Fosso Competitivo",
+        "target_retention_time": "60-90 segundos"
+      },
+      "status": "review"
+    },
+    {
+      "id": 23,
+      "asset_name": "Nurture Email Sequence - Fidelização",
+      "asset_type": "email_sequence",
+      "funnel_stage": "Remarketing - Retargeting",
+      "awareness_level": "Funnel_Most_Aware",
+      "intent_tags": [
+        "MACRO_RETENTION",
+        "PSY_RECIPROCITY"
+      ],
+      "copy_brief": "Sequência de e-mails para nutrir leads e oferecer bônus adicionais, visando aumentar a taxa de retenção.",
+      "content": {
+        "cta_text": "Descubra o Método do Fosso Competitivo",
+        "body_html": "<p><strong>Você está preso em um ciclo exaustivo de conteúdo que não converte.</strong> A cada postagem, cada esforço para atrair clientes se transforma em frustração. O que você realmente precisa é de um sistema que vá além do superficial. É hora de parar de seguir gurus que prometem montanhas de dinheiro e não entregam resultados.</p>\n<p><strong>A verdadeira liberdade no marketing não vem da quantidade, mas da profundidade.</strong> O que você precisa é do <em>Método do Fosso Competitivo Algorítmico</em>, uma abordagem que utiliza engenharia reversa para criar um ecossistema autônomo de aquisição e retenção. Imagine um sistema que não apenas atrai, mas também retém clientes, permitindo que você opere como um verdadeiro arquiteto do seu negócio.</p>\n<p><strong>Não se engane</strong>, o mercado está saturado de estratégias que apenas geram barulho. O que você deseja é construir um fosso competitivo que garanta a sua autoridade no nicho. Ao invés de se tornar mais um palhaço de palco, você pode se tornar o arquiteto que opera nos bastidores, dominando a engenharia reversa de vendas e convertendo retenção em lucro.</p>\n<p><strong>E a boa notícia?</strong> Ao se juntar a nós, você receberá bônus incríveis que potencializarão sua jornada: Cofre Secreto de 500 Swipe Files Mapeados, Templates de VSL Cinematográfica Prontos, e muito mais. Não se trata apenas de uma mentoria, mas de uma transformação estratégica que pode gerar de R$ 100k a R$ 500k por mês.</p>\n<p><strong>Não deixe o medo da complexidade te deter.</strong> Nossa garantia de Duplo Risco assegura que se você não recuperar seu investimento em 90 dias, devolveremos seu dinheiro e ainda pagaremos R$ 2.000 pelo seu tempo.</p>\n<p><strong>É hora de mudar a narrativa.</strong> Está pronto para se tornar o arquiteto do seu sucesso? Vamos juntos nessa jornada.</p>",
+        "postscript": "P.S.: Lembre-se, a sua chance de transformar seu negócio está aqui. Não espere mais, as vagas são limitadas e a mudança começa agora.",
+        "salutation": "Fala, [Primeiro Nome],",
+        "preview_text": "Descubra como construir um ecossistema de retenção eficaz.",
+        "body_markdown": "**Você está preso em um ciclo exaustivo de conteúdo que não converte.** A cada postagem, cada esforço para atrair clientes se transforma em frustração. O que você realmente precisa é de um sistema que vá além do superficial. É hora de parar de seguir gurus que prometem montanhas de dinheiro e não entregam resultados. \n\n**A verdadeira liberdade no marketing não vem da quantidade, mas da profundidade.** O que você precisa é do *Método do Fosso Competitivo Algorítmico*, uma abordagem que utiliza engenharia reversa para criar um ecossistema autônomo de aquisição e retenção. Imagine um sistema que não apenas atrai, mas também retém clientes, permitindo que você opere como um verdadeiro arquiteto do seu negócio. \n\n**Não se engane**, o mercado está saturado de estratégias que apenas geram barulho. O que você deseja é construir um fosso competitivo que garanta a sua autoridade no nicho. Ao invés de se tornar mais um palhaço de palco, você pode se tornar o arquiteto que opera nos bastidores, dominando a engenharia reversa de vendas e convertendo retenção em lucro. \n\n**E a boa notícia?** Ao se juntar a nós, você receberá bônus incríveis que potencializarão sua jornada: *Cofre Secreto de 500 Swipe Files Mapeados*, *Templates de VSL Cinematográfica Prontos*, e muito mais. Não se trata apenas de uma mentoria, mas de uma transformação estratégica que pode gerar de R$ 100k a R$ 500k por mês. \n\n**Não deixe o medo da complexidade te deter.** Nossa garantia de Duplo Risco assegura que se você não recuperar seu investimento em 90 dias, devolveremos seu dinheiro e ainda pagaremos R$ 2.000 pelo seu tempo. \n\n**É hora de mudar a narrativa.** Está pronto para se tornar o arquiteto do seu sucesso? Vamos juntos nessa jornada.",
+        "subject_lines": [
+          {
+            "text": "o que realmente retém clientes além do conteúdo?",
+            "type": "curiosity"
+          },
+          {
+            "text": "cansado de promessas vazias que não trazem resultados?",
+            "type": "pain_driven"
+          },
+          {
+            "text": "o segredo do sucesso não está em postar todos os dias",
+            "type": "contrarian"
+          }
+        ],
+        "cta_url_placeholder": "{campaign_link}"
+      },
+      "status": "review"
+    },
+    {
+      "id": 24,
+      "asset_name": "Reel Orgânico - Desmistificando o Marketing",
+      "asset_type": "organic_reel",
+      "funnel_stage": "Topo de Funil - Engajamento Orgânico",
+      "awareness_level": "FUNNEL_UNAWARE",
+      "intent_tags": [
+        "MACRO_BRAND_AWARENESS",
+        "PSY_COMMON_ENEMY"
+      ],
+      "copy_brief": "Reel que desmistifica as abordagens tradicionais de marketing e provoca curiosidade sobre o Método do Fosso Competitivo.",
+      "content": {
+        "cta": "Comente 'FOCO' para receber mais insights sobre como mudar sua estratégia!",
+        "caption": "Você está preso na rotina de criar conteúdo que não converte? \n\nÉ hora de mudar isso! \n\nVamos desmistificar o marketing juntos e descobrir como construir um verdadeiro fosso competitivo que transforma leads em lucros sólidos. \n\n👉 Salve este post e siga para mais insights sobre como operar seu negócio com estratégia e inteligência! \n\n#Marketing #FossoCompetitivo #EstratégiaInteligente",
+        "hook_3s": "Você está cansado de conteúdo vazio que não traz resultados? Então, preste atenção!",
+        "hashtags": [
+          "#Marketing",
+          "#FossoCompetitivo",
+          "#EstratégiaInteligente"
+        ],
+        "format_type": "organic_reel",
+        "hook_headline": "Desmistificando o Marketing: A Verdade que Ninguém Te Conta!",
+        "retention_cues": [
+          "Instrução de edição 1: Adicione gráficos ou animações que ilustrem o fosso competitivo.",
+          "Instrução de edição 2: Inclua depoimentos de clientes que aplicaram o método."
+        ],
+        "carousel_slides": [
+          {
+            "type": "capa",
+            "slide": 1,
+            "content": "Desmistificando o Marketing\nA Verdade que Ninguém Te Conta!"
+          },
+          {
+            "type": "problema",
+            "slide": 2,
+            "content": "A falsa premissa que o mercado ensina: conteúdo incessante e vazio."
+          },
+          {
+            "type": "insight",
+            "slide": 3,
+            "content": "A lógica técnica proprietária: profundidade e estratégia são a chave."
+          },
+          {
+            "type": "conclusao",
+            "slide": 4,
+            "content": "Como aplicar hoje: comece a construir seu fosso competitivo!"
+          },
+          {
+            "type": "cta",
+            "slide": 5,
+            "content": "Salve este conteúdo e siga para mais insights!"
+          }
+        ],
+        "full_script_or_content": "O marketing tradicional ensina que você deve produzir conteúdo incessantemente, mas isso é uma ilusão. O que realmente importa é a profundidade, não a quantidade. Enquanto todos estão dançando nas redes sociais, o verdadeiro sucesso vem de construir um fosso competitivo ao redor do seu negócio, onde não é o volume que conta, mas a estratégia. O Método do Fosso Competitivo Algorítmico transforma leads em lucros sólidos, focando em dados e retenção de clientes. Não caia na armadilha do conteúdo genérico. Você pode operar como um arquiteto do seu negócio, e não como um palhaço de palco. Vamos desmistificar isso juntos!"
+      },
+      "status": "review"
+    },
+    {
+      "id": 25,
+      "asset_name": "Carousel Orgânico - Estratégias de Sucesso",
+      "asset_type": "organic_carousel",
+      "funnel_stage": "Meio de Funil - Educação Orgânica",
+      "awareness_level": "FUNNEL_PROBLEM_AWARE",
+      "intent_tags": [
+        "MACRO_AUTHORITY",
+        "PSY_SOCIAL_PROOF"
+      ],
+      "copy_brief": "Carrossel que apresenta estratégias de sucesso e resultados obtidos por clientes que aplicaram o Método do Fosso Competitivo.",
+      "content": {
+        "cta": "Comente 'FOSSO' para receber um diagnóstico gratuito da sua estratégia!",
+        "caption": "🔑 Está cansado de criar conteúdo sem resultados?\n\n📉 O Método do Fosso Competitivo é a chave para transformar sua abordagem de marketing! \n\n👉 Descubra como a profundidade pode gerar liberdade e lucros reais. \n\n💡 Salve e siga para mais insights que vão revolucionar seu negócio! #EstratégiasDeSucesso #FossoCompetitivo #MarketingInteligente",
+        "hook_3s": "Cansado de conteúdo vazio que não converte? É hora de mudar sua estratégia!",
+        "hashtags": [
+          "#EstratégiasDeSucesso",
+          "#FossoCompetitivo",
+          "#MarketingInteligente"
+        ],
+        "format_type": "organic_carousel",
+        "hook_headline": "Descubra o Método do Fosso Competitivo!",
+        "retention_cues": [
+          "Instrução de edição: Use gráficos e animações que ilustrem a diferença entre conteúdo vazio e conteúdo profundo.",
+          "Instrução de edição: Inclua depoimentos de clientes que aplicaram o Método do Fosso Competitivo com sucesso."
+        ],
+        "carousel_slides": [
+          {
+            "type": "capa",
+            "slide": 1,
+            "content": "Estratégias de Sucesso\nTransforme seu Marketing com Profundidade"
+          },
+          {
+            "type": "problema",
+            "slide": 2,
+            "content": "A falsa premissa que o mercado ensina: Produzir conteúdo incessante traz resultados. Mas, na verdade, você está apenas atraindo curiosos e não clientes."
+          },
+          {
+            "type": "insight",
+            "slide": 3,
+            "content": "A lógica técnica proprietária: O Método do Fosso Competitivo utiliza engenharia reversa para criar um sistema que atrai e retém clientes de forma automatizada."
+          },
+          {
+            "type": "conclusao",
+            "slide": 4,
+            "content": "Como aplicar hoje: Foque em construir um ecossistema robusto que transforme leads em lucros sem esforço excessivo. É hora de operar como um arquiteto do seu negócio."
+          },
+          {
+            "type": "cta",
+            "slide": 5,
+            "content": "Salve este carrossel e siga para mais estratégias que realmente funcionam!"
+          }
+        ],
+        "full_script_or_content": "Você se sente exausto criando conteúdos que não geram resultados? O mercado está saturado de gurus que prometem muito, mas entregam pouco. É hora de entender que a verdadeira liberdade no marketing não vem da quantidade, mas da profundidade. O Método do Fosso Competitivo Algorítmico é a solução que você precisa. Nessa abordagem, utilizamos engenharia reversa para criar um sistema automatizado que não só atrai, mas também retém clientes. Ao invés de se tornar um palhaço de palco, você pode operar como um verdadeiro arquiteto do seu negócio, focando em dados e estratégias inteligentes. Não caia na armadilha do volume cego de conteúdo. Construa um ecossistema que transforma leads em lucros sólidos sem a tirania das dancinhas. Vamos explorar como aplicar isso hoje e transformar sua abordagem de marketing!"
+      },
+      "status": "review"
+    },
+    {
+      "id": 26,
+      "asset_name": "Ad Carousel - Provas Sociais",
+      "asset_type": "ad_creative_carousel",
+      "funnel_stage": "Fundo de Funil - Conversão",
+      "awareness_level": "FUNNEL_PRODUCT_AWARE",
+      "intent_tags": [
+        "PSY_SOCIAL_PROOF",
+        "MACRO_DIRECT_SALES"
+      ],
+      "copy_brief": "Carrossel de anúncios que apresenta depoimentos e resultados de clientes, reforçando a credibilidade e a urgência da oferta.",
+      "content": {
+        "caption": "Cansado de seguir fórmulas que não trazem resultados? É hora de reverter essa situação.\n\nConheça o Método do Fosso Competitivo Algorítmico: uma abordagem que transforma leads em lucros sólidos sem a tirania das dancinhas.\n\n👉 Veja os resultados que nossos clientes já alcançaram e como você também pode se juntar a eles.\n\n#MentoriaOrion #ResultadosComprovados #TransformeSuaEstratégia",
+        "hook_3s": "Cansado de conteúdo que não converte? Veja quem já mudou isso.",
+        "cta_button": "Descubra o Método",
+        "visual_cues": [
+          "Cena 1 (0-3s): Close em uma tela de celular com feed de redes sociais saturado. Texto: 'Cansado de conteúdo que não converte?'",
+          "Cena 2 (3-15s): Gráficos animados mostrando resultados de clientes que aplicaram o método. Texto: 'Resultados que falam por si.'",
+          "Cena 3 (15-45s): Especialista falando diretamente para a câmera, explicando o Método do Fosso Competitivo. Texto: 'Transforme sua estratégia.'",
+          "Cena 4 (45-60s): Chamada para ação com visual de clientes satisfeitos. Texto: 'Junte-se a nós e transforme sua abordagem.'"
+        ],
+        "video_script": "Você está preso em um ciclo de conteúdo que não traz resultados? Não está sozinho. Muitos infoprodutores se sentem assim. Mas a verdade é que existe um caminho mais inteligente. O Método do Fosso Competitivo Algorítmico transforma sua abordagem, criando um ecossistema que não só atrai, mas retém clientes. Veja como nossos clientes conseguiram resultados surpreendentes sem a pressão das redes sociais. Junte-se a nós e descubra a liberdade operacional que você sempre quis.",
+        "hook_variants": [
+          "Variação 1 (Ataque ao Inimigo Comum): Chega de dancinhas! Veja como nossos clientes estão se destacando sem precisar disso.",
+          "Variação 2 (Dado / Estatística Provocativa): 80% dos infoprodutores fracassam ao seguir fórmulas genéricas. Descubra o que eles não estão dizendo.",
+          "Variação 3 (Desconstrução de Crença Limitante): Não é sobre seguidores, é sobre resultados. Veja como nossos métodos funcionam."
+        ],
+        "carousel_slides": [
+          {
+            "body": "Veja como nossos clientes transformaram suas estratégias.",
+            "title": "Resultados Comprovados",
+            "slide_number": 1
+          },
+          {
+            "body": "Descubra a abordagem que realmente funciona.",
+            "title": "Cansado de Fórmulas Genéricas?",
+            "slide_number": 2
+          },
+          {
+            "body": "Método do Fosso Competitivo: atração e retenção de clientes.",
+            "title": "A Nova Lógica",
+            "slide_number": 3
+          },
+          {
+            "body": "Transforme sua estratégia e alcance resultados reais.",
+            "title": "Seja o Próximo",
+            "slide_number": 4
+          }
+        ],
+        "headline_display": "Transforme sua estratégia: resultados que falam por si.",
+        "target_retention_time": "60-90 segundos"
+      },
+      "status": "review"
+    }
+  ]
+}

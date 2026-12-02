@@ -3,18 +3,16 @@ import sys
 import os
 import json
 from typing import Dict, Any
-import google.generativeai as genai
-from google.generativeai.types import content_types
 from sqlalchemy.orm import Session
+from modules.generation.copy_chief.base_generator import BaseGenerator
 
 # Ajuste de PATH
 
-from config.settings import settings
 
 # A Importação da Alma da Máquina
 from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
-class OTOFunnelGenerator:
+class OTOFunnelGenerator(BaseGenerator):
     """
     O ARQUITETO DE UPSELLS (OTO - One Time Offer Specialist).
     Focado em maximizar o LTV (Ticket Médio) através de ofertas de 1-Clique.
@@ -22,16 +20,9 @@ class OTOFunnelGenerator:
     Equipado com o Córtex Mestre de 8 Dígitos.
     """
     def __init__(self, db_session: Session):
-        self.db = db_session
+        super().__init__(db_session)
         
-        self.api_key = settings.AI.GEMINI_KEY_COPY
-        if not self.api_key or self.api_key == ".":
-            self.api_key = settings.AI.GEMINI_KEY_CMO
-            
-        genai.configure(api_key=self.api_key)
-        
-        # O ESQUEMA DE MAXIMIZAÇÃO DE LUCRO (Upsell/Downsell Architecture)
-        self.response_schema = content_types.to_schema({
+        self.expected_schema = {
             "type": "OBJECT",
             "properties": {
                 "upsell_strategy": {
@@ -67,19 +58,7 @@ class OTOFunnelGenerator:
                 }
             },
             "required": ["upsell_strategy", "oto_copy_blocks", "downsell_variant", "call_to_action_buttons"]
-        })
-
-        # Temperature 0.4: Foco em lógica de funil e conversão transacional.
-        self.model = genai.GenerativeModel(
-            model_name="gemini-1.5-pro",
-            system_instruction=EightFigureCopywriterPersona.get_system_instruction(),
-            generation_config={
-                "temperature": 0.4, 
-                "top_p": 0.9,
-                "response_mime_type": "application/json",
-                "response_schema": self.response_schema 
-            }
-        )
+        }
 
     def _build_oto_prompt(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any]) -> str:
         """O Córtex de Otimização de Margem."""
@@ -121,12 +100,19 @@ class OTOFunnelGenerator:
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                response = self.model.generate_content(prompt)
                 
-                if not response.text:
-                    raise ValueError("O gerador de Upsell não conseguiu calcular a oferta.")
-
-                oto_json = json.loads(response.text)
+                sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
+                
+                oto_json = self._generate_json_with_ai(
+                    system_prompt=sys_prompt,
+                    user_prompt=prompt,
+                    expected_schema=self.expected_schema,
+                    temperature=0.6
+                )
+                
+                if not oto_json:
+                    raise ValueError("A IA retornou um vácuo ou formato inválido.")
+    
                 print("    ✅ Estratégia de Upsell/Downsell finalizada. Lucratividade potencial aumentada.")
                 
                 # Formatação para o FrontEnd

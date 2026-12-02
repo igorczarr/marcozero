@@ -1,0 +1,52 @@
+{
+  "macro_slug": "saude_medicina",
+  "subniche_slug": "custom_ortopedia_esportiva_sem_cirurgia_clinica_especializada_em_reabilitacao_biomecanica_do",
+  "subniche_name": "Ortopedia Esportiva Sem Cirurgia Clínica especializada em reabilitação biomecânica do joelho sem cirurgia. Ortopedia Esportiva e Reabilitação",
+  "studies_contributed_count": 5,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.42,
+      "positive_rate": 0.25,
+      "mentions": 0
+    },
+    "suporte": {
+      "negative_rate": 0.803,
+      "positive_rate": 0.103,
+      "mentions": 5
+    },
+    "resultado": {
+      "negative_rate": 0.748,
+      "positive_rate": 0.177,
+      "mentions": 5
+    },
+    "prazo": {
+      "negative_rate": 0.44,
+      "positive_rate": 0.3,
+      "mentions": 0
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.776,
+      "positive_rate": 0.159,
+      "mentions": 5
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "cirurgia",
+    "cirurgia joelho",
+    "joelho",
+    "dor joelho",
+    "tratar",
+    "consulta",
+    "pós",
+    "dor"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:53:37.398994+00:00"
+}

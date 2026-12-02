@@ -1,0 +1,71 @@
+2 — Construir o raio-X empresarial
+
+
+
+Objetivo: transformar as informações do onboarding em um diagnóstico organizado.
+
+
+
+O Marco Zero deverá analisar seis dimensões.
+
+
+
+| Dimensão  | Pergunta central                                                |
+
+| --------- | --------------------------------------------------------------- |
+
+| Mercado   | Em que ambiente competitivo a empresa atua?                     |
+
+| Público   | Quem possui maior compatibilidade com a oferta?                 |
+
+| Oferta    | O que a empresa vende e qual necessidade atende?                |
+
+| Comercial | Como transforma interesse em compra?                            |
+
+| Operação  | O que consegue entregar e em quais condições?                   |
+
+| Economia  | O modelo comercial parece sustentável com os dados disponíveis? |
+
+
+
+O sistema deverá distinguir três tipos de informação:
+
+
+
+- Declarado: informação fornecida pelo empreendedor.
+
+- Observado: informação encontrada em materiais ou fontes verificáveis.
+
+- Interpretado: conclusão provisória construída a partir dos dados disponíveis.
+
+
+
+O diagnóstico também deverá identificar problemas estruturais.
+
+
+
+Exemplos:
+
+
+
+- Dependência de um único canal.
+
+- Oferta pouco definida.
+
+- Baixa clareza sobre o público prioritário.
+
+- Falta de diferenciação demonstrável.
+
+- Ausência de processo comercial.
+
+- Preço sem cálculo econômico consistente.
+
+- Capacidade operacional limitada.
+
+
+
+O Marco Zero não deverá apresentar todos os problemas como igualmente importantes. Precisa identificar os que podem afetar mais diretamente o crescimento.
+
+
+
+Entrega: Raio-X Empresarial, com situação atual, forças observáveis, fragilidades, riscos e lacunas de informação.

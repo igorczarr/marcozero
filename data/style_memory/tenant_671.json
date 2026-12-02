@@ -1,0 +1,19 @@
+{
+  "tenant_id": 671,
+  "updated_at": "2026-11-27T03:39:28.696769+00:00",
+  "edits": [
+    {
+      "piece_id": 205,
+      "format": "reels",
+      "changed": false,
+      "recorded_at": "2026-11-27T03:39:28.696769+00:00",
+      "hook_final": "Você pode estar tomando boas decisões isoladas e, ainda assim, construindo um resultado incoerente no conjunto.",
+      "ai_draft_excerpt": "Cena 1...\nCena 2...",
+      "client_final_excerpt": "Cena 1...\nCena 2...",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

@@ -1,0 +1,56 @@
+{
+  "macro_slug": "financas_patrimonio",
+  "subniche_slug": "custom_contabilidade_consultiva_odontologia_estetica",
+  "subniche_name": "Contabilidade Consultiva  Odontologia Estética",
+  "studies_contributed_count": 6,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.761,
+      "positive_rate": 0.104,
+      "mentions": 6
+    },
+    "suporte": {
+      "negative_rate": 0.58,
+      "positive_rate": 0.22,
+      "mentions": 0
+    },
+    "resultado": {
+      "negative_rate": 0.865,
+      "positive_rate": 0.095,
+      "mentions": 12
+    },
+    "prazo": {
+      "negative_rate": 0.769,
+      "positive_rate": 0.123,
+      "mentions": 6
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.802,
+      "positive_rate": 0.14,
+      "mentions": 6
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "contabilidade consultiva",
+    "contabilidade",
+    "consultiva",
+    "contratar contabilidade",
+    "custa contabilidade",
+    "consultiva funciona",
+    "quanto custa",
+    "recorrente contabilidade",
+    "concorrentes prometem",
+    "prometem resultados",
+    "resultados imediatos",
+    "imediatos demonstrar"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:52:21.291161+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "cache_key": "custom-fisioterapia-esportiva-de-alta-performanc_express_e164dab8b8e4",
+  "niche": "custom_fisioterapia_esportiva_de_alta_performance_reabilitacao_acelerada_para_corredores_fis",
+  "keywords": [
+    "fisioterapia corredor",
+    "lesao joelho corrida"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T21:00:00.230385+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=custom-fisioterapia-esportiva-de-alta-performanc\\signals.parquet",
+    "signals_count": 4,
+    "sample_signals": [
+      {
+        "platform": "google_busca",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Concorrentes prometem resultados imediatos sem demonstrar o processo real, gerando ceticismo com 'Biomecânica 3D Sem Cirurgia'.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Busca recorrente: 'Fisioterapia Esportiva de Alta Performance funciona de verdade ou é falácia? Vale a pena o investimento?'",
+        "engagement": 45
+      },
+      {
+        "platform": "voz_consumidor",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já comprei dezenas de cursos e mentorias. A promessa é sempre fácil, mas quando aplico no meu dia a dia esbarro em 'Medo de parar de correr por meses'.",
+        "engagement": 50
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "O que eu preciso não é de mais motivação ou slides teóricos. Preciso de um plano claro do que fazer na segunda-feira de manhã.",
+        "engagement": 42
+      }
+    ]
+  }
+}

@@ -1,527 +1,1433 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { ShieldAlert, Activity, Lock, Mail, Key, Cpu, Network, ScanLine, ArrowRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence, Variants } from "framer-motion";
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  FileSearch,
+  Lock,
+  Minus,
+  Radar,
+  ShieldCheck,
+  Sliders,
+  UserSearch,
+  X,
+} from "lucide-react";
+import { XRayDemoCard } from "@/components/landing/XRayDemoCard";
+import { AntigravityAmbientCanvas } from "@/components/landing/AntigravityAmbientCanvas";
+import { RealTimeViewsSimulator } from "@/components/landing/RealTimeViewsSimulator";
+import { SWIPE_VERIFIED_FLOOR } from "@/lib/swipe-manifest";
 
-// =========================================================================
-// 0. BLINDAGEM DO LOGOTIPO (Fora do componente principal para evitar Re-renders)
-// =========================================================================
-const svgVariants: Variants = {
-  hidden: { pathLength: 0, fill: "rgba(212, 175, 55, 0)", strokeOpacity: 0 },
-  visible: { 
-    pathLength: 1, 
-    fill: "rgba(212, 175, 55, 1)", 
+const logoPathVariants: Variants = {
+  hidden: { pathLength: 0, strokeOpacity: 0 },
+  visible: {
+    pathLength: 1,
     strokeOpacity: 1,
-    transition: { 
-      pathLength: { duration: 3.5, ease: "easeInOut" },
-      fill: { duration: 1.5, delay: 3.5, ease: "easeIn" },
-      strokeOpacity: { duration: 0.5, ease: "easeOut" }
-    }
-  }
+    transition: {
+      pathLength: { duration: 1.25, ease: "easeInOut" },
+      strokeOpacity: { duration: 0.25, ease: "easeOut" },
+    },
+  },
 };
 
-const VrticeLogoOriginal = ({ className = "" }: { className?: string }) => (
-  <svg 
-    version="1.1" 
-    xmlns="http://www.w3.org/2000/svg" 
-    xmlnsXlink="http://www.w3.org/1999/xlink" 
-    viewBox="0 0 1080 1080" 
-    xmlSpace="preserve"
-    className={`w-full h-full overflow-visible ${className}`}
+const MarcoZeroMark = ({
+  className = "w-6 h-6",
+  animated = false,
+  strokeColor = "#8A6832",
+}: {
+  className?: string;
+  animated?: boolean;
+  strokeColor?: string;
+}) => (
+  <svg
+    viewBox="340 360 380 380"
+    className={`overflow-visible ${className}`}
+    aria-hidden="true"
   >
-    <g>
-      <motion.path 
-        variants={svgVariants} 
-        initial="hidden" 
-        animate="visible"
-        stroke="#d4af37" 
-        strokeWidth="8" 
-        strokeLinecap="round" 
-        strokeLinejoin="round" 
-        className="drop-shadow-[0_0_15px_rgba(212,175,55,0.5)]"
-        d="M595.5,666.5L583.7,646h15.5l-52.8-92c-1.8-3.1-4.9-4.9-8.4-4.9c-3.6,0-6.7,1.9-8.5,5l-51.8,92h14.9l-11.5,20.5h-72.8c-8.7,0-16.8-3.3-22.4-9.1l-0.3-0.3l-0.2-0.2c-9.1-9.7-10.6-24.5-3.8-36.7l19.2-34.2l125.4-223.7c0.5-0.8,1.3-1.3,2.3-1.3l16.3,0.5c0.9,0,1.7,0.5,2.2,1.3l151.8,262.8c5.6,9.8,5,22-1.5,30.4l-0.3,0.3l-0.2,0.2c-5,6.2-13,10-21.5,10H595.5z M544.3,503.8c1.2,0,2.3,0.7,2.9,1.8l76.9,133.2l4.3,7.2h27.9c5.2,0,9.9-2.7,12.5-7.2c2.6-4.5,2.6-9.9,0-14.5L549.3,415.8c-2.6-4.6-7.3-7.3-12.6-7.3c-5.3,0-10,2.7-12.6,7.3L406.7,624.3c-2.2,3.9-2.5,8.6-0.7,12.8v1.1l1.3,1.4c2.7,4,7.3,6.5,12.1,6.5h29.6l4.2-6.1l0.1-0.4c0.1-0.3,0.2-0.5,0.3-0.7l74.9-133.6c0.6-1.1,1.8-1.8,3-1.8L544.3,503.8z" 
-      />
-      <motion.polygon 
-        variants={svgVariants} 
-        initial="hidden" 
-        animate="visible"
-        stroke="#d4af37" 
-        strokeWidth="8" 
-        strokeLinecap="round" 
-        strokeLinejoin="round" 
-        className="drop-shadow-[0_0_15px_rgba(212,175,55,0.5)]"
-        points="483.8,719 536.4,625.2 539.3,625.3 593.4,719" 
-      />
+    <g fill="none">
+      {animated ? (
+        <>
+          <motion.path
+            variants={logoPathVariants}
+            initial="hidden"
+            animate="visible"
+            stroke={strokeColor}
+            strokeWidth="15"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="drop-shadow-[0_0_16px_rgba(199,169,111,0.5)]"
+            d="M595.5,666.5L583.7,646h15.5l-52.8-92c-1.8-3.1-4.9-4.9-8.4-4.9c-3.6,0-6.7,1.9-8.5,5l-51.8,92h14.9l-11.5,20.5h-72.8c-8.7,0-16.8-3.3-22.4-9.1l-0.3-0.3l-0.2-0.2c-9.1-9.7-10.6-24.5-3.8-36.7l19.2-34.2l125.4-223.7c0.5-0.8,1.3-1.3,2.3-1.3l16.3,0.5c0.9,0,1.7,0.5,2.2,1.3l151.8,262.8c5.6,9.8,5,22-1.5,30.4l-0.3,0.3l-0.2,0.2c-5,6.2-13,10-21.5,10H595.5z M544.3,503.8c1.2,0,2.3,0.7,2.9,1.8l76.9,133.2l4.3,7.2h27.9c5.2,0,9.9-2.7,12.5-7.2c2.6-4.5,2.6-9.9,0-14.5L549.3,415.8c-2.6-4.6-7.3-7.3-12.6-7.3c-5.3,0-10,2.7-12.6,7.3L406.7,624.3c-2.2,3.9-2.5,8.6-0.7,12.8v1.1l1.3,1.4c2.7,4,7.3,6.5,12.1,6.5h29.6l4.2-6.1l0.1-0.4c0.1-0.3,0.2-0.5,0.3-0.7l74.9-133.6c0.6-1.1,1.8-1.8,3-1.8L544.3,503.8z"
+          />
+          <motion.polygon
+            variants={logoPathVariants}
+            initial="hidden"
+            animate="visible"
+            stroke={strokeColor}
+            strokeWidth="15"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="drop-shadow-[0_0_16px_rgba(199,169,111,0.5)]"
+            points="483.8,719 536.4,625.2 539.3,625.3 593.4,719"
+          />
+        </>
+      ) : (
+        <>
+          <path
+            stroke={strokeColor}
+            strokeWidth="16"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M595.5,666.5L583.7,646h15.5l-52.8-92c-1.8-3.1-4.9-4.9-8.4-4.9c-3.6,0-6.7,1.9-8.5,5l-51.8,92h14.9l-11.5,20.5h-72.8c-8.7,0-16.8-3.3-22.4-9.1l-0.3-0.3l-0.2-0.2c-9.1-9.7-10.6-24.5-3.8-36.7l19.2-34.2l125.4-223.7c0.5-0.8,1.3-1.3,2.3-1.3l16.3,0.5c0.9,0,1.7,0.5,2.2,1.3l151.8,262.8c5.6,9.8,5,22-1.5,30.4l-0.3,0.3l-0.2,0.2c-5,6.2-13,10-21.5,10H595.5z M544.3,503.8c1.2,0,2.3,0.7,2.9,1.8l76.9,133.2l4.3,7.2h27.9c5.2,0,9.9-2.7,12.5-7.2c2.6-4.5,2.6-9.9,0-14.5L549.3,415.8c-2.6-4.6-7.3-7.3-12.6-7.3c-5.3,0-10,2.7-12.6,7.3L406.7,624.3c-2.2,3.9-2.5,8.6-0.7,12.8v1.1l1.3,1.4c2.7,4,7.3,6.5,12.1,6.5h29.6l4.2-6.1l0.1-0.4c0.1-0.3,0.2-0.5,0.3-0.7l74.9-133.6c0.6-1.1,1.8-1.8,3-1.8L544.3,503.8z"
+          />
+          <polygon
+            stroke={strokeColor}
+            strokeWidth="16"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            points="483.8,719 536.4,625.2 539.3,625.3 593.4,719"
+          />
+        </>
+      )}
     </g>
   </svg>
 );
 
-export default function OrionSecurityTerminal() {
-  const router = useRouter();
+const MOVEMENT_LADDER = [
+  {
+    step: "01",
+    name: "Desconhecido",
+    subtitle: "Atenção nos primeiros 4 segundos",
+    detail:
+      "Ele para de rolar o feed porque sua abertura descreve uma situação que ele viveu recentemente — baseada nas dúvidas e comentários reais do seu público.",
+  },
+  {
+    step: "02",
+    name: "Interessado",
+    subtitle: "Clareza sobre o problema",
+    detail:
+      "Você explica de forma simples o que está travando o resultado dele e por que o jeito comum de tentar resolver não funciona.",
+  },
+  {
+    step: "03",
+    name: "Convencido",
+    subtitle: "Moldagem pelo Swipe File",
+    detail:
+      "Uma estrutura clássica do Swipe File moldada com o seu tom de voz, seus casos e seu método gera uma confiança que textos genéricos não conseguem.",
+  },
+  {
+    step: "04",
+    name: "Cliente",
+    subtitle: "Conversa sem pedido de desconto",
+    detail:
+      "Com as principais dúvidas respondidas no próprio conteúdo, ele chama no Direct ou WhatsApp perguntando como contratar.",
+  },
+  {
+    step: "05",
+    name: "Indicador",
+    subtitle: "Crescimento contínuo",
+    detail:
+      "Cada cliente atendido gera novas provas e resultados que fortalecem seus próximos conteúdos.",
+  },
+];
 
-  // === STATE MACHINE: BOOT -> AUTH ===
-  const [appState, setAppState] = useState<'booting' | 'auth'>('booting');
-  const [logs, setLogs] = useState<string[]>([]);
-  
-  // === ESTADOS DO AUTENTICADOR (Credenciais Reais) ===
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isVerifying, setIsVerifying] = useState(false);
-  const [authSuccess, setAuthSuccess] = useState(false);
-  const [error, setError] = useState("");
-  const [shake, setShake] = useState(false);
-  
-  // === ESTADOS DO 2FA ===
-  const [requires2FA, setRequires2FA] = useState(false);
-  const [twoFactorCode, setTwoFactorCode] = useState("");
-  const [twoFactorMessage, setTwoFactorMessage] = useState("");
-  const [isVerifying2FA, setIsVerifying2FA] = useState(false);
+const COMPARISON_ROWS = [
+  {
+    feature: "Estudo de Público com dados reais (Amazon, YouTube, Reddit, Reclame Aqui e buscas no Google)",
+    mz: true,
+    gpt: false,
+    agency: "Opiniões sem pesquisa",
+  },
+  {
+    feature: `Mais de ${SWIPE_VERIFIED_FLOOR} modelos no Swipe File com moldagem guiada para o seu negócio`,
+    mz: true,
+    gpt: "Textos padronizados",
+    agency: "Fórmulas repetidas",
+  },
+  {
+    feature: "Conecta Público, Posicionamento, Linha Editorial, Mercado e Roteiro para o seu negócio",
+    mz: true,
+    gpt: false,
+    agency: false,
+  },
+  {
+    feature: "Orientações práticas que mostram como estruturar e gravar cada conteúdo",
+    mz: true,
+    gpt: false,
+    agency: false,
+  },
+  {
+    feature: "Radar de Mercado diário (Buscas em alta, Notícias 24h, YouTube e Artigos científicos)",
+    mz: true,
+    gpt: false,
+    agency: "Manual e lento",
+  },
+  {
+    feature: "Investimento mensal para ter tudo organizado no seu negócio",
+    mz: "R$ 29/mês (ou R$ 247/ano)",
+    gpt: "R$ 115/mês + horas perdidas",
+    agency: "R$ 2.500 – R$ 6.000/mês",
+  },
+];
+
+const PLANS = [
+  {
+    id: "studio",
+    legacyId: "consultoria_anual",
+    name: "Consultoria Estratégica",
+    tagline:
+      "Acompanhamento individual: os 4 Estudos completos em PDF + Reunião individual com Estrategista + 1 ano de acesso completo.",
+    monthly: 59.7,
+    annualTotal: 597,
+    annualMonthly: 49.75,
+    annualOnly: true,
+    featured: false,
+    badge: "Plano Anual · Com Estrategista",
+    cta: "Contratar Consultoria Anual",
+    items: [
+      "Reunião individual de alinhamento com estrategista sênior",
+      "Apresentação dos seus estudos em slides interativos na plataforma",
+      "4 Estudos completos em PDF: Público, Posicionamento, Linha Editorial e Roteiros",
+      `1 ano de acesso completo à plataforma + biblioteca com mais de ${SWIPE_VERIFIED_FLOOR} modelos`,
+      "Até 3 marcas ou projetos + atendimento prioritário",
+    ],
+  },
+  {
+    id: "pro",
+    legacyId: "pro",
+    name: "Acesso Marco Zero",
+    tagline:
+      "Estudo de Público, Posicionamento, Linha Editorial, Radar de Mercado e Estúdio de Moldagem com Swipe File para usar todos os dias.",
+    monthly: 29,
+    annualTotal: 247,
+    annualMonthly: 20.58,
+    annualOnly: false,
+    featured: true,
+    badge: "501 negócios atendidos",
+    cta: "Começar Agora por R$ 29/mês",
+    items: [
+      "Estudo de Público com dados reais + orientações práticas para criar conteúdo",
+      "Sugestões de chamadas para ação (CTA) e moldagem guiada em cada modelo",
+      "Conexão automática entre Público, Posicionamento, Linha Editorial e Roteiros",
+      "Radar de Mercado atualizado 24h com fontes reais",
+      "Acesso aos modelos essenciais do Swipe File",
+      "Menos de R$ 1 por dia · 15 dias de garantia",
+    ],
+  },
+  {
+    id: "partner",
+    legacyId: "partner",
+    name: "Agências e Consultorias",
+    tagline:
+      "Para consultorias, estrategistas e agências que atendem múltiplos clientes e exportam os 4 Estudos com a própria marca.",
+    monthly: 149.7,
+    annualTotal: 1497,
+    annualMonthly: 124.75,
+    annualOnly: true,
+    featured: false,
+    badge: "Sua Marca · Até 15 Clientes",
+    cta: "Contratar Plano Agências",
+    items: [
+      "Até 15 ambientes separados para os clientes da sua carteira",
+      "Exportação dos 4 Estudos em PDF com a marca da sua agência ou consultoria",
+      "Apresentação em slides personalizada para reuniões com seus clientes",
+      `Comparativos de mercado por segmento + acervo completo com mais de ${SWIPE_VERIFIED_FLOOR} modelos`,
+      "Segurança para equipe com autenticação em duas etapas (2FA)",
+    ],
+  },
+];
+
+const PAGE_50_50_TEMPLATE = `[BLOCO 1 · ABERTURA (2 LINHAS)]
+Dois [PROFISSIONAIS DO SEU SEGMENTO]. O mesmo [PONTO DE PARTIDA / DEDICAÇÃO].
+Resultados opostos em [RESULTADO QUE SEU CLIENTE PROCURA].
+
+[BLOCO 2 · O PROBLEMA REAL DO DIA A DIA]
+Eles conhecem a mesma técnica e trabalham todos os dias. Mas, quando [SITUAÇÃO REAL DO SEU CLIENTE], um conquista [RESULTADO CONCRETO] com constância. O outro continua travado em [PROBLEMA RECORRENTE DO SEU PÚBLICO]. O que diferenciou os dois não foi esforço — foi [PONTO CENTRAL DO SEU MÉTODO].
+
+[BLOCO 3 · POR QUE AS SOLUÇÕES COMUNS FALHAM]
+Não foi [ERRO COMUM 1 DO SEU MERCADO]. Não foi [ERRO COMUM 2]. Nem [SOLUÇÃO RÁPIDA DA MODA]. O resultado vem para quem corrige [O QUE O SEU SERVIÇO RESOLVE].
+
+[BLOCO 4 · CHAMADA PARA AÇÃO]
+Conheça [SEU SERVIÇO / SEU MÉTODO] e veja como aplicar na prática.`;
+
+export default function MarcoZeroLandingPage() {
+  const [isPreloading, setIsPreloading] = useState(true);
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [focusedPlanIndex, setFocusedPlanIndex] = useState<number>(1); // R$ 29/mês centralizado por padrão
+  const [transformedCount, setTransformedCount] = useState<number>(501);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [isSimulatorOpen, setIsSimulatorOpen] = useState(false);
+  const [showPageXRay, setShowPageXRay] = useState(false);
+  const [copiedPageModel, setCopiedPageModel] = useState(false);
+  const [checkoutUrls, setCheckoutUrls] = useState<
+    Record<string, { monthly?: string | null; annual?: string | null }>
+  >({});
+
+  const handleStepPlan = (dir: -1 | 1) => {
+    setFocusedPlanIndex((prev) => (prev + dir + PLANS.length) % PLANS.length);
+  };
 
   useEffect(() => {
-    // Purga tokens existentes ao entrar na página inicial de autenticação
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("orion_token");
-      sessionStorage.removeItem("orion_token");
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-theme", "sovereign");
     }
+    const timer = setTimeout(() => {
+      setIsPreloading(false);
+    }, 1350);
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    fetch(`${apiUrl}/api/billing/plans`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const liveCount =
+          typeof data.transformed_count === "number"
+            ? data.transformed_count
+            : data.sales_count;
+        if (typeof liveCount === "number" && liveCount >= 501) {
+          setTransformedCount(liveCount);
+        }
+        if (!data.plans) return;
+        const map: Record<string, { monthly?: string | null; annual?: string | null }> = {};
+        for (const p of data.plans) {
+          if (p?.id && p?.checkout_urls) {
+            map[p.id] = p.checkout_urls;
+          }
+        }
+        setCheckoutUrls(map);
+      })
+      .catch(() => {});
+
+    return () => clearTimeout(timer);
   }, []);
 
-  // =========================================================================
-  // 1. COREOGRAFIA DE BOOT CINEMATOGRÁFICO (Typewriter Effect Fluído)
-  // =========================================================================
+  // Scroll-Spy preciso seção por seção + barra de progresso editorial
   useEffect(() => {
-    if (appState !== 'booting') return;
+    const sectionIds = ["assimetria", "maquina", "moldagem", "planos"];
 
-    let isMounted = true;
-    const activeTimeouts: NodeJS.Timeout[] = [];
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0);
 
-    const bootSequence = [
-      { text: "> ESTABELECENDO HANDSHAKE SECURE TLS 1.3...", delay: 500 },
-      { text: "> INICIALIZANDO CÓRTEX DO ORÁCULO...", delay: 1500 },
-      { text: "> VERIFICANDO INTEGRIDADE DA PLACA MÃE...", delay: 2500 },
-      { text: "> SISTEMA OPERACIONAL VRTICE ORION ONLINE.", delay: 3500 },
-      { text: "> PREPARANDO INTERFACE DE AUTENTICAÇÃO...", delay: 4500 }
-    ];
-
-    bootSequence.forEach(({ text, delay }) => {
-      const t = setTimeout(() => {
-        if (isMounted) setLogs(prev => [...prev, text]);
-      }, delay);
-      activeTimeouts.push(t);
-    });
-
-    const bootTimer = setTimeout(() => {
-      if (isMounted) setAppState('auth');
-    }, 5500); 
-    activeTimeouts.push(bootTimer);
-
-    return () => {
-      isMounted = false;
-      activeTimeouts.forEach(clearTimeout); 
-    };
-  }, [appState]);
-
-  // =========================================================================
-  // 2. MOTOR DE AUTENTICAÇÃO (Ligação ao Back-end Real)
-  // =========================================================================
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !password) return;
-
-    setIsVerifying(true);
-    setError("");
-
-    try {
-      const formData = new URLSearchParams();
-      formData.append("username", email);
-      formData.append("password", password);
-
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-
-      const response = await fetch(`${API_URL}/api/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: formData.toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error("Credenciais Inválidas ou Acesso Não Autorizado.");
-      }
-
-      const data = await response.json();
-
-      if (data.requires_2fa) {
-        setRequires2FA(true);
-        if (data.message) setTwoFactorMessage(data.message);
-        setIsVerifying(false);
+      if (scrollY < 260) {
+        setActiveSection("");
         return;
       }
 
-      setAuthSuccess(true);
-      
-      // 🛡️ O Cofre: Salva o TOKEN JWT REAL na sessão
-      sessionStorage.setItem("orion_token", data.access_token);
-      localStorage.setItem("orion_token", data.access_token);
-
-      setTimeout(() => {
-        router.push("/dashboard");
-      }, 1200);
-
-    } catch (err: any) {
-      setError(err.message || "Falha na comunicação com o servidor. Verifique a Placa Mãe.");
-      setPassword("");
-      setIsVerifying(false);
-      
-      // Feedback sensorial de erro (Shake effect)
-      setShake(true);
-      setTimeout(() => setShake(false), 500);
-    }
-  };
-
-  const handleVerify2FA = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!twoFactorCode) return;
-
-    setIsVerifying2FA(true);
-    setError("");
-
-    try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-
-      const response = await fetch(`${API_URL}/api/auth/verify-2fa`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          password: password,
-          code: twoFactorCode
-        }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.detail || "Código de verificação inválido ou expirado.");
+      const probeY = scrollY + 180;
+      let current = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probeY) {
+          current = id;
+        }
       }
+      setActiveSection(current);
+    };
 
-      const data = await response.json();
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
 
-      setAuthSuccess(true);
-      sessionStorage.setItem("orion_token", data.access_token);
-      localStorage.setItem("orion_token", data.access_token);
-
-      setTimeout(() => {
-        router.push("/dashboard");
-      }, 1200);
-
-    } catch (err: any) {
-      setError(err.message || "Falha na comunicação com o servidor.");
-      setTwoFactorCode("");
-      setIsVerifying2FA(false);
-      setShake(true);
-      setTimeout(() => setShake(false), 500);
+  const handleCopyPageModel = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(PAGE_50_50_TEMPLATE);
+      setCopiedPageModel(true);
+      setTimeout(() => setCopiedPageModel(false), 2200);
     }
   };
 
   return (
-    <div className="h-screen w-screen bg-[#020202] flex relative overflow-hidden font-montserrat selection:bg-[#d4af37] selection:text-black">
-      
-      <AnimatePresence mode="wait">
-        {/* =====================================================================
-            FASE 1: PRE-LOADER (O BOOT CENTRALIZADO)
-            ===================================================================== */}
-        {appState === 'booting' && (
+    <div className="relative min-h-screen w-full bg-[#F3EFE6] text-[#261810] font-montserrat selection:bg-[#C7A96F] selection:text-[#090909] overflow-x-hidden">
+      {/* =====================================================================
+          0. PRELOADER OFICIAL COM ANIMAÇÃO VETORIAL DA NOSSA LOGO
+          ===================================================================== */}
+      <AnimatePresence>
+        {isPreloading && (
           <motion.div
-            key="preloader"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.05, filter: "blur(10px)" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#020202]"
+            key="mz-logo-preloader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeInOut" } }}
+            onClick={() => setIsPreloading(false)}
+            className="fixed inset-0 z-50 bg-[#0A0A0C] text-[#FAF8F4] flex flex-col items-center justify-center p-6 cursor-pointer"
           >
-            {/* O Grid de Fundo do Preloader */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_15%,transparent_100%)] pointer-events-none"></div>
-            <motion.div animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.4, 0.2] }} transition={{ duration: 8, repeat: Infinity }} className="absolute w-[600px] h-[600px] bg-[#d4af37]/5 blur-[120px] rounded-full pointer-events-none" />
-
-            {/* O Vosso Logotipo Animado (Intacto e Estável) */}
-            <div className="w-48 h-48 md:w-64 md:h-64 relative drop-shadow-[0_0_40px_rgba(212,175,55,0.3)] mb-16 flex items-center justify-center z-10">
-              <VrticeLogoOriginal />
-            </div>
-            
-            <div className="w-full max-w-2xl flex flex-col items-center z-10 px-6">
-              <div className="h-28 w-full flex flex-col justify-end items-center gap-2 overflow-hidden mb-6">
-                <AnimatePresence mode="popLayout">
-                  {logs.map((log, i) => (
-                    <motion.div 
-                      key={`log-${i}`}
-                      initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                      className={`font-mono text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-medium ${i === logs.length - 1 ? 'text-[#d4af37] drop-shadow-[0_0_8px_rgba(212,175,55,0.6)]' : 'text-gray-600'}`}
-                    >
-                      {log}
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-              {/* Barra de Progresso Fluída */}
-              <div className="w-full max-w-[300px] h-[2px] bg-white/10 rounded-full overflow-hidden relative shadow-[0_0_15px_rgba(212,175,55,0.1)]">
-                <motion.div 
-                  initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 5.5, ease: "circInOut" }} 
-                  className="absolute left-0 top-0 h-full bg-[#d4af37] shadow-[0_0_15px_#d4af37]"
+            <div className="relative flex flex-col items-center space-y-6">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full bg-[#C7A96F]/15 blur-2xl animate-pulse" />
+                <MarcoZeroMark
+                  className="w-20 h-20 sm:w-24 sm:h-24"
+                  animated={true}
+                  strokeColor="#C7A96F"
                 />
               </div>
-            </div>
-          </motion.div>
-        )}
-
-        {/* =====================================================================
-            FASE 2: SPLIT-SCREEN CINEMATIC AUTHENTICATION
-            ===================================================================== */}
-        {appState === 'auth' && (
-          <motion.div
-            key="auth"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="w-full h-full flex relative z-10"
-          >
-            {/* LADO ESQUERDO: Branding & Atmosfera (Oculto em Mobile) */}
-            <div className="hidden lg:flex w-[55%] relative flex-col justify-between p-16 overflow-hidden border-r border-white/5 bg-[#020202]">
-              {/* Imagem de Fundo Abstrata (Estilo Wall Street/Dados/Tech) */}
-              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-luminosity transition-transform duration-[20s] hover:scale-105"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2070&auto=format&fit=crop')" }}
-              ></div>
-              {/* Overlay de Gradiente para garantir legibilidade do texto */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/80 to-transparent"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#020202] via-transparent to-[#020202]/50"></div>
-              
-              {/* Grid Overlay Dinâmico */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none"></div>
-
-              {/* Topo Esquerdo: Logo Menor */}
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.8 }} className="relative z-10 flex items-center gap-4">
-                <div className="w-12 h-12">
-                  <VrticeLogoOriginal />
+              <div className="text-center space-y-1.5">
+                <div className="font-abhaya text-3xl sm:text-4xl font-bold tracking-tight text-[#FAF8F4]">
+                  marco zero.
                 </div>
-                <div className="flex flex-col">
-                  <span className="font-abhaya text-xl tracking-widest text-white">VRTICE</span>
-                  <span className="font-mono text-[8px] text-[#d4af37] uppercase tracking-[0.3em] font-bold">Growth Intelligence</span>
-                </div>
-              </motion.div>
-
-              {/* Fundo Esquerdo: Manifesto */}
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.8 }} className="relative z-10 max-w-xl">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="h-[1px] w-12 bg-[#d4af37]"></div>
-                  <span className="font-mono text-[9px] text-[#d4af37] uppercase tracking-[0.3em] font-bold">Orion OS v3.0</span>
-                </div>
-                <h1 className="font-abhaya text-5xl xl:text-6xl text-white font-bold leading-[1.1] mb-6 drop-shadow-lg">
-                  Engenharia de<br/>
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] to-yellow-200">
-                    Monopólio B2B.
-                  </span>
-                </h1>
-                <p className="font-montserrat text-sm text-gray-400 leading-relaxed max-w-md border-l border-white/10 pl-4">
-                  Infraestrutura de dados, automação invisível e neurociência aplicada. Transformamos audiência em ativos operacionais de alta liquidez.
-                </p>
-              </motion.div>
-            </div>
-
-            {/* LADO DIREITO: O Terminal de Autenticação */}
-            <div className="w-full lg:w-[45%] bg-[#050505] flex flex-col justify-center items-center p-8 sm:p-16 relative">
-              {/* Glow sutil focado no formulário */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#d4af37]/5 blur-[120px] rounded-full pointer-events-none"></div>
-
-              <motion.div 
-                animate={shake ? { x: [-10, 10, -10, 10, 0] } : {}}
-                transition={{ duration: 0.4 }}
-                className="w-full max-w-[400px] relative z-10"
-              >
-                {/* Cabeçalho do Formulário (Mobile mostra a logo, Desktop já tem na esquerda) */}
-                <div className="flex flex-col items-start mb-10">
-                  <div className="lg:hidden w-16 h-16 mb-6">
-                    <VrticeLogoOriginal />
-                  </div>
-                  <h2 className="font-abhaya text-4xl text-white mb-2 tracking-wide">Acesso Restrito</h2>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold flex items-center gap-2">
-                    <ScanLine size={12} className="text-[#d4af37]"/> Identificação Necessária
-                  </p>
-                </div>
-
-                {/* Tratamento de Erros Visual */}
-                <AnimatePresence>
-                  {error && (
-                    <motion.div 
-                      initial={{ opacity: 0, height: 0, marginBottom: 0 }} animate={{ opacity: 1, height: "auto", marginBottom: 24 }} exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                      className="p-4 bg-red-950/20 border border-red-500/30 flex items-start gap-3 rounded-xl overflow-hidden"
-                    >
-                      <ShieldAlert className="text-red-500 shrink-0 mt-0.5" size={16} />
-                      <p className="text-[11px] text-red-200/90 font-mono tracking-widest uppercase leading-relaxed">{error}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* O Formulário Funcional */}
-                <AnimatePresence mode="wait">
-                  {!requires2FA ? (
-                    <motion.form 
-                      key="login-form"
-                      initial={{ opacity: 0, x: -20 }} 
-                      animate={{ opacity: 1, x: 0 }} 
-                      exit={{ opacity: 0, x: 20 }}
-                      transition={{ duration: 0.3 }}
-                      onSubmit={handleLogin} 
-                      className="space-y-6"
-                    >
-                  
-                  {/* Input: Email */}
-                  <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400 pl-1">E-mail Operacional</label>
-                    <div className="relative group">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <Mail className="text-gray-500 group-focus-within:text-[#d4af37] transition-colors" size={18} />
-                      </div>
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        disabled={isVerifying || authSuccess}
-                        className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-xs font-mono text-white focus:border-[#d4af37] focus:bg-[#020202] focus:ring-1 focus:ring-[#d4af37]/30 outline-none transition-all shadow-inner disabled:opacity-50"
-                        placeholder="admin@vrtice.com.br"
-                      />
-                    </div>
-                  </div>
-                  
-                  {/* Input: Senha */}
-                  <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400 pl-1">Chave Criptográfica</label>
-                    <div className="relative group">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <Key className="text-gray-500 group-focus-within:text-[#d4af37] transition-colors" size={18} />
-                      </div>
-                      <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        disabled={isVerifying || authSuccess}
-                        className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-xs font-mono text-white focus:border-[#d4af37] focus:bg-[#020202] focus:ring-1 focus:ring-[#d4af37]/30 outline-none transition-all shadow-inner disabled:opacity-50"
-                        placeholder="••••••••"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Botão Magnético de Ação */}
-                  <motion.button 
-                    whileTap={{ scale: 0.98 }}
-                    type="submit"
-                    disabled={isVerifying || authSuccess || !email || !password}
-                    className={`w-full py-4.5 mt-4 font-bold text-[11px] uppercase tracking-[0.2em] transition-all rounded-xl flex items-center justify-center gap-3 disabled:cursor-not-allowed group relative overflow-hidden ${
-                      authSuccess 
-                        ? 'bg-[#10B981] text-black shadow-[0_0_30px_rgba(16,185,129,0.2)]' 
-                        : 'bg-white text-black hover:bg-[#d4af37] shadow-[0_0_20px_rgba(255,255,255,0.1)] disabled:opacity-30 disabled:bg-white/5 disabled:text-gray-500 disabled:shadow-none'
-                    }`}
-                  >
-                    {!authSuccess && !isVerifying && (
-                      <div className="absolute top-0 left-[-100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] group-hover:left-[200%] transition-all duration-1000 ease-in-out"></div>
-                    )}
-                    
-                    {authSuccess ? (
-                      <><Lock size={16} className="opacity-80" /> <span>Conexão Estabelecida</span></>
-                    ) : isVerifying ? (
-                      <><Activity size={16} className="animate-spin text-current" /> <span>Validando Assinatura...</span></>
-                    ) : (
-                      <><span>Iniciar Sessão</span> <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform"/></>
-                    )}
-                  </motion.button>
-                </motion.form>
-                ) : (
-                  <motion.form 
-                    key="2fa-form"
-                    initial={{ opacity: 0, x: -20 }} 
-                    animate={{ opacity: 1, x: 0 }} 
-                    exit={{ opacity: 0, x: 20 }}
-                    transition={{ duration: 0.3 }}
-                    onSubmit={handleVerify2FA} 
-                    className="space-y-6"
-                  >
-                    <div className="p-4 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-xl mb-4">
-                      <p className="text-xs text-[#d4af37] font-mono leading-relaxed text-center">
-                        {twoFactorMessage || "Digite o código de 6 dígitos de segurança."}
-                      </p>
-                    </div>
-                    {/* Input: 2FA Code */}
-                    <div className="space-y-2">
-                      <label className="text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400 pl-1">Código de Segurança</label>
-                      <div className="relative group">
-                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                          <ShieldAlert className="text-gray-500 group-focus-within:text-[#d4af37] transition-colors" size={18} />
-                        </div>
-                        <input
-                          type="text"
-                          value={twoFactorCode}
-                          onChange={(e) => setTwoFactorCode(e.target.value)}
-                          disabled={isVerifying2FA || authSuccess}
-                          maxLength={6}
-                          className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-center tracking-[1em] font-mono text-white focus:border-[#d4af37] focus:bg-[#020202] focus:ring-1 focus:ring-[#d4af37]/30 outline-none transition-all shadow-inner disabled:opacity-50"
-                          placeholder="000000"
-                        />
-                      </div>
-                    </div>
-                    {/* Botão de Verificação */}
-                    <motion.button 
-                      whileTap={{ scale: 0.98 }}
-                      type="submit"
-                      disabled={isVerifying2FA || authSuccess || twoFactorCode.length !== 6}
-                      className={`w-full py-4.5 mt-4 font-bold text-[11px] uppercase tracking-[0.2em] transition-all rounded-xl flex items-center justify-center gap-3 disabled:cursor-not-allowed group relative overflow-hidden ${
-                        authSuccess 
-                          ? 'bg-[#10B981] text-black shadow-[0_0_30px_rgba(16,185,129,0.2)]' 
-                          : 'bg-white text-black hover:bg-[#d4af37] shadow-[0_0_20px_rgba(255,255,255,0.1)] disabled:opacity-30 disabled:bg-white/5 disabled:text-gray-500 disabled:shadow-none'
-                      }`}
-                    >
-                      {!authSuccess && !isVerifying2FA && (
-                        <div className="absolute top-0 left-[-100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-20deg] group-hover:left-[200%] transition-all duration-1000 ease-in-out"></div>
-                      )}
-                      
-                      {authSuccess ? (
-                        <><Lock size={16} className="opacity-80" /> <span>Autenticação Completa</span></>
-                      ) : isVerifying2FA ? (
-                        <><Activity size={16} className="animate-spin text-current" /> <span>Validando Código...</span></>
-                      ) : (
-                        <><span>Verificar Código</span> <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform"/></>
-                      )}
-                    </motion.button>
-                    <div className="text-center mt-4">
-                      <button 
-                        type="button" 
-                        onClick={() => { setRequires2FA(false); setTwoFactorCode(""); }} 
-                        className="text-[9px] uppercase tracking-widest text-gray-500 hover:text-[#d4af37] transition-colors"
-                      >
-                        Cancelar
-                      </button>
-                    </div>
-                  </motion.form>
-                )}
-                </AnimatePresence>
-                
-                {/* Rodapé de Status Tático */}
-                <div className="mt-12 pt-6 border-t border-white/5 flex justify-between items-center text-[9px] font-mono text-gray-600 uppercase tracking-widest">
-                  <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-[#10B981] rounded-full shadow-[0_0_8px_#10B981] animate-pulse"></div> Sys: Online
-                  </div>
-                  <div className="flex items-center gap-2"><Network size={12} /> Orion Core</div>
-                  <div className="flex items-center gap-2"><Cpu size={12} /> AES-256</div>
-                </div>
-
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* =====================================================================
+          0.5. CAMPO INTERATIVO VIVO ESTILO GOOGLE ANTIGRAVITY (60FPS CANVAS)
+          ===================================================================== */}
+      <AntigravityAmbientCanvas />
+
+      {/* =====================================================================
+          1. HEADER FIXO NO DESKTOP (lg+) + BOTTOM PILL FLUTUANTE NO MOBILE (<lg)
+          ===================================================================== */}
+      <header className="hidden lg:block fixed top-0 left-0 right-0 z-40 w-full backdrop-blur-xl bg-[#F3EFE6]/88 border-b border-[#3E2B1E]/10">
+        <div className="mz-shell h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <MarcoZeroMark className="w-6 h-6 transition-transform duration-300 group-hover:scale-105" />
+            <span className="font-abhaya text-2xl font-bold tracking-tight text-[#090909]">
+              marco zero.
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Navegação principal"
+            className="flex items-center gap-1 p-1 rounded-full bg-[#FAF8F4]/92 border border-[#3E2B1E]/12 shadow-[0_4px_20px_-8px_rgba(10,10,12,0.1)] text-xs font-medium text-[#56463A]"
+          >
+            {(
+              [
+                { id: "assimetria", label: "Por que funciona" },
+                { id: "maquina", label: "Como funciona" },
+                { id: "moldagem", label: "Moldagem & Swipe File" },
+                { id: "planos", label: "Planos" },
+              ] as const
+            ).map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all ${
+                    isActive
+                      ? "bg-[#111113] text-[#C7A96F] font-bold shadow-sm"
+                      : "hover:bg-[#261810]/8 hover:text-[#090909]"
+                  }`}
+                >
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C7A96F] shrink-0" />
+                  )}
+                  {item.label}
+                </a>
+              );
+            })}
+            <Link
+              href="/seguranca"
+              className="px-3.5 py-1.5 rounded-full hover:bg-[#261810]/8 hover:text-[#090909] transition-all"
+            >
+              Segurança
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/login"
+              className="px-4 py-2 rounded-full text-xs font-semibold text-[#261810] hover:bg-[#3E2B1E]/8 transition-colors"
+            >
+              Entrar
+            </Link>
+            <Link
+              href="/trial"
+              className="mz-btn-primary px-4 sm:px-5 py-2 text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              Testar 7 dias
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Linha editorial de progresso da leitura */}
+        <div className="h-[2px] w-full bg-[#3E2B1E]/6 overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-[#8A6832] to-[#C7A96F] transition-[width] duration-150 ease-out"
+            style={{ width: `${scrollProgress}%` }}
+          />
+        </div>
+      </header>
+
+      {/* Assinatura limpa no topo mobile (não fixa) */}
+      <div className="relative z-10 flex lg:hidden items-center justify-center pt-5 pb-1">
+        <Link href="/" className="flex items-center gap-2">
+          <MarcoZeroMark className="w-5 h-5" />
+          <span className="font-abhaya text-xl font-bold tracking-tight text-[#090909]">
+            marco zero.
+          </span>
+        </Link>
+      </div>
+
+      {/* Bottom Pill Flutuante no Mobile (< lg) com Scroll-Spy */}
+      <nav
+        aria-label="Navegação mobile"
+        className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md rounded-full backdrop-blur-2xl bg-[#111113]/92 text-[#FAF8F4] border border-[#C7A96F]/40 shadow-[0_20px_50px_-12px_rgba(10,10,12,0.55)] p-1.5 flex items-center justify-between gap-1"
+      >
+        <Link
+          href="/"
+          aria-label="Início Marco Zero"
+          className="w-9 h-9 rounded-full bg-[#1C1C20] border border-[#C7A96F]/30 flex items-center justify-center shrink-0"
+        >
+          <MarcoZeroMark className="w-4 h-4" strokeColor="#C7A96F" />
+        </Link>
+
+        <div className="flex items-center gap-0.5 overflow-x-auto no-scrollbar px-1 text-[11px] font-medium text-[#FAF8F4]/80">
+          {(
+            [
+              { id: "assimetria", label: "Por que" },
+              { id: "maquina", label: "Como" },
+              { id: "moldagem", label: "Exemplos" },
+              { id: "planos", label: "Planos" },
+            ] as const
+          ).map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`px-2.5 py-1.5 rounded-full whitespace-nowrap transition-all ${
+                  isActive
+                    ? "bg-[#C7A96F]/22 text-[#C7A96F] font-bold"
+                    : "hover:bg-[#FAF8F4]/10 hover:text-[#FAF8F4]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <Link
+            href="/login"
+            className="px-2.5 py-1.5 rounded-full hover:bg-[#FAF8F4]/10 hover:text-[#FAF8F4] whitespace-nowrap transition-colors"
+          >
+            Entrar
+          </Link>
+        </div>
+
+        <Link
+          href="/trial"
+          className="shrink-0 px-3.5 py-2 rounded-full bg-[#C7A96F] hover:bg-[#D5BA84] text-[#090909] text-[11px] font-bold inline-flex items-center gap-1 transition-all"
+        >
+          Testar 7d
+          <ArrowRight className="w-3 h-3" />
+        </Link>
+      </nav>
+
+      <main className="relative z-10 lg:pt-16">
+        {/* ===================================================================
+            2. HERO — HEADLINE CLARA E DIRETA
+            =================================================================== */}
+        <section className="relative overflow-hidden border-b border-[#3E2B1E]/12">
+          <div className="relative mz-shell pt-12 sm:pt-18 pb-16 sm:pb-24">
+            <div className="flex items-center justify-center mb-7">
+              <button
+                type="button"
+                onClick={() => setShowPageXRay(true)}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] border border-[#8A6832]/35 font-mono text-[10px] sm:text-[11px] font-bold text-[#261810] shadow-sm transition-all cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5 text-[#8A6832]" />
+                Ver estrutura desta página
+              </button>
+            </div>
+
+            {/* HEADLINE EM DUAS LINHAS */}
+            <div className="max-w-[1280px] mx-auto text-center space-y-6">
+              <h1 className="font-abhaya text-[26px] sm:text-[42px] md:text-[50px] lg:text-[58px] xl:text-[64px] font-bold text-[#090909] leading-[1.06] tracking-[-0.028em]">
+                <span className="block sm:whitespace-nowrap">
+                  Dois profissionais. O mesmo talento.
+                </span>
+                <span className="block text-[#8A6832] sm:whitespace-nowrap">
+                  Resultados completamente diferentes.
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#56463A] max-w-2xl mx-auto leading-relaxed font-normal">
+                Um abre o celular e encontra clientes decididos a contratar. O outro recebe curtidas
+                que não viram vendas enquanto concorrentes menos preparados ocupam o espaço.{" "}
+                <strong className="text-[#090909] font-semibold">
+                  A diferença não está na técnica — está em falar sobre o problema real do cliente
+                  logo nos primeiros segundos.
+                </strong>
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <Link
+                  href="/trial"
+                  className="mz-btn-primary w-full sm:w-auto px-8 py-4 text-sm font-semibold inline-flex items-center justify-center gap-2"
+                >
+                  Testar grátis por 7 dias
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href="#moldagem"
+                  className="mz-btn-secondary w-full sm:w-auto px-7 py-4 text-sm font-semibold inline-flex items-center justify-center gap-2 bg-[#FFFFFF]/90"
+                >
+                  <FileSearch className="w-4 h-4 text-[#8A6832]" />
+                  Ver exemplos práticos por área
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            3. POR QUE FUNCIONA — CLAREZA E AUTENTICIDADE EM VEZ DE TEXTOS GENÉRICOS
+            =================================================================== */}
+        <section
+          id="assimetria"
+          className="scroll-mt-24 py-16 sm:py-24 border-b border-[#3E2B1E]/12 bg-[#FAF8F4]/90"
+        >
+          <div className="mz-shell">
+            <div className="grid grid-cols-1 2xl:grid-cols-12 gap-8 2xl:gap-12 items-start">
+              <div className="2xl:col-span-4 max-w-3xl 2xl:max-w-none mx-auto text-center 2xl:text-left space-y-3 2xl:sticky 2xl:top-24">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8A6832] font-bold">
+                  COMUNICAÇÃO CLARA E AUTORAL
+                </span>
+                <h2 className="font-abhaya text-3xl sm:text-5xl 2xl:text-4xl min-[1920px]:text-5xl font-bold text-[#090909] leading-tight">
+                  O mercado não premia quem fala difícil. Premia quem entende o cliente.
+                </h2>
+                <p className="text-sm sm:text-base text-[#56463A] leading-relaxed">
+                  Quando milhares de profissionais pedem textos para a mesma inteligência
+                  artificial, todos publicam roteiros parecidos — e o público percebe em segundos
+                  que aquilo é genérico.
+                </p>
+              </div>
+
+              <div className="2xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Caminho A */}
+                <div className="p-7 sm:p-8 rounded-3xl bg-[#F3EFE6]/85 border border-[#3E2B1E]/12 space-y-5">
+                  <div className="flex items-center justify-between border-b border-[#3E2B1E]/10 pb-4">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6E5D4F]">
+                      O QUE NÃO FUNCIONA MAIS
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-[#3E2B1E]/10 font-mono text-[10px] text-[#56463A]">
+                      Textos genéricos
+                    </span>
+                  </div>
+                  <h3 className="font-abhaya text-2xl sm:text-3xl font-bold text-[#261810]">
+                    Depender de textos prontos de IA ou pacotes padronizados
+                  </h3>
+                  <ul className="space-y-3 text-sm text-[#56463A]">
+                    <li className="flex items-start gap-2.5">
+                      <Minus className="w-4 h-4 text-[#6E5D4F] shrink-0 mt-0.5" />
+                      <span>
+                        Pede textos soltos ao ChatGPT e recebe roteiros artificiais, com frases
+                        prontas que qualquer cliente reconhece e ignora.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Minus className="w-4 h-4 text-[#6E5D4F] shrink-0 mt-0.5" />
+                      <span>
+                        Ou contrata pacotes de posts que entregam artes bonitas, mas sem conhecer as
+                        dúvidas reais de quem compra de você.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Minus className="w-4 h-4 text-[#6E5D4F] shrink-0 mt-0.5" />
+                      <span>
+                        Publica toda semana, mas recebe poucas mensagens de clientes realmente
+                        interessados em contratar.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Caminho B */}
+                <div className="p-7 sm:p-8 rounded-3xl bg-[#111113] text-[#FAF8F4] border border-[#C7A96F]/55 shadow-[0_28px_70px_-24px_rgba(10,10,12,0.35)] space-y-5">
+                  <div className="flex items-center justify-between border-b border-[#FAF8F4]/12 pb-4">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C7A96F] font-semibold">
+                      MÉTODO MARCO ZERO
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-[#C7A96F] font-mono text-[10px] font-bold text-[#090909]">
+                      Swipe File + Moldagem
+                    </span>
+                  </div>
+                  <h3 className="font-abhaya text-2xl sm:text-3xl font-bold text-[#FAF8F4]">
+                    Estruturas do Swipe File moldadas com a sua experiência e a sua voz
+                  </h3>
+                  <ul className="space-y-3 text-sm text-[#FAF8F4]/90">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C7A96F] shrink-0 mt-0.5" />
+                      <span>
+                        O Marco Zero organiza o estudo do seu <strong>Público, Posicionamento,
+                        Mercado e Linha Editorial</strong> antes de sugerir qualquer roteiro.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C7A96F] shrink-0 mt-0.5" />
+                      <span>
+                        Seleciona o modelo ideal entre <strong>mais de {SWIPE_VERIFIED_FLOOR} referências do Swipe File</strong>{" "}
+                        e indica claramente os trechos para você moldar com a realidade do seu negócio.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C7A96F] shrink-0 mt-0.5" />
+                      <span>
+                        Você publica um conteúdo <strong>claro, autoral e direto ao ponto</strong> —
+                        que faz o cliente entender o seu valor de primeira.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            4. COMO FUNCIONA — AS 3 FRENTES INTEGRADAS
+            =================================================================== */}
+        <section
+          id="maquina"
+          className="scroll-mt-24 py-16 sm:py-24 border-b border-[#3E2B1E]/12"
+        >
+          <div className="mz-shell">
+            <div className="grid grid-cols-1 2xl:grid-cols-12 gap-8 2xl:gap-12 items-start">
+              <div className="2xl:col-span-4 max-w-3xl 2xl:max-w-none space-y-3 2xl:sticky 2xl:top-24">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8A6832] font-bold">
+                  COMO FUNCIONA NA PRÁTICA
+                </span>
+                <h2 className="font-abhaya text-3xl sm:text-5xl 2xl:text-4xl min-[1920px]:text-5xl font-bold text-[#090909] leading-tight">
+                  Três ferramentas integradas para o seu negócio.{" "}
+                  <span className="text-[#8A6832]">Em um só lugar.</span>
+                </h2>
+                <p className="text-sm sm:text-base text-[#56463A] leading-relaxed">
+                  Você não precisa perder horas tentando criar roteiros do zero nem pagar caro por
+                  conteúdos rasos. O Marco Zero reúne pesquisa de público, monitoramento do seu
+                  setor e modelos prontos para adaptar.
+                </p>
+              </div>
+
+              <div className="2xl:col-span-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Motor 1 */}
+                <div className="rounded-3xl p-7 bg-[#FFFFFF]/95 border border-[#3E2B1E]/14 shadow-sm flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-2xl bg-[#111113] text-[#C7A96F] flex items-center justify-center">
+                        <UserSearch className="w-5 h-5" />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-[#8A6832]">
+                        01 / PÚBLICO E ESTRATÉGIA
+                      </span>
+                    </div>
+                    <h3 className="font-abhaya text-2xl font-bold text-[#090909]">
+                      Entendemos o seu cliente e guiamos a sua criação
+                    </h3>
+                    <p className="text-sm text-[#56463A] leading-relaxed">
+                      Analisamos as dúvidas e avaliações reais que o seu público deixa na Amazon,
+                      YouTube, Reddit, Reclame Aqui e Google — e oferecemos{" "}
+                      <strong className="text-[#261810]">
+                        orientações práticas na plataforma
+                      </strong>{" "}
+                      sobre como estruturar e gravar cada conteúdo.
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[#3E2B1E]/10 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#56463A]">
+                    {["Pesquisa de Público", "Posicionamento", "Linha Editorial", "Guia Prático"].map(
+                      (src) => (
+                        <span
+                          key={src}
+                          className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#3E2B1E]/12 font-semibold"
+                        >
+                          {src}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                {/* Motor 2 */}
+                <div className="rounded-3xl p-7 bg-[#FFFFFF]/95 border border-[#3E2B1E]/14 shadow-sm flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-2xl bg-[#111113] text-[#C7A96F] flex items-center justify-center">
+                        <Radar className="w-5 h-5" />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-[#8A6832]">
+                        02 / RADAR DE MERCADO 24H
+                      </span>
+                    </div>
+                    <h3 className="font-abhaya text-2xl font-bold text-[#090909]">
+                      Assuntos em alta no seu setor acompanhados diariamente
+                    </h3>
+                    <p className="text-sm text-[#56463A] leading-relaxed">
+                      O radar acompanha notícias das últimas 24h, buscas em crescimento e artigos
+                      científicos da sua área — mostrando os temas que já estão chamando a atenção do
+                      seu público com{" "}
+                      <strong className="text-[#261810]">fontes reais e verificáveis</strong>.
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[#3E2B1E]/10 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#56463A]">
+                    {["Buscas no Google", "Notícias 24h", "Vídeos em Alta", "Artigos e Estudos"].map(
+                      (src) => (
+                        <span
+                          key={src}
+                          className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#3E2B1E]/12 font-semibold"
+                        >
+                          {src}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                {/* Motor 3 */}
+                <div className="rounded-3xl p-7 bg-[#FFFFFF]/95 border border-[#3E2B1E]/14 shadow-sm flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-10 h-10 rounded-2xl bg-[#111113] text-[#C7A96F] flex items-center justify-center">
+                        <BookOpen className="w-5 h-5" />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-[#8A6832]">
+                        03 / SWIPE FILE & MOLDAGEM
+                      </span>
+                    </div>
+                    <h3 className="font-abhaya text-2xl font-bold text-[#090909]">
+                      Um modelo do Swipe File moldado para cada objetivo do seu negócio
+                    </h3>
+                    <p className="text-sm text-[#56463A] leading-relaxed">
+                      Nada de usar sempre o mesmo formato. Selecionamos entre mais de {SWIPE_VERIFIED_FLOOR} modelos do
+                      Swipe File a estrutura ideal e <strong className="text-[#261810]">indicamos as chamadas para
+                      ação (CTA) e cada trecho que você deve moldar</strong> com os dados do
+                      seu negócio.
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[#3E2B1E]/10 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#56463A]">
+                    {[`${SWIPE_VERIFIED_FLOOR}+ Modelos no Swipe File`, "Sugestões de CTA", "Trechos Editáveis", "Moldagem Autoral"].map(
+                      (src) => (
+                        <span
+                          key={src}
+                          className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#3E2B1E]/12 font-semibold"
+                        >
+                          {src}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            5. EXEMPLOS DE MOLDAGEM + SIMULADOR DE ROTEIRO
+            =================================================================== */}
+        <section
+          id="moldagem"
+          className="scroll-mt-24 py-16 sm:py-24 border-b border-[#3E2B1E]/12 bg-[#FAF8F4]/95"
+        >
+          <div className="mz-shell space-y-10">
+            <div className="max-w-3xl space-y-3">
+              <h2 className="font-abhaya text-3xl sm:text-5xl font-bold text-[#090909] leading-tight">
+                Um modelo diferente para cada objetivo. Moldado para a linguagem do seu mercado.
+              </h2>
+              <p className="text-sm sm:text-base text-[#56463A] leading-relaxed">
+                Veja nos exemplos abaixo como o Marco Zero combina a estrutura do Swipe File com o
+                seu negócio:{" "}
+                <strong className="text-[#090909]">
+                  sugerimos a chamada para ação e marcamos exatamente os trechos para você moldar
+                </strong>{" "}
+                com a realidade do seu público e do seu serviço.
+              </p>
+            </div>
+
+            <XRayDemoCard />
+
+            {/* Card Convite Inline: Simulador de Roteiro */}
+            <div id="simulador" className="scroll-mt-24 space-y-6">
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#111113] text-[#FAF8F4] border border-[#C7A96F]/45 shadow-[0_24px_64px_-24px_rgba(10,10,12,0.3)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#C7A96F] font-bold">
+                    <BarChart3 className="w-3.5 h-3.5" />
+                    TESTE COM O SEU PRÓPRIO ROTEIRO
+                  </div>
+                  <h3 className="font-abhaya text-2xl sm:text-3xl font-bold text-[#FAF8F4] leading-snug">
+                    Quer testar agora o potencial de alcance de um roteiro do seu negócio?
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#FAF8F4]/78 leading-relaxed">
+                    Preencha os campos sugeridos no modelo e veja a avaliação em tempo real de
+                    Interesse do Tema, Retenção nos 4s, Identificação com o Público, Curtidas,
+                    Comentários e Conversão.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsSimulatorOpen((prev) => !prev)}
+                  className="shrink-0 px-7 py-4 rounded-full bg-[#C7A96F] hover:bg-[#D5BA84] text-[#090909] text-xs font-bold inline-flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  {isSimulatorOpen
+                    ? "Ocultar simulador de roteiro"
+                    : "Testar meu roteiro e estimar alcance"}
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-300 ${
+                      isSimulatorOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {isSimulatorOpen && (
+                  <motion.div
+                    key="inline-views-simulator"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <RealTimeViewsSimulator />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            7. JORNADA DO CLIENTE + COMPARATIVO (LADO A LADO EM MONITORES 2160P / 4K)
+            =================================================================== */}
+        <section
+          id="comparativo"
+          className="scroll-mt-24 py-16 sm:py-24 border-b border-[#3E2B1E]/12 bg-[#FAF8F4]/95"
+        >
+          <div className="mz-shell space-y-16 min-[2000px]:space-y-0 min-[2000px]:grid min-[2000px]:grid-cols-12 min-[2000px]:gap-12 items-start">
+            {/* Coluna 1 em 4K: Cinco etapas da jornada */}
+            <div className="min-[2000px]:col-span-6 space-y-8">
+              <div className="max-w-3xl space-y-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8A6832] font-bold">
+                  JORNADA DE COMPRA CLARA
+                </span>
+                <h2 className="font-abhaya text-3xl sm:text-5xl min-[2000px]:text-4xl font-bold text-[#090909] leading-tight">
+                  Cinco passos para transformar visualizações em clientes decididos.
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 min-[2000px]:grid-cols-2 gap-4">
+                {MOVEMENT_LADDER.map((item) => (
+                  <div
+                    key={item.step}
+                    className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#3E2B1E]/14 shadow-sm flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-2.5">
+                      <span className="font-mono text-xs font-bold text-[#8A6832]">
+                        PASSO {item.step}
+                      </span>
+                      <h3 className="font-abhaya text-2xl font-bold text-[#090909]">
+                        {item.name}
+                      </h3>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#6E5D4F] font-semibold">
+                        {item.subtitle}
+                      </p>
+                      <p className="text-xs text-[#56463A] leading-relaxed pt-1">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Coluna 2 em 4K: Tabela comparativa */}
+            <div className="min-[2000px]:col-span-6 space-y-8">
+              <div className="max-w-3xl space-y-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8A6832] font-bold">
+                  COMPARATIVO DIRETO
+                </span>
+                <h2 className="font-abhaya text-3xl sm:text-5xl min-[2000px]:text-4xl font-bold text-[#090909] leading-tight">
+                  Compare o Marco Zero com o ChatGPT solto e com agências tradicionais.
+                </h2>
+              </div>
+
+              <div className="rounded-3xl bg-[#FFFFFF] border border-[#3E2B1E]/15 overflow-hidden shadow-md">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#3E2B1E]/12 bg-[#111113] text-[#FAF8F4]">
+                        <th className="py-4 px-5 sm:px-6 text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/70">
+                          O que você recebe
+                        </th>
+                        <th className="py-4 px-5 text-xs font-mono uppercase tracking-wider text-[#C7A96F] font-bold">
+                          Marco Zero
+                        </th>
+                        <th className="py-4 px-5 text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/70">
+                          ChatGPT / IA Comum
+                        </th>
+                        <th className="py-4 px-5 text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/70">
+                          Agência / Social Media
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#3E2B1E]/10 text-xs sm:text-sm">
+                      {COMPARISON_ROWS.map((row) => (
+                        <tr key={row.feature} className="hover:bg-[#FAF8F4]/80 transition-colors">
+                          <td className="py-4 px-5 sm:px-6 font-semibold text-[#261810]">
+                            {row.feature}
+                          </td>
+                          <td className="py-4 px-5 font-bold text-[#090909]">
+                            {row.mz === true ? (
+                              <span className="inline-flex items-center gap-1.5 text-[#8A6832]">
+                                <Check className="w-4 h-4" /> Sim, incluso
+                              </span>
+                            ) : (
+                              <span className="font-mono text-xs text-[#8A6832] font-bold">
+                                {row.mz}
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-4 px-5 text-[#6E5D4F]">
+                            {row.gpt === false ? (
+                              <span className="text-[#6E5D4F]/60">Não possui</span>
+                            ) : (
+                              row.gpt
+                            )}
+                          </td>
+                          <td className="py-4 px-5 text-[#6E5D4F]">
+                            {row.agency === false ? (
+                              <span className="text-[#6E5D4F]/60">Não possui</span>
+                            ) : (
+                              row.agency
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            9. PLANOS — R$ 29/MÊS EM DESTAQUE
+            =================================================================== */}
+        <section
+          id="planos"
+          className="scroll-mt-24 py-16 sm:py-24 border-b border-[#3E2B1E]/12 bg-[#FAF8F4]/95"
+        >
+          <div className="mz-shell space-y-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl space-y-3">
+                <h2 className="font-abhaya text-3xl sm:text-5xl font-bold text-[#090909] leading-tight">
+                  Toda essa estrutura para o seu negócio. Por R$ 29 mensais.
+                </h2>
+                <p className="text-sm sm:text-base text-[#56463A]">
+                  Menos de R$ 1 por dia para contar com Estudo de Público, Posicionamento, Linha
+                  Editorial, Radar de Mercado e o Swipe File com Moldagem Autoral.
+                </p>
+              </div>
+
+              <div className="inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#3E2B1E]/15 self-start md:self-auto">
+                <button
+                  type="button"
+                  onClick={() => setBillingCycle("monthly")}
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    billingCycle === "monthly"
+                      ? "bg-[#111113] text-[#C7A96F]"
+                      : "text-[#6E5D4F] hover:text-[#261810]"
+                  }`}
+                >
+                  Mensal (R$ 29/mês)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBillingCycle("annual")}
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    billingCycle === "annual"
+                      ? "bg-[#111113] text-[#C7A96F]"
+                      : "text-[#6E5D4F] hover:text-[#261810]"
+                  }`}
+                >
+                  Anual <span className="font-mono text-[10px] opacity-85">(-29%)</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Palco Interativo de Planos: R$ 29/mês no centro em destaque máximo, ofertas mais caras recuadas ao fundo */}
+            <div className="space-y-6">
+              {/* Controles de Navegação Lateral para Inspecionar Cada Oferta */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5">
+                  {PLANS.map((p, idx) => {
+                    const isFocused = idx === focusedPlanIndex;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setFocusedPlanIndex(idx)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                          isFocused
+                            ? "bg-[#111113] text-[#C7A96F] shadow-sm"
+                            : "bg-[#FFFFFF] text-[#6E5D4F] border border-[#3E2B1E]/12 hover:text-[#261810]"
+                        }`}
+                      >
+                        {p.name}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#6E5D4F] hidden sm:inline">
+                    Passe para o lado para comparar
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleStepPlan(-1)}
+                    aria-label="Plano anterior"
+                    className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#111113] hover:text-[#C7A96F] border border-[#3E2B1E]/15 flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleStepPlan(1)}
+                    aria-label="Próximo plano"
+                    className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#111113] hover:text-[#C7A96F] border border-[#3E2B1E]/15 flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* 3 Cards com Profundidade: Centro em Foco Total (z-20) + Laterais Recuados com Menor Contraste */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-4 items-center pt-5">
+                {[-1, 0, 1].map((offset) => {
+                  const planIndex = (focusedPlanIndex + offset + PLANS.length) % PLANS.length;
+                  const plan = PLANS[planIndex];
+                  const isCenter = offset === 0;
+                  const effectiveCycle = plan.annualOnly ? "annual" : billingCycle;
+                  const displayPrice =
+                    effectiveCycle === "annual" ? plan.annualTotal : plan.monthly;
+                  const planUrls = checkoutUrls[plan.id] || checkoutUrls[plan.legacyId];
+                  const directUrl =
+                    effectiveCycle === "annual" ? planUrls?.annual : planUrls?.monthly;
+                  const trialHref = `/trial?plan=${plan.id}&cycle=${effectiveCycle}`;
+
+                  return (
+                    <div
+                      key={plan.id}
+                      onClick={() => {
+                        if (!isCenter) setFocusedPlanIndex(planIndex);
+                      }}
+                      className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-7 transition-all duration-500 ${
+                        isCenter
+                          ? "bg-[#111113] text-[#FAF8F4] border-2 border-[#C7A96F] shadow-[0_36px_90px_-24px_rgba(10,10,12,0.5)] lg:scale-[1.04] z-20"
+                          : "bg-[#EFEAE0]/75 text-[#56463A] border border-[#3E2B1E]/10 lg:scale-[0.9] opacity-60 hover:opacity-90 hover:scale-[0.93] z-10 cursor-pointer"
+                      }`}
+                    >
+                      {/* Caixinha de destaque posicionada FORA do título (nunca quebra linha) */}
+                      {plan.badge && (
+                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30">
+                          <span
+                            className={`inline-block whitespace-nowrap px-4 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shadow-md ${
+                              isCenter
+                                ? "bg-[#C7A96F] text-[#090909]"
+                                : "bg-[#FAF8F4] text-[#6E5D4F] border border-[#3E2B1E]/15"
+                            }`}
+                          >
+                            {plan.id === "pro"
+                              ? `${transformedCount.toLocaleString("pt-BR")} negócios atendidos`
+                              : plan.badge}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="space-y-5 pt-1">
+                        <div className="space-y-2">
+                          <h3
+                            className={`font-abhaya text-2xl sm:text-3xl font-bold leading-tight ${
+                              isCenter ? "text-[#FAF8F4]" : "text-[#261810]"
+                            }`}
+                          >
+                            {plan.name}
+                          </h3>
+                          <p
+                            className={`text-xs leading-relaxed ${
+                              isCenter ? "text-[#FAF8F4]/80" : "text-[#6E5D4F]"
+                            }`}
+                          >
+                            {plan.tagline}
+                          </p>
+                        </div>
+
+                        <div className="pt-3 border-t border-current/12">
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="font-mono text-xs opacity-75">R$</span>
+                            <span className="font-mono text-4xl sm:text-5xl font-bold tracking-tight">
+                              {displayPrice.toLocaleString("pt-BR")}
+                            </span>
+                            <span className="text-xs font-semibold opacity-80">
+                              {effectiveCycle === "annual" ? "/ano" : "/mês"}
+                            </span>
+                          </div>
+                          <p className="font-mono text-[11px] opacity-75 mt-1.5">
+                            {plan.annualOnly
+                              ? `Plano Anual Completo (equiv. R$ ${plan.annualMonthly
+                                  .toFixed(2)
+                                  .replace(".", ",")}/mês)`
+                              : effectiveCycle === "monthly"
+                              ? "Ou R$ 247/ano no ciclo anual (economize 29%)"
+                              : `Pagamento único anual (equiv. R$ ${plan.annualMonthly
+                                  .toFixed(2)
+                                  .replace(".", ",")}/mês)`}
+                          </p>
+                        </div>
+
+                        <ul className="space-y-2.5 text-xs leading-relaxed">
+                          {plan.items.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                              <Check
+                                className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                  isCenter ? "text-[#C7A96F]" : "text-[#8A6832]/75"
+                                }`}
+                              />
+                              <span className={isCenter ? "text-[#FAF8F4]/92" : "text-[#56463A]"}>
+                                {item}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {!isCenter ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setFocusedPlanIndex(planIndex);
+                          }}
+                          className="w-full py-3.5 px-5 rounded-full bg-[#FFFFFF] hover:bg-[#261810] hover:text-[#FAF8F4] text-[#261810] border border-[#3E2B1E]/18 text-xs font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        >
+                          Ver detalhes deste plano
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : directUrl ? (
+                        <div className="space-y-2.5">
+                          <a
+                            href={directUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full py-4 px-5 rounded-full bg-[#C7A96F] hover:bg-[#D5BA84] text-[#090909] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all shadow-lg"
+                          >
+                            {effectiveCycle === "annual" && plan.id === "pro"
+                              ? "Ativar Plano Anual (R$ 247/ano)"
+                              : plan.cta}{" "}
+                            · Pix ou Cartão
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                          <Link
+                            href={trialHref}
+                            className="block text-center text-[11px] text-[#FAF8F4]/75 underline underline-offset-2 transition-opacity hover:opacity-100"
+                          >
+                            ou iniciar 7 dias gratuitos sem cartão
+                          </Link>
+                        </div>
+                      ) : (
+                        <Link
+                          href={trialHref}
+                          className="w-full py-4 px-5 rounded-full bg-[#C7A96F] hover:bg-[#D5BA84] text-[#090909] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all shadow-lg"
+                        >
+                          {plan.cta}
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Faixa Institucional de Garantias */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 flex items-start gap-3.5">
+                <ShieldCheck className="w-5 h-5 text-[#8A6832] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-xs font-bold text-[#090909]">Fontes reais e verificáveis</h4>
+                  <p className="text-xs text-[#56463A] mt-1 leading-relaxed">
+                    Toda informação do Estudo de Público e cada notícia do Radar trazem fonte pública para consulta.
+                  </p>
+                </div>
+              </div>
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 flex items-start gap-3.5">
+                <Lock className="w-5 h-5 text-[#8A6832] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-xs font-bold text-[#090909]">Dados protegidos e 2FA</h4>
+                  <p className="text-xs text-[#56463A] mt-1 leading-relaxed">
+                    Seus estudos de Público, Posicionamento e Linha Editorial ficam salvos e isolados na sua conta.
+                  </p>
+                </div>
+              </div>
+              <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 flex items-start gap-3.5">
+                <Sliders className="w-5 h-5 text-[#8A6832] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-xs font-bold text-[#090909]">15 dias de garantia</h4>
+                  <p className="text-xs text-[#56463A] mt-1 leading-relaxed">
+                    Cancelamento simples, sem letras miúdas e com{" "}
+                    <Link href="/seguranca" className="text-[#8A6832] font-semibold underline">
+                      política de segurança transparente
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            10. CHAMADA FINAL
+            =================================================================== */}
+        <section className="py-16 sm:py-24 bg-[#111113] text-[#FAF8F4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
+            <h2 className="font-abhaya text-3xl sm:text-5xl font-bold text-[#FAF8F4] leading-tight">
+              A diferença entre publicar sem direção e atrair clientes qualificados começa no próximo conteúdo.
+            </h2>
+            <p className="text-sm sm:text-base text-[#FAF8F4]/78 leading-relaxed">
+              Use o Marco Zero para estudar seu público, acompanhar seu mercado e adaptar modelos testados para o seu negócio hoje mesmo.
+            </p>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a
+                href="#planos"
+                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#C7A96F] hover:bg-[#D5BA84] text-[#090909] text-sm font-bold inline-flex items-center justify-center gap-2 transition-all"
+              >
+                Começar Agora
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <Link
+                href="/login"
+                className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#1C1C20] hover:bg-[#2A2A30] text-[#FAF8F4] border border-[#FAF8F4]/15 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all"
+              >
+                Já sou cliente · Entrar
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* =====================================================================
+          RODAPÉ INSTITUCIONAL
+          ===================================================================== */}
+      <footer className="relative z-10 border-t border-[#3E2B1E]/12 bg-[#F3EFE6] pb-24 lg:pb-0">
+        <div className="mz-shell py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E5D4F]">
+          <div className="flex items-center gap-2.5">
+            <MarcoZeroMark className="w-4 h-4" />
+            <span className="font-abhaya text-lg font-bold text-[#261810]">marco zero.</span>
+            <span className="opacity-60">© 2026</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <Link href="/seguranca" className="hover:text-[#261810] transition-colors">
+              Segurança e Privacidade
+            </Link>
+            <Link href="/changelog" className="hover:text-[#261810] transition-colors">
+              Atualizações
+            </Link>
+            <Link href="/login" className="hover:text-[#261810] font-semibold transition-colors">
+              Acessar plataforma
+            </Link>
+          </div>
+        </div>
+      </footer>
+
+      {/* =====================================================================
+          MODAL: "VER ESTRUTURA DESTA PÁGINA" (SWIPE FILE & MOLDAGEM)
+          ===================================================================== */}
+      {showPageXRay && (
+        <div
+          className="fixed inset-0 z-50 bg-[#090909]/70 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowPageXRay(false)}
+        >
+          <div
+            className="max-w-2xl w-full rounded-3xl bg-[#FAF8F4] border border-[#C7A96F]/55 shadow-2xl p-6 sm:p-8 space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#3E2B1E]/12 pb-4">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A6832] font-bold">
+                  ESTRUTURA DO SWIPE FILE PRONTA PARA MOLDAGEM
+                </div>
+                <h3 className="font-abhaya text-2xl sm:text-3xl font-bold text-[#090909] mt-1">
+                  Molde a estrutura desta página para a sua área
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPageXRay(false)}
+                className="p-2 rounded-full hover:bg-[#3E2B1E]/8 text-[#6E5D4F] cursor-pointer"
+                aria-label="Fechar modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-[#56463A] leading-relaxed">
+              Abaixo está a <strong className="text-[#261810]">estrutura de moldagem desta página</strong>{" "}
+              com os campos editáveis marcados entre colchetes. Copie para usar hoje ou deixe o
+              Marco Zero sugerir automaticamente com base no estudo do seu público:
+            </p>
+
+            <pre className="p-4 rounded-2xl bg-[#111113] text-[#FAF8F4] border border-[#C7A96F]/35 text-xs whitespace-pre-wrap font-mono leading-relaxed max-h-[300px] overflow-y-auto">
+              {PAGE_50_50_TEMPLATE}
+            </pre>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={handleCopyPageModel}
+                className="px-5 py-3 rounded-full bg-[#111113] hover:bg-[#261810] text-[#C7A96F] text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-all"
+              >
+                {copiedPageModel ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-400" />
+                    Estrutura Copiada!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" />
+                    Copiar Estrutura Desta Página
+                  </>
+                )}
+              </button>
+
+              <a
+                href="#simulador"
+                onClick={() => {
+                  setShowPageXRay(false);
+                  setIsSimulatorOpen(true);
+                }}
+                className="px-5 py-3 rounded-full bg-[#C7A96F] hover:bg-[#D5BA84] text-[#090909] text-xs font-bold inline-flex items-center gap-1.5 transition-all"
+              >
+                Testar meu roteiro e estimar alcance
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

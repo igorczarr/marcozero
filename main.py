@@ -1,6 +1,16 @@
 import sys
 import os
 
+try:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
+
+from dotenv import load_dotenv
+load_dotenv()
 # 🛡️ Ajuste Sênior de PATH absoluto para evitar Crash no Render (ModuleNotFoundError)
 
 from fastapi import FastAPI
@@ -24,10 +34,14 @@ from routers import (
     branding,      # <- Motor de Brand Equity (Córtex Semiótico)
     showrunner,    # <- Motor de Engenharia de Mídia
     tessera,       # <- Motor de Gestão de Projetos (Kanban)
-    campaigns      # <- Motor de Campanhas e Metas Institucionais
+    campaigns,     # <- Motor de Campanhas e Metas Institucionais
+    campaign_architect, # <- Motor de Briefing Profundo de 8 Dígitos e Campanhas
+    content_forge, # <- Motor de Criação de Conteúdo Social
+    persona_engine, # <- Motor de Extração Massiva & Psicografia de Persona
+    funnel,        # <- Motor de Funil de Vendas, Auditoria & Diagnóstico Orion (Desativado)
+    checkup        # <- Motor de Check-up Honesto de Presença Digital (D1)
 )
 
-load_dotenv() # Carrega o arquivo .env
 
 # =====================================================================
 # 🛠️ MOTOR DE AUTO-PATCH (LIFESPAN & SELF-HEALING)
@@ -39,8 +53,17 @@ async def lifespan(app: FastAPI):
     try:
         init_db()
         print("[INIT] Tabelas base sincronizadas com sucesso no Banco de Dados.")
+        from database.connection import SessionLocal
+        from database.studio_v3_models import ensure_studio_v3_schema
+        from modules.checkup.seed import seed_checkup_questionnaire_v1
+        from modules.studio.calendar_engine import seed_official_calendar_events
+        ensure_studio_v3_schema(engine)
+        with SessionLocal() as db:
+            seed_checkup_questionnaire_v1(db)
+            seed_official_calendar_events(db)
+        print("[INIT] Check-up Orion v1 e Calendario Comercial Estudio v3 verificados/semeados com sucesso.")
     except Exception as e:
-        print(f"[INIT] Falha ao sincronizar tabelas: {e}")
+        print(f"[INIT] Falha ao sincronizar tabelas/check-up: {e}")
 
     print("[INIT] Executando diagnostico de colunas no PostgreSQL da Nuvem...")
     try:
@@ -103,6 +126,73 @@ async def lifespan(app: FastAPI):
             except Exception as e:
                 conn.rollback()
                 print(f"[PATCH] Aviso na tabela brand_identities: {e}")
+
+            # 6. Injeção do Funil de Vendas, Auditoria & Diagnóstico Orion
+            try:
+                conn.execute(text("""
+                    CREATE TABLE IF NOT EXISTS diagnostic_leads (
+                        id SERIAL PRIMARY KEY,
+                        lead_uuid VARCHAR(64) UNIQUE NOT NULL,
+                        email VARCHAR(255) NOT NULL,
+                        whatsapp VARCHAR(50),
+                        q1_answer VARCHAR(10),
+                        q2_answer VARCHAR(10),
+                        q3_answer VARCHAR(10),
+                        q4_answer VARCHAR(10),
+                        q5_answer VARCHAR(10),
+                        answers_payload JSON NOT NULL,
+                        raw_score INTEGER NOT NULL,
+                        final_score INTEGER NOT NULL,
+                        benchmark_avg INTEGER DEFAULT 84,
+                        risk_level VARCHAR(50) DEFAULT 'CRÍTICO',
+                        estimated_leakage_pct INTEGER DEFAULT 68,
+                        utm_source VARCHAR(100),
+                        utm_medium VARCHAR(100),
+                        utm_campaign VARCHAR(100),
+                        utm_content VARCHAR(100),
+                        utm_term VARCHAR(100),
+                        referrer TEXT,
+                        ip_address VARCHAR(50),
+                        user_agent TEXT,
+                        status VARCHAR(50) DEFAULT 'completed_diagnostic',
+                        vsl_clicked_at TIMESTAMP WITH TIME ZONE,
+                        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+                    );
+                """))
+                conn.commit()
+                print("[PATCH APLICADO] Tabela 'diagnostic_leads' validada. Funil de Auditoria ativado.")
+            except Exception as e:
+                conn.rollback()
+                print(f"[PATCH] Aviso na tabela diagnostic_leads: {e}")
+                
+            # 7. Injeção da Arquitetura SaaS Orion (Drip Feed & Brand Assets & Chat)
+            try:
+                # Tenants Drip Feed
+                conn.execute(text("ALTER TABLE tenants ADD COLUMN IF NOT EXISTS onboarding_completed_at TIMESTAMP WITH TIME ZONE;"))
+                # Client Briefing Brand Assets
+                conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS brand_colors JSON DEFAULT '[]'::json;"))
+                conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS brand_typography JSON DEFAULT '{}'::json;"))
+                conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS brand_logos JSON DEFAULT '[]'::json;"))
+                conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS brand_references JSON DEFAULT '[]'::json;"))
+                conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS brand_links JSON DEFAULT '[]'::json;"))
+                
+                # Direct Messages Table
+                conn.execute(text("""
+                    CREATE TABLE IF NOT EXISTS direct_messages (
+                        id SERIAL PRIMARY KEY,
+                        tenant_id INTEGER NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+                        sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                        content TEXT NOT NULL,
+                        is_read BOOLEAN DEFAULT FALSE,
+                        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+                    );
+                """))
+                conn.commit()
+                print("[PATCH APLICADO] Arquitetura SaaS Orion (Drip Feed, Assets, Chat) ativada.")
+            except Exception as e:
+                conn.rollback()
+                print(f"[PATCH] Aviso na Arquitetura SaaS: {e}")
                 
         print("[INIT] Banco de Dados validado e 100% atualizado para a versao modular.")
     except Exception as e:
@@ -128,6 +218,28 @@ async def lifespan(app: FastAPI):
     # threading.Thread(target=run_scheduler_delayed, daemon=True).start()
 
     print("[INIT] API Orion pronta para combate.")
+    # [Bloco 7.1] Motor de Geração & Fila (Queue)
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS generation_status VARCHAR(50) DEFAULT 'PENDING'"))
+            conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS generation_started_at TIMESTAMP WITH TIME ZONE"))
+            conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS generation_completed_at TIMESTAMP WITH TIME ZONE"))
+            conn.execute(text("ALTER TABLE client_briefings ADD COLUMN IF NOT EXISTS generated_pdfs JSON"))
+            conn.commit()
+        print("[\u2713] Motor de Geração injetado (generation_status, timestamps, etc).")
+    except Exception as e:
+        print(f"[!] Erro ao injetar Motor de Geração: {e}")
+        
+    # 🚀 [Bloco 7.2] Dispara o Worker da Fila Assíncrono
+    import subprocess
+    queue_worker_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "queue_worker.py")
+    if os.path.exists(queue_worker_path):
+        try:
+            subprocess.Popen(["python", queue_worker_path], close_fds=True)
+            print("[WORKER] Queue Worker do Motor V8 iniciado em background.")
+        except Exception as e:
+            print(f"[WORKER] Erro ao iniciar queue worker: {e}")
+            
     yield
     print("[INIT] Encerrando aplicacao e limpando conexoes...")
 
@@ -136,9 +248,9 @@ async def lifespan(app: FastAPI):
 # 🚀 APLICAÇÃO FASTAPI MESTRE
 # =====================================================================
 app = FastAPI(
-    title="Orion Social Suite API",
-    description="Motor de Inteligência B2B, Scout para Redes Sociais, Automação Sniper e Engenharia de Mídia",
-    version="3.1.0", # Versão atualizada para refletir os novos motores
+    title="Marco Zero API",
+    description="Plataforma de estudo de público, monitoramento de mercado e criação de conteúdo autoral",
+    version="2.1.0",
     lifespan=lifespan
 )
 
@@ -177,6 +289,52 @@ app.include_router(showrunner.router) # Engenharia de Mídia (Soap Opera Sequenc
 app.include_router(copy_chief.router) # O Fechador (Exportação de Funis)
 app.include_router(tessera.router)    # Gestão de Projetos (Kanban)
 app.include_router(campaigns.router)  # Campanhas e Metas Institucionais
+app.include_router(campaign_architect.router) # Campaign Architect (8-Figure Briefing)
+app.include_router(content_forge.router) # Content Forge (Criação Orgânica)
+app.include_router(persona_engine.router) # Persona Research Engine (Extração & Psicografia)
+app.include_router(funnel.router)         # Funil de Vendas, Auditoria & Diagnóstico Orion (410 Gone)
+app.include_router(checkup.router)        # Check-up Honesto de Presença Digital (D1)
+from routers import asaas, client_portal, central, billing
+app.include_router(asaas.router)          # Asaas Webhook (Criação automática de usuários)
+app.include_router(billing.router)        # Financeiro, Entitlements & Trial de 7 Dias
+app.include_router(central.router)         # Central Orion (missoes e plano de 30 dias)
+app.include_router(client_portal.router)  # Rotas do SaaS Orion para o Cliente Final
+from routers import radar, library, projects, content_studio, studio_calendar, studio_plans, studio_production, business_memory, integrations, instagram, community, prisma_study, conversion, scale, consultoria, public_simulator
+app.include_router(radar.router)          # Marco Zero: Radar de Mercado & Priorizacao
+app.include_router(library.router)        # Marco Zero: Biblioteca Permanente & Swipe Files
+app.include_router(projects.router)       # Marco Zero: Projetos, Kanban & Central de Execucao
+app.include_router(content_studio.router) # Marco Zero: Estudio de Conteudo Estruturado
+app.include_router(studio_calendar.router)# Marco Zero: Estudio v3 - Motor de Calendario Comercial & Ciclos de Venda
+app.include_router(studio_plans.router)   # Marco Zero: Estudio v3 - Motor de Planejamento em 4 Horizontes
+app.include_router(studio_production.router) # Marco Zero: Estudio v3 - Esteira de Producao em Lote Semanal
+from routers import studio_extras
+app.include_router(studio_extras.metrics_router)    # Estudio v3 - Metricas vivas / Plano vivo (Fase 5)
+app.include_router(studio_extras.approvals_router)  # Estudio v3 - Aprovacao (Fase 6)
+app.include_router(studio_extras.public_router)     # Estudio v3 - Link publico de aprovacao sem login (Fase 6)
+app.include_router(studio_extras.exports_router)    # Estudio v3 - PDFs do plano e de avaliacao (Fase 6)
+app.include_router(studio_extras.agency_router)     # Estudio v3 - Modo Agencia (Fase 7)
+app.include_router(business_memory.router)# Marco Zero: Memoria Estrategica (Meu Negocio)
+app.include_router(integrations.router)   # Marco Zero: Auditoria de Conexoes & Integracoes
+app.include_router(instagram.router)      # Marco Zero: Metricas & Sincronizacao Direta Apify
+app.include_router(community.router)      # Marco Zero: Comunidade Exclusiva & Market de Networking
+app.include_router(prisma_study.router)   # Marco Zero: Motor PRISMA (Inteligencia de Mercado e Diferenciacao)
+app.include_router(conversion.router)     # Marco Zero: Conversao Pragmatica, Cofre de Provas & Relatorio Assinatura
+app.include_router(scale.router)          # Marco Zero: Modo Partner White-Label, PMF Sean Ellis & Benchmarks LGPD
+app.include_router(consultoria.router)    # Marco Zero: Consultoria Estratégica, Deck de Slides & 4 Dossiês em PDF
+app.include_router(public_simulator.router) # Marco Zero: Simulador Público de Views em Tempo Real & Captura de Leads
+
+from fastapi.responses import RedirectResponse
+@app.get("/api/growth/radar", include_in_schema=False)
+def compat_growth_radar():
+    return RedirectResponse(url="/api/radar/opportunities", status_code=307)
+
+@app.get("/api/kanban/tasks", include_in_schema=False)
+def compat_kanban_tasks():
+    return RedirectResponse(url="/api/projects/tasks", status_code=307)
+
+@app.get("/api/swipe", include_in_schema=False)
+def compat_swipe():
+    return RedirectResponse(url="/api/library/items", status_code=307)
 
 # Rota de Health Check Simples
 @app.get("/api/scout/status", tags=["System"])

@@ -1,0 +1,105 @@
+{
+  "cache_key": "contabilidade-consultiva-bpo-financeiro_express_6ccbefced901",
+  "niche": "contabilidade_consultiva_bpo_financeiro",
+  "keywords": [
+    "contabilidade consultiva bpo financeiro"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:56:38.911276+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=contabilidade-consultiva-bpo-financeiro\\signals.parquet",
+    "signals_count": 11,
+    "sample_signals": [
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "como funciona bpo financeiro e contabilidade consultiva para empresas",
+        "engagement": 45
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "en",
+        "text": "productized fractional cfo 13 week cash flow cockpit for agencies",
+        "engagement": 60
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quero sair do escuro financeiro e enxergar meu fluxo de caixa das próximas semanas com clareza.",
+        "engagement": 45
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Escritório contábil online barato errou meu enquadramento tributário e paguei multa pesada sem suporte.",
+        "engagement": 45
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Meu contador atual só manda guia atrasada no dia do vencimento e nunca analisa minha margem.",
+        "engagement": 45
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "en",
+        "text": "Switching from a traditional CPA to a fractional CFO with weekly cash visibility saved our margin.",
+        "engagement": 60
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "es",
+        "text": "El diagnóstico fiscal pagado antes del contrato anual eliminó clientes curiosos sin presupuesto.",
+        "engagement": 75
+      },
+      {
+        "platform": "google_busca",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Concorrentes prometem resultados imediatos sem demonstrar o processo real, gerando ceticismo com 'Arquitetura de Margem e Caixa de 90 Dias'.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Busca recorrente: 'Contabilidade Consultiva & Cockpit de Caixa B2B funciona de verdade ou é falácia? Vale a pena o investimento?'",
+        "engagement": 45
+      },
+      {
+        "platform": "voz_consumidor",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já comprei dezenas de cursos e mentorias. A promessa é sempre fácil, mas quando aplico no meu dia a dia esbarro em 'Empresários acham que contador só serve para gerar guia de imposto'.",
+        "engagement": 50
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "O que eu preciso não é de mais motivação ou slides teóricos. Preciso de um plano claro do que fazer na segunda-feira de manhã.",
+        "engagement": 42
+      }
+    ]
+  }
+}

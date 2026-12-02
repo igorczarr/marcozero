@@ -39,8 +39,11 @@ try:
     from modules.workers.vortex_scraper import VortexInfiltrator
     
 except ImportError as e:
-    print(f"❌ [CRÍTICO] Falha de Importação no Orquestrador: {e}")
-    sys.exit(1)
+    print(f"⚠️ [AVISO] Worker legado opcional indisponível no ambiente atual: {e}")
+    OrganicWorker = None
+    AdsWorker = None
+    YouTubeScoutRadar = None
+    VortexInfiltrator = None
 
 # =====================================================================
 # FUNÇÕES DE EXECUÇÃO INDIVIDUAIS
@@ -87,6 +90,31 @@ def run_vortex_scraper():
     except Exception as e:
         print(f"❌ ERRO no Vórtex: {e}")
 
+def run_prisma_flywheel_retrain(tenant_id=None):
+    """Worker 5 (PRISMA v3 S8): Re-treino periódico do Flywheel (PrismaClaimFeedback + SwipePerformance + HookLTR)."""
+    print(f"\n[{datetime.now().strftime('%H:%M:%S')}] 🧬 WORKER 5: PRISMA v3 Flywheel Retraining")
+    from database.connection import SessionLocal, engine
+    from modules.prisma_engine.schema_init import ensure_prisma_v3_s1_schema
+    from modules.prisma_ml.flywheel import run_flywheel_retraining_cycle
+
+    ensure_prisma_v3_s1_schema(engine)
+    db = SessionLocal()
+    try:
+        report = run_flywheel_retraining_cycle(db, tenant_id=tenant_id)
+        print(
+            f"✅ [Flywheel PRISMA] Claims atualizados={report['claims_recalibration']['claims_updated']} | "
+            f"Swipes={report['swipe_performance']['swipes_updated']} | "
+            f"LTR AUC={report['ltr_retraining']['challenger_auc']}"
+        )
+        return report
+    except Exception as e:
+        db.rollback()
+        print(f"❌ ERRO no Flywheel PRISMA: {e}")
+        raise
+    finally:
+        db.close()
+
+
 # =====================================================================
 # A CASCATA DE INTELIGÊNCIA (O Segredo do Painel Cheio)
 # =====================================================================
@@ -125,7 +153,10 @@ def start_orchestrator():
     
     # O Scout (YouTube) roda depois, pois usa outras APIs
     scheduler.add_job(run_worker_scout, 'cron', hour=2, minute=0)
-    
+
+    # PRISMA v3 S8: Flywheel de aprendizado contínuo (claims + swipes + LTR LightGBM) às 03:00
+    scheduler.add_job(run_prisma_flywheel_retrain, 'cron', hour=3, minute=0, id='prisma_v3_flywheel_retrain', replace_existing=True)
+
     # O Vortex (Sniper) roda de madrugada para não competir com a API principal
     scheduler.add_job(run_vortex_scraper, 'cron', hour=4, minute=0)
 

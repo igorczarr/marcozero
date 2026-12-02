@@ -1,0 +1,56 @@
+{
+  "macro_slug": "saude_medicina",
+  "subniche_slug": "custom_dermatologia_melasma_refratario_tratamento_medico_de_melasma_e_rejuvenescimento_a_las",
+  "subniche_name": "Dermatologia & Melasma Refratário Tratamento médico de melasma e rejuvenescimento a laser com dermatoscopia digital. Dermatologia Clínica e Laser",
+  "studies_contributed_count": 7,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.42,
+      "positive_rate": 0.25,
+      "mentions": 0
+    },
+    "suporte": {
+      "negative_rate": 0.941,
+      "positive_rate": 0.032,
+      "mentions": 21
+    },
+    "resultado": {
+      "negative_rate": 0.46,
+      "positive_rate": 0.38,
+      "mentions": 0
+    },
+    "prazo": {
+      "negative_rate": 0.922,
+      "positive_rate": 0.043,
+      "mentions": 21
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.932,
+      "positive_rate": 0.048,
+      "mentions": 21
+    }
+  },
+  "reference_competitors_count": 9,
+  "public_lexicon_top": [
+    "laser",
+    "manchas",
+    "médica explica",
+    "explica mecanismo",
+    "mecanismo controle",
+    "controle inflamatório",
+    "inflamatório sinto",
+    "sinto confiança",
+    "confiança iniciar",
+    "iniciar plano",
+    "pavor laser",
+    "laser melasma"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:59:05.736483+00:00"
+}

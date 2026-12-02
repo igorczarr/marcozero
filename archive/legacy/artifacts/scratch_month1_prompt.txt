@@ -1,0 +1,971 @@
+<USER_REQUEST>
+Agora vamos atualizar o playbook do mês 1, este é o novo funcioanmewnto:
+
+# Revisão estratégica — Mês 01 do Marco Zero
+
+Você identificou um problema estrutural, não apenas um problema de redação das missões.
+
+O primeiro mês está entregando uma experiência pequena demais para a expectativa criada pela assinatura. Em vez de fazer o empreendedor sentir que finalmente possui uma visão privilegiada do próprio negócio e do mercado em que compete, estamos correndo o risco de colocá-lo diante de tarefas operacionais prematuras, concentradas em uma página que talvez ele nem tenha.
+
+Concordo com a necessidade de reconstruir essa entrada.
+
+Quero estabelecer uma mudança de direção: o primeiro mês não será o mês da página. Será o mês da fundação estratégica do negócio.
+
+A página será uma das possíveis entregas dessa fundação, não seu objetivo central.
+
+## 1. Onde está o erro atual
+
+O briefing técnico original prevê uma jornada de ativação com perfil do negócio, diagnóstico, três prioridades e plano de 30 dias. Entretanto, estabelece como primeira entrega de valor publicar ou atualizar uma página e um CTA, preferencialmente nos primeiros sete dias.&#x20;
+
+Transcricao_Completa_Plano_Marco_Zero.txt
+
+
+
+Essa decisão apresenta três problemas.
+
+Primeiro: confunde uma ferramenta com a estratégia.
+
+A página é um ponto de contato comercial. Ela não substitui a compreensão do público, do mercado, da oferta, da concorrência, dos diferenciais e da viabilidade do negócio.
+
+Segundo: antecipa uma execução que depende de terceiros.
+
+O cliente não possui liberdade para entrar no Marco Zero e modificar sua página por conta própria. A produção é realizada manualmente pelos programadores da plataforma. Portanto, não podemos construir missões que pressuponham autonomia de edição, publicação imediata ou alterações instantâneas.
+
+Terceiro: começa pelo problema errado.
+
+Um empreendedor que acabou de contratar o Marco Zero quer compreender seu negócio, descobrir oportunidades e identificar aquilo que ainda não consegue enxergar. Não quer passar os primeiros sete dias avaliando uma página que talvez nem exista.
+
+Há uma contradição com a própria tese do produto, que define o Marco Zero como um sistema de inteligência, execução e aprendizagem, e não como uma simples página de links com tarefas.&#x20;
+
+Transcricao_Completa_Plano_Marco_Zero.txt
+
+
+
+### A correção estratégica
+
+| Antes                                               | Nova orientação                                                                     |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Página como centro do primeiro mês                  | Inteligência estratégica como centro do primeiro mês                                |
+| Cliente avalia e tenta modificar sua página         | Cliente informa se possui sua página; a equipe executa a produção quando contratada |
+| Tarefas operacionais prematuras                     | Imersão, pesquisa, diagnóstico e construção da estratégia                           |
+| Checklist como percepção de progresso               | Descobertas, documentos, análises e decisões concretas                              |
+| Primeira entrega concentrada em um ativo            | Primeira entrega de inteligência em até sete dias                                   |
+| Cliente começa sem conhecer profundamente o negócio | Cliente termina com um mapa estratégico substancial                                 |
+
+## 2. A nova promessa emocional do primeiro mês
+
+Sua observação sobre vaidade, orgulho e sensação de superioridade merece ser incorporada ao desenho da experiência.
+
+Mas existe uma diferença importante: não devemos fabricar uma sensação de superioridade por meio de elogios genéricos, pontuações artificiais ou afirmações de que o negócio é melhor que todos os concorrentes.
+
+Devemos construir uma vantagem que o cliente consiga reconhecer.
+
+O empreendedor precisa perceber que, depois de entrar no Marco Zero, passou a ter acesso a uma leitura do mercado que antes não conseguia produzir sozinho.
+
+Isso inclui descobrir:
+
+- Como os concorrentes se apresentam.
+- Quais públicos cada concorrente parece disputar.
+- Quais ofertas estão disponíveis publicamente.
+- Quais promessas são recorrentes no segmento.
+- Quais necessidades dos compradores parecem mal atendidas.
+- Quais reclamações e dificuldades aparecem nas experiências públicas.
+- Quais alternativas os compradores consideram.
+- Quais espaços de diferenciação merecem investigação.
+- Onde sua empresa possui capacidade real de competir.
+- Quais oportunidades podem estar escondidas na própria oferta.
+
+O concorrente pode conhecer seu próprio negócio. O que não necessariamente possui é a mesma investigação organizada sobre o mercado, as alternativas, as experiências dos compradores e a posição da empresa diante de tudo isso.
+
+Essa é a vantagem que precisamos vender: inteligência acumulada, interpretação e capacidade de decisão.
+
+O cliente deverá experimentar uma mudança de perspectiva:
+
+Antes: “Acho que conheço meu mercado e meus concorrentes.”
+
+Depois: “Agora consigo explicar o que está acontecendo nesse mercado, onde minha empresa está posicionada, quais oportunidades existem e o que preciso fazer para competir melhor.”
+
+É essa percepção que deve justificar a permanência na assinatura.
+
+# 3. Nova definição do Mês 01
+
+Nova proposta estratégica
+
+# Mês 01 — Fundação Estratégica e Inteligência de Mercado
+
+A primeira grande imersão no negócio.
+
+Resultado esperado: fazer o empreendedor compreender profundamente sua realidade comercial, seu mercado, seus públicos, seus concorrentes, sua oferta e suas possibilidades de diferenciação, construindo uma base estratégica que orientará todos os próximos meses.
+
+Pergunta decisória
+
+O que precisamos saber sobre este negócio e seu mercado para identificar onde existe uma oportunidade real de crescimento?
+
+O primeiro mês deverá produzir algo que o cliente consiga guardar, consultar e utilizar: um Dossiê Estratégico de Fundação.
+
+Esse documento não será um relatório genérico criado a partir de um formulário. Será o resultado de uma investigação que combina informações fornecidas pelo empreendedor, fontes públicas, análise competitiva, inteligência de mercado e interpretação estratégica.
+
+E existe uma decisão importante: o Marco Zero deverá fazer parte do trabalho intelectual.
+
+Não podemos cobrar do cliente para que ele mesmo execute uma pesquisa que constitui uma das principais razões para contratar nossa plataforma.
+
+O cliente contribui com contexto, acesso, experiência e validação. O Marco Zero organiza, investiga, cruza informações e transforma os resultados em decisões.
+
+# 4. O novo Mês 01 — 12 missões de fundação
+
+A proposta é organizar o primeiro mês em quatro semanas, com três missões por semana.
+
+Diferentemente dos meses seguintes, o primeiro ciclo terá uma concentração maior de inteligência produzida pelo próprio Marco Zero. O cliente não deverá receber apenas instruções para realizar pesquisas: deverá receber análises, interpretações, documentos e recomendações que reduzam o trabalho de investigação que teria de fazer sozinho.
+
+A metodologia de referência para essa imersão será o PRISMA, conectada ao método MARCO que orienta a execução recorrente nos meses seguintes.
+
+| Dimensão PRISMA              | Aplicação no primeiro mês                                              |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| P — Problema e realidade     | Compreender o negócio, sua estrutura, oferta e desafios.               |
+| R — Rastreamento do mercado  | Investigar o mercado, concorrentes e alternativas.                     |
+| I — Interpretação da demanda | Identificar públicos, situações de compra, necessidades e objeções.    |
+| S — Síntese de vantagem      | Encontrar oportunidades e hipóteses de diferenciação.                  |
+| M — Marca e comunicação      | Construir uma primeira arquitetura estratégica de comunicação.         |
+| A — Aplicação e aprendizagem | Transformar os achados em uma primeira ação e um plano de crescimento. |
+
+O PRISMA será utilizado como estrutura metodológica de investigação, enquanto o MARCO continuará sendo o ciclo de trabalho e aprendizagem dos meses seguintes.
+
+## Semana 1 — Imersão e diagnóstico profundo do negócio
+
+FOCO: ENTENDER A EMPRESA ANTES DE RECOMENDAR O QUE ELA DEVE FAZER
+
+### Missão 1.1 — Apresentar o negócio ao Marco Zero
+
+Objetivo: reunir informações suficientes para que o sistema compreenda o contexto da empresa, sem obrigar o empreendedor a preencher um formulário interminável.
+
+O onboarding deverá funcionar como uma entrevista estratégica guiada, com perguntas progressivas e possibilidade de anexar materiais.
+
+Informações fundamentais:
+
+| Dimensão    | O que descobrir                                            |
+| ----------- | ---------------------------------------------------------- |
+| Identidade  | Nome, segmento, localização e área de atuação.             |
+| História    | Como o negócio surgiu e quais mudanças já enfrentou.       |
+| Estrutura   | Empreendedor solo, equipe, parceiros ou operação familiar. |
+| Oferta      | Produtos, serviços e principal fonte de receita.           |
+| Público     | Quem compra atualmente e quem a empresa deseja atender.    |
+| Comercial   | Como recebe pedidos, negocia e fecha vendas.               |
+| Marketing   | Canais, conteúdo, presença digital e divulgação.           |
+| Economia    | Ticket, custos conhecidos, margem estimada e capacidade.   |
+| Ambição     | Onde o empreendedor pretende chegar.                       |
+| Dificuldade | Qual problema mais impede o avanço hoje.                   |
+
+O sistema deverá aceitar respostas como:
+
+- Não sei.
+- Ainda não medi.
+- Não possuo essa informação.
+- Não se aplica.
+
+Essas respostas não deverão gerar penalização ou bloquear a experiência.
+
+Anexos recomendados: catálogo, lista de serviços, tabela de preços, apresentações comerciais, redes sociais, materiais de divulgação, relatórios disponíveis e documentos autorizados.
+
+Entrega: Perfil Estratégico do Negócio, com as informações declaradas, arquivos e lacunas iniciais.
+
+Momento de percepção de valor: o empreendedor percebe que não está diante de um questionário genérico, mas de uma imersão que procura compreender sua empresa.
+
+### Missão 1.2 — Construir o raio-X empresarial
+
+Objetivo: transformar as informações do onboarding em um diagnóstico organizado.
+
+O Marco Zero deverá analisar seis dimensões.
+
+| Dimensão  | Pergunta central                                                |
+| --------- | --------------------------------------------------------------- |
+| Mercado   | Em que ambiente competitivo a empresa atua?                     |
+| Público   | Quem possui maior compatibilidade com a oferta?                 |
+| Oferta    | O que a empresa vende e qual necessidade atende?                |
+| Comercial | Como transforma interesse em compra?                            |
+| Operação  | O que consegue entregar e em quais condições?                   |
+| Economia  | O modelo comercial parece sustentável com os dados disponíveis? |
+
+O sistema deverá distinguir três tipos de informação:
+
+- Declarado: informação fornecida pelo empreendedor.
+- Observado: informação encontrada em materiais ou fontes verificáveis.
+- Interpretado: conclusão provisória construída a partir dos dados disponíveis.
+
+O diagnóstico também deverá identificar problemas estruturais.
+
+Exemplos:
+
+- Dependência de um único canal.
+- Oferta pouco definida.
+- Baixa clareza sobre o público prioritário.
+- Falta de diferenciação demonstrável.
+- Ausência de processo comercial.
+- Preço sem cálculo econômico consistente.
+- Capacidade operacional limitada.
+
+O Marco Zero não deverá apresentar todos os problemas como igualmente importantes. Precisa identificar os que podem afetar mais diretamente o crescimento.
+
+Entrega: Raio-X Empresarial, com situação atual, forças observáveis, fragilidades, riscos e lacunas de informação.
+
+### Missão 1.3 — Identificar a arena competitiva da empresa
+
+Objetivo: descobrir com quem o negócio realmente disputa atenção, preferência e dinheiro.
+
+O empreendedor normalmente cita dois ou três concorrentes que conhece pessoalmente. Isso é útil, mas insuficiente.
+
+O Marco Zero deverá ampliar a análise e identificar:
+
+1. Concorrentes diretos.
+2. Concorrentes indiretos.
+3. Produtos e serviços substitutos.
+4. Alternativas informais.
+5. A decisão de não comprar ou adiar a compra.
+
+A análise deverá considerar a região, o segmento, a oferta e as situações de compra.
+
+O sistema poderá perguntar ao empreendedor quais empresas considera concorrentes, mas também deverá apresentar candidatos encontrados por pesquisa e explicar por que foram selecionados.
+
+O cliente deverá revisar a lista, corrigindo empresas que não sejam comparáveis.
+
+Entrega: Mapa Inicial da Arena Competitiva, com concorrentes identificados, alternativas e justificativa de inclusão.
+
+Marco de progresso — semana 1
+
+O empreendedor já deverá receber uma primeira interpretação personalizada do negócio e uma visão inicial da arena competitiva.
+
+Entregáveis: Perfil Estratégico + Raio-X Empresarial + Mapa Inicial da Arena Competitiva.
+
+Primeiro momento de revelação: o cliente começa a enxergar seu negócio como parte de um mercado estruturado, e não apenas como uma empresa que precisa publicar mais.
+
+## Semana 2 — Inteligência de mercado e concorrência
+
+FOCO: DESCOBRIR AQUILO QUE O EMPREENDEDOR NÃO CONSEGUIRIA ENXERGAR SOZINHO COM FACILIDADE
+
+Esta semana deve ser um dos grandes diferenciais percebidos do primeiro mês.
+
+O Marco Zero deverá utilizar o Radar para produzir inteligência competitiva contextualizada, não um simples conjunto de links.
+
+### Missão 1.4 — Mapear o mercado e compreender a categoria
+
+Objetivo: compreender como o mercado está organizado e quais forças influenciam a decisão de compra.
+
+O sistema deverá investigar:
+
+- Como a categoria é apresentada publicamente.
+- Quais produtos e serviços são mais comuns.
+- Quais modelos de negócio estão presentes.
+- Quais benefícios são frequentemente prometidos.
+- Quais faixas de preço são publicamente observáveis, quando disponíveis.
+- Quais canais de descoberta são utilizados.
+- Quais mudanças aparentam estar ocorrendo.
+- Quais condições tornam a compra mais provável.
+
+A pesquisa poderá consultar fontes públicas como:
+
+- Buscas e resultados de pesquisa.
+- Sites e páginas comerciais.
+- Catálogos e lojas.
+- Avaliações públicas.
+- Conteúdo público de redes sociais.
+- Notícias setoriais.
+- Fóruns e comunidades.
+- Relatórios e estudos disponíveis.
+
+As informações deverão ser organizadas por origem, data, contexto e relevância.
+
+O sistema deverá diferenciar tendências documentadas de observações pontuais. Uma alteração em comentários públicos, por exemplo, não deverá ser apresentada automaticamente como uma transformação de todo o mercado.
+
+Entrega: Panorama do Mercado, com estrutura da categoria, práticas recorrentes, sinais relevantes e oportunidades de investigação.
+
+### Missão 1.5 — Realizar uma análise competitiva aprofundada
+
+Objetivo: descobrir como os principais concorrentes se posicionam, comunicam, apresentam suas ofertas e disputam clientes.
+
+O Marco Zero deverá selecionar, conforme a disponibilidade de fontes, aproximadamente cinco a oito concorrentes relevantes, sem transformar esse número em obrigação quando a categoria for muito específica ou pouco documentada.
+
+A investigação poderá considerar:
+
+| Dimensão            | O que será analisado                                       |
+| ------------------- | ---------------------------------------------------------- |
+| Posicionamento      | Como a empresa se apresenta e qual espaço pretende ocupar. |
+| Público             | Para quem parece direcionar suas ofertas.                  |
+| Oferta              | Quais produtos, serviços e pacotes comercializa.           |
+| Preço               | Valores publicamente divulgados, quando disponíveis.       |
+| Promessas           | Quais benefícios afirma entregar.                          |
+| Provas              | Como demonstra capacidade e credibilidade.                 |
+| Comunicação         | Linguagem, argumentos e temas utilizados.                  |
+| Distribuição        | Canais e formatos de presença.                             |
+| Conversão           | Como conduz o interessado à contratação.                   |
+| Experiência pública | Reclamações, avaliações e dificuldades relatadas.          |
+
+A plataforma deverá produzir fichas individuais e uma matriz comparativa.
+
+Exemplo conceitual de matriz competitiva
+
+| Critério                  | Empresa A  | Empresa B      | Empresa C        |
+| ------------------------- | ---------- | -------------- | ---------------- |
+| Oferta principal          | Pacotes    | Serviço avulso | Projeto completo |
+| Preço público             | Disponível | Não divulgado  | Disponível       |
+| Prova                     | Portfólio  | Depoimentos    | Demonstração     |
+| Canal principal observado | Busca      | Instagram      | Indicação        |
+| Diferenciação declarada   | Agilidade  | Especialização | Variedade        |
+
+Exemplo ilustrativo. Não representa concorrentes pesquisados.
+
+O objetivo não é descobrir quem é o melhor concorrente. É entender as escolhas estratégicas de cada um e identificar espaços que ainda podem ser explorados.
+
+Entrega: Dossiê de Inteligência Competitiva, com fichas dos concorrentes, matriz comparativa, evidências e limitações.
+
+### Missão 1.6 — Investigar a voz pública do mercado
+
+Objetivo: entender o que os compradores demonstram valorizar, questionar e rejeitar.
+
+Esta missão utiliza uma parte importante da metodologia PRISMA: observar a linguagem pública das pessoas, em vez de depender exclusivamente das opiniões do empreendedor sobre seus clientes.
+
+O Marco Zero deverá pesquisar sinais como:
+
+- Reclamações.
+- Dúvidas recorrentes.
+- Perguntas sobre preço.
+- Frustrações com prestadores.
+- Comparações entre alternativas.
+- Dificuldades de utilização.
+- Expectativas não atendidas.
+- Critérios de escolha.
+- Elogios e características valorizadas.
+- Razões declaradas para contratar ou não contratar.
+
+As fontes poderão incluir avaliações públicas, comentários, fóruns, comunidades e conteúdos acessíveis conforme as condições de uso de cada plataforma.
+
+As evidências serão organizadas em quatro categorias:
+
+| Categoria            | Significado                                      |
+| -------------------- | ------------------------------------------------ |
+| Necessidades         | O que as pessoas procuram resolver.              |
+| Frustrações          | O que consideram insatisfatório.                 |
+| Critérios de escolha | O que pesa na decisão.                           |
+| Linguagem            | Como descrevem suas necessidades e experiências. |
+
+Cada achado deverá preservar:
+
+- Fonte.
+- Data.
+- Contexto.
+- Trecho ou síntese.
+- Interpretação.
+- Confiança.
+- Limitações.
+- Relação com a oferta.
+
+O Marco Zero não deverá inventar citações nem afirmar que uma amostra limitada representa todo o público brasileiro.
+
+Entrega: Mapa da Voz Pública do Mercado, com padrões de linguagem, dúvidas, insatisfações e sinais de demanda.
+
+Marco de progresso — semana 2
+
+O empreendedor terá recebido um panorama competitivo e uma investigação das experiências públicas dos compradores.
+
+Entregáveis: Panorama do Mercado + Dossiê de Inteligência Competitiva + Mapa da Voz Pública do Mercado.
+
+Segundo momento de revelação: o cliente descobre como o mercado se apresenta, quais argumentos estão saturados e quais problemas parecem insuficientemente atendidos.
+
+## Semana 3 — Público, oferta e viabilidade do negócio
+
+FOCO: DESCOBRIR ONDE A EMPRESA POSSUI MAIOR ADEQUAÇÃO E POTENCIAL DE COMPETIÇÃO
+
+### Missão 1.7 — Identificar segmentos e situações prioritárias de compra
+
+Objetivo: compreender quais grupos de compradores apresentam maior compatibilidade com o negócio e em quais circunstâncias procuram uma solução.
+
+O Marco Zero deverá organizar os sinais de mercado e as informações fornecidas pelo empreendedor.
+
+Não queremos uma persona genérica, composta por idade, gênero e preferências superficiais.
+
+Queremos compreender:
+
+- Quem apresenta a necessidade?
+- Em que circunstância ela aparece?
+- O que desencadeia a procura?
+- O que a pessoa está tentando alcançar?
+- Quais alternativas considera?
+- Quais dúvidas aparecem?
+- O que impede a contratação?
+- Qual é a urgência ou importância da necessidade?
+
+O sistema deverá formular segmentos provisórios e compará-los.
+
+Exemplo:
+
+Uma empresa de serviços de comunicação pode perceber diferenças entre:
+
+- Negócios que estão começando.
+- Empresas que já vendem, mas não conseguem comunicar seu diferencial.
+- Empresas estruturadas que precisam organizar sua presença comercial.
+
+Cada segmento possui necessidades e condições diferentes. A empresa precisa identificar onde sua oferta tem melhor adequação, sem assumir que deve atender todos igualmente.
+
+Entrega: Mapa de Segmentos e Situações de Compra, com públicos prioritários provisórios e justificativa.
+
+### Missão 1.8 — Auditar a arquitetura da oferta atual
+
+Objetivo: descobrir se aquilo que a empresa vende corresponde às necessidades e expectativas identificadas.
+
+O Marco Zero deverá analisar cada oferta prioritária.
+
+A auditoria deverá responder:
+
+- O que está sendo vendido?
+- Para quem?
+- Qual problema atende?
+- Qual transformação plausível proporciona?
+- Quais são os entregáveis?
+- O que está incluído?
+- Quais são os limites?
+- Qual é o processo de execução?
+- Quais são as condições de contratação?
+- Quais provas sustentam as promessas?
+- Quais diferenças existem em relação às alternativas?
+
+O sistema também deverá comparar a oferta com aquilo que foi identificado no estudo competitivo.
+
+Isso permite descobrir, por exemplo:
+
+- Uma necessidade que nenhum concorrente aborda claramente.
+- Uma entrega comum apresentada de maneira confusa.
+- Uma promessa que todos utilizam e que não diferencia ninguém.
+- Um complemento útil que poderia aumentar o valor percebido.
+- Um serviço que consome recursos sem contribuir para a proposta principal.
+
+Entrega: Auditoria da Oferta, com composição, adequação, promessas, provas, limitações e oportunidades de melhoria.
+
+### Missão 1.9 — Avaliar a viabilidade comercial e operacional
+
+Objetivo: descobrir se o negócio consegue sustentar aquilo que pretende vender e quais limitações precisam ser consideradas.
+
+Esta será uma análise inicial, não a reformulação completa de preços e pacotes, que ficará aprofundada no mês 8.
+
+O empreendedor deverá informar, quando disponível:
+
+- Ticket médio.
+- Custos diretos.
+- Despesas variáveis.
+- Capacidade de atendimento.
+- Tempo de execução.
+- Recursos necessários.
+- Sazonalidade.
+- Margem estimada.
+- Dependência de fornecedores.
+- Limitações de equipe e estrutura.
+
+O Marco Zero deverá produzir uma leitura de viabilidade com três dimensões:
+
+Atração: existe demanda ou interesse observável pela solução?
+
+Economia: existe uma perspectiva razoável de contribuição financeira?
+
+Entrega: a empresa consegue executar a promessa com os recursos disponíveis?
+
+Quando faltarem dados financeiros, o sistema deverá mostrar quais informações ainda são necessárias, em vez de apresentar margens ou resultados inventados.
+
+Entrega: Diagnóstico Inicial de Viabilidade, com custos informados, capacidade, riscos e lacunas econômicas.
+
+Marco de progresso — semana 3
+
+O empreendedor terá uma compreensão mais clara dos compradores prioritários, da adequação das ofertas e da capacidade de competir.
+
+Entregáveis: Mapa de Segmentos + Auditoria da Oferta + Diagnóstico Inicial de Viabilidade.
+
+Terceiro momento de revelação: o cliente começa a reconhecer quais compradores fazem mais sentido para seu negócio e quais ofertas podem representar uma vantagem competitiva real.
+
+## Semana 4 — Construir a vantagem estratégica e iniciar a execução
+
+FOCO: SÍNTESE, DIFERENCIAÇÃO E PRIMEIRA CONQUISTA PRÁTICA
+
+### Missão 1.10 — Construir o Mapa de Oportunidades Competitivas
+
+Objetivo: cruzar as informações do mês para identificar espaços que merecem ser explorados.
+
+Esta missão é o centro intelectual da fundação.
+
+O Marco Zero deverá relacionar:
+
+- Necessidades identificadas.
+- Lacunas observadas no mercado.
+- Práticas dos concorrentes.
+- Características das ofertas.
+- Capacidades do negócio.
+- Limitações operacionais.
+- Evidências disponíveis.
+
+O resultado será uma matriz de oportunidades.
+
+| Oportunidade                          | Evidência                                 | Capacidade do negócio | Decisão provisória |
+| ------------------------------------- | ----------------------------------------- | --------------------- | ------------------ |
+| Melhorar clareza da oferta            | Dúvidas recorrentes                       | Alta                  | Priorizar          |
+| Atender um segmento pouco contemplado | Sinais públicos e entrevistas existentes  | Média                 | Investigar         |
+| Criar novo pacote                     | Demanda aparente                          | Baixa                 | Adiar              |
+| Demonstrar melhor o processo          | Comunicação concorrente pouco explicativa | Alta                  | Testar             |
+
+O Marco Zero deverá diferenciar oportunidades observadas de hipóteses.
+
+Não existe garantia de que uma lacuna identificada será lucrativa. Ela representa um espaço de investigação e possível vantagem.
+
+Entrega: Mapa de Oportunidades Competitivas, com oportunidades, evidências, capacidade e prioridade.
+
+### Missão 1.11 — Construir a primeira arquitetura de vantagem e comunicação
+
+Objetivo: transformar a investigação em uma direção estratégica preliminar.
+
+O empreendedor deverá receber uma proposta de organização estratégica contendo:
+
+1\. Público prioritário: quem merece receber maior atenção.
+
+2\. Situação de compra: em qual circunstância a empresa quer ser considerada.
+
+3\. Necessidade central: qual problema pretende atender.
+
+4\. Proposta de valor: por que sua oferta pode ser relevante.
+
+5\. Diferenças demonstráveis: o que realmente muda em sua entrega.
+
+6\. Provas necessárias: o que ainda precisa ser demonstrado.
+
+7\. Mensagem inicial: qual argumento deverá orientar a comunicação.
+
+8\. Oferta prioritária: qual solução merece maior atenção.
+
+O Marco Zero poderá apresentar duas ou três hipóteses estratégicas para comparação.
+
+A recomendação deverá considerar:
+
+- Relevância para o público.
+- Capacidade da empresa.
+- Evidência disponível.
+- Viabilidade comercial.
+- Potencial de diferenciação.
+- Riscos de execução.
+
+Importante: essa arquitetura será uma primeira versão, não uma verdade definitiva. O mês 2 aprofundará as entrevistas com compradores e a validação das mensagens e do posicionamento.
+
+Entrega: Mapa Estratégico de Vantagem Competitiva versão 0.1, com público, situação de compra, proposta de valor, diferenciais e mensagens iniciais.
+
+### Missão 1.12 — Executar a primeira intervenção e apresentar o Plano de Fundação
+
+Objetivo: transformar o conhecimento construído ao longo do mês em uma mudança utilizável no negócio.
+
+Não queremos encerrar o primeiro mês com um relatório bonito e nenhuma aplicação.
+
+O Marco Zero deverá selecionar uma ação prática com base no diagnóstico.
+
+Exemplos:
+
+- Criar uma apresentação comercial mais clara.
+- Reformular a descrição da oferta prioritária.
+- Desenvolver um roteiro de atendimento.
+- Criar um conteúdo estratégico com argumento competitivo.
+- Organizar uma FAQ comercial.
+- Melhorar um perfil ou canal existente.
+- Criar uma proposta comercial inicial.
+- Planejar uma ação de distribuição.
+- Preparar a solicitação de criação de sua página, quando adequada.
+
+O sistema deverá selecionar uma intervenção prioritária, respeitando a capacidade do empreendedor.
+
+A missão também consolidará o Plano de Fundação dos próximos 60 a 90 dias, estabelecendo:
+
+- Objetivo principal.
+- Três prioridades.
+- Ações iniciais.
+- Indicadores.
+- Responsáveis.
+- Dependências.
+- Lacunas de informação.
+- Próximas validações.
+
+O encerramento deverá registrar o que foi produzido, o que foi implementado e o que ainda precisa de confirmação.
+
+Entrega: Primeira Intervenção Comercial + Plano de Fundação Estratégica, com prioridades e próximos passos.
+
+Marco de progresso — semana 4
+
+O empreendedor terá encerrado o primeiro mês com uma leitura estratégica estruturada, oportunidades identificadas, uma direção preliminar de vantagem e uma primeira aplicação prática.
+
+Quarto momento de revelação: o cliente deixa de apenas conhecer problemas e passa a enxergar onde pode competir, o que precisa desenvolver e qual ação deve realizar primeiro.
+
+# 5. O grande entregável: Dossiê Estratégico de Fundação
+
+Este é o elemento que deverá transformar a percepção do primeiro mês.
+
+Não basta entregar doze missões concluídas. O cliente precisa receber um documento que faça sentido como patrimônio intelectual do negócio.
+
+Proponho chamar o resultado de Dossiê de Vantagem — Diagnóstico Estratégico do Negócio.
+
+Entregável principal do Mês 01
+
+# Dossiê de Vantagem
+
+Uma leitura estratégica e competitiva da empresa, construída a partir de sua realidade, das características do mercado e das evidências disponíveis.
+
+Conteúdo do dossiê
+
+1. Raio-X empresarial — modelo de negócio, estrutura, oferta e situação atual.
+2. Panorama de mercado — categoria, dinâmica, alternativas e sinais relevantes.
+3. Inteligência competitiva — análise de concorrentes, ofertas, posicionamento e comunicação.
+4. Voz pública do mercado — dúvidas, reclamações, desejos e critérios de escolha.
+5. Mapa de públicos — segmentos e situações prioritárias de compra.
+6. Auditoria da oferta — composição, promessas, adequação e pontos de fricção.
+7. Viabilidade inicial — custos conhecidos, capacidade e riscos.
+8. Mapa de oportunidades — espaços competitivos que merecem investigação.
+9. Vantagem estratégica preliminar — proposta de valor, diferenças possíveis e provas necessárias.
+10. Plano de fundação — prioridades e primeiras ações dos próximos 60 a 90 dias.
+
+## 5.1 A experiência de leitura
+
+Não recomendo entregar um PDF excessivamente acadêmico, com dezenas de páginas sem hierarquia visual.
+
+O dossiê precisa ser uma experiência executiva de inteligência.
+
+Proponho esta sequência:
+
+Abertura — O que encontramos no seu mercado
+
+Uma síntese das principais descobertas, oportunidades e problemas identificados.
+
+Capítulo 1 — Seu negócio por dentro
+
+Como a empresa funciona, quais são seus ativos e quais limitações merecem atenção.
+
+Capítulo 2 — O mercado em que você compete
+
+Como a categoria está organizada e quais alternativas disputam o mesmo comprador.
+
+Capítulo 3 — O que os concorrentes estão fazendo
+
+Comparação individual e coletiva de ofertas, promessas, provas, canais e estratégias observáveis.
+
+Capítulo 4 — O que os compradores estão dizendo
+
+Dúvidas, desejos, insatisfações e padrões encontrados em fontes públicas.
+
+Capítulo 5 — Onde estão as oportunidades
+
+Espaços de diferenciação, públicos, necessidades e ofertas que merecem investigação.
+
+Capítulo 6 — Como sua empresa pode competir
+
+Direção estratégica preliminar, proposta de valor e primeira arquitetura de comunicação.
+
+Capítulo 7 — Seu plano de fundação
+
+O que deverá ser desenvolvido primeiro, por quê e como o Marco Zero continuará apoiando a execução.
+
+Cada afirmação relevante deverá apresentar sua origem, data, contexto e grau de confiança. Os pontos não verificados permanecerão identificados como hipóteses.
+
+## 5.2 A sensação de vantagem
+
+É aqui que devemos trabalhar a dimensão emocional que você mencionou.
+
+O cliente precisa encontrar descobertas que não esperava.
+
+Exemplos de como apresentar:
+
+- “Você está concorrendo com empresas que talvez nem considerasse concorrentes.”
+- “Estas são as cinco promessas que mais se repetem entre os concorrentes analisados.”
+- “Encontramos três objeções que aparecem nas experiências públicas dos compradores.”
+- “Sua oferta atende a uma necessidade que merece ser investigada com mais profundidade.”
+- “Este é o espaço em que sua capacidade atual parece permitir uma diferenciação mais concreta.”
+- “Você está disputando atenção em um mercado onde estas características já são amplamente utilizadas.”
+
+A sensação procurada é:
+
+“Agora eu sei onde estou, quem está disputando esse mercado, o que os compradores valorizam e onde minha empresa pode encontrar espaço para crescer.”
+
+Isso produz orgulho, confiança e uma percepção real de vantagem informacional.
+
+Não devemos afirmar que conhecemos informações secretas dos concorrentes. A vantagem está na pesquisa, no cruzamento das evidências, na interpretação e na aplicação específica ao negócio daquele cliente.
+
+# 6. A nova experiência de entrada: primeiros sete dias
+
+A primeira semana será determinante para a retenção.
+
+Precisamos estabelecer uma progressão em que cada contato com a plataforma revele algo útil.
+
+| Momento         | Experiência                           | Valor percebido                                              |
+| --------------- | ------------------------------------- | ------------------------------------------------------------ |
+| Entrada         | Imersão no negócio                    | “O sistema está compreendendo minha empresa.”                |
+| Primeiros dias  | Diagnóstico inicial                   | “Agora consigo enxergar problemas que não havia organizado.” |
+| Dias seguintes  | Identificação da arena competitiva    | “Estou descobrindo quem realmente disputa meu mercado.”      |
+| Até o 7º dia    | Primeira leitura executiva de mercado | “Já recebi uma análise que dificilmente produziria sozinho.” |
+| Segunda semana  | Dossiê competitivo aprofundado        | “Estou conhecendo melhor meus concorrentes e compradores.”   |
+| Terceira semana | Segmentos, oferta e viabilidade       | “Agora sei onde minha oferta possui maior adequação.”        |
+| Quarta semana   | Dossiê de Vantagem                    | “Tenho uma direção estratégica e um plano concreto.”         |
+
+### O primeiro momento de encantamento
+
+Minha recomendação é que até o sétimo dia o cliente receba uma entrega chamada:
+
+Primeira Leitura de Mercado — O que encontramos sobre sua empresa e seu ambiente competitivo.
+
+Esse documento preliminar poderá conter:
+
+- Diagnóstico inicial do negócio.
+- Mapa preliminar dos concorrentes.
+- Três observações competitivas relevantes.
+- Primeiros sinais da voz pública do mercado.
+- Uma oportunidade que merece investigação.
+- Uma prioridade recomendada.
+
+Ele não precisa esperar o fim do mês para perceber o diferencial da assinatura.
+
+A investigação continuará sendo aprofundada nas semanas seguintes.
+
+# 7. Sua página — novo fluxo de experiência e produção
+
+Aqui precisamos realizar uma mudança funcional e de linguagem.
+
+A partir de agora, a nomenclatura será sua página. O termo “página autoral” deverá ser eliminado das missões, textos de interface, orientações e materiais do produto.
+
+Também precisamos deixar explícito que o cliente não edita sua página diretamente dentro do Marco Zero.
+
+A produção é feita manualmente pela equipe de desenvolvimento.
+
+## 7.1 Filtro de entrada
+
+No onboarding, o sistema deverá perguntar:
+
+Você já tem sua página?
+
+Queremos entender como sua empresa apresenta seus serviços, produtos e formas de contato na internet.
+
+Sim, já tenho minha página.
+
+Não, ainda não tenho.
+
+Minha página está sendo produzida.
+
+Não sei exatamente.
+
+Tudo bem. Sua estratégia não depende de já possuir uma página.
+
+Primeiro vamos compreender seu negócio, sua oferta e seu mercado. A criação da sua página poderá ser organizada posteriormente, conforme as condições do serviço contratado.
+
+Registrar resposta
+
+Demonstração da lógica de interface; o botão copia a resposta e não grava dados no sistema real.
+
+## 7.2 Se o cliente já possui sua página
+
+O Marco Zero poderá solicitar o endereço e realizar uma análise complementar.
+
+Essa análise poderá avaliar:
+
+- Clareza da apresentação.
+- Coerência com a oferta.
+- Identificação do público.
+- Organização das informações.
+- Apresentação de provas.
+- Funcionamento dos CTAs.
+- Caminho até o contato.
+- Experiência em dispositivos móveis.
+
+Mas existe uma diferença importante:
+
+Analisar sua página não significa permitir que você a edite diretamente.
+
+O diagnóstico será utilizado para orientar recomendações ou encaminhar uma solicitação de alteração à equipe, conforme o serviço contratado.
+
+## 7.3 Se o cliente não possui sua página
+
+O sistema deverá:
+
+1. Registrar que não possui sua página.
+2. Continuar normalmente o primeiro mês.
+3. Não apresentar missões de avaliação ou alteração de uma página inexistente.
+4. Concluir o diagnóstico de público, mercado e oferta.
+5. Disponibilizar uma solicitação de criação, caso esteja contemplada em seu plano ou contratação.
+
+Nesse momento, o briefing de produção será alimentado pelas informações estratégicas já construídas.
+
+Isso evita que os programadores precisem construir a página com informações incompletas e reduz o retrabalho.
+
+## 7.4 Processo real de produção
+
+A página deverá ter uma fila de produção própria dentro do Marco Zero, com o seguinte fluxo:
+
+Produção da sua página
+
+1. Solicitação
+
+   O cliente solicita a criação e informa os materiais necessários.
+2. Briefing estratégico
+
+   O sistema reúne público, oferta, mensagens, identidade, serviços e CTAs.
+3. Fila de produção
+
+   A solicitação é encaminhada aos programadores do Marco Zero.
+4. Desenvolvimento manual
+
+   A equipe constrói a página conforme o briefing aprovado.
+5. Revisão interna
+
+   A equipe verifica funcionamento, conteúdo, links, responsividade e qualidade.
+6. Revisão do cliente
+
+   O cliente visualiza a versão e solicita ajustes dentro das condições de produção contratadas.
+7. Aprovação e publicação
+
+   A página é aprovada e publicada conforme a configuração do serviço.
+
+O cliente deverá acompanhar o estado da solicitação, visualizar a versão e aprovar ou solicitar alterações.
+
+Ele não deverá ser apresentado como editor da página. A operação é executada pela equipe de desenvolvimento.
+
+Também recomendo separar a fila de produção dos critérios de conclusão das missões estratégicas. Um atraso de produção de página não poderá impedir que o empreendedor continue seu programa.
+
+# 8. Como o Mês 01 deverá se conectar ao Mês 02
+
+Existe um risco importante: avançarmos tanto no primeiro mês que acabemos repetindo o trabalho do mês 2.
+
+Precisamos estabelecer uma divisão clara.
+
+| Mês 01 — Fundação                           | Mês 02 — Validação e posicionamento                              |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| Pesquisa pública e inteligência secundária. | Conversas diretas com compradores e potenciais compradores.      |
+| Mapeamento preliminar de segmentos.         | Investigação aprofundada das necessidades e situações de compra. |
+| Análise de concorrentes.                    | Comparação das alternativas sob a perspectiva dos compradores.   |
+| Identificação de sinais de demanda.         | Validação da linguagem, das objeções e dos padrões encontrados.  |
+| Diagnóstico inicial da oferta.              | Escolha e aperfeiçoamento do posicionamento.                     |
+| Hipóteses de diferenciação.                 | Seleção de posicionamento e mensagens mais sustentadas.          |
+
+O mês 1 responde:
+
+“O que conseguimos descobrir sobre este negócio e o mercado a partir de sua realidade e das evidências disponíveis?”
+
+O mês 2 responde:
+
+“Como os compradores realmente percebem essas hipóteses, o que precisamos corrigir e qual posicionamento merece ser adotado?”
+
+Assim, não estamos repetindo pesquisas. Estamos avançando de uma investigação inicial para uma validação mais profunda.
+
+O Mês 02 já possui missões de entrevistas com compradores, identificação das situações de compra, análise de alternativas e teste de mensagens. Essa estrutura deverá ser preservada e utilizada como continuação natural da fundação.
+
+# 9. A experiência emocional que queremos construir
+
+Considero importante estabelecer explicitamente o que o cliente precisa sentir durante o primeiro mês.
+
+# A evolução da percepção do empreendedor
+
+NA ENTRADA
+
+“Eu sei que preciso melhorar meu negócio, mas não sei exatamente onde estão as oportunidades.”
+
+PRIMEIRA SEMANA
+
+“O Marco Zero já identificou aspectos do meu mercado que eu não havia observado.”
+
+SEGUNDA SEMANA
+
+“Agora conheço melhor meus concorrentes e as dificuldades que os compradores demonstram.”
+
+TERCEIRA SEMANA
+
+“Sei quais públicos e ofertas parecem ter maior adequação ao meu negócio.”
+
+ENCERRAMENTO
+
+“Tenho uma compreensão estratégica do meu negócio, sei onde posso competir e tenho um plano para avançar.”
+
+Essa progressão precisa estar refletida na interface, nos relatórios, nas recomendações e nas mensagens do Marco Zero.
+
+Não queremos estimular a vaidade por meio de elogios vazios como “sua empresa é extraordinária” ou “você está anos à frente de seus concorrentes”.
+
+Queremos que o cliente sinta orgulho porque possui uma compreensão mais profunda do próprio negócio e consegue sustentar suas decisões com argumentos e informações que antes não tinha.
+
+Isso é uma experiência de autoridade.
+
+# 10. Mudanças obrigatórias na especificação do produto
+
+Esta revisão precisa ser incorporada ao briefing técnico, não ficar apenas no documento das missões.
+
+Proponho as seguintes alterações.
+
+| Componente                | Mudança necessária                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Onboarding                | Transformar o primeiro cadastro em uma imersão sobre o negócio, com informações sobre oferta, público, operação, concorrência e objetivos. |
+| Diagnóstico               | Ampliar para um diagnóstico estratégico 360°.                                                                                              |
+| Primeira entrega de valor | Substituir a publicação da página por uma primeira leitura estratégica e competitiva em até sete dias.                                     |
+| Radar                     | Ativar pesquisa competitiva desde o primeiro mês, conectada ao perfil do negócio.                                                          |
+| Memória Estratégica       | Começar a ser preenchida durante a fundação e preservar fatos, hipóteses e evidências.                                                     |
+| Biblioteca                | Criar o primeiro conjunto de referências competitivas e sinais de demanda.                                                                 |
+| Página                    | Adicionar filtro de existência e remover qualquer pressuposto de edição direta pelo cliente.                                               |
+| Produção                  | Criar fluxo operacional de solicitação, desenvolvimento, revisão e publicação pela equipe.                                                 |
+| Missões                   | Substituir os checklists centrados em página pelas 12 missões de fundação.                                                                 |
+| Painel inicial            | Mostrar descobertas, inteligência produzida, oportunidades e progresso estratégico.                                                        |
+| Mês 2                     | Receber o Dossiê de Fundação como contexto inicial, sem reiniciar a pesquisa.                                                              |
+
+## 10.1 Nova métrica de ativação
+
+O briefing técnico atual considera o tempo até a primeira mudança verificável relacionada ao negócio como um indicador importante.&#x20;
+
+Marco_Zero_Briefing_Definitivo_Produto_Arquitetura(1).docx
+
+
+
+Quero acrescentar uma definição mais adequada ao novo primeiro mês.
+
+Primeiro Valor Estratégico (PVE): tempo entre a ativação e a primeira entrega de inteligência personalizada que o cliente consegue consultar e utilizar para tomar uma decisão.
+
+Esse evento poderá ocorrer quando:
+
+- O diagnóstico inicial for disponibilizado.
+- A primeira análise competitiva for entregue.
+- Uma oportunidade for identificada com evidências.
+- Uma decisão estratégica for fundamentada.
+
+Assim, o cliente pode receber valor mesmo antes de ter sua página.
+
+Também recomendo acompanhar:
+
+| Indicador do produto                  | O que mede                                                   |
+| ------------------------------------- | ------------------------------------------------------------ |
+| Tempo até primeiro valor estratégico  | Quanto tempo leva para receber uma primeira descoberta útil. |
+| Visualização do Dossiê                | Se o cliente acessa a análise entregue.                      |
+| Descobertas consideradas relevantes   | Quais achados ele reconhece como úteis.                      |
+| Decisões apoiadas por evidências      | Se a inteligência se transforma em ação.                     |
+| Missões concluídas por semana         | Se a experiência é executável.                               |
+| Retenção nos primeiros 30 dias        | Se o valor inicial sustenta a continuidade.                  |
+| Solicitações de criação de sua página | Interesse no serviço, sem confundi-lo com ativação geral.    |
+
+O indicador de valor estratégico precisa ser medido separadamente da produção da página.
+
+# 11. Minha decisão final
+
+Eu faria uma alteração de posicionamento do primeiro mês.
+
+O Marco Zero não deve receber o cliente e pedir que ele comece a arrumar sua presença digital.
+
+Deve recebê-lo e começar a investigar seu negócio.
+
+O primeiro mês precisa ser uma experiência de inteligência estratégica assistida, com entregas que justifiquem a assinatura desde a primeira semana.
+
+O cliente deverá receber um nível de análise que normalmente exigiria contratar diferentes profissionais ou dedicar muitas horas a pesquisas, comparações, auditorias e organização de informações.
+
+A plataforma deverá realizar a maior parte dessa investigação, deixando para o empreendedor as informações que somente ele pode fornecer, as validações necessárias e as decisões que dependem de sua experiência.
+
+Minha recomendação é consolidar as seguintes decisões:
+
+1. Substituir o primeiro mês atual pelo novo Mês 01 — Fundação Estratégica e Inteligência de Mercado.
+2. Implementar as 12 missões desenvolvidas nesta proposta.
+3. Tornar o Dossiê de Vantagem o principal entregável do mês.
+4. Garantir uma primeira leitura competitiva personalizada nos primeiros sete dias.
+5. Transformar sua página em uma entrega opcional e manual, com fluxo de produção próprio.
+6. Eliminar a linguagem de edição direta da página.
+7. Diferenciar a investigação inicial do mês 1 da validação direta com compradores do mês 2.
+
+A mudança mais importante é esta: o cliente não deve pagar o primeiro mês para aprender a organizar sua página. Deve pagar para compreender o negócio em que está investindo sua vida, descobrir oportunidades que ainda não enxergava e conquistar uma vantagem estratégica que possa utilizar nos meses seguintes.
+
+Essa é a fundação que o Marco Zero precisa entregar.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-04T16:02:08-03:00.
+</ADDITIONAL_METADATA>

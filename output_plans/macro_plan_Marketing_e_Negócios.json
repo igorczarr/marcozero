@@ -1,0 +1,133 @@
+{
+    "1_anthropologist": {
+        "mimetic_desire": {
+            "mediator": "Influenciadores de marketing digital bem-sucedidos que apresentam resultados práticos.",
+            "rival": "Professores de cursos teóricos que não entregam valor prático."
+        },
+        "jungian_shadow": "A frustração e a insegurança em relação à eficácia das estratégias de marketing e à própria capacidade de gerar resultados.",
+        "lexicon": {
+            "tribal_words": [
+                "saturação",
+                "teoria",
+                "conteúdo"
+            ],
+            "taboo_words": [
+                "fraude",
+                "ilusão"
+            ]
+        },
+        "jtbd_3d": {
+            "functional": "Oferecer estratégias práticas e aplicáveis para marketing e vendas.",
+            "emotional": "Querem se sentir confiantes e capazes de gerar resultados tangíveis.",
+            "social": "Querem ser vistos como bem-sucedidos e respeitados no seu nicho de mercado."
+        }
+    },
+    "2_brand_book": {
+        "category_pov": "O primeiro guia prático para resultados em marketing digital.",
+        "narrative": {
+            "the_inevitable_shift": "O mundo do marketing está saturado de teorias complexas que não trazem resultados práticos. As empresas estão cansadas de promessas vazias e buscam soluções que realmente funcionem.",
+            "the_enemy": "Os cursos teóricos e os professores que falham em entregar valor prático, perpetuando a frustração e a insegurança dos profissionais de marketing.",
+            "the_magic_vehicle": "Nosso método exclusivo combina estratégias práticas e aplicáveis, permitindo que nossos clientes transformem teoria em resultados tangíveis de forma rápida e eficaz."
+        },
+        "brand_constraints": {
+            "archetype": "O Sábio - Representa conhecimento prático e sabedoria, oferecendo soluções que realmente funcionam e ajudam os clientes a se sentirem confiantes em suas habilidades.",
+            "tone_of_voice": "Direto e Inspirador, incentivando a ação imediata e a autoconfiança."
+        },
+        "the_cult": {
+            "rituals": [
+                "Compartilhar resultados tangíveis em grupos de apoio",
+                "Participar de workshops práticos mensais para troca de experiências"
+            ],
+            "insiders_vs_outsiders": "Chamamos nossos seguidores de 'Praticantes de Resultados' e os ignorantes de 'Teóricos Frustrados'."
+        }
+    },
+    "3_product_engineering": {
+        "refined_product_name": "Instagram Vendas Descomplicado",
+        "ideal_format": "Desafio de 21 Dias - Este formato cria um senso de urgência e pertencimento, permitindo que os participantes se sintam parte de uma comunidade enquanto aplicam as estratégias práticas diariamente, combatendo a frustração e a insegurança.",
+        "unique_mechanism": "O Método das Vendas Empáticas: ensina a entender profundamente a dor do cliente e criar conteúdos que realmente ressoem com eles, ao invés de seguir fórmulas genéricas e saturadas.",
+        "core_promise": "Transforme sua insegurança em resultados tangíveis em apenas 21 dias, criando conteúdos que não apenas vendem, mas que conectam e geram confiança.",
+        "features_to_cut": [
+            "Aulas teóricas longas que não oferecem aplicação prática imediata.",
+            "Conteúdos redundantes sobre algoritmos e métricas que não impactam diretamente nas vendas."
+        ],
+        "must_have_features": [
+            "Workshops semanais ao vivo para feedback direto e ajustes nas estratégias individuais.",
+            "Modelo de conteúdo prático que os alunos podem personalizar para seu nicho específico, garantindo que cada um se sinta confiante e respeitado em sua área."
+        ],
+        "price_anchor_logic": "Ancorar o preço em comparação a cursos teóricos que custam entre R$ 1.500 a R$ 3.000, mas que falham em entregar resultados práticos, justificando um valor justo entre R$ 497 e R$ 997 para o Desafio de 21 Dias."
+    },
+    "4_copy_and_conversion": {
+        "offer_engineering": {
+            "unique_mechanism": "Método das Vendas Empáticas",
+            "risk_reversal": "Garantia de satisfação total em 21 dias: se você não estiver satisfeito com os resultados, devolvemos seu investimento."
+        },
+        "vsl_liquid_blocks": [
+            {
+                "type": "Pattern Interrupt",
+                "copy": "Você está cansado de promessas vazias e cursos que não entregam resultados?"
+            },
+            {
+                "type": "Shadow Agitation",
+                "copy": "A frustração de não conseguir vender e a insegurança de não saber como se conectar com seu público podem ser devastadoras."
+            },
+            {
+                "type": "Mechanism Reveal",
+                "copy": "Apresentamos o Método das Vendas Empáticas, a única abordagem que transforma sua insegurança em resultados tangíveis."
+            },
+            {
+                "type": "Decoy Price Drop",
+                "copy": "Enquanto cursos teóricos custam entre R$ 1.500 e R$ 3.000, você pode acessar nosso Desafio de 21 Dias por apenas R$ 497!"
+            }
+        ],
+        "angle_based_remarketing": [
+            {
+                "day": 1,
+                "angle": "Lógica / ROI",
+                "ad_copy": "Invista R$ 497 e transforme sua abordagem de vendas em 21 dias, gerando resultados que você nunca imaginou."
+            },
+            {
+                "day": 2,
+                "angle": "Medo / Escassez",
+                "ad_copy": "As vagas para o Desafio de 21 Dias são limitadas. Não perca a chance de mudar sua trajetória profissional!"
+            },
+            {
+                "day": 3,
+                "angle": "Identidade / Ego",
+                "ad_copy": "Seja um Praticante de Resultados e destaque-se no seu nicho. Não seja apenas mais um Teórico Frustrado."
+            }
+        ]
+    },
+    "5_macro_strategy": {
+        "strategy_overview": {
+            "core_objective": "Lançar o produto com foco em captação de leads orgânicos e anúncios diretos para a página de vendas, utilizando uma abordagem prática e direta que ressoe com a frustração do público-alvo.",
+            "viral_angle_selected": "Entender a dor do cliente é a chave para escalar vendas de forma eficaz."
+        },
+        "delegation_to_copy_chief": [
+            {
+                "generator_type": "vsl",
+                "briefing": "Crie um vídeo de vendas (VSL) utilizando a estrutura PAS (Problem Agitate Solve). Comece identificando a frustração do cliente com cursos teóricos (Problema), agite essa dor mostrando as consequências da falta de resultados práticos (Agitar), e então apresente nosso método exclusivo como a solução que transforma teoria em resultados tangíveis (Resolver). Utilize gatilhos de Prova Social e Autoridade ao longo do vídeo.",
+                "tessera_column": "VSLs"
+            },
+            {
+                "generator_type": "meta_ads",
+                "briefing": "Desenvolva anúncios para redes sociais que abordem diretamente a dor do cliente, utilizando a estrutura PAS. Destaque a frustração com cursos teóricos e a necessidade de resultados práticos. Inclua um forte chamado à ação para se inscrever e conhecer nosso método. Utilize elementos de Prova Social, como depoimentos de 'Praticantes de Resultados'.",
+                "tessera_column": "Anúncios"
+            },
+            {
+                "generator_type": "promo_emails",
+                "briefing": "Escreva uma sequência de e-mails promocionais que introduzam o conceito de 'Teóricos Frustrados' versus 'Praticantes de Resultados'. Utilize a estrutura PAS para cada e-mail, começando com a dor, agitando a frustração e, em seguida, apresentando nosso método como a solução. Inclua links para a página de vendas e convites para workshops práticos.",
+                "tessera_column": "Emails Promocionais"
+            },
+            {
+                "generator_type": "advertorial",
+                "briefing": "Crie um advertorial que aborde a saturação do marketing com teorias complexas. Utilize a estrutura PAS para discutir como isso afeta os profissionais de marketing e como nosso método prático pode trazer resultados. Inclua exemplos de sucesso e convites para se juntar à comunidade de 'Praticantes de Resultados'.",
+                "tessera_column": "Advertorials"
+            },
+            {
+                "generator_type": "hooks",
+                "briefing": "Desenvolva ganchos para redes sociais que chamem a atenção do público, focando na frustração com cursos teóricos e a promessa de resultados práticos. Utilize perguntas provocativas e declarações impactantes que ressoem com a dor do cliente e incentivem a interação.",
+                "tessera_column": "Ganchos"
+            }
+        ]
+    }
+}

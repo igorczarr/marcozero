@@ -1,0 +1,19 @@
+{
+  "tenant_id": 614,
+  "updated_at": "2026-11-27T02:46:11.636850+00:00",
+  "edits": [
+    {
+      "piece_id": 140,
+      "format": "reels",
+      "changed": false,
+      "recorded_at": "2026-11-27T02:46:11.636850+00:00",
+      "hook_final": "O detalhe que quase ninguém percebe é justamente o que faz [PRODUTO OU SERVIÇO] ser diferente.",
+      "ai_draft_excerpt": "Cena 1...\nCena 2...",
+      "client_final_excerpt": "Cena 1...\nCena 2...",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

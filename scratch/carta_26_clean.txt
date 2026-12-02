@@ -1,0 +1,797 @@
+CARTA 26
+
+ESTRATÉGIA PARA GANHAR
+NO CURTO PRAZO
+
+(5 DE 5 OPERAÇÕES LUCRATIVAS)
+
+EMPIRICUS LONG & SHORT  |  MAX BOHM
+
+DOSSIÊ DE ESTUDO E IMPLEMENTAÇÃO
+
+Transcrição integral • Debriefing estratégico • Aplicações práticas
+
+Documento de estudo histórico. Não constitui recomendação de investimento.
+
+Ficha de identificação e orientação de leitura
+
+
+Campo | Registro
+Carta | 26 — Estratégia para ganhar no curto prazo (5 de 5 operações lucrativas)
+Empresa | Empiricus
+Produto | Empiricus Long & Short
+Especialista | Max Bohm
+Extensão da fonte | 6 páginas
+Preço anunciado | 12 x R$ 232,50; desconto de 10% à vista no cartão
+Resultados destacados | Cinco operações: +31,1%, +4,7%, +3,9%, +13,4% e +6,6%
+Garantia | A carta não anuncia uma garantia de rentabilidade nem reembolso condicionado a desempenho
+Mecanismo central | Explorar a performance relativa entre dois ativos por meio de uma posição comprada e outra vendida
+
+
+
+Nota metodológica A fonte já está em português. O Módulo 1 é uma transcrição organizada, não uma tradução. A redação original foi preservada; a diagramação e os elementos gráficos são descritos quando ajudam a compreender a peça. A avaliação técnica aparece separadamente no Módulo 2.
+
+
+Como utilizar este dossiê
+
+O primeiro módulo documenta o que a carta efetivamente diz. O segundo separa argumento, mecanismo, evidência e lacunas de demonstração. O terceiro transforma a arquitetura de persuasão em modelos adaptáveis a outros mercados. Não confunda alegações históricas da campanha com resultados verificados ou com recomendações atuais.
+
+A campanha apresenta cinco operações vencedoras e chama o desempenho de 100% de taxa de acerto “até então”. A própria carta informa que os lucros são brutos, sem descontar custos. Essa ressalva deve acompanhar qualquer citação dos números.
+
+MÓDULO 1 — TRANSCRIÇÃO INTEGRAL
+
+Fonte: “Estratégia para ganhar no curto prazo (5 de 5 operações lucrativas) — Empiricus”. A transcrição a seguir acompanha a paginação original do PDF. Foram corrigidas apenas falhas evidentes de extração e espaçamento, sem reescrever o argumento.
+
+PÁGINA 1 — ABERTURA E O PROBLEMA DA VOLATILIDADE
+
+Estratégia para ganhar no curto prazo
+(5 de 5 operações lucrativas)
+
+Caro leitor,
+
+Você tem acompanhado a volatilidade extrema que tomou conta do Ibovespa neste ano?
+
+Na semana passada, por exemplo, o índice oscilando entre 38 mil e 41 mil pontos. É uma margem de variação importante, da ordem de 8%, para apenas uma semana.
+
+Entrar em um mercado tão volátil pode lhe trazer retornos substanciais rapidamente, mas também perdas da mesma magnitude.
+
+Imagine comprar as ações da Petrobras na casa de R$ 4,60, esperar um pouco e realizar um lucro da ordem de 8% em cerca de uma semana. Lindo, não?
+
+Poderíamos fazer isso à exaustão, operação atrás de operação, maximizando assim o nosso retorno agregado.
+
+Mas um solavanco para baixo pode colocar tudo a perder. Em um ambiente inóspito como o atual, é um risco que muitas vezes não vale a pena.
+
+Se o mundo está de ponta-cabeça, em fogo cruzado, melhor correr para as trincheiras?
+
+Não necessariamente.
+
+E se houvesse uma forma de capturar a volatilidade sem correr riscos?
+
+Pois há.
+
+Volatilidade gera distorções e são estas que indicam as oportunidades de Long & Short.
+
+Elas possibilitam que você:
+
+1) lucre bastante sem colocar dinheiro
+
+2) que ganhe mesmo em cenário de baixa
+
+PÁGINA 2 — CINCO OPERAÇÕES E A TESE DE LONG & SHORT
+
+3) ganhe muito dinheiro em pouco tempo, explorando momentos de grande volatilidade – como o atual!
+
+Essa é a estratégia do momento.
+
+A mais nova estratégia da Empiricus, que desde 28 de janeiro já gerou 5 operações lucrativas dentre 5 recomendações.
+
+Os lucros são expressivos considerando o curto intervalo de tempo. São elas:
+
+Operação 1: Lucro de +31,1% em 7 dias
+
+Operação 2: Ganho de +4,7% em 1 dia
+
+Operação 3: Lucro de +3,9% em 7 dias
+
+Operação 4: Ganho de +13,4% em 30 dias
+
+Operação 5: Lucro de +6,6% em 7 dias
+
+(lucros brutos, sem descontar custos de operação)
+
+Estamos falando de ganhos muito superiores a qualquer outra aplicação convencional à disposição para TODAS as operações recomendadas até aqui.
+
+100% de taxa de acerto até então.
+
+Obviamente, históricos em Bolsa dizem muito pouco. Retorno passado não é e nunca foi garantia de retorno futuro.
+
+A questão aqui é saber aproveitar esta janela de oportunidade fantástica proporcionada pelo momento de volatilidade.
+
+Veja bem: são lucros em curto prazo, mesmo em um cenário de baixa e sem colocar dinheiro – uma vez que esta estratégia tem exposição líquida de capital próxima de ZERO da sua parte.
+
+Mas, afinal, qual o segredo?
+
+PÁGINA 3 — EXPLICAÇÃO DO MECANISMO E EXEMPLO ITAÚ/BANCO DO BRASIL
+
+Na verdade, não há segredo nenhum aqui. Apenas uma estratégia de investimento consolidada, mas ainda pouco explorada no Brasil.
+
+O nome parece complicado, mas a operação de Long & Short é muito simples: você investe na performance relativa entre os dois ativos.
+
+——
+
+Veja aqui um exemplo prático: utilizando ações dos bancos Itaú e Banco do Brasil em 2015:
+
+Imagine que você queira seguir a estratégia do Long & Short com as ações desses bancos. Para isso, precisa comprar Itaú.
+
+De onde viria o dinheiro dessa compra?
+
+Simples. Da venda de ações do Banco do Brasil.
+
+Você vende ações do Banco do Brasil e, com o dinheiro, compra ações do Itaú.
+
+“Mas eu não tenho ações do Banco do Brasil para vender, você pode pensar...”
+
+E quem foi que disse que as ações a serem vendidas precisam ser suas?
+
+O que você faz é pegar essas ações emprestadas de um terceiro.
+
+Logo em seguida você as vende para comprar Itaú com o dinheiro dessa venda.
+
+Como pode perceber, a quantia recebida na venda de um ativo é imediatamente investida em outro. Logo, seu desembolso financeiro fica perto do zero a zero.
+
+É o que os profissionais do mercado chamam de estar “comprado” em Itaú e “vendido” em Banco do Brasil.
+
+Posteriormente, você devolverá as ações do Banco do Brasil ao seu legítimo dono.
+
+Aí é só fazer o contrário do que fez antes: vender Itaú e comprar de volta Banco do Brasil.
+
+——
+
+O Empiricus Long & Short traz operações dessa natureza e será capitaneado por mim, Max Bohm. Sou ex-gestor de fundos e carrego grande experiência em operações de L&S ao longo da minha trajetória.
+
+PÁGINA 4 — ACOMPANHAMENTO, PREÇO E DEPOIMENTO
+
+Além da recomendação, darei todo o respaldo para os leitores montarem as operações, mesmo aqueles que nunca compraram uma ação, a começar por uma aula em vídeo que você terá à disposição imediatamente.
+
+Mais do que recomendar operações bem-sucedidas, o Empiricus Long & Short tem ensinado as pessoas a realizar as operações. O acompanhamento é integral, para você se sentir plenamente tranquilo desde sua primeira operação.
+
+Diante das inúmeras manifestações de interesse pela estratégia e dúvidas normais neste início de operação do Empiricus Long & Short, na semana após o Carnaval realizaremos uma monitoria, em que esclarecerei pessoalmente as dúvidas para os assinantes da série.
+
+O valor da assinatura anual do Empiricus Long & Short é de 12x R$ 232,50, ou com um desconto de 10% à vista no cartão de crédito.
+
+
+ELEMENTO VISUAL [DEPOIMENTO EM DESTAQUE]
+
+
+“Boa Tarde,
+
+Parabenizo pelo excelente plano da Empiricus, em apenas 5 dias recuperei o investimento feito no plano Empiricus Long & Short, Valeu Empiricus!
+
+Desejo muito sucesso!!!”
+
+A. Jerônimo, assinante do Empiricus Long & Short.
+
+Deixo aqui o convite para que você entre para esse time e comece a ganhar com o Empiricus Long & Short.
+
+Será uma honra compartilhar nossos lucros com você.
+
+PÁGINA 5 — CHAMADA PARA AÇÃO E AVISOS
+
+
+ELEMENTO VISUAL [BOTÃO VERMELHO EM DESTAQUE]
+
+
+COMECE A LUCRAR JÁ COM O EMPIRICUS LONG & SHORT
+
+Um abraço,
+Max Bohm.
+
+
+ELEMENTO VISUAL [QUADRO DE ATENDIMENTO]
+
+
+ESTAMOS AQUI PARA TE AJUDAR NA ESCOLHA DO SEU PLANO!
+
+WhatsApp: 11 93251 0519
+Telefone: 4003 3117 (ligação local)
+E-mail: vendas@empiricus.com.br
+
+INFORMAÇÕES IMPORTANTES
+
+INFORMAÇÕES IMPORTANTES:
+
+Os conteúdos da Empiricus visam informar o seu destinatário sobre matérias relacionadas a economia, finanças e investimentos. A Empiricus se exime de qualquer responsabilidade sobre eventuais prejuízos que o destinatário de seus conteúdos tiver em decorrência da sua tomada de decisão. Embora a Empiricus forneça informações sobre investimentos, fundamentadas sob avaliação criteriosa, não se pode antecipar comportamentos. Padrões, histórico e análise de retornos passados não garantem rentabilidade futura. Todo investimento financeiro, em maior ou menor grau, embute riscos que podem ser mitigados mas não eliminados. A Empiricus alerta para que nunca sejam alocados em renda variável aqueles recursos destinados a despesas imediatas ou de emergência, bem como valores que comprometam o patrimônio do assinante. A Empiricus é uma publicadora de conteúdos, totalmente dissociada do sistema de distribuição de valores mobiliários, e, por conseguinte, não obtém nenhum tipo de receita advinda de comissões, corretagens ou emolumentos sobre montantes eventualmente aplicados. A Empiricus zela pelo direito de privacidade dos seus leitores.
+
+PÁGINA 6 — INSTITUCIONAL
+
+A Empiricus foi fundada em 2009 com um objetivo: levar conteúdos financeiros independentes e de qualidade para a pessoa física.
+
+Hoje, nossa equipe conta com mais de 200 colaboradores.
+
+Afinal, somos uma empresa de pessoas e produzir conteúdo relevante para a sua vida financeira não é tarefa fácil.
+
+Mas a Empiricus não é apenas a sua equipe, somos os mais de 180 mil assinantes das publicações.
+
+Para conhecer algumas dessas histórias, acesse:
+https://www.empiricus.com.br/depoimentos
+
+Se quiser saber mais sobre a Empiricus, acesse nosso site em www.empiricus.com.br ou envie um e-mail para:
+relacionamento@empiricus.com.br.
+
+A Empiricus apoia.
+
+Uma empresa associada à Agora Companies.
+
+Maior grupo de publicações financeiras do mundo, com mais de 2.700.000 assinantes.
+
+Empiricus
+CNPJ: 11.431.155/0001-07
+Copyright © 2009–2019
+
+Av. Brigadeiro Faria Lima, 3.477
+Torre B - 10º Andar
+CEP 04538-133 - Itaim Bibi - São Paulo
+
+Relacionamento com o assinante:
+Telefone(s): 4003-3117 | 4003-3118 (ligação local).
+
+MÓDULO 2 — DEBRIEFING ESTRATÉGICO
+
+
+Tese central da carta A volatilidade cria diferenças de desempenho entre ativos. Em vez de apostar apenas na direção geral do mercado, o investidor busca lucrar com a performance relativa entre dois papéis: fica comprado em um e vendido no outro.
+
+
+1. O que a carta está realmente vendendo
+
+O produto comercial é uma assinatura anual de recomendações de operações Long & Short. O produto percebido, porém, é o acesso a uma forma de operar a volatilidade sem depender exclusivamente da alta do índice. A peça vende três coisas combinadas: uma estratégia relativa, a seleção das duplas de ativos e a orientação operacional para montar e encerrar as posições.
+
+O público imaginado é o investidor pessoa física que acompanha o mercado, percebe a volatilidade, teme comprar ações em uma tendência de baixa e gostaria de explorar movimentos de curto prazo. A carta também procura incluir iniciantes ao afirmar que oferece uma aula em vídeo e acompanhamento para quem nunca comprou uma ação.
+
+A tensão comercial é clara: a volatilidade promete oportunidades, mas também ameaça destruir ganhos de quem opera apenas comprado. O Long & Short é apresentado como alternativa porque desloca a aposta da direção absoluta de um ativo para a diferença de desempenho entre dois ativos.
+
+2. Big Idea
+
+
+Big Idea Em um mercado volátil, não é necessário acertar a direção do índice para buscar retorno: é possível montar uma posição comprada em um ativo e vendida em outro, tentando capturar a diferença entre suas performances.
+
+
+A Big Idea é forte porque muda a pergunta que o investidor faz. Em vez de “a Bolsa vai subir ou cair?”, a pergunta passa a ser “qual destes dois ativos tende a performar melhor que o outro?”. Isso cria uma nova moldura mental para interpretar o mercado e diferencia a assinatura de uma carteira convencional de ações.
+
+Pilares da ideia
+
+A volatilidade gera dispersão e distorções entre ativos.
+
+Uma posição comprada e outra vendida permite buscar retorno relativo.
+
+A estratégia pode apresentar resultado positivo mesmo com o índice em queda, se a perna comprada superar a perna vendida.
+
+A seleção da dupla, a proporção entre as posições e o momento de encerramento são centrais.
+
+O assinante recebe recomendações e orientação para executar as operações.
+
+3. Abertura: transformar a volatilidade de ameaça em oportunidade
+
+A carta começa com um retrato de mercado: Ibovespa oscilando entre 38 mil e 41 mil pontos numa semana, com variação aproximada de 8%. O exemplo de Petrobras comprada a R$ 4,60 e vendida após alta de 8% torna a oportunidade intuitiva. Logo depois, a peça apresenta o reverso: uma queda brusca pode desfazer o ganho. Essa sequência constrói tensão antes de introduzir a solução.
+
+A pergunta “Se o mundo está de ponta-cabeça, em fogo cruzado, melhor correr para as trincheiras?” dá personalidade à abertura. A resposta “Não necessariamente” quebra a expectativa e prepara a revelação do Long & Short. A promessa é construída por contraste, não por uma explicação técnica imediata.
+
+Técnicas utilizadas
+
+Contextualização temporal: o mercado é apresentado como especialmente volátil naquele momento.
+
+Exemplo concreto: a ação da Petrobras e o ganho hipotético de 8% aproximam a tese da experiência do leitor.
+
+Contraste: oportunidade e perigo aparecem juntos.
+
+Pergunta retórica: o leitor é levado a considerar uma terceira alternativa.
+
+Revelação gradual: a expressão Long & Short surge depois de o problema estar claro.
+
+4. Mecanismo: performance relativa entre dois ativos
+
+A explicação central é feita com Itaú e Banco do Brasil, usando 2015 como exemplo. A carta descreve a compra de ações do Itaú financiada pela venda de ações do Banco do Brasil. Como o investidor não precisa possuir as ações vendidas, toma os papéis emprestados de um terceiro, vende-os no mercado e usa o dinheiro recebido para comprar Itaú. A posição fica “comprada” em Itaú e “vendida” em Banco do Brasil.
+
+Para encerrar, o investidor vende Itaú e compra de volta Banco do Brasil para devolver os papéis emprestados ao doador. A tese de resultado é que o Itaú tenha desempenho superior ao Banco do Brasil durante o período da operação. Se isso acontecer, o ganho na perna comprada e/ou o benefício da queda relativa da perna vendida podem superar os movimentos desfavoráveis da outra perna, conforme os tamanhos e as relações entre as posições.
+
+
+Explicação técnica necessária Long & Short não é simplesmente “comprar uma ação e vender outra”. É uma operação com duas pernas e exposição bruta. O resultado depende da variação relativa dos ativos, da proporção entre posições, dos custos de aluguel, corretagem, emolumentos, financiamento, tributos, liquidez e execução. A neutralidade direcional não é automática.
+
+
+5. Como a operação pode ganhar em diferentes cenários
+
+
+Cenário de mercado | Possível resultado da posição comprada em A / vendida em B
+A sobe mais que B | Pode haver ganho relativo: a perna comprada supera a valorização ou perda relativa da perna vendida.
+A cai menos que B | Pode haver ganho relativo: a posição vendida em B pode compensar a queda de A.
+A sobe e B cai | É o cenário intuitivamente favorável para as duas pernas.
+A cai mais que B | Tende a ser desfavorável: a perda na perna comprada pode superar o ganho na posição vendida.
+A sobe menos que B | Também pode ser desfavorável, mesmo que a ação comprada tenha subido em termos absolutos.
+
+
+A frase da campanha “ganhe mesmo em cenário de baixa” é uma simplificação comercial. A formulação tecnicamente correta é: uma estratégia Long & Short pode buscar resultado positivo em um mercado em queda se o ativo comprado apresentar desempenho relativo melhor que o ativo vendido. Não há garantia de ganho em qualquer cenário de baixa.
+
+6. “Sem colocar dinheiro” e “exposição líquida próxima de zero”: o que isso omite
+
+A carta afirma que o investidor pode lucrar “sem colocar dinheiro” e que o desembolso fica “perto do zero a zero”, porque o valor recebido na venda da ação emprestada financia a compra da outra ação. Isso descreve uma aproximação do desembolso líquido inicial quando as duas pernas têm valores semelhantes. Não significa que a operação não exija capital ou que o risco seja zero.
+
+A corretora normalmente exige garantias/margem para sustentar a posição vendida.
+
+A posição vendida pode sofrer chamada de margem se o ativo subir contra o investidor.
+
+O aluguel das ações tem custo e depende de disponibilidade e condições contratuais.
+
+A perna vendida pode ter risco de perda elevado se o papel subir muito.
+
+A perna comprada pode cair; a combinação pode gerar prejuízo se a relação entre os papéis evoluir contra a tese.
+
+Custos de execução, spread, liquidez, slippage e tributação reduzem o resultado bruto.
+
+O doador pode haver regras de devolução/renovação do aluguel, e o investidor precisa cumprir a mecânica de encerramento.
+
+
+Ponto crítico Exposição líquida próxima de zero não significa exposição bruta zero, capital comprometido zero ou risco zero. É possível ter pouca diferença entre o valor financeiro das duas pernas e, ainda assim, carregar riscos relevantes em ambas.
+
+
+7. A prova central: cinco operações vencedoras em cinco recomendações
+
+
+Operação | Retorno divulgado | Prazo informado | Observação
+1 | +31,1% | 7 dias | Lucro bruto, custos não descontados.
+2 | +4,7% | 1 dia | Lucro bruto, custos não descontados.
+3 | +3,9% | 7 dias | Lucro bruto, custos não descontados.
+4 | +13,4% | 30 dias | Lucro bruto, custos não descontados.
+5 | +6,6% | 7 dias | Lucro bruto, custos não descontados.
+
+
+A campanha chama o resultado de 100% de taxa de acerto “até então”. A força retórica vem da combinação entre cinco acertos consecutivos, percentuais elevados e prazos curtos. A carta também compara os resultados a aplicações convencionais, mas não apresenta um comparativo metodológico completo de risco, capital empregado, exposição, custos e janela de referência.
+
+Cinco operações vencedoras constituem uma amostra muito pequena. Uma taxa de acerto isolada não informa o resultado esperado de longo prazo. Para avaliar uma estratégia seriam necessários o conjunto completo de operações, as perdas, o tamanho médio dos ganhos e das perdas, a exposição, o drawdown, os custos, as regras de entrada e saída e a forma de cálculo dos percentuais.
+
+8. Auditoria dos números apresentados
+
+Os cinco percentuais divulgados somam 59,7% se forem simplesmente adicionados. Essa soma, por si só, não representa o retorno de uma carteira, pois não sabemos se as operações foram simultâneas, sequenciais, com o mesmo capital ou com exposições diferentes. Se, apenas como exercício matemático, os cinco retornos fossem sequenciais, aplicados um após o outro sobre todo o capital e antes de custos, o fator composto seria aproximadamente 1,724, ou +72,4%. A carta não afirma que essa hipótese seja a metodologia de cálculo; portanto, esse número não deve ser tratado como resultado da campanha.
+
+A peça explicita que os resultados são brutos e não descontam custos de operação. Logo, não podem ser apresentados como lucro líquido do assinante. Também não informa na peça a relação exata entre as duas pernas, o capital exigido como garantia ou o risco máximo de cada operação.
+
+9. Autoridade de Max Bohm e redução da barreira técnica
+
+Max Bohm apresenta-se como ex-gestor de fundos e profissional com experiência em operações de Long & Short. A autoridade não é apenas biográfica: é ligada a uma entrega. Ele promete uma aula em vídeo disponível imediatamente, respaldo para montar as operações e acompanhamento integral. Também anuncia uma monitoria ao vivo na semana após o Carnaval para responder às dúvidas dos assinantes.
+
+A campanha reconhece que o nome Long & Short pode parecer complicado e reduz a complexidade com o exemplo Itaú/Banco do Brasil. Em seguida, transforma a orientação operacional em parte do produto. Assim, o cliente não compra só o sinal de compra ou venda; compra ajuda para entender e montar a estrutura.
+
+10. Prova social: A. Jerônimo
+
+O depoimento afirma que o assinante recuperou o valor investido no plano em apenas cinco dias. É um depoimento curto e de leitura rápida. Sua função é responder à objeção “a assinatura se paga?”. Contudo, a carta não apresenta o valor aplicado, os custos, as operações realizadas ou a situação financeira do assinante. O testemunho ilustra uma experiência individual, não comprova resultado típico.
+
+11. Oferta, preço e entregáveis
+
+
+Componente | O que a carta oferece
+Produto | Assinatura anual Empiricus Long & Short.
+Recomendações | Operações Long & Short selecionadas pela equipe.
+Aula | Vídeo introdutório para montar as operações, inclusive para quem nunca comprou ações.
+Acompanhamento | Apoio integral para montagem e acompanhamento das operações.
+Monitoria | Encontro de esclarecimento de dúvidas na semana após o Carnaval.
+Preço | 12 parcelas de R$ 232,50.
+À vista | Desconto de 10% no cartão de crédito.
+
+
+O total nominal do parcelamento é R$ 2.790. Aplicando matematicamente o desconto de 10% ao total, o valor à vista seria R$ 2.511. Esse cálculo esclarece a aritmética, mas a carta não detalha outras condições comerciais ou encargos do meio de pagamento.
+
+Não há na peça uma garantia de rentabilidade, reembolso condicionado a desempenho ou cobertura de perdas nas operações. O aviso legal diz expressamente que retornos passados não garantem resultados futuros e que investimentos envolvem riscos.
+
+12. Arquitetura de persuasão por página
+
+
+Páginas | Movimento de copy | Função
+1 | Volatilidade como ameaça e oportunidade; introdução do Long & Short. | Criar tensão e abrir uma nova possibilidade.
+2 | Cinco operações vencedoras; 100% de acerto; ressalva de retorno passado. | Prova numérica e janela de oportunidade.
+3 | Definição do Long & Short e exemplo Itaú/BB. | Explicar o mecanismo e reduzir a complexidade.
+4 | Autoridade, aula, acompanhamento, monitoria, preço e depoimento. | Justificar a assinatura e reduzir objeções.
+5 | CTA visual e informações legais. | Converter e enquadrar riscos.
+6 | História institucional e credenciais da Empiricus. | Reforçar legitimidade institucional.
+
+
+13. Principais objeções e respostas da carta
+
+
+Objeção do leitor | Resposta construída na carta | Leitura crítica
+O mercado está muito volátil. | A volatilidade cria distorções exploráveis por Long & Short. | Pode criar oportunidade e risco; não assegura retorno.
+O mercado está caindo. | A estratégia pode ganhar com desempenho relativo. | Só se a perna comprada superar a vendida.
+Não tenho as ações para vender. | É possível tomar ações emprestadas. | O aluguel e a margem geram custos e obrigações.
+Não sei montar a operação. | Há aula em vídeo, acompanhamento e monitoria. | Boa redução de fricção; ainda exige compreensão de riscos.
+O produto custa caro. | Há cinco operações históricas vencedoras e depoimento de retorno rápido. | Amostra pequena; resultados brutos e não típicos.
+E se eu perder? | O aviso legal reconhece riscos. | Não existe garantia de rentabilidade ou cobertura de perdas.
+
+
+14. Pontos fortes de copywriting
+
+Abertura contextual e específica: a volatilidade do Ibovespa é o problema imediato.
+
+Contraste forte: risco da direção do mercado versus oportunidade na performance relativa.
+
+Mecanismo explicável: duas pernas, compra de um ativo e venda de outro.
+
+Prova numericamente escaneável: cinco operações em lista, com retorno e prazo.
+
+Autoridade pessoal conectada à execução: Max Bohm conduz a série e ajuda a montar posições.
+
+Redução da barreira de entrada: vídeo e monitoria para quem nunca comprou ações.
+
+Oferta relativamente enxuta: assinatura, acompanhamento, aula, monitoria e preço.
+
+15. Fragilidades e riscos de comunicação
+
+“Sem correr riscos” é uma afirmação absoluta incompatível com a natureza de Long & Short.
+
+“Sem colocar dinheiro” e “exposição líquida próxima de zero” podem ser confundidos com ausência de margem, garantias ou perdas.
+
+A taxa de acerto de 5 em 5 não substitui histórico completo nem estatística representativa.
+
+Os retornos são brutos; custos e fricções podem alterar significativamente o resultado.
+
+A comparação com aplicações convencionais não apresenta risco equivalente nem metodologia detalhada.
+
+O depoimento de recuperação da assinatura não é prova de resultado típico.
+
+O documento não explica liquidez, custos de aluguel, margem, chamadas de garantia e riscos de execução.
+
+16. Diagnóstico final do Módulo 2
+
+
+Conclusão estratégica A força da carta está em mudar a lente do leitor: sair da previsão da direção do mercado e passar a observar a diferença relativa entre ativos. A explicação simples do par comprado/vendido e o suporte operacional justificam a assinatura. A fragilidade está na linguagem de risco quase nulo e no uso de cinco acertos brutos como se bastassem para sustentar a confiabilidade futura.
+
+
+MÓDULO 3 — EXTRAÇÃO E APLICAÇÃO PRÁTICA
+
+O objetivo deste módulo não é copiar a promessa de ganhos nem reutilizar as afirmações arriscadas da campanha. É reaproveitar a arquitetura: problema concreto, contradição, mecanismo específico, demonstração, orientação, oferta e CTA.
+
+1. Big Idea adaptável
+
+
+Big Idea para outros mercados Quando o resultado depende de uma relação entre duas variáveis, comparar o desempenho relativo pode revelar oportunidades que uma análise isolada não mostra.
+
+
+A ideia pode ser transportada para contextos em que a decisão correta depende de comparar duas alternativas: um canal de aquisição contra outro, uma linha de produto contra outra, um processo antes e depois, uma unidade de negócio contra outra. A transferência é conceitual; não significa que uma técnica financeira possa ser aplicada literalmente a qualquer serviço.
+
+2. Cinco variações de gancho
+
+GANCHO 1 — A comparação relativa
+
+“E se a melhor oportunidade não estivesse em descobrir o que vai subir, mas em identificar qual alternativa tende a performar melhor que a outra?”
+Mecanismo: mudar a pergunta de direção absoluta para comparação relativa.
+
+GANCHO 2 — Volatilidade com método
+
+“Quando tudo oscila, olhar para um ativo isolado pode não ser suficiente. O que importa é entender a relação entre as alternativas.”
+Mecanismo: transformar instabilidade em necessidade de análise.
+
+GANCHO 3 — O par que revela a oportunidade
+
+“Duas empresas podem operar no mesmo setor e reagir de formas muito diferentes ao mesmo cenário. É nessa diferença que uma análise mais profunda começa.”
+Mecanismo: contraste entre desempenhos.
+
+GANCHO 4 — O custo de olhar só para a direção
+
+“Prever se o mercado vai subir ou cair é apenas uma das perguntas possíveis. Há decisões que começam pela comparação entre dois ativos.”
+Mecanismo: quebra de paradigma.
+
+GANCHO 5 — A prova antes da promessa
+
+“Cinco operações vencedoras chamam atenção. Mas como avaliar se uma estratégia é consistente além dos acertos?”
+Mecanismo: curiosidade com educação e transparência.
+
+3. Template de anúncio — mecanismo comparativo
+
+
+Headline Você está olhando para cada alternativa isoladamente — quando talvez a oportunidade esteja na diferença entre elas.
+
+
+BLOCO 1 — Gancho
+
+[Apresente uma situação em que duas alternativas reagem de maneira diferente ao mesmo cenário.]
+
+BLOCO 2 — Problema
+
+Muita gente avalia [alternativa A] e [alternativa B] separadamente. Mas, em determinadas decisões, o que importa é entender como uma se comporta em relação à outra.
+
+BLOCO 3 — Contradição
+
+O mercado pode estar em baixa e, ainda assim, uma empresa, canal ou solução pode apresentar desempenho relativo superior a outra. A direção geral não conta a história inteira.
+
+BLOCO 4 — Mecanismo
+
+Nossa metodologia compara [variável A] com [variável B], define critérios de entrada e saída e acompanha a relação ao longo do tempo.
+
+BLOCO 5 — Demonstração
+
+Mostre um estudo de caso com período, ponto inicial, critérios, custos, resultado líquido e limitações. Explique também o cenário em que a tese teria falhado.
+
+BLOCO 6 — Autoridade
+
+Apresente o especialista, sua experiência relevante e o processo usado para escolher e monitorar as alternativas.
+
+BLOCO 7 — Redução de fricção
+
+Explique como o cliente aprende a utilizar o método: aula, material, acompanhamento, suporte ou revisão.
+
+BLOCO 8 — Oferta
+
+Apresente o produto, entregáveis, frequência, prazo, preço e o que não está incluído.
+
+BLOCO 9 — Risco e transparência
+
+Explique riscos, custos, limitações, condições de cancelamento e ausência de garantia de resultado, quando aplicável.
+
+BLOCO 10 — CTA
+
+“Conheça [nome da solução] e veja como funciona o método de comparação e acompanhamento.”
+
+4. Template de carrossel — a oportunidade está na relação
+
+Slide 1 — Gancho
+
+Você está olhando para cada alternativa isoladamente? Talvez a oportunidade esteja na diferença entre elas.
+
+Slide 2 — Contexto
+
+Em cenários instáveis, alternativas semelhantes podem reagir de maneiras muito diferentes.
+
+Slide 3 — Problema
+
+Analisar apenas a alta ou a queda de um ativo pode esconder a relação com outro ativo relevante.
+
+Slide 4 — Nova pergunta
+
+Em vez de perguntar apenas “vai subir?”, pergunte “qual tende a performar melhor em relação à outra?”
+
+Slide 5 — Mecanismo
+
+Apresente a lógica de comparar duas posições e acompanhar sua performance relativa.
+
+Slide 6 — Exemplo simples
+
+Use duas empresas hipotéticas: uma posição comprada em A e uma posição vendida em B. Explique o que precisa acontecer para a tese funcionar.
+
+Slide 7 — Quando pode funcionar
+
+Mostre cenários em que A sobe mais que B ou cai menos que B.
+
+Slide 8 — Quando pode falhar
+
+Mostre o cenário inverso: B supera A, custos aumentam ou a liquidez impede a execução esperada.
+
+Slide 9 — O que precisa ser monitorado
+
+Relação entre preços, tamanho das posições, custos, aluguel, margem, liquidez e regra de saída.
+
+Slide 10 — Método e autoridade
+
+Apresente a metodologia, critérios de seleção e quem acompanha as operações.
+
+Slide 11 — Oferta
+
+Explique a assinatura, recomendações, aula de montagem, acompanhamento e monitoria.
+
+Slide 12 — CTA
+
+Conheça o método, entenda os riscos e avalie se a estratégia é adequada ao seu perfil.
+
+5. Linha editorial — oito pilares
+
+PILAR 1 — Volatilidade e contexto
+
+Educar o público sobre volatilidade, dispersão de desempenho e como diferentes ativos podem reagir a um mesmo cenário.
+
+PILAR 2 — Performance relativa
+
+Explicar a diferença entre retorno absoluto e desempenho relativo, com exemplos simples e sem prometer lucro.
+
+PILAR 3 — Como funciona Long & Short
+
+Mostrar posição comprada, posição vendida, empréstimo de ações, abertura, manutenção e encerramento.
+
+PILAR 4 — Risco e garantias
+
+Educar sobre margem, aluguel, custos, liquidez, risco da perna vendida, chamadas de margem e slippage.
+
+PILAR 5 — Estudos de caso
+
+Analisar pares de ativos, hipóteses, entradas, saídas e o que teria invalidado a tese.
+
+PILAR 6 — Processo de análise
+
+Mostrar critérios de seleção, acompanhamento, revisão e disciplina de execução.
+
+PILAR 7 — Bastidores e especialista
+
+Apresentar Max Bohm, sua trajetória, o raciocínio de uma análise e a rotina de acompanhamento.
+
+PILAR 8 — Produto e conversão
+
+Explicar a assinatura, aula introdutória, recomendações, suporte, monitoria, preço e condições.
+
+6. Calendário editorial sugerido — 24 conteúdos
+
+
+Pilar | Tema | Formato
+Volatilidade | O que significa uma oscilação de 8% em uma semana? | Carrossel
+Volatilidade | Por que duas ações do mesmo setor podem reagir de formas diferentes? | Reel
+Volatilidade | Mercado em queda: todas as ações caem igual? | Post
+Performance relativa | Retorno absoluto x desempenho relativo: qual a diferença? | Carrossel
+Performance relativa | A pergunta “qual sobe?” pode estar incompleta | Reel
+Performance relativa | Como comparar duas empresas sem olhar só o índice | Post
+Long & Short | O que significa ficar comprado em uma ação e vendido em outra? | Carrossel
+Long & Short | Exemplo didático com duas empresas hipotéticas | Reel
+Long & Short | Como se encerra uma operação Long & Short? | Post
+Risco | Exposição líquida zero não significa risco zero | Carrossel
+Risco | O que é aluguel de ações e por que tem custo? | Reel
+Risco | Quatro riscos que precisam ser conhecidos antes de operar | Post
+Estudos de caso | Como analisar um par: hipótese, entrada e saída | Carrossel
+Estudos de caso | Uma tese que falhou: o que teria invalidado a operação? | Reel
+Estudos de caso | O que um retorno bruto não mostra | Post
+Processo | Como a equipe seleciona um par de ativos? | Carrossel
+Processo | O que precisa ser monitorado durante a operação? | Reel
+Processo | Por que a regra de encerramento deve ser definida antes? | Post
+Especialista | Conheça a experiência de Max Bohm em L&S | Reel
+Especialista | Bastidores de uma análise de performance relativa | Stories
+Produto | O que o assinante recebe no Empiricus Long & Short? | Carrossel
+Produto | Como funcionam aula e monitoria? | Reel
+Produto | Para quem a estratégia pode ou não ser adequada? | Post
+Produto | Conheça a assinatura e suas condições | Stories
+
+
+7. Arquitetura de oferta
+
+
+Oferta histórica documentada Assinatura anual Empiricus Long & Short; 5 recomendações vencedoras divulgadas; aula em vídeo para montagem; acompanhamento integral; monitoria após o Carnaval; preço de 12 x R$ 232,50 ou desconto de 10% à vista.
+
+
+Produto principal
+
+Acesso anual à publicação de recomendações de operações Long & Short.
+
+Mecanismo
+
+Seleção de pares de ativos com tese de desempenho relativo.
+
+Entrega recorrente
+
+Recomendações e acompanhamento das operações.
+
+Onboarding
+
+Aula em vídeo para compreender a montagem da operação.
+
+Suporte
+
+Orientação para execução e monitoria de dúvidas.
+
+Prova
+
+Histórico divulgado de cinco operações vencedoras, sempre identificado como histórico bruto e não como promessa.
+
+Preço
+
+12 parcelas de R$ 232,50; desconto de 10% à vista no cartão.
+
+CTA
+
+Comece a lucrar já com o Empiricus Long & Short.
+
+8. Modelo reutilizável de oferta para serviço especializado
+
+1. Transformação
+
+O que o cliente será capaz de compreender ou executar depois de contratar?
+
+2. Mecanismo
+
+Qual método específico conecta a situação atual ao objetivo?
+
+3. Seleção
+
+Como são escolhidas as alternativas e quais critérios são utilizados?
+
+4. Acompanhamento
+
+Com que frequência o cliente recebe atualização ou suporte?
+
+5. Implementação
+
+Como o cliente transforma a recomendação em ação?
+
+6. Entregáveis
+
+Relatórios, aulas, reuniões, materiais, monitoria e canais de suporte.
+
+7. Limites
+
+O que não está incluído, quais riscos existem e quais resultados não podem ser garantidos?
+
+8. Condições
+
+Preço, prazo, pagamento, cancelamento e atendimento.
+
+9. CTA
+
+Um convite direto, coerente com a natureza da oferta.
+
+9. Garantia: o que existe e o que não existe na carta
+
+
+Leitura documental A carta não apresenta garantia de rentabilidade, devolução do preço caso as operações percam ou compensação por prejuízos. O aviso legal informa que retornos passados não garantem rentabilidade futura e que investimentos envolvem riscos.
+
+
+Não se deve inventar uma garantia de desempenho para tornar a oferta mais atraente. Se um produto educacional incluir garantia de satisfação, ela deve ser descrita separadamente da performance das operações. Se houver compromisso de entrega, o compromisso deve recair sobre itens controláveis: acesso à aula, periodicidade de relatórios, canal de suporte e realização da monitoria anunciada.
+
+Template de compromisso de entrega
+
+
+Nosso compromisso Você terá acesso a [materiais], receberá [frequência de atualização] e poderá utilizar [canal de suporte] durante [período]. A entrega será considerada cumprida conforme os itens descritos no escopo. Isso não representa garantia de retorno financeiro ou de resultado externo, que depende de variáveis fora do controle do fornecedor.
+
+
+10. Checklist de integridade para adaptar a carta
+
+Não afirmar “sem risco” ou “sem colocar dinheiro” quando houver margem, garantia ou exposição bruta.
+
+Apresentar resultados brutos e líquidos separadamente.
+
+Mostrar custos de aluguel, corretagem, emolumentos, financiamento e tributos aplicáveis.
+
+Exibir histórico completo, incluindo operações perdedoras, e não apenas uma sequência de acertos.
+
+Explicar o tamanho de cada perna e a regra de balanceamento.
+
+Demonstrar liquidez e risco de execução das duas posições.
+
+Definir previamente critérios de entrada, saída e invalidação da tese.
+
+Não transformar o depoimento de um assinante em expectativa típica.
+
+Não comparar retorno de operações com aplicações convencionais sem ajustar risco, prazo e custos.
+
+Separar a promessa comercial dos riscos assumidos pelo investidor.
+
+11. Comparação com as cartas anteriores
+
+
+Carta | Mecanismo central | O que esta carta acrescenta
+Carta 23 — O Cheque | Método proprietário + compromisso de desempenho | Long & Short enfatiza retorno relativo entre ativos.
+Carta 24 — Contrarian Trader | Operar contra o consenso com alertas operacionais | Esta carta explora a diferença relativa entre duas pernas, não apenas a direção de um ativo.
+Carta 25 — Microcap Alert | Microcaps fora do radar e baixa liquidez | Long & Short trabalha pares e performance relativa; não é uma tese de microcaps.
+Carta 26 — Long & Short | Comprar um ativo e vender outro para capturar o spread relativo | Mecanismo comparativo, suporte de execução e educação operacional.
+
+
+12. Ficha final da biblioteca
+
+
+Campo | Registro
+Número | Carta 26
+Título | Estratégia para ganhar no curto prazo (5 de 5 operações lucrativas)
+Produto | Empiricus Long & Short
+Especialista | Max Bohm
+Promessa central | Capturar oportunidades de performance relativa em cenários voláteis
+Mecanismo | Posição comprada em um ativo e vendida em outro
+Prova principal | Cinco operações divulgadas como vencedoras: +31,1%, +4,7%, +3,9%, +13,4%, +6,6%
+Ressalva de prova | Resultados brutos, custos não descontados; amostra de cinco recomendações
+Entregáveis | Recomendações, aula em vídeo, acompanhamento e monitoria
+Preço | 12 x R$ 232,50; desconto de 10% à vista
+Garantia | Não há garantia de rentabilidade ou reembolso por desempenho na carta
+Principal aprendizado | Reposicionar a pergunta de direção do mercado para performance relativa
+Principal risco de comunicação | Confundir exposição líquida próxima de zero com ausência de capital ou risco
+
+
+Conclusão — o legado estratégico da Carta 26
+
+A carta é eficaz porque começa com um medo concreto — operar em um mercado extremamente volátil — e oferece uma forma diferente de formular a decisão: em vez de apostar apenas na direção do índice, comparar a performance de dois ativos. Depois, simplifica a operação com o exemplo Itaú/Banco do Brasil, utiliza cinco resultados históricos, apresenta Max Bohm como autoridade e acrescenta aula, acompanhamento e monitoria.
+
+O mecanismo que deve entrar na biblioteca é: volatilidade como contexto, performance relativa como ideia central, posição comprada e vendida como método, acompanhamento operacional como serviço e prova numérica como elemento de persuasão.
+
+O ponto que não deve ser copiado é a linguagem de “sem riscos” ou “sem colocar dinheiro”. A exposição líquida pode ser pequena, mas a operação continua envolvendo capital de garantia, custos, liquidez, risco de preço e risco de execução. Uma carta forte não precisa minimizar esses riscos: pode explicar claramente por que o método é diferente e como o risco é acompanhado.
+
+
+Novo mecanismo catalogado Volatilidade + comparação de performance relativa + posição Long & Short + orientação operacional recorrente.
+
+
+Carta 26 concluída. A sequência da biblioteca continua pela Carta 27, preservando os três módulos e a conferência documental da fonte original.

@@ -1,0 +1,59 @@
+10 — Construir o Mapa de Oportunidades Competitivas
+
+
+
+Objetivo: cruzar as informações do mês para identificar espaços que merecem ser explorados.
+
+
+
+Esta missão é o centro intelectual da fundação.
+
+
+
+O Marco Zero deverá relacionar:
+
+
+
+- Necessidades identificadas.
+
+- Lacunas observadas no mercado.
+
+- Práticas dos concorrentes.
+
+- Características das ofertas.
+
+- Capacidades do negócio.
+
+- Limitações operacionais.
+
+- Evidências disponíveis.
+
+
+
+O resultado será uma matriz de oportunidades.
+
+
+
+| Oportunidade                          | Evidência                                 | Capacidade do negócio | Decisão provisória |
+
+| ------------------------------------- | ----------------------------------------- | --------------------- | ------------------ |
+
+| Melhorar clareza da oferta            | Dúvidas recorrentes                       | Alta                  | Priorizar          |
+
+| Atender um segmento pouco contemplado | Sinais públicos e entrevistas existentes  | Média                 | Investigar         |
+
+| Criar novo pacote                     | Demanda aparente                          | Baixa                 | Adiar              |
+
+| Demonstrar melhor o processo          | Comunicação concorrente pouco explicativa | Alta                  | Testar             |
+
+
+
+O Marco Zero deverá diferenciar oportunidades observadas de hipóteses.
+
+
+
+Não existe garantia de que uma lacuna identificada será lucrativa. Ela representa um espaço de investigação e possível vantagem.
+
+
+
+Entrega: Mapa de Oportunidades Competitivas, com oportunidades, evidências, capacidade e prioridade.

@@ -1,0 +1,54 @@
+{
+  "macro_slug": "saude_medicina",
+  "subniche_slug": "custom_dermatologia_clinica_natural_clinica_dermatologica_focada_em_rejuvenescimento_natural",
+  "subniche_name": "Dermatologia Clínica Natural Clínica dermatológica focada em rejuvenescimento natural sem exageros. Dermatologia Clínica e Estética",
+  "studies_contributed_count": 4,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.86,
+      "positive_rate": 0.06,
+      "mentions": 16
+    },
+    "suporte": {
+      "negative_rate": 0.777,
+      "positive_rate": 0.117,
+      "mentions": 4
+    },
+    "resultado": {
+      "negative_rate": 0.911,
+      "positive_rate": 0.062,
+      "mentions": 32
+    },
+    "prazo": {
+      "negative_rate": 0.704,
+      "positive_rate": 0.158,
+      "mentions": 4
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.885,
+      "positive_rate": 0.081,
+      "mentions": 16
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "artificial",
+    "procedimento",
+    "natural",
+    "rosto artificial",
+    "procedimento estetico",
+    "natural rosto",
+    "franquia popular",
+    "rosto",
+    "medo",
+    "médico"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:52:50.020653+00:00"
+}

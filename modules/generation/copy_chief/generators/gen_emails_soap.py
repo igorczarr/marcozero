@@ -3,18 +3,16 @@ import sys
 import os
 import json
 from typing import Dict, Any
-import google.generativeai as genai
-from google.generativeai.types import content_types
 from sqlalchemy.orm import Session
+from modules.generation.copy_chief.base_generator import BaseGenerator
 
 # Ajuste de PATH
 
-from config.settings import settings
 
 # A Importação da Alma da Máquina
 from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
-class SoapOperaGenerator:
+class SoapOperaGenerator(BaseGenerator):
     """
     O ARQUITETO DE RETENÇÃO (Soap Opera Specialist).
     Forja sequências de e-mail de 5 dias baseadas em 'Alto Drama' e 'Open Loops'.
@@ -22,16 +20,9 @@ class SoapOperaGenerator:
     Agora equipado com o Córtex Mestre de 8 Dígitos.
     """
     def __init__(self, db_session: Session):
-        self.db = db_session
+        super().__init__(db_session)
         
-        self.api_key = settings.AI.GEMINI_KEY_COPY
-        if not self.api_key or self.api_key == ".":
-            self.api_key = settings.AI.GEMINI_KEY_CMO
-            
-        genai.configure(api_key=self.api_key)
-        
-        # O ESQUEMA DE VÍCIO PSICOLÓGICO (5 Dias de Retenção)
-        self.response_schema = content_types.to_schema({
+        self.expected_schema = {
             "type": "OBJECT",
             "properties": {
                 "sequence_strategy": {
@@ -61,20 +52,7 @@ class SoapOperaGenerator:
                 }
             },
             "required": ["sequence_strategy", "emails"]
-        })
-
-        # Temperature 0.6: Queremos storytelling puro, drama e cadência emocional.
-        # A INJEÇÃO DA ALMA: system_instruction aciona a persona global.
-        self.model = genai.GenerativeModel(
-            model_name="gemini-1.5-pro",
-            system_instruction=EightFigureCopywriterPersona.get_system_instruction(),
-            generation_config={
-                "temperature": 0.6, 
-                "top_p": 0.9,
-                "response_mime_type": "application/json",
-                "response_schema": self.response_schema 
-            }
-        )
+        }
 
     def _build_soap_prompt(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any]) -> str:
         """O Córtex Narrativo que constrói a Novela."""
@@ -127,12 +105,19 @@ class SoapOperaGenerator:
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                response = self.model.generate_content(prompt)
                 
-                if not response.text:
-                    raise ValueError("O gerador de E-mails não retornou a sequência.")
-
-                soap_json = json.loads(response.text)
+                sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
+                
+                soap_json = self._generate_json_with_ai(
+                    system_prompt=sys_prompt,
+                    user_prompt=prompt,
+                    expected_schema=self.expected_schema,
+                    temperature=0.6
+                )
+                
+                if not soap_json:
+                    raise ValueError("A IA retornou um vácuo ou formato inválido.")
+    
                 print("    ✅ Soap Opera Forjada. Open Loops ativados para 5 dias.")
                 
                 # Monta a versão final (Apresentável) para o FrontEnd.

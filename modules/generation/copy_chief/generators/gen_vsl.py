@@ -3,98 +3,39 @@ import sys
 import os
 import json
 from typing import Dict, Any
-import google.generativeai as genai
-from google.generativeai.types import content_types
 from sqlalchemy.orm import Session
 
-# Ajuste de PATH
-
-from config.settings import settings
-
-# A Importação da Alma da Máquina
+# A Importação da Alma da Máquina e da Base
+from modules.generation.copy_chief.base_generator import BaseGenerator
 from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
-class VSLGenerator:
+class VSLGenerator(BaseGenerator):
     """
     O ARQUITETO DE VSLs (Video Sales Letter de 8-Dígitos).
     Forja Roteiros Cinematográficos de Alta Tensão baseados no Método RMBC e Empatia Sombria.
     Inclui direções visuais para o Editor de Vídeo.
-    Agora equipado com o Córtex Mestre de 8 Dígitos.
+    Agora equipado com o Córtex Mestre de 8 Dígitos rodando via OpenAI.
     """
     def __init__(self, db_session: Session):
-        self.db = db_session
-        
-        self.api_key = settings.AI.GEMINI_KEY_COPY
-        if not self.api_key or self.api_key == ".":
-            self.api_key = settings.AI.GEMINI_KEY_CMO
-            
-        genai.configure(api_key=self.api_key)
+        super().__init__(db_session)
         
         # O ESQUEMA CINEMATOGRÁFICO DE CONVERSÃO (Teleprompter Ready)
-        self.response_schema = content_types.to_schema({
-            "type": "OBJECT",
-            "properties": {
-                "vsl_metadata": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "the_big_idea": {"type": "STRING", "description": "A premissa única e contraintuitiva deste vídeo."},
-                        "estimated_runtime_minutes": {"type": "INTEGER"}
-                    }
-                },
-                "script_blocks": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "1_the_lead": {
-                            "type": "STRING", 
-                            "description": "Os primeiros 60 segundos. Pattern Interrupt, Promessa Absurda, Qualificação (quem NÃO deve assistir) e o Open Loop (O Segredo)."
-                        },
-                        "2_the_status_quo_shatter": {
-                            "type": "STRING", 
-                            "description": "Ataque frontal ao Inimigo Institucional. Por que tudo o que o mercado ensinou até hoje é uma mentira (A transferência de culpa)."
-                        },
-                        "3_the_origin_story": {
-                            "type": "STRING", 
-                            "description": "O fundo do poço. O momento de dor onde o Criador descobriu o Novo Mecanismo (Oceano Azul)."
-                        },
-                        "4_the_unique_mechanism": {
-                            "type": "STRING", 
-                            "description": "A revelação científica/lógica do Mecanismo Único. Como ele funciona de forma diferente do mercado."
-                        },
-                        "5_the_paradigm_shift": {
-                            "type": "STRING", 
-                            "description": "A epifania final que faz a Persona pensar: 'Se isso é verdade, eu sou obrigado a comprar'."
-                        },
-                        "6_the_pitch_and_stack": {
-                            "type": "STRING", 
-                            "description": "Transição suave para o Produto. Ancoragem de preço, apresentação dos Bónus que matam objeções e Garantia Condicional Extrema."
-                        },
-                        "7_the_crossroads_close": {
-                            "type": "STRING", 
-                            "description": "O fechamento da encruzilhada (Você tem duas opções...). Escassez lógica e CTA urgente."
-                        }
-                    }
-                },
-                "visual_cues": {
-                    "type": "ARRAY",
-                    "items": {"type": "STRING"},
-                    "description": "Instruções críticas (B-Roll) para o editor de vídeo não deixar a tela monótona."
-                }
+        self.expected_schema = {
+            "vsl_metadata": {
+                "the_big_idea": "A premissa única e contraintuitiva deste vídeo.",
+                "estimated_runtime_minutes": 10
             },
-            "required": ["vsl_metadata", "script_blocks", "visual_cues"]
-        })
-
-        # Temperature 0.5: Para uma VSL, precisamos de narrativa fluida (Storytelling).
-        # A INJEÇÃO DA ALMA: system_instruction aciona a persona global.
-        self.model = genai.GenerativeModel(
-            model_name="gemini-1.5-pro",
-            system_instruction=EightFigureCopywriterPersona.get_system_instruction(),
-            generation_config={
-                "temperature": 0.5, 
-                "top_p": 0.9,
-                "response_mime_type": "application/json",
-                "response_schema": self.response_schema 
-            }
-        )
+            "script_blocks": {
+                "1_the_lead": "Os primeiros 60 segundos. Pattern Interrupt, Promessa Absurda, Qualificação e Open Loop.",
+                "2_the_status_quo_shatter": "Ataque frontal ao Inimigo Institucional. A transferência de culpa.",
+                "3_the_origin_story": "O fundo do poço. A descoberta do Novo Mecanismo.",
+                "4_the_unique_mechanism": "A revelação do Mecanismo Único.",
+                "5_the_paradigm_shift": "A epifania final.",
+                "6_the_pitch_and_stack": "Transição para o Produto. Ancoragem de preço, Bónus e Garantia.",
+                "7_the_crossroads_close": "O fechamento da encruzilhada. Escassez e CTA."
+            },
+            "visual_cues": ["Instruções críticas (B-Roll) para o editor de vídeo não deixar a tela monótona."]
+        }
 
     def _build_vsl_prompt(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any]) -> str:
         """A Injeção do Vírus Narrativo."""
@@ -103,7 +44,6 @@ class VSLGenerator:
         cult = brand_identity.get("cult", {})
         ocean = brand_identity.get("blue_ocean", {})
         
-        core_fear = persona.get("pain_and_friction", {}).get("3am_nightmare", "Fracasso total.")
         secret_shame = persona.get("jungian_shadow", {}).get("secret_shame", "Sensação de insuficiência.")
         institutional_enemy = persona.get("enemy_matrix", {}).get("institutional_enemy", "O Sistema.")
         us_words = ", ".join(cult.get("lexicon", {}).get("us_words", []))
@@ -142,16 +82,21 @@ class VSLGenerator:
         print(f"    🎬 [GERADOR: VSL] Rodando as câmeras... Forjando roteiro de alta retenção com Persona Mestre...")
         
         prompt = self._build_vsl_prompt(brand_identity, memory_context, brief, parameters)
+        sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
         
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                response = self.model.generate_content(prompt)
+                vsl_json = self._generate_json_with_ai(
+                    system_prompt=sys_prompt,
+                    user_prompt=prompt,
+                    expected_schema=self.expected_schema,
+                    temperature=0.5
+                )
                 
-                if not response.text:
-                    raise ValueError("O gerador de Roteiro retornou um script em branco.")
+                if not vsl_json or "script_blocks" not in vsl_json:
+                    raise ValueError("O gerador de Roteiro retornou um script inválido.")
 
-                vsl_json = json.loads(response.text)
                 print("    ✅ VSL Finalizada. O Teleprompter está carregado.")
                 
                 # Monta a versão final (Apresentável) para o FrontEnd.

@@ -3,18 +3,16 @@ import sys
 import os
 import json
 from typing import Dict, Any
-import google.generativeai as genai
-from google.generativeai.types import content_types
 from sqlalchemy.orm import Session
+from modules.generation.copy_chief.base_generator import BaseGenerator
 
 # Ajuste de PATH
 
-from config.settings import settings
 
 # A Importação da Alma da Máquina
 from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
-class AdvertorialGenerator:
+class AdvertorialGenerator(BaseGenerator):
     """
     O ARQUITETO DE INFILTRAÇÃO (Advertorial & Pre-Sell Specialist).
     Forja artigos que parecem matérias jornalísticas ou relatos científicos.
@@ -22,16 +20,9 @@ class AdvertorialGenerator:
     Equipado com o Córtex Mestre de 8 Dígitos.
     """
     def __init__(self, db_session: Session):
-        self.db = db_session
+        super().__init__(db_session)
         
-        self.api_key = settings.AI.GEMINI_KEY_COPY
-        if not self.api_key or self.api_key == ".":
-            self.api_key = settings.AI.GEMINI_KEY_CMO
-            
-        genai.configure(api_key=self.api_key)
-        
-        # O ESQUEMA DE CAMUFLAGEM (Estrutura Jornalística de Conversão)
-        self.response_schema = content_types.to_schema({
+        self.expected_schema = {
             "type": "OBJECT",
             "properties": {
                 "advertorial_metadata": {
@@ -88,20 +79,7 @@ class AdvertorialGenerator:
                 }
             },
             "required": ["advertorial_metadata", "the_headline", "the_subheadline", "article_blocks", "the_bridge_cta", "visual_directives"]
-        })
-
-        # Temperature 0.5: Tom sério, jornalístico e persuasivo.
-        # A INJEÇÃO DA ALMA: system_instruction aciona a persona global.
-        self.model = genai.GenerativeModel(
-            model_name="gemini-1.5-pro",
-            system_instruction=EightFigureCopywriterPersona.get_system_instruction(),
-            generation_config={
-                "temperature": 0.5, 
-                "top_p": 0.9,
-                "response_mime_type": "application/json",
-                "response_schema": self.response_schema 
-            }
-        )
+        }
 
     def _build_advertorial_prompt(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any]) -> str:
         """O Córtex do Jornalismo de Resposta Direta."""
@@ -150,12 +128,19 @@ class AdvertorialGenerator:
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                response = self.model.generate_content(prompt)
                 
-                if not response.text:
-                    raise ValueError("O gerador de Advertorial retornou um texto em branco.")
-
-                adv_json = json.loads(response.text)
+                sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
+                
+                adv_json = self._generate_json_with_ai(
+                    system_prompt=sys_prompt,
+                    user_prompt=prompt,
+                    expected_schema=self.expected_schema,
+                    temperature=0.6
+                )
+                
+                if not adv_json:
+                    raise ValueError("A IA retornou um vácuo ou formato inválido.")
+    
                 print("    ✅ Advertorial Finalizado. A camuflagem está perfeita.")
                 
                 # Monta a versão final (Apresentável) para o FrontEnd.

@@ -1,0 +1,75 @@
+5 — Realizar uma análise competitiva aprofundada
+
+
+
+Objetivo: descobrir como os principais concorrentes se posicionam, comunicam, apresentam suas ofertas e disputam clientes.
+
+
+
+O Marco Zero deverá selecionar, conforme a disponibilidade de fontes, aproximadamente cinco a oito concorrentes relevantes, sem transformar esse número em obrigação quando a categoria for muito específica ou pouco documentada.
+
+
+
+A investigação poderá considerar:
+
+
+
+| Dimensão            | O que será analisado                                       |
+
+| ------------------- | ---------------------------------------------------------- |
+
+| Posicionamento      | Como a empresa se apresenta e qual espaço pretende ocupar. |
+
+| Público             | Para quem parece direcionar suas ofertas.                  |
+
+| Oferta              | Quais produtos, serviços e pacotes comercializa.           |
+
+| Preço               | Valores publicamente divulgados, quando disponíveis.       |
+
+| Promessas           | Quais benefícios afirma entregar.                          |
+
+| Provas              | Como demonstra capacidade e credibilidade.                 |
+
+| Comunicação         | Linguagem, argumentos e temas utilizados.                  |
+
+| Distribuição        | Canais e formatos de presença.                             |
+
+| Conversão           | Como conduz o interessado à contratação.                   |
+
+| Experiência pública | Reclamações, avaliações e dificuldades relatadas.          |
+
+
+
+A plataforma deverá produzir fichas individuais e uma matriz comparativa.
+
+
+
+Exemplo conceitual de matriz competitiva
+
+
+
+| Critério                  | Empresa A  | Empresa B      | Empresa C        |
+
+| ------------------------- | ---------- | -------------- | ---------------- |
+
+| Oferta principal          | Pacotes    | Serviço avulso | Projeto completo |
+
+| Preço público             | Disponível | Não divulgado  | Disponível       |
+
+| Prova                     | Portfólio  | Depoimentos    | Demonstração     |
+
+| Canal principal observado | Busca      | Instagram      | Indicação        |
+
+| Diferenciação declarada   | Agilidade  | Especialização | Variedade        |
+
+
+
+Exemplo ilustrativo. Não representa concorrentes pesquisados.
+
+
+
+O objetivo não é descobrir quem é o melhor concorrente. É entender as escolhas estratégicas de cada um e identificar espaços que ainda podem ser explorados.
+
+
+
+Entrega: Dossiê de Inteligência Competitiva, com fichas dos concorrentes, matriz comparativa, evidências e limitações.

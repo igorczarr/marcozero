@@ -118,7 +118,10 @@ def add_new_client(
             name=data.name,
             social_handle=data.social_handle,
             niche=data.niche,
-            keywords=keywords_data
+            keywords=keywords_data,
+            falsa_crenca=data.falsa_crenca,
+            maior_medo=data.maior_medo,
+            transformacao_desejada=data.transformacao_desejada
         )
         db.add(new_tenant)
         db.flush() 
@@ -131,7 +134,10 @@ def add_new_client(
                 owner_id=current_user.id,
                 name=data.name,
                 social_handle=data.social_handle,
-                niche=data.niche
+                niche=data.niche,
+                falsa_crenca=data.falsa_crenca,
+                maior_medo=data.maior_medo,
+                transformacao_desejada=data.transformacao_desejada
             )
             db.add(new_tenant)
             db.flush()
@@ -238,6 +244,9 @@ def update_tenant(
         if 'social_handle' in update_data: tenant.social_handle = clean_db_username(update_data['social_handle'])
         if 'niche' in update_data: tenant.niche = update_data['niche']
         if 'keywords' in update_data: tenant.keywords = update_data['keywords']
+        if 'falsa_crenca' in update_data: tenant.falsa_crenca = update_data['falsa_crenca']
+        if 'maior_medo' in update_data: tenant.maior_medo = update_data['maior_medo']
+        if 'transformacao_desejada' in update_data: tenant.transformacao_desejada = update_data['transformacao_desejada']
         
         # Para atualizações mais complexas como Personas e Competitors,
         # poderíamos recriar as relações, mas para este MVP de edição,

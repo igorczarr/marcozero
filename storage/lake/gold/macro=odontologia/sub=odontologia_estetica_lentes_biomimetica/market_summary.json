@@ -1,0 +1,56 @@
+{
+  "macro_slug": "odontologia",
+  "subniche_slug": "odontologia_estetica_lentes_biomimetica",
+  "subniche_name": "Odontologia Estética, Lentes & Reabilitação Biomimética",
+  "studies_contributed_count": 19,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.995,
+      "positive_rate": 0.002,
+      "mentions": 70
+    },
+    "suporte": {
+      "negative_rate": 0.977,
+      "positive_rate": 0.013,
+      "mentions": 33
+    },
+    "resultado": {
+      "negative_rate": 0.995,
+      "positive_rate": 0.004,
+      "mentions": 70
+    },
+    "prazo": {
+      "negative_rate": 0.969,
+      "positive_rate": 0.016,
+      "mentions": 33
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.991,
+      "positive_rate": 0.006,
+      "mentions": 46
+    },
+    "confianca": {
+      "negative_rate": 0.991,
+      "positive_rate": 0.008,
+      "mentions": 59
+    }
+  },
+  "reference_competitors_count": 9,
+  "public_lexicon_top": [
+    "morro medo",
+    "medo colocar",
+    "colocar faceta",
+    "faceta desgastar",
+    "desgastar dente",
+    "dente saudável",
+    "saudável sempre",
+    "sempre quero",
+    "quero naturalidade",
+    "naturalidade real",
+    "fui duas",
+    "duas clínicas"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:57:26.727439+00:00"
+}

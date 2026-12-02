@@ -1,0 +1,56 @@
+{
+  "macro_slug": "negocios_gestao_consultoria",
+  "subniche_slug": "custom_consultoria_comercial_b2b_consultoria_comercial_b2b",
+  "subniche_name": "Consultoria Comercial B2B  Consultoria Comercial B2B",
+  "studies_contributed_count": 2,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.607,
+      "positive_rate": 0.17,
+      "mentions": 2
+    },
+    "suporte": {
+      "negative_rate": 0.58,
+      "positive_rate": 0.22,
+      "mentions": 0
+    },
+    "resultado": {
+      "negative_rate": 0.711,
+      "positive_rate": 0.204,
+      "mentions": 4
+    },
+    "prazo": {
+      "negative_rate": 0.7,
+      "positive_rate": 0.161,
+      "mentions": 4
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.743,
+      "positive_rate": 0.182,
+      "mentions": 4
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "comercial",
+    "arquitetura comercial",
+    "comercial auditável",
+    "auditável dias",
+    "recorrente consultoria",
+    "consultoria comercial",
+    "comercial funciona",
+    "esbarro falta",
+    "falta tempo",
+    "tempo sócio",
+    "sócio medo",
+    "medo agência"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:59:26.280519+00:00"
+}

@@ -1,0 +1,32 @@
+# Matriz de Promessas da Landing Page ↔ Produto Marco Zero (Fase S0)
+
+Auditoria linha a linha das promessas exibidas em `frontend/app/page.tsx` e `frontend/components/landing/XRayDemoCard.tsx` contra os motores reais do repositório.
+
+Legenda de status:
+- ✅ **Cumprida e verificável** em produção/testes automatizados.
+- 🟡 **Parcialmente cumprida** (funciona, mas exige expansão nos Sprints S1–S6 para atingir o rigor integral).
+- ❌ **Lacuna aberta** (agendada nos Sprints indicados).
+
+---
+
+## 1. Matriz Promessa → Feature → Código → Status → Teste
+
+| ID | Promessa na Landing Page (`frontend/app/page.tsx`) | Módulo / Arquivo Responsável | Status S0 | Diagnóstico Real & Ação nos Sprints | Teste Automatizado |
+|---|---|---|---|---|---|
+| **P-01** | *"O Marco Zero organiza o estudo do seu Público, Posicionamento, Mercado e Linha Editorial antes de sugerir qualquer roteiro."* (l. 671–672) | `modules/studio/editorial_blueprint.py` (`extract_study_dna_and_gate`), `modules/studio/planning_engine.py`, `modules/studio/batch_production.py` | ✅ | Gate `prisma_ready` + `prisma_readiness` (S0) bloqueia geração sem estudo concluído e expõe nível (`none`/`light`/`deep`), confiança e campos sem evidência. | `tests/test_studio_phase2_planning_engine.py`, `tests/test_prisma_s0_contract_and_integration.py` |
+| **P-02** | *"Seleciona o modelo ideal entre mais de 230 referências do Swipe File e indica claramente os trechos para você moldar"* (l. 149, 198, 241, 678, 808, 815) | `frontend/lib/swipe-manifest.ts`, `modules/library/manifest.py`, `modules/triangulation/engine.py`, `database/chroma_db` | ✅ (contagem) / 🟡 (seleção) | Contagem alinhada em S0 (`SWIPE_VERIFIED_FLOOR = 230` ≤ 240 fontes vetoriais indexadas; 352 arquivos no manifesto; 568 ativos globais no PG). Moldagem 50/50 ativa; seleção condicionada por consciência × sofisticação × performance entra em **S1/S6** (`select_swipe`). | `tests/test_prisma_s0_contract_and_integration.py` (`test_landing_swipe_count_never_exceeds_indexed_sources`) |
+| **P-03** | *"Estudo de Público com dados reais (Amazon, YouTube, Reddit, Reclame Aqui e buscas no Google)"* (l. 143, 736–737) | `modules/prisma_engine/pipeline.py`, `modules/persona_engine/extractors/*`, `database/marco_zero_models.py` (`PrismaCollectorRun`) | 🟡 | Em `prisma_engine/pipeline.py` rodam nativamente Google Autocomplete, Reclame Aqui e YouTube (quando `YOUTUBE_API_KEY` configurada), agora instrumentados em `prisma_collector_runs` (S0). Extractors de Amazon, Reddit, X, GMN, IG e TikTok existem em `persona_engine/extractors/` mas ainda não estão plugados no DAG principal do PRISMA → **S2** (`collectors/` unificados). | `tests/test_fase0_integrity_and_persona_cache.py`, `tests/test_prisma_s0_contract_and_integration.py` |
+| **P-04** | *"Conecta Público, Posicionamento, Linha Editorial, Mercado e Roteiro para o seu negócio"* (l. 155, 218) | `modules/prisma_engine/dossier_store.py`, `modules/central/map_engine.py`, `modules/central/plan_engine.py`, `modules/studio/editorial_blueprint.py`, `routers/business_memory.py` | ✅ (contrato S0) / 🟡 (profundidade) | Em S0 foi corrigido o bug **B1** (`plan_engine.py` não lia estudos `complete`), unificada a leitura via `dossier_store` (**B2**), blindada a proveniência do Meu Negócio (**B7**) e removidos os textos inventados no DNA (**B10**). Propostas aceitáveis em Meu Negócio (`prisma_suggestions`) e Claim Ledger entram em **S1**. | `tests/test_prisma_s0_contract_and_integration.py` |
+| **P-05** | *"Radar de Mercado atualizado 24h com fontes reais e verificáveis (Buscas em alta, Notícias 24h, YouTube e Artigos científicos)"* (l. 167, 219, 770–776) | `modules/radar/scout.py`, `modules/radar/engine.py`, `routers/radar.py` | ✅ (coleta verificável) / 🟡 (ranking por gap) | Coleta pública verificável com zero manchetes sintéticas (Trends BR, Google News 24h, Autocomplete, YouTube 24h, Europe PMC com DOI). Conexão bidirecional com CEPs e gap-field do PRISMA entra em **S4**. | `tests/test_fase0_integrity_and_persona_cache.py` |
+| **P-06** | *"Toda informação do Estudo de Público e cada notícia do Radar trazem fonte pública para consulta."* | `database/marco_zero_models.py` (`PrismaEvidence`), `routers/prisma_study.py` (`/studies/{id}/evidence`) | 🟡 | Evidências possuem `code` (`E001..`), `platform`, `source_url` e sanitização LGPD. Porém, afirmações sintetizadas nas fases I/S/M ainda não exigem ≥3 evidências de ≥2 fontes independentes (Claim Ledger + Red Team) → **S1** e **S7**. | `tests/test_prisma_s0_contract_and_integration.py` |
+| **P-07** | *"4 Estudos completos em PDF: Público, Posicionamento, Linha Editorial e Roteiros"* (planos Consultoria e Partner, l. 197, 239) | `modules/consultoria/dossier_engine.py`, `modules/scale/partner_hub.py`, `modules/studio/exports.py` | 🟡 | Em S0 `dossier_engine` e `partner_hub` foram conectados ao `dossier_store` para ler dados reais do PRISMA. A elevação para o Dossiê Profundo de 8 partes com Anexo H estatístico (split-half, saturação, α, backtest) ocorre entre **S3–S7**. | `tests/test_consultoria_and_tiers.py`, `tests/test_prisma_s0_contract_and_integration.py` |
+| **P-08** | *"Seus estudos de Público, Posicionamento e Linha Editorial ficam salvos e isolados na sua conta."* | `database/models.py` (`tenant_id` em `PersonaStudy`, `PrismaEvidence`, `StrategicMap`), `modules/persona_engine/niche_cache.py` | ✅ | Isolamento estrito por `tenant_id` nas rotas autenticadas e anonimização de PII (`_sanitize_text` + `anonymize_voc_payload`) no cache compartilhado por nicho. | `tests/test_fase0_integrity_and_persona_cache.py` |
+
+---
+
+## 2. Regras de Governança Estabelecidas em S0
+
+1. **Proibição de inflação de acervo:** `SWIPE_VERIFIED_FLOOR` no frontend jamais pode ultrapassar `indexed_vector_sources` auditado por `modules/library/manifest.py:get_verified_swipe_counts()`.
+2. **Proibição de defaults fantasiados de fatos (B7):** campos não preenchidos em `Meu Negócio` têm `source = "default"` em `business_profile_meta` e são ignorados pelo Briefing PRISMA e pelo DNA do Estúdio.
+3. **Proibição de citações inventadas no DNA (B10):** quando falta evidência empírica e declaração do cliente, o DNA marca `[sem evidência: ...]` e registra o campo em `prisma_readiness.missing`.
+4. **Ponto único de leitura (B1/B2):** nenhum consumidor externo consulta `PersonaStudy` diretamente para obter o estudo ativo; todos passam por `modules/prisma_engine/dossier_store.py`.

@@ -3,86 +3,49 @@ import sys
 import os
 import json
 from typing import Dict, Any
-import google.generativeai as genai
-from google.generativeai.types import content_types
 from sqlalchemy.orm import Session
 
-# Ajuste de PATH
-
-from config.settings import settings
-
-# A Importação da Alma da Máquina
+# A Importação da Alma da Máquina e da Base
+from modules.generation.copy_chief.base_generator import BaseGenerator
 from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
-class MetaAdsGenerator:
+class MetaAdsGenerator(BaseGenerator):
     """
     O ARQUITETO DE ESCALA (Meta Ads Specialist).
     Gera campanhas blindadas contra bloqueios (Copy Oblíqua).
     Foco absoluto em CTR (Click-Through Rate) e quebra de padrão (Pattern Interrupt).
-    Agora equipado com o Córtex Mestre de 8 Dígitos.
+    Agora equipado com o Córtex Mestre de 8 Dígitos via OpenAI.
     """
     def __init__(self, db_session: Session):
-        self.db = db_session
-        
-        self.api_key = settings.AI.GEMINI_KEY_COPY
-        if not self.api_key or self.api_key == ".":
-            self.api_key = settings.AI.GEMINI_KEY_CMO
-            
-        genai.configure(api_key=self.api_key)
+        super().__init__(db_session)
         
         # O ESQUEMA DE ESCALA (A Matriz do Gestor de Tráfego)
-        self.response_schema = content_types.to_schema({
-            "type": "OBJECT",
-            "properties": {
-                "compliance_safeguard": {
-                    "type": "STRING",
-                    "description": "Explicação tática de como a IA evitou gatilhos de bloqueio do algoritmo do Meta ao fazer as promessas."
+        self.expected_schema = {
+            "compliance_safeguard": "Explicação tática de como a IA evitou gatilhos de bloqueio do algoritmo do Meta ao fazer as promessas.",
+            "creative_angles": [
+                {
+                    "angle_name": "O nome tático do ângulo (Ex: 'A Traição Institucional', 'O Segredo Obscuro', 'Lógica Pura').",
+                    "visual_directive": "Instrução para o Designer/Videomaker. Deve ser Lo-Fi, Nativo, UGC. Evitar cara de 'anúncio de agência'.",
+                    "primary_text": "A Copy principal. Começa 'In Media Res'. Usa as palavras sagradas do Culto. Quebra linhas para facilitar leitura em mobile.",
+                    "headline": "O título em negrito abaixo da imagem. Máx 5 palavras. Puramente clickbait ético.",
+                    "link_description": "Micro-texto sob a headline. Usar para prova social (Ex: '⭐️⭐️⭐️⭐️⭐️ (1.402 avaliações)')."
                 },
-                "creative_angles": {
-                    "type": "ARRAY",
-                    "description": "Exatamente 3 variações de anúncios baseados em ângulos psicológicos distintos.",
-                    "items": {
-                        "type": "OBJECT",
-                        "properties": {
-                            "angle_name": {
-                                "type": "STRING", 
-                                "description": "O nome tático do ângulo (Ex: 'A Traição Institucional', 'O Segredo Obscuro', 'Lógica Pura')."
-                            },
-                            "visual_directive": {
-                                "type": "STRING",
-                                "description": "Instrução para o Designer/Videomaker. Deve ser Lo-Fi, Nativo, UGC. Evitar cara de 'anúncio de agência'."
-                            },
-                            "primary_text": {
-                                "type": "STRING",
-                                "description": "A Copy principal. Começa 'In Media Res'. Usa as palavras sagradas do Culto. Quebra linhas para facilitar leitura em mobile."
-                            },
-                            "headline": {
-                                "type": "STRING",
-                                "description": "O título em negrito abaixo da imagem. Máx 5 palavras. Puramente clickbait ético."
-                            },
-                            "link_description": {
-                                "type": "STRING",
-                                "description": "Micro-texto sob a headline. Usar para prova social (Ex: '⭐️⭐️⭐️⭐️⭐️ (1.402 avaliações)')."
-                            }
-                        }
-                    }
+                {
+                    "angle_name": "...",
+                    "visual_directive": "...",
+                    "primary_text": "...",
+                    "headline": "...",
+                    "link_description": "..."
+                },
+                {
+                    "angle_name": "...",
+                    "visual_directive": "...",
+                    "primary_text": "...",
+                    "headline": "...",
+                    "link_description": "..."
                 }
-            },
-            "required": ["compliance_safeguard", "creative_angles"]
-        })
-
-        # Temperature 0.6: Queremos agressividade criativa para quebrar o padrão do feed.
-        # A INJEÇÃO DA ALMA: system_instruction aciona a persona global.
-        self.model = genai.GenerativeModel(
-            model_name="gemini-1.5-pro",
-            system_instruction=EightFigureCopywriterPersona.get_system_instruction(),
-            generation_config={
-                "temperature": 0.6, 
-                "top_p": 0.9,
-                "response_mime_type": "application/json",
-                "response_schema": self.response_schema 
-            }
-        )
+            ]
+        }
 
     def _build_ads_prompt(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any]) -> str:
         """O Córtex de Aquisição de Tráfego."""
@@ -126,16 +89,21 @@ class MetaAdsGenerator:
         print(f"    🎯 [GERADOR: META ADS] Extraindo ângulos visuais e copy oblíqua com Persona Mestre...")
         
         prompt = self._build_ads_prompt(brand_identity, memory_context, brief, parameters)
+        sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
         
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                response = self.model.generate_content(prompt)
+                ads_json = self._generate_json_with_ai(
+                    system_prompt=sys_prompt,
+                    user_prompt=prompt,
+                    expected_schema=self.expected_schema,
+                    temperature=0.6
+                )
                 
-                if not response.text:
-                    raise ValueError("O gerador de anúncios retornou um vácuo.")
+                if not ads_json or "creative_angles" not in ads_json:
+                    raise ValueError("O gerador de anúncios retornou um vácuo ou formato inválido.")
 
-                ads_json = json.loads(response.text)
                 print("    ✅ Criativos de Tráfego Pago forjados e blindados contra bloqueio.")
                 
                 # Renderiza um texto formatado para leitura rápida se o Frontend precisar apenas de texto
@@ -163,22 +131,3 @@ class MetaAdsGenerator:
             "status": "error",
             "message": "O Arquiteto de Anúncios falhou ao calcular uma rota de extração no Meta."
         }
-
-# =====================================================================
-# BLOCO DE TESTE (Mockado)
-# =====================================================================
-if __name__ == "__main__":
-    dummy_brand = {
-        "persona": {
-            "pain_and_friction": {"3am_nightmare": "Quebrar a empresa e ter que voltar para um emprego CLT humilhante."},
-            "enemy_matrix": {"institutional_enemy": "As agências de marketing tradicionais que cobram fee fixo e não entregam ROI."}
-        },
-        "cult": {"lexicon": {"us_words": ["Growth Hacking Implacável", "Escala Líquida", "Ouro Algorítmico"]}},
-        "blue_ocean": {"category_design": {"new_category_name": "Automação de Receita Brutal"}}
-    }
-    dummy_memory = "Evitar vídeos altamente editados. O último anúncio vencedor foi um print de WhatsApp."
-    briefing = "Sessão de consultoria estratégica de 1 hora com o nosso CEO por R$5.000."
-    
-    generator = MetaAdsGenerator(db_session=None)
-    # res = generator.generate(dummy_brand, dummy_memory, briefing)
-    # print(json.dumps(res, indent=2, ensure_ascii=False))

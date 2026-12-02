@@ -27,6 +27,14 @@ engine = create_engine(DATABASE_URL, pool_pre_ping=True, echo=False)
 # Cria a 'Fábrica de Sessões' (As conversas com o banco)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
+def get_db():
+    """Dependency do FastAPI para injeção de sessão do SQLAlchemy."""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
 def init_db():
     """Lê o models.py e cria as tabelas físicas no PostgreSQL caso não existam."""
     print("[DB] Conectando ao PostgreSQL na nuvem e a verificar o cofre...")

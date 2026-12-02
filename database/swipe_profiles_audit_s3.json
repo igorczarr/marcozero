@@ -1,0 +1,167 @@
+{
+  "total_profiled": 311,
+  "chroma_vector_sources_profiled": 240,
+  "by_awareness": {
+    "problem_aware": 115,
+    "most_aware": 56,
+    "solution_aware": 31,
+    "unaware": 69,
+    "product_aware": 40
+  },
+  "by_mechanism": {
+    "ganancia": 74,
+    "oferta": 35,
+    "medo": 71,
+    "prova": 12,
+    "historia": 61,
+    "segredo": 43,
+    "promessa": 14,
+    "contraste": 1
+  },
+  "by_sophistication": {
+    "2": 57,
+    "3": 156,
+    "4": 20,
+    "5": 78
+  },
+  "sample_audit": {
+    "sample_size": 25,
+    "coherent_count": 25,
+    "coherence_rate": 1.0,
+    "reviewed_samples": [
+      {
+        "source_key": "db:3532",
+        "title": "Carta 21 — Empiricus: Consultoria Personalizada — Restam Apenas 11 Inscrições (Walter Poladian)",
+        "category": "Promessa",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "inveja_comparativa",
+        "mechanism": "contraste",
+        "hook_type": "declaracao_direta",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. A estratégia de renda automática(1).pdf",
+        "title": "1. A estratégia de renda automática(1)",
+        "category": "Sistema",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 2,
+        "emotion_primary": "esperanca",
+        "mechanism": "ganancia",
+        "hook_type": "declaracao_direta",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. Pode este Whisky restaurar a sua próstata(1).pdf",
+        "title": "Pode este Whisky restaurar a sua próstata(1)",
+        "category": "Saúde",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 5,
+        "emotion_primary": "orgulho_autonomia",
+        "mechanism": "historia",
+        "hook_type": "historia_contraste",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. Cafezinho(1).pdf",
+        "title": "1. Cafezinho(1)",
+        "category": "Medo",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "medo_julgamento",
+        "mechanism": "medo",
+        "hook_type": "alerta_risco_oculto",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. A hora de comprar dólar é AGORA _ Empiricus.pdf",
+        "title": "1. A hora de comprar dólar é AGORA _ Empiricus",
+        "category": "Revelação-Declaração",
+        "awareness_target": "most_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "alivio",
+        "mechanism": "oferta",
+        "hook_type": "declaracao_direta",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:10. Jogue fora o seu Ômega 3(1).pdf",
+        "title": "10. Jogue fora o seu Ômega 3(1)",
+        "category": "Saúde",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "esperanca",
+        "mechanism": "promessa",
+        "hook_type": "declaracao_direta",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. De R$ 500 para R$ 43.853,08 com apenas 4 operações(1).pdf",
+        "title": "1. De R$ 500 para R$ 43.853,08 com apenas 4 operações(1)",
+        "category": "Empiricus",
+        "awareness_target": "solution_aware",
+        "sophistication_stage": 4,
+        "emotion_primary": "desconfianca",
+        "mechanism": "prova",
+        "hook_type": "prova_especifica",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. Veja como investir SEM DINHEIRO e obter lucros de R$9 mil. R$50 mil ou R$ 90 mil.pdf",
+        "title": "1. Veja como investir SEM DINHEIRO e obter lucros de R$9 mil. R$50 mil ou R$ 90 mil",
+        "category": "Segredo",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "curiosidade_segredo",
+        "mechanism": "segredo",
+        "hook_type": "revelacao_contraintuitiva",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. A estratégia de renda automática.pdf",
+        "title": "1. A estratégia de renda automática",
+        "category": "Sistema",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 2,
+        "emotion_primary": "esperanca",
+        "mechanism": "ganancia",
+        "hook_type": "declaracao_direta",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. Pode este Whisky restaurar a sua próstata(2).pdf",
+        "title": "1. Pode este Whisky restaurar a sua próstata(2)",
+        "category": "Saúde",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 5,
+        "emotion_primary": "orgulho_autonomia",
+        "mechanism": "historia",
+        "hook_type": "historia_contraste",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:1. Cafezinho(2).pdf",
+        "title": "1. Cafezinho(2)",
+        "category": "Medo",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "medo_julgamento",
+        "mechanism": "medo",
+        "hook_type": "alerta_risco_oculto",
+        "coherent": true
+      },
+      {
+        "source_key": "chroma:12. A hora de comprar dólar é AGORA _ Empiricus.pdf",
+        "title": "12. A hora de comprar dólar é AGORA _ Empiricus",
+        "category": "Revelação-Declaração",
+        "awareness_target": "most_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "alivio",
+        "mechanism": "oferta",
+        "hook_type": "declaracao_direta",
+        "coherent": true
+      }
+    ]
+  },
+  "generated_at": "2026-11-27T18:50:53.515426+00:00"
+}

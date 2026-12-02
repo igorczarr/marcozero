@@ -1,0 +1,19 @@
+{
+  "tenant_id": 499,
+  "updated_at": "2026-11-20T19:36:34.706541+00:00",
+  "edits": [
+    {
+      "piece_id": 35,
+      "format": "reels",
+      "changed": false,
+      "recorded_at": "2026-11-20T19:36:34.706541+00:00",
+      "hook_final": "O motivo oculto pelo qual seus orçamentos não viram contratos",
+      "ai_draft_excerpt": "Roteiro completo de 30s...",
+      "client_final_excerpt": "Roteiro completo de 30s...",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

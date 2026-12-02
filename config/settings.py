@@ -19,11 +19,10 @@ if not os.path.exists(DATA_DIR):
 # =====================================================================
 class Settings:
     """
-    O Cérebro de Configurações do Orion Growth OS.
-    Mapeamento 1:1 com o arquivo .env de Grau Militar.
+    Central de Configurações do Marco Zero.
     """
-    PROJECT_NAME = "Orion Growth OS"
-    VERSION = "2.0.0"
+    PROJECT_NAME = "Marco Zero"
+    VERSION = "2.1.0"
 
     class Database:
         # Tenta conectar ao DB em nuvem. Se falhar, usa SQLite local como fallback tático.
@@ -34,12 +33,8 @@ class Settings:
 
     class AI:
         """Córtex Neural Segmentado (Evita colisão de Rate Limits)"""
-        # Agentes Gemini
-        GEMINI_KEY_SOCIOLOGO = os.getenv("GEMINI_KEY_SOCIOLOGO")
-        GEMINI_KEY_ESPIAO = os.getenv("GEMINI_KEY_ESPIAO")
-        GEMINI_KEY_TRENDS = os.getenv("GEMINI_KEY_TRENDS")
-        GEMINI_KEY_COPY = os.getenv("GEMINI_KEY_COPY")
-        GEMINI_KEY_CMO = os.getenv("GEMINI_KEY_CMO")
+        # Agentes OpenAI
+        OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
         
         # Google Cloud NLP
         GOOGLE_APPLICATION_CREDENTIALS = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")

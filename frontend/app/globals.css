@@ -1,227 +1,466 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   VRTICE ORION OS | HIGH-PERFORMANCE DESIGN SYSTEM (Tailwind v4)
+   MARCO ZERO | DESIGN SYSTEM DE ALTA ENGENHARIA (APPLE-GRADE MATERIALITY)
+   Arquitetura Tonal & Atmosférica:
+   - Profundidade por luz, translucidez (backdrop-blur) e contraste tonal,
+     eliminando o uso amador de "caixinhas" com bordas pesadas.
+   - Tipografia Escultural: Abhaya Libre (Display) + Montserrat (UI & Dados).
+   - Dual Theme Engine:
+     1. "sovereign" (Marfim Imperial, Branco Alabastro, Dourado Soberano & Café)
+     2. "legacy" (Obsidiana Profunda, Azul Meia-Noite & Ouro Clássico)
    ========================================================================== */
 
-/* 1. MOTOR DE VARIÁVEIS (C-LEVEL THEMES) */
-:root {
-  /* TEMA DARK (Orion Dark Matter) */
-  --theme-bg: #0A0A0A; 
-  --theme-surface: #141414;
-  --theme-surface-elevated: #1F2937;
-  --theme-text-primary: #FFFFFF;
-  --theme-text-muted: #D1D5DB;
-  
-  /* Refração e Vidro (Glass) */
-  --theme-border-glass: rgba(255, 255, 255, 0.12);
-  --theme-border-glow: rgba(212, 175, 55, 0.4);
-  --theme-panel-glass: rgba(20, 20, 20, 0.75);
-  
-  /* Assinatura Energética (Glows) */
-  --theme-glow-gold: rgba(212, 175, 55, 0.25);
-  --theme-glow-blue: rgba(59, 130, 246, 0.25);
-  --theme-glow-emerald: rgba(16, 185, 129, 0.25);
-  --theme-glow-ruby: rgba(239, 68, 68, 0.25);
+:root,
+html[data-theme="sovereign"] {
+  --theme-bg: #F3EFE6;
+  --theme-surface: #FAF8F4;
+  --theme-surface-elevated: #FFFFFF;
+  --theme-surface-subtle: #EAE3D5;
+  --theme-text-primary: #261810;
+  --theme-text-strong: #090909;
+  --theme-text-muted: #6E5D4F;
+  --theme-gold: #C7A96F;
+  --theme-gold-deep: #8C6C38;
+  --theme-brown: #3E2B1E;
+  --theme-navy: #131D33;
+
+  --mz-canvas: #F3EFE6;
+  --mz-canvas-gradient: radial-gradient(
+      1200px 600px at 15% -5%,
+      rgba(199, 169, 111, 0.16),
+      transparent 65%
+    ),
+    radial-gradient(
+      900px 500px at 90% 10%,
+      rgba(62, 43, 30, 0.05),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #F8F5EE 0%, #F1ECE1 100%);
+
+  --mz-surface: rgba(255, 255, 255, 0.78);
+  --mz-surface-solid: #FAF8F4;
+  --mz-elevated: #FFFFFF;
+  --mz-subtle: rgba(62, 43, 30, 0.045);
+  --mz-subtle-hover: rgba(199, 169, 111, 0.12);
+
+  --mz-text: #261810;
+  --mz-text-strong: #090909;
+  --mz-muted: #6E5D4F;
+
+  --mz-gold: #C7A96F;
+  --mz-gold-text: #8A6832;
+  --mz-gold-soft: rgba(199, 169, 111, 0.16);
+
+  --mz-action-bg: #2B1C12;
+  --mz-action-hover: #3E2B1E;
+  --mz-action-text: #FAF8F4;
+  --mz-action-accent: #C7A96F;
+
+  --mz-rule: rgba(62, 43, 30, 0.11);
+  --mz-rule-subtle: rgba(62, 43, 30, 0.065);
+  --mz-navy: #131D33;
+
+  --mz-stage-shadow: 0 24px 60px -18px rgba(43, 28, 18, 0.07),
+    0 2px 6px -1px rgba(43, 28, 18, 0.03),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --mz-stage-border: rgba(62, 43, 30, 0.08);
+
+  --scroll-track: #EAE3D5;
+  --scroll-thumb: #C7A96F;
+  --scroll-thumb-hover: #3E2B1E;
 }
 
-/* 2. INJEÇÃO NO TAILWIND V4 (@theme) */
-@theme {
-  /* Paleta VRTICE Core */
-  --color-orion-gold: #d4af37;
-  --color-orion-gold-light: #ebd074;
-  --color-orion-gold-dark: #997a15;
-  --color-orion-black: #0A0A0A;
-  --color-orion-surface: #141414;
-  
-  /* Sobrescrevendo os tons de cinza do Tailwind para maior legibilidade no Dark Mode */
-  --color-gray-400: #9CA3AF;
-  --color-gray-500: #D1D5DB;
-  --color-gray-600: #E5E7EB;
+html[data-theme="legacy"] {
+  --theme-bg: #07090E;
+  --theme-surface: #0D121C;
+  --theme-surface-elevated: #121926;
+  --theme-surface-subtle: #172030;
+  --theme-text-primary: #F5F2EB;
+  --theme-text-strong: #FFFFFF;
+  --theme-text-muted: #948E80;
+  --theme-gold: #D4AF37;
+  --theme-gold-deep: #E5C158;
+  --theme-brown: #D4AF37;
+  --theme-navy: #6D89A8;
 
-  /* Fontes herdadas do Next.js (layout.tsx) */
-  --font-abhaya: var(--font-abhaya), serif;
-  --font-montserrat: var(--font-montserrat), sans-serif;
+  --mz-canvas: #07090E;
+  --mz-canvas-gradient: radial-gradient(
+      1100px 550px at 18% -8%,
+      rgba(212, 175, 55, 0.11),
+      transparent 65%
+    ),
+    radial-gradient(
+      900px 500px at 88% 12%,
+      rgba(109, 137, 168, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #090C14 0%, #06080D 100%);
+
+  --mz-surface: rgba(16, 22, 34, 0.78);
+  --mz-surface-solid: #0E1420;
+  --mz-elevated: #141C2B;
+  --mz-subtle: rgba(255, 255, 255, 0.04);
+  --mz-subtle-hover: rgba(212, 175, 55, 0.12);
+
+  --mz-text: #F5F2EB;
+  --mz-text-strong: #FFFFFF;
+  --mz-muted: #948E80;
+
+  --mz-gold: #D4AF37;
+  --mz-gold-text: #E2BE4C;
+  --mz-gold-soft: rgba(212, 175, 55, 0.14);
+
+  --mz-action-bg: #D4AF37;
+  --mz-action-hover: #E3C152;
+  --mz-action-text: #07090E;
+  --mz-action-accent: #07090E;
+
+  --mz-rule: rgba(255, 255, 255, 0.09);
+  --mz-rule-subtle: rgba(255, 255, 255, 0.055);
+  --mz-navy: #7B99BA;
+
+  --mz-stage-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --mz-stage-border: rgba(255, 255, 255, 0.07);
+
+  --scroll-track: #0A0E17;
+  --scroll-thumb: rgba(212, 175, 55, 0.5);
+  --scroll-thumb-hover: #D4AF37;
+}
+
+/* Compatibilidade automática para modais e componentes internos no Tema Antigo */
+html[data-theme="legacy"] .bg-\[\#F0EBE1\],
+html[data-theme="legacy"] .bg-\[\#F3EFE6\] {
+  background-color: #07090E !important;
+}
+html[data-theme="legacy"] .bg-\[\#FAF8F4\],
+html[data-theme="legacy"] .bg-\[\#FAF8F4\]\/95,
+html[data-theme="legacy"] .bg-\[\#FAF8F4\]\/90 {
+  background-color: rgba(14, 20, 32, 0.95) !important;
+}
+html[data-theme="legacy"] .bg-\[\#FFFFFF\] {
+  background-color: #121926 !important;
+}
+html[data-theme="legacy"] .bg-\[\#F5F1E8\],
+html[data-theme="legacy"] .bg-\[\#EFE9DC\] {
+  background-color: #182132 !important;
+}
+html[data-theme="legacy"] .text-\[\#3E2B1E\],
+html[data-theme="legacy"] .text-\[\#261810\] {
+  color: #F5F2EB !important;
+}
+html[data-theme="legacy"] .text-\[\#6E5D4F\] {
+  color: #948E80 !important;
+}
+html[data-theme="legacy"] .text-\[\#8C6C38\] {
+  color: #E2BE4C !important;
+}
+html[data-theme="legacy"] .border-\[\#DFD5C4\],
+html[data-theme="legacy"] .border-\[\#EFE9DC\] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+@theme {
+  --color-vrtice-navy: #131D33;
+  --color-vrtice-navy-light: #1E2C4C;
+  --color-vrtice-gold: #C7A96F;
+  --color-vrtice-gold-dark: #9E7F47;
+  --color-vrtice-brown: #3E2B1E;
+  --color-vrtice-cream: #F3EFE6;
+  --color-vrtice-white: #FAF8F4;
+  --color-vrtice-black: #090909;
+
+  --font-abhaya: var(--font-abhaya-face), Georgia, serif;
+  --font-montserrat: var(--font-montserrat-face), system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-abhaya-face), Georgia, serif;
+  --font-body: var(--font-montserrat-face), system-ui, sans-serif;
+  --font-playfair: var(--font-abhaya-face), Georgia, serif;
+  --font-inter: var(--font-montserrat-face), system-ui, sans-serif;
 }
 
 /* ==========================================================================
-   3. FUNDAÇÃO DO NAVEGADOR & TIPOGRAFIA DE SOFTWARE
+   FUNDAÇÃO ÓPTICA & TIPOGRAFIA
    ========================================================================== */
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased; 
+  -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility; /* Força kerning e ligaduras perfeitas */
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--theme-bg);
-  color: var(--theme-text-primary);
-  /* Impede que o 'rubber-banding' no macOS estrague a imersão do App */
-  overscroll-behavior-y: none; 
+  background: var(--mz-canvas-gradient);
+  background-color: var(--mz-canvas);
+  background-attachment: fixed;
+  color: var(--mz-text);
+  font-family: var(--font-montserrat);
+  letter-spacing: -0.011em;
+  overscroll-behavior-y: none;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Seleção de texto de Elite (Dourado sobre Preto) */
+h1,
+h2,
+h3,
+.font-abhaya,
+.font-playfair {
+  font-family: var(--font-abhaya);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.mz-editorial-card {
+  background-color: var(--mz-elevated);
+  border: 1px solid var(--mz-rule);
+  box-shadow: 0 1px 2px rgba(38, 24, 16, 0.03), 0 18px 40px -24px rgba(38, 24, 16, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.mz-editorial-card:hover {
+  border-color: rgba(199, 169, 111, 0.45);
+}
+
+.mz-grid-subtle {
+  background-image: linear-gradient(to right, rgba(62, 43, 30, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(62, 43, 30, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 ::selection {
-  background-color: #d4af37;
-  color: #000000;
+  background-color: var(--mz-gold);
+  color: #090909;
   text-shadow: none;
 }
 
 /* ==========================================================================
-   4. MÓDULOS DE UI (GLASSMORPHISM, NOISE & GRADIENTS)
+   SUPERFÍCIES ESCULTURAIS (APPLE-GRADE TONAL LAYERING)
    ========================================================================== */
 @layer utilities {
-  
-  /* Efeito Metálico Fotorrealista para Títulos Mestre */
-  .text-gold-gradient {
+  /* Palco Tonal Translúcido — substitui "caixinhas" por elevação óptica */
+  .mz-stage {
+    background: var(--mz-surface);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow: var(--mz-stage-shadow);
+    border: 1px solid var(--mz-stage-border);
+    border-radius: 28px;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Superfície de Destaque Soberano com Halo Dourado Sutil */
+  .mz-stage-gold {
     background: linear-gradient(
-      135deg, 
-      #997a15 0%, 
-      #d4af37 30%, 
-      #FFF5D1 50%, 
-      #d4af37 70%, 
-      #997a15 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent; /* Fallback */
-    background-size: 200% auto;
+        135deg,
+        var(--mz-gold-soft) 0%,
+        transparent 55%
+      ),
+      var(--mz-surface);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow: var(--mz-stage-shadow);
+    border: 1px solid rgba(199, 169, 111, 0.28);
+    border-radius: 28px;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Painel de Vidro de Alta Refração (SaaS Standard) */
-  .glass-panel {
-    background: var(--theme-panel-glass);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    /* Borda interna sutil para simular o corte do vidro */
-    box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.05),
-      0 8px 32px 0 rgba(0, 0, 0, 0.5);
-    border: 1px solid var(--theme-border-glass);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Botão Primário Tátil (Estilo Apple / Hermès) */
+  .mz-btn-primary {
+    background-color: var(--mz-action-bg);
+    color: var(--mz-action-text);
+    border-radius: 9999px;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mz-btn-primary:hover {
+    background-color: var(--mz-action-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .mz-btn-primary:active {
+    transform: translateY(0) scale(0.985);
   }
 
-  .glass-panel:hover {
-    border-color: var(--theme-border-glow);
-    box-shadow: 
-      inset 0 1px 1px rgba(212, 175, 55, 0.15),
-      0 12px 40px 0 rgba(0, 0, 0, 0.6),
-      0 0 24px var(--theme-glow-gold);
+  /* Botão Secundário Translúcido */
+  .mz-btn-secondary {
+    background-color: var(--mz-subtle);
+    color: var(--mz-text);
+    border-radius: 9999px;
+    border: 1px solid var(--mz-rule);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mz-btn-secondary:hover {
+    background-color: var(--mz-subtle-hover);
+    border-color: var(--mz-gold);
   }
 
-  /* Micro-textura para profundidade em Dark Mode (Linear/Vercel style) */
-  .bg-noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
+  /* Linha Interativa Fluida (Hover suave sem borda de caixinha) */
+  .mz-row-hover {
+    border-radius: 18px;
+    transition: background-color 0.22s ease, transform 0.22s ease;
+  }
+  .mz-row-hover:hover {
+    background-color: var(--mz-subtle);
   }
 
-  /* Grid Corporativa Dinâmica (Reutilizável em Backgrounds) */
-  .bg-orion-grid {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 100%);
-  }
-
-  /* Esconde Scrollbars massivas (mantendo a funcionalidade de scroll) */
   .no-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-}
 
-/* ==========================================================================
-   5. CINEMATOGRAFIA DE SOFTWARE (Animações Keyframe)
-   ========================================================================== */
-
-/* Shimmer Effect para Skeletons (Carregamento de Dados da IA) */
-@keyframes shimmer {
-  0% { background-position: -1000px 0; }
-  100% { background-position: 1000px 0; }
-}
-.animate-shimmer {
-  background: linear-gradient(to right, rgba(255,255,255,0.02) 4%, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.02) 36%);
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite linear;
-}
-
-/* Fade in macio (Usado para Popups e Modais) */
-@keyframes fadeInUpSubtle {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up { 
-  animation: fadeInUpSubtle 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
-}
-
-/* Efeito de respiração/pulso elegante para botões de alerta/status */
-@keyframes pulse-elegant {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.02); }
-}
-.animate-pulse-elegant { 
-  animation: pulse-elegant 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; 
-}
-
-/* ==========================================================================
-   6. ANIMAÇÕES DE VETOR (SVG Laser Draw do VRTICE Orion)
-   ========================================================================== */
-.vrtice-vector {
-  fill: transparent;
-  stroke: var(--color-orion-gold);
-  stroke-width: 2;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.vrtice-anim-active .draw-anim {
-  animation: drawStroke 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes drawStroke {
-  to {
-    stroke-dashoffset: 0;
-    fill: rgba(212, 175, 55, 0.05); /* Preenchimento translúcido elegante */
+  /* Contêiner responsivo para monitores 720p, 1080p e 2160p (4K) com margens equilibradas */
+  .mz-shell {
+    width: 100%;
+    max-width: 2400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3vw, 4.5rem);
+    padding-right: clamp(1rem, 3vw, 4.5rem);
   }
 }
 
 /* ==========================================================================
-   7. SCROLLBAR CUSTOMIZADO ORION (Invisível, Revela em Ouro no Hover)
+   ANIMAÇÕES & SCROLLBAR
    ========================================================================== */
-.custom-scrollbar {
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    to right,
+    var(--mz-subtle) 4%,
+    var(--mz-gold-soft) 25%,
+    var(--mz-subtle) 36%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes fadeInUpSubtle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUpSubtle 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+* {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 
-/* Chrome, Edge, Safari */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px; /* Mais fino = Mais elegante */
-  height: 4px;
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  transition: background 0.3s ease;
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
 }
 
-/* Acende em ouro apenas quando o utilizador interage */
-.custom-scrollbar:hover::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.4);
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:active {
-  background: rgba(212, 175, 55, 0.8);
+/* ==========================================================================
+   WALL STREET PRIVATE WEALTH & INSTITUTIONAL KINETIC BACKGROUND
+   ========================================================================== */
+@keyframes mzOrbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(60px, -35px, 0) scale(1.08);
+  }
+}
+
+@keyframes mzOrbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-55px, 40px, 0) scale(1.06);
+  }
+}
+
+@keyframes mzBeamSweep {
+  0% {
+    transform: translateX(-100%) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mzTickerMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.mz-orb-a {
+  animation: mzOrbDriftA 18s ease-in-out infinite;
+}
+
+.mz-orb-b {
+  animation: mzOrbDriftB 22s ease-in-out infinite;
+}
+
+.mz-beam-sweep {
+  animation: mzBeamSweep 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mz-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: mzTickerMarquee 38s linear infinite;
+}
+
+.mz-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.mz-wallstreet-grid {
+  background-image:
+    linear-gradient(to right, rgba(62, 43, 30, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(62, 43, 30, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
 }

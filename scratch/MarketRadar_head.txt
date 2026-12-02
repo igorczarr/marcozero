@@ -1,0 +1,59 @@
+﻿"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  Radar,
+  ArrowUpRight,
+  Flame,
+  PenTool,
+  Bookmark,
+  ExternalLink,
+  Check,
+  Sparkles,
+  Newspaper,
+  Search,
+  TrendingUp,
+  Globe,
+  Quote,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ScoreRing } from "./ui";
+
+export interface OpportunityItem {
+  id: string | number;
+  title: string;
+  summary?: string;
+  angle?: string;
+  source?: string;
+  category?: string;
+  urgency?: "alta" | "media" | "normal" | string;
+  viralScore?: number;
+  whyItMatters?: string;
+  suggestedFormat?: string;
+  url?: string;
+  newsType?: "materia_jornal" | "seo_adwords" | "tema_quente" | string;
+  newsSource?: string;
+  seoData?: {
+    keyword?: string;
+    search_volume?: string;
+    growth?: string;
+    cpc?: string;
+    intent?: string;
+    competition?: string;
+  };
+  audienceDemand?: string;
+  editorialAngle?: string;
+  contentHook?: string;
+}
+
+export interface SwipeReferenceItem {
+  id: string;
+  title: string;
+  category: string;
+  hook?: string;
+  whyItWorked?: string;
+  format?: string;
+  sourceUrl?: string;
+}
+

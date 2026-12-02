@@ -1,0 +1,162 @@
+{
+  "cache_key": "odontologia-estetica-lentes-biomimetica_express_b24f84b2c5a0",
+  "niche": "odontologia_estetica_lentes_biomimetica",
+  "keywords": [
+    "lentes em resina biomimetica",
+    "reabilitacao oral conservadora"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:57:08.673142+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\AppData\\Local\\Temp\\pytest-of-igorc\\pytest-54\\test_s6_end_to_end_pipeline_me0\\lake_s6_3154476b\\silver\\niche=odontologia-estetica-lentes-biomimetica\\signals.parquet",
+    "signals_count": 18,
+    "sample_signals": [
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Morro de medo de colocar faceta e desgastar meu dente saudável para sempre, quero naturalidade real.",
+        "engagement": 40
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Fui em duas clínicas e só tentaram empurrar pacote fechado sem explicar oclusão nem planejamento.",
+        "engagement": 52
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quero corrigir dentes gastos pelo bruxismo com protocolo conservador que não pareça artificial.",
+        "engagement": 64
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quando o dentista mostra escaneamento e mock-up antes de mexer, dá segurança para fechar o orçamento.",
+        "engagement": 76
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Detesto clínica com cara de linha de montagem prometendo sorriso perfeito da noite pro dia.",
+        "engagement": 88
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Prefiro pagar mais caro num especialista que preserva meu esmalte do que cair em retrabalho.",
+        "engagement": 100
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Morro de medo de colocar faceta e desgastar meu dente saudável para sempre, quero naturalidade real.",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Fui em duas clínicas e só tentaram empurrar pacote fechado sem explicar oclusão nem planejamento.",
+        "engagement": 52
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quero corrigir dentes gastos pelo bruxismo com protocolo conservador que não pareça artificial.",
+        "engagement": 64
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quando o dentista mostra escaneamento e mock-up antes de mexer, dá segurança para fechar o orçamento.",
+        "engagement": 76
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Detesto clínica com cara de linha de montagem prometendo sorriso perfeito da noite pro dia.",
+        "engagement": 88
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Prefiro pagar mais caro num especialista que preserva meu esmalte do que cair em retrabalho.",
+        "engagement": 100
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Prefiro pagar mais caro num especialista que preserva meu esmalte do que cair em retrabalho.",
+        "engagement": 40
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Detesto clínica com cara de linha de montagem prometendo sorriso perfeito da noite pro dia.",
+        "engagement": 52
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quando o dentista mostra escaneamento e mock-up antes de mexer, dá segurança para fechar o orçamento.",
+        "engagement": 64
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quero corrigir dentes gastos pelo bruxismo com protocolo conservador que não pareça artificial.",
+        "engagement": 76
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Fui em duas clínicas e só tentaram empurrar pacote fechado sem explicar oclusão nem planejamento.",
+        "engagement": 88
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Morro de medo de colocar faceta e desgastar meu dente saudável para sempre, quero naturalidade real.",
+        "engagement": 100
+      }
+    ]
+  }
+}

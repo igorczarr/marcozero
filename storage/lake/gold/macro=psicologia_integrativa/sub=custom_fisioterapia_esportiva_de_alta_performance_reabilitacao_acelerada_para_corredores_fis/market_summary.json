@@ -1,0 +1,56 @@
+{
+  "macro_slug": "psicologia_integrativa",
+  "subniche_slug": "custom_fisioterapia_esportiva_de_alta_performance_reabilitacao_acelerada_para_corredores_fis",
+  "subniche_name": "Fisioterapia Esportiva de Alta Performance Reabilitação acelerada para corredores Fisioterapia Esportiva",
+  "studies_contributed_count": 3,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.653,
+      "positive_rate": 0.15,
+      "mentions": 3
+    },
+    "suporte": {
+      "negative_rate": 0.58,
+      "positive_rate": 0.22,
+      "mentions": 0
+    },
+    "resultado": {
+      "negative_rate": 0.761,
+      "positive_rate": 0.168,
+      "mentions": 6
+    },
+    "prazo": {
+      "negative_rate": 0.752,
+      "positive_rate": 0.133,
+      "mentions": 6
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.788,
+      "positive_rate": 0.15,
+      "mentions": 6
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "ceticismo biomecânica",
+    "biomecânica cirurgia",
+    "recorrente fisioterapia",
+    "fisioterapia esportiva",
+    "esportiva alta",
+    "alta performance",
+    "performance funciona",
+    "esbarro medo",
+    "medo parar",
+    "parar correr",
+    "correr meses",
+    "parar"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T21:00:12.237516+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "tenant_id": 675,
+  "updated_at": "2026-11-27T18:08:02.617726+00:00",
+  "edits": [
+    {
+      "piece_id": 218,
+      "format": "reels",
+      "changed": false,
+      "recorded_at": "2026-11-27T18:08:02.617726+00:00",
+      "hook_final": "Dois tratamentos para o mesmo rosto. Resultados opostos na naturalidade.",
+      "ai_draft_excerpt": "Bloco 1...\nBloco 2...",
+      "client_final_excerpt": "Bloco 1...\nBloco 2...",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

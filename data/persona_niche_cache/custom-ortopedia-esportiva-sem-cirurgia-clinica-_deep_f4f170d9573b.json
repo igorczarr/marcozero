@@ -1,0 +1,113 @@
+{
+  "cache_key": "custom-ortopedia-esportiva-sem-cirurgia-clinica-_deep_f4f170d9573b",
+  "niche": "custom_ortopedia_esportiva_sem_cirurgia_clinica_especializada_em_reabilitacao_biomecanica_do",
+  "keywords": [
+    "tratamento dor no joelho sem cirurgia"
+  ],
+  "mode": "deep",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:53:20.688941+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=custom-ortopedia-esportiva-sem-cirurgia-clinica-\\signals.parquet",
+    "signals_count": 12,
+    "sample_signals": [
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Como tratar lesão no menisco e dor no joelho sem cirurgia imediata",
+        "engagement": 35
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Fisioterapia biomecânica resolve dor grave no joelho sem operar?",
+        "engagement": 40
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Meu ortopedista falou que toda dor no joelho exige cirurgia, mas recuperei com reabilitação séria.",
+        "engagement": 35
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Morria de medo da anestesia e do pós-operatório longo da cirurgia de joelho.",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Fui numa clínica popular de convênio, consulta de 4 minutos e empurraram cirurgia cara sem necessidade.",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Péssimo acompanhamento pós-consulta, ninguém explica o tratamento conservador da articulação.",
+        "engagement": 40
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Alguém aqui conseguiu voltar a correr com condromalácia grau 3 sem precisar de cirurgia no joelho?",
+        "engagement": 35
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Gastei muito com palmilha genérica até encontrar fortalecimento biomecânico individualizado.",
+        "engagement": 40
+      },
+      {
+        "platform": "amazon",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Comprei joelheira articulada achando que evitaria cirurgia, mas só alivia por uma hora se não tratar a causa.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Avaliação 5 estrelas: avaliação de 1 hora, explicaram minha ressonância e evitei a cirurgia no joelho.",
+        "engagement": 35
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Impressionante como qualquer dorzinha no joelho hoje já querem mandar direto pro centro cirúrgico.",
+        "engagement": 35
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Concorrente [usuário] prometendo alívio mágico em uma sessão sem avaliação funcional.",
+        "engagement": 35
+      }
+    ]
+  }
+}

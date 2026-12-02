@@ -1,0 +1,19 @@
+{
+  "tenant_id": 566,
+  "updated_at": "2026-11-26T15:26:55.543472+00:00",
+  "edits": [
+    {
+      "piece_id": 73,
+      "format": "reels",
+      "changed": false,
+      "recorded_at": "2026-11-26T15:26:55.543472+00:00",
+      "hook_final": "O verdadeiro motivo pelo qual você ainda enfrenta exaustão às 15h mesmo com hemograma padrão normal (e ninguém te contou).",
+      "ai_draft_excerpt": "Bloco 1...\nBloco 2...",
+      "client_final_excerpt": "Bloco 1...\nBloco 2...",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

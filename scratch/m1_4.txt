@@ -1,0 +1,61 @@
+4 — Mapear o mercado e compreender a categoria
+
+
+
+Objetivo: compreender como o mercado está organizado e quais forças influenciam a decisão de compra.
+
+
+
+O sistema deverá investigar:
+
+
+
+- Como a categoria é apresentada publicamente.
+
+- Quais produtos e serviços são mais comuns.
+
+- Quais modelos de negócio estão presentes.
+
+- Quais benefícios são frequentemente prometidos.
+
+- Quais faixas de preço são publicamente observáveis, quando disponíveis.
+
+- Quais canais de descoberta são utilizados.
+
+- Quais mudanças aparentam estar ocorrendo.
+
+- Quais condições tornam a compra mais provável.
+
+
+
+A pesquisa poderá consultar fontes públicas como:
+
+
+
+- Buscas e resultados de pesquisa.
+
+- Sites e páginas comerciais.
+
+- Catálogos e lojas.
+
+- Avaliações públicas.
+
+- Conteúdo público de redes sociais.
+
+- Notícias setoriais.
+
+- Fóruns e comunidades.
+
+- Relatórios e estudos disponíveis.
+
+
+
+As informações deverão ser organizadas por origem, data, contexto e relevância.
+
+
+
+O sistema deverá diferenciar tendências documentadas de observações pontuais. Uma alteração em comentários públicos, por exemplo, não deverá ser apresentada automaticamente como uma transformação de todo o mercado.
+
+
+
+Entrega: Panorama do Mercado, com estrutura da categoria, práticas recorrentes, sinais relevantes e oportunidades de investigação.

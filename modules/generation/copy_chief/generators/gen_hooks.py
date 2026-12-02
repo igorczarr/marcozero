@@ -3,13 +3,10 @@ import sys
 import os
 import json
 from typing import Dict, Any
-import google.generativeai as genai
-from google.generativeai.types import content_types
 from sqlalchemy.orm import Session
 
 # Ajuste de PATH
 
-from config.settings import settings
 
 # A Importação da Alma da Máquina
 from modules.generation.copy_chief.base_generator import BaseGenerator
@@ -25,10 +22,7 @@ class HooksGenerator(BaseGenerator):
     def __init__(self, db_session: Session):
         super().__init__(db_session)
         
-        # O ESQUEMA DE INTERRUPÇÃO DE PADRÃO (Matriz de Ganchos)
-        
-        # O ESQUEMA DE INTERRUPÇÃO DE PADRÃO (Matriz de Ganchos)
-        self.response_schema = content_types.to_schema({
+        self.expected_schema = {
             "type": "OBJECT",
             "properties": {
                 "hook_strategy": {
@@ -68,19 +62,7 @@ class HooksGenerator(BaseGenerator):
                 }
             },
             "required": ["hook_strategy", "hook_categories"]
-        })
-
-        # Temperature 0.8: Alta criatividade. Ganchos precisam de ser bizarros, chocantes e novos.
-        self.model = genai.GenerativeModel(
-            model_name="gemini-1.5-pro",
-            system_instruction=EightFigureCopywriterPersona.get_system_instruction(),
-            generation_config={
-                "temperature": 0.8, 
-                "top_p": 0.9,
-                "response_mime_type": "application/json",
-                "response_schema": self.response_schema 
-            }
-        )
+        }
 
     def _build_hook_prompt(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any]) -> str:
         """O Córtex de Sequestro de Atenção."""
@@ -126,12 +108,19 @@ class HooksGenerator(BaseGenerator):
         max_retries = 3
         for attempt in range(max_retries):
             try:
-                response = self.model.generate_content(prompt)
                 
-                if not response.text:
-                    raise ValueError("A IA colapsou ao gerar os ganchos de atenção.")
-
-                hooks_json = json.loads(response.text)
+                sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
+                
+                hooks_json = self._generate_json_with_ai(
+                    system_prompt=sys_prompt,
+                    user_prompt=prompt,
+                    expected_schema=self.expected_schema,
+                    temperature=0.6
+                )
+                
+                if not hooks_json:
+                    raise ValueError("A IA retornou um vácuo ou formato inválido.")
+    
                 print("    ✅ Bateria de Hooks forjada. A cegueira de anúncios será destruída.")
                 
                 # Formatação para o FrontEnd

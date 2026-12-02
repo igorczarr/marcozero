@@ -201,6 +201,8 @@ class OrionOSINT:
                             tracked_profile_id=comp.id,
                             campaign_url=media_url or post_url,
                             detected_hook=war_room_json.get("detected_hook", "Não detectado"),
+                            offer_stack=war_room_json.get("offer_stack", "Oferta não mapeada"),
+                            market_sophistication=war_room_json.get("market_sophistication", "Desconhecida"),
                             cialdini_trigger=war_room_json.get("cialdini_trigger", "Desconhecido"),
                             market_gap=war_room_json.get("market_gap", "N/A"),
                             counter_strategy=war_room_json.get("counter_strategy", "N/A")

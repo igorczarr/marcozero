@@ -1,0 +1,49 @@
+{
+  "cache_key": "custom-arquitetura-residencial-executiva-arquite_express_a273df60fc76",
+  "niche": "custom_arquitetura_residencial_executiva_arquitetura_executiva",
+  "keywords": [
+    "arquitetura residencial executiva"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:59:39.451033+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\AppData\\Local\\Temp\\pytest-of-igorc\\pytest-54\\test_s8_prisma_v3_default_roll0\\lake_f_a1974831\\silver\\niche=custom-arquitetura-residencial-executiva-arquite\\signals.parquet",
+    "signals_count": 4,
+    "sample_signals": [
+      {
+        "platform": "google_busca",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Concorrentes prometem resultados imediatos sem demonstrar o processo real, gerando ceticismo com 'Orçamento Paramétrico Blindado'.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Busca recorrente: 'Arquitetura Residencial Executiva funciona de verdade ou é falácia? Vale a pena o investimento?'",
+        "engagement": 45
+      },
+      {
+        "platform": "voz_consumidor",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já comprei dezenas de cursos e mentorias. A promessa é sempre fácil, mas quando aplico no meu dia a dia esbarro em 'Medo de atraso e estouro de obra'.",
+        "engagement": 50
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "O que eu preciso não é de mais motivação ou slides teóricos. Preciso de um plano claro do que fazer na segunda-feira de manhã.",
+        "engagement": 42
+      }
+    ]
+  }
+}

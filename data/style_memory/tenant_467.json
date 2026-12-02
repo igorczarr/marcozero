@@ -1,0 +1,19 @@
+{
+  "tenant_id": 467,
+  "updated_at": "2026-11-20T05:08:31.536517+00:00",
+  "edits": [
+    {
+      "piece_id": 29,
+      "format": "carrossel",
+      "changed": false,
+      "recorded_at": "2026-11-20T05:08:31.536517+00:00",
+      "hook_final": "A armadilha invisível de quem compete por preço no digital",
+      "ai_draft_excerpt": "Slide 1...",
+      "client_final_excerpt": "Slide 1...",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

@@ -28,28 +28,45 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Evita bloqueios na tela de login
-    if (pathname === "/" || pathname === "/login") {
+    // Rotas públicas que nunca exigem token de sessão
+    const isPublicRoute =
+      pathname === "/" ||
+      pathname === "/login" ||
+      pathname.startsWith("/login/sso-callback") ||
+      pathname === "/trial" ||
+      pathname === "/ativar" ||
+      pathname === "/reset-password" ||
+      pathname === "/seguranca" ||
+      pathname === "/changelog" ||
+      pathname === "/privacidade" ||
+      pathname.startsWith("/p/");
+
+    if (isPublicRoute) {
       setIsLoading(false);
       return;
     }
 
-    // 🛡️ PROTOCOLO DE SEGURANÇA E 2FA: Se a página foi recarregada ou se não há token ativo de sessão,
-    // invalida as credenciais salvas e redireciona obrigatoriamente para o login + 2FA.
-    const isReload = typeof window !== "undefined" && (
-      (performance.getEntriesByType && (performance.getEntriesByType("navigation")[0] as any)?.type === "reload") ||
-      (performance.navigation && (performance.navigation as any).type === 1)
-    );
+    // 🛡️ PROTOCOLO DE SEGURANÇA: Se não há token ativo de sessão ou autenticação,
+    // invalida as credenciais salvas e redireciona obrigatoriamente para a tela de login.
+    const token = typeof window !== "undefined"
+      ? (sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token"))
+      : null;
 
-    const activeSessionToken = typeof window !== "undefined" ? sessionStorage.getItem("orion_token") : null;
-
-    if (isReload || !activeSessionToken) {
-      localStorage.removeItem("orion_token");
-      sessionStorage.removeItem("orion_token");
+    if (!token) {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("orion_token");
+        sessionStorage.removeItem("orion_token");
+      }
       setTenantInfo(null);
       setIsLoading(false);
-      router.replace("/");
+      router.replace("/login");
       return;
+    }
+
+    // Garante sincronização em ambos os storages durante a sessão
+    if (typeof window !== "undefined") {
+      if (!sessionStorage.getItem("orion_token")) sessionStorage.setItem("orion_token", token);
+      if (!localStorage.getItem("orion_token")) localStorage.setItem("orion_token", token);
     }
 
     // Busca o primeiro tenant real da API se nenhum estiver selecionado
@@ -59,8 +76,8 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
         if (tenants && tenants.length > 0) {
           setTenantInfo((current) => current || tenants[0]);
         }
-      } catch (err) {
-        console.error("Falha ao carregar tenants do backend:", err);
+      } catch (err: any) {
+        console.warn("Aviso ao carregar tenants do backend:", err?.message || String(err));
       } finally {
         setIsLoading(false);
       }

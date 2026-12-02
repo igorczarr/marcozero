@@ -11,7 +11,7 @@ const getAuthToken = () => {
   return null;
 };
 
-async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 2) {
+async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 3) {
   const token = getAuthToken();
 
   const defaultHeaders: Record<string, string> = {
@@ -45,17 +45,32 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 2
 
       const data = await response.json();
 
+      if (response.status === 402) {
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(
+            new CustomEvent("marco_zero_billing_suspended", {
+              detail: {
+                code: data?.code || "BILLING_SUSPENDED",
+                detail: data?.detail || "Assinatura suspensa.",
+                invoice_url: data?.invoice_url || null,
+              },
+            })
+          );
+        }
+        throw new Error(data.detail || "Assinatura suspensa. Regularize para continuar.");
+      }
+
       if (!response.ok) {
         throw new Error(data.detail || data.message || "Erro nos satélites do servidor.");
       }
 
       return data;
     } catch (error: any) {
-      if (attempt === retries || error.message?.includes("Sessão expirada")) {
-        console.error(`[Orion API Error] Falha na rota ${endpoint}:`, error);
+      if (attempt === retries || error?.message?.includes("Sessão expirada")) {
+        console.warn(`[Orion API] Falha na rota ${endpoint}: ${error?.message || String(error)}`);
         throw error;
       }
-      await new Promise((res) => setTimeout(res, 300));
+      await new Promise((res) => setTimeout(res, 500 * (attempt + 1)));
     }
   }
 }
@@ -178,5 +193,36 @@ export const OrionAPI = {
 
   deleteTesseraTask: (taskId: number) =>
     fetchAPI(`/api/tessera/tasks/${taskId}`, { method: "DELETE" }),
+
+  // === CONTENT FORGE (ORGÂNICO) ===
+  cfGenerateScripts: (tenantId: number) =>
+    fetchAPI(`/api/content-forge/scripts/generate/${tenantId}`, { method: "POST" }),
+    
+  cfGetScripts: (tenantId: number) =>
+    fetchAPI(`/api/content-forge/scripts/${tenantId}`, { method: "GET" }),
+    
+  cfDeepDive: (tenantId: number) =>
+    fetchAPI(`/api/content-forge/audience/${tenantId}/deep-dive`, { method: "POST" }),
+    
+  cfTrendingRadar: (tenantId: number) =>
+    fetchAPI(`/api/content-forge/audience/${tenantId}/trending`, { method: "POST" }),
+    
+  cfGetAudienceIntel: (tenantId: number) =>
+    fetchAPI(`/api/content-forge/audience/${tenantId}`, { method: "GET" }),
+    
+  cfGeneratePlan: (tenantId: number, data: { period_type: string, period_label: string }) =>
+    fetchAPI(`/api/content-forge/plan/${tenantId}`, { method: "POST", body: JSON.stringify(data) }),
+    
+  cfGetPlans: (tenantId: number) =>
+    fetchAPI(`/api/content-forge/plan/${tenantId}`, { method: "GET" }),
+    
+  cfGeneratePieces: (planId: number) =>
+    fetchAPI(`/api/content-forge/pieces/${planId}/generate`, { method: "POST" }),
+    
+  cfGetPieces: (planId: number) =>
+    fetchAPI(`/api/content-forge/pieces/${planId}`, { method: "GET" }),
+    
+  cfExportPDF: (planId: number) =>
+    fetchAPI(`/api/content-forge/export/${planId}/pdf`, { method: "GET" }),
 
 };

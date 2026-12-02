@@ -1,0 +1,49 @@
+{
+  "cache_key": "custom-consultoria-comercial-b2b-consultoria-com_express_e54dfb4956c3",
+  "niche": "custom_consultoria_comercial_b2b_consultoria_comercial_b2b",
+  "keywords": [
+    "consultoria comercial b2b"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:59:15.085747+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\AppData\\Local\\Temp\\pytest-of-igorc\\pytest-54\\test_s8_flywheel_retraining_id0\\lake_bd31298c\\silver\\niche=custom-consultoria-comercial-b2b-consultoria-com\\signals.parquet",
+    "signals_count": 4,
+    "sample_signals": [
+      {
+        "platform": "google_busca",
+        "territory": "concorrencia",
+        "evidence_type": "anuncio",
+        "lang": "pt",
+        "text": "Concorrentes prometem resultados imediatos sem demonstrar o processo real, gerando ceticismo com 'Arquitetura Comercial Auditável de 14 Dias'.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Busca recorrente: 'Consultoria Comercial B2B funciona de verdade ou é falácia? Vale a pena o investimento?'",
+        "engagement": 45
+      },
+      {
+        "platform": "voz_consumidor",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já comprei dezenas de cursos e mentorias. A promessa é sempre fácil, mas quando aplico no meu dia a dia esbarro em 'Falta de tempo do sócio e medo de agência genérica'.",
+        "engagement": 50
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "O que eu preciso não é de mais motivação ou slides teóricos. Preciso de um plano claro do que fazer na segunda-feira de manhã.",
+        "engagement": 42
+      }
+    ]
+  }
+}

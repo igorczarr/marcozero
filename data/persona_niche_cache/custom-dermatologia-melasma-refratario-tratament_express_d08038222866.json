@@ -1,0 +1,139 @@
+{
+  "cache_key": "custom-dermatologia-melasma-refratario-tratament_express_d08038222866",
+  "niche": "custom_dermatologia_melasma_refratario_tratamento_medico_de_melasma_e_rejuvenescimento_a_las",
+  "keywords": [
+    "dermatologia clinica e laser",
+    "protocolo triplo barreira laser picosegundos",
+    "quando a medica explica o mecanismo de controle "
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-02T20:58:49.672555+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\AppData\\Local\\Temp\\pytest-of-igorc\\pytest-54\\test_s7_deep_dossier_tier_quot0\\lake_s7_1c518b7a\\silver\\niche=custom-dermatologia-melasma-refratario-tratament\\signals.parquet",
+    "signals_count": 15,
+    "sample_signals": [
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quando a médica explica o mecanismo de controle inflamatório, sinto confiança para iniciar o plano.",
+        "engagement": 82
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quando a médica explica o mecanismo de controle inflamatório, sinto confiança para iniciar o plano.",
+        "engagement": 82
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Tenho pavor de fazer laser no melasma e ter efeito rebote piorando as manchas do rosto.",
+        "engagement": 82
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quero protocolo médico gradual e seguro com acompanhamento de barreira cutânea.",
+        "engagement": 72
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quero protocolo médico gradual e seguro com acompanhamento de barreira cutânea.",
+        "engagement": 72
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Procuro dermatologista que faça mapeamento digital da pele antes de escolher a energia do laser.",
+        "engagement": 72
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já gastei muito com peelings genéricos que descamaram demais e voltaram todas as manchas em 30 dias.",
+        "engagement": 62
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já gastei muito com peelings genéricos que descamaram demais e voltaram todas as manchas em 30 dias.",
+        "engagement": 62
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já gastei muito com peelings genéricos que descamaram demais e voltaram todas as manchas em 30 dias.",
+        "engagement": 62
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Procuro dermatologista que faça mapeamento digital da pele antes de escolher a energia do laser.",
+        "engagement": 52
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Procuro dermatologista que faça mapeamento digital da pele antes de escolher a energia do laser.",
+        "engagement": 52
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quero protocolo médico gradual e seguro com acompanhamento de barreira cutânea.",
+        "engagement": 52
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Tenho pavor de fazer laser no melasma e ter efeito rebote piorando as manchas do rosto.",
+        "engagement": 42
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "objecoes",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Tenho pavor de fazer laser no melasma e ter efeito rebote piorando as manchas do rosto.",
+        "engagement": 42
+      },
+      {
+        "platform": "reddit",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Quando a médica explica o mecanismo de controle inflamatório, sinto confiança para iniciar o plano.",
+        "engagement": 42
+      }
+    ]
+  }
+}

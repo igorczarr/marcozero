@@ -1,0 +1,56 @@
+{
+  "macro_slug": "imobiliario_arquitetura",
+  "subniche_slug": "custom_arquitetura_residencial_executiva_arquitetura_executiva",
+  "subniche_name": "Arquitetura Residencial Executiva  Arquitetura Executiva",
+  "studies_contributed_count": 3,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.744,
+      "positive_rate": 0.112,
+      "mentions": 6
+    },
+    "suporte": {
+      "negative_rate": 0.58,
+      "positive_rate": 0.22,
+      "mentions": 0
+    },
+    "resultado": {
+      "negative_rate": 0.761,
+      "positive_rate": 0.168,
+      "mentions": 6
+    },
+    "prazo": {
+      "negative_rate": 0.752,
+      "positive_rate": 0.133,
+      "mentions": 6
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.35,
+      "positive_rate": 0.4,
+      "mentions": 0
+    },
+    "confianca": {
+      "negative_rate": 0.788,
+      "positive_rate": 0.15,
+      "mentions": 6
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "ceticismo orçamento",
+    "orçamento paramétrico",
+    "paramétrico blindado",
+    "recorrente arquitetura",
+    "arquitetura residencial",
+    "residencial executiva",
+    "executiva funciona",
+    "medo atraso",
+    "atraso estouro",
+    "estouro obra",
+    "estouro",
+    "obra"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:59:51.170645+00:00"
+}

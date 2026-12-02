@@ -16,15 +16,15 @@ from database.models import (
 # INICIALIZAÇÃO ISOLADA DO CÓRTEX IA
 # Garante que falhas na API Key não quebrem o servidor inteiro, apenas as rotas de IA.
 # =========================================================================
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 ai_service = None
-if GEMINI_API_KEY:
-    try:
-        from modules.analytics.ai_engine import AIEngine
-        ai_service = AIEngine(GEMINI_API_KEY)
-        print("✅ [SCOUT] Córtex IA inicializado com sucesso para OSINT e Arena.")
-    except Exception as e:
-        print(f"❌ [SCOUT] Falha crítica ao inicializar AIEngine: {e}")
+try:
+    from modules.analytics.ai_engine import AIEngine
+    ai_service = AIEngine()
+    print("[SCOUT] Córtex IA inicializado com sucesso para OSINT e Arena.")
+except Exception as e:
+    print(f"[SCOUT] AIEngine opcional nao inicializado: {e}")
 
 router = APIRouter(prefix="/api/scout", tags=["Scout, Persona & Arena"])
 

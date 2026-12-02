@@ -1,0 +1,56 @@
+{
+  "macro_slug": "odontologia",
+  "subniche_slug": "custom_reabilitacao_estetica_sem_desgaste_dental_lentes_ceramicas_ultrafinas_com_planejament",
+  "subniche_name": "Reabilitação Estética Sem Desgaste Dental Lentes cerâmicas ultrafinas com planejamento digital 3D reverso. Odontologia Estética",
+  "studies_contributed_count": 1,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.623,
+      "positive_rate": 0.163,
+      "mentions": 2
+    },
+    "suporte": {
+      "negative_rate": 0.756,
+      "positive_rate": 0.128,
+      "mentions": 3
+    },
+    "resultado": {
+      "negative_rate": 0.649,
+      "positive_rate": 0.247,
+      "mentions": 2
+    },
+    "prazo": {
+      "negative_rate": 0.675,
+      "positive_rate": 0.174,
+      "mentions": 3
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.578,
+      "positive_rate": 0.26,
+      "mentions": 2
+    },
+    "confianca": {
+      "negative_rate": 0.632,
+      "positive_rate": 0.261,
+      "mentions": 1
+    }
+  },
+  "reference_competitors_count": 5,
+  "public_lexicon_top": [
+    "dentista",
+    "implante dentário",
+    "implante",
+    "sedação",
+    "dental",
+    "dentes",
+    "implantes",
+    "prazo",
+    "clínica",
+    "sorriso",
+    "dente",
+    "antes"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-11-27T20:54:29.686884+00:00"
+}

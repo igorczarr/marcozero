@@ -1,4 +1,20 @@
 import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    try:
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
+
+def safe_log(msg):
+    try:
+        safe_log(msg)
+    except Exception:
+        try:
+            safe_log(str(msg).encode('ascii', errors='replace').decode('ascii'))
+        except Exception:
+            pass
+
+import sys
 import os
 import time
 from datetime import datetime, timezone
@@ -31,24 +47,24 @@ class OrionWorker:
 
     def run(self, target_tenant_id=None):
         """Orquestra a coleta de inteligência em profundidade."""
-        print("\n⚙️ --- INICIANDO WORKER AUTÔNOMO ORION (MODO SÊNIOR) ---")
+        safe_log("\n⚙️ --- INICIANDO WORKER AUTÔNOMO ORION (MODO SÊNIOR) ---")
         
         # Filtragem Tática: Define se varre a base toda (Madrugada) ou apenas um cliente (Botão do Dashboard)
         query = self.db.query(TrackedProfile).filter(TrackedProfile.is_active == True)
         if target_tenant_id:
             query = query.filter(TrackedProfile.tenant_id == target_tenant_id)
-            print(f"🎯 [FOCO] Rastreador direcionado exclusivamente para o Tenant ID: {target_tenant_id}")
+            safe_log(f"🎯 [FOCO] Rastreador direcionado exclusivamente para o Tenant ID: {target_tenant_id}")
             
         profiles = query.all()
         
         if not profiles:
-            print("⚠️ Operação cancelada: Nenhum perfil ativo encontrado na base de dados para este escopo.")
+            safe_log("⚠️ Operação cancelada: Nenhum perfil ativo encontrado na base de dados para este escopo.")
             self.db.close()
             return
 
         # Limpeza e Deduplicação dos alvos (Usa a função Sênior)
         usernames = list(set([self.clean_user(p.username) for p in profiles if p.username]))
-        print(f"🎯 Alvos validados e limpos ({len(usernames)}): {usernames}")
+        safe_log(f"🎯 Alvos validados e limpos ({len(usernames)}): {usernames}")
 
         # Configuração Estratégica do Scraper
         run_input = {
@@ -57,26 +73,26 @@ class OrionWorker:
             "resultsLimit": 30, # Profundidade ideal para capturar o último mês
         }
 
-        print("⏳ Infiltrando servidores da Meta via Apify. Isso pode levar alguns minutos...")
+        safe_log("⏳ Infiltrando servidores da Meta via Apify. Isso pode levar alguns minutos...")
         
         try:
             # Chama o Ator Sênior da Apify
             actor_run = self.apify_client.actor("apify/instagram-profile-scraper").call(run_input=run_input)
             
-            print("✅ Missão concluída. Baixando Payload de Inteligência...")
+            safe_log("✅ Missão concluída. Baixando Payload de Inteligência...")
             dataset_items = self.apify_client.dataset(actor_run["defaultDatasetId"]).list_items().items
             
             self.process_and_save(dataset_items)
             
         except Exception as e:
-            print(f"❌ Falha Crítica de Conexão com Apify: {e}")
+            safe_log(f"❌ Falha Crítica de Conexão com Apify: {e}")
         finally:
             self.db.close()
-            print("🔒 Conexões encerradas. Cérebro de volta ao repouso.")
+            safe_log("🔒 Conexões encerradas. Cérebro de volta ao repouso.")
 
     def process_and_save(self, items: list):
         """Processamento de Dados e Triagem Sênior (Rich Media)."""
-        print("💾 Iniciando Triagem e Gravação no Cofre (Banco Relacional)...")
+        safe_log("💾 Iniciando Triagem e Gravação no Cofre (Banco Relacional)...")
         novos_posts = 0
         novos_snapshots = 0
         alvos_atualizados = 0
@@ -100,7 +116,7 @@ class OrionWorker:
                 )
                 self.db.add(history)
                 alvos_atualizados += 1
-                print(f"  📈 KPI Atualizado | @{username}: {history.followers} seguidores.")
+                safe_log(f"  📈 KPI Atualizado | @{username}: {history.followers} seguidores.")
 
                 # 2. Mapeamento Profundo do Conteúdo (Rich Media)
                 latest_posts = profile.get('latestPosts', [])
@@ -157,16 +173,16 @@ class OrionWorker:
 
             # Comita tudo em uma única transação limpa
             self.db.commit()
-            print("\n============================================================")
-            print(f"🏆 SUCESSO DE INTELIGÊNCIA:")
-            print(f"   • {alvos_atualizados} Perfis Monitorados")
-            print(f"   • {novos_posts} Novos Conteúdos Estratégicos")
-            print(f"   • {novos_snapshots} Atualizações de Tração")
-            print("============================================================")
+            safe_log("\n============================================================")
+            safe_log(f"🏆 SUCESSO DE INTELIGÊNCIA:")
+            safe_log(f"   • {alvos_atualizados} Perfis Monitorados")
+            safe_log(f"   • {novos_posts} Novos Conteúdos Estratégicos")
+            safe_log(f"   • {novos_snapshots} Atualizações de Tração")
+            safe_log("============================================================")
         
         except Exception as e:
             self.db.rollback() 
-            print(f"\n❌ ERRO FATAL de Banco de Dados: Revertendo alterações. Motivo: {e}")
+            safe_log(f"\n❌ ERRO FATAL de Banco de Dados: Revertendo alterações. Motivo: {e}")
 
 if __name__ == "__main__":
     # Carrega as chaves do cofre (.env)
@@ -178,4 +194,4 @@ if __name__ == "__main__":
         worker = OrionWorker(API_KEY)
         worker.run()
     else:
-        print("❌ Operação abortada: Chave APIFY_TOKEN não foi detectada no ambiente.")
+        safe_log("❌ Operação abortada: Chave APIFY_TOKEN não foi detectada no ambiente.")

@@ -1,62 +1,46 @@
 import type { Metadata, Viewport } from "next";
-import { Abhaya_Libre, Montserrat } from "next/font/google";
+import Script from "next/script";
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
+import { abhayaLibre, jetbrainsMono, montserrat } from "@/fonts";
 import { TenantProvider } from "@/contexts/TenantContext";
-import { DynamicTitleWatcher } from "@/src/components/DynamicTitleWatcher"; // 🛡️ O OBSERVADOR INJETADO
+import { DynamicTitleWatcher } from "@/src/components/DynamicTitleWatcher";
 
-// =========================================================================
-// 1. CARREGAMENTO DE FONTES COM OTIMIZAÇÃO DE RENDERIZAÇÃO (Zero CLS)
-// =========================================================================
-const abhaya = Abhaya_Libre({
-  weight: ['400', '500', '600', '700', '800'],
-  subsets: ["latin"],
-  variable: '--font-abhaya',
-  display: 'swap',
-});
-
-const montserrat = Montserrat({
-  weight: ['300', '400', '500', '600', '700', '800'],
-  subsets: ["latin"],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
-// =========================================================================
-// 2. CONFIGURAÇÃO DE VIEWPORT (Sensação Nativa / App-Like)
-// =========================================================================
 export const viewport: Viewport = {
-  themeColor: "#020202",
+  themeColor: "#F0EBE1",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
 };
 
-// =========================================================================
-// 3. ENGENHARIA DE SEO E OPEN GRAPH (Metadados Globais)
-// Fallback padrão de servidor. O título real será sobrescrito pelo Watcher.
-// =========================================================================
 export const metadata: Metadata = {
   title: {
-    default: "Orion",
-    template: "%s | ORION OS", 
+    default: "marco zero.",
+    template: "marco zero. • %s",
   },
-  description: "A infraestrutura de inteligência e automação para monopólio de mercado B2B. Operações de Growth, Scout e Engenharia de Oferta baseadas em dados.",
-  keywords: ["Growth OS", "Inteligência de Mercado", "Automação", "B2B SaaS", "VRTICE", "Data Analytics", "Copywriting AI"],
-  authors: [{ name: "VRTICE Engineering Team" }],
-  robots: "noindex, nofollow", 
+  description:
+    "Estudo de público, monitoramento de mercado e criação de conteúdo autoral para o seu negócio.",
+  keywords: [
+    "Marco Zero",
+    "Estudo de Público",
+    "Radar de Mercado",
+    "Biblioteca de Referências",
+    "Conteúdo Autoral",
+  ],
+  authors: [{ name: "Marco Zero" }],
+  robots: "index, follow",
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://orion.vrtice.com.br",
-    title: "VRTICE ORION | Sistema Operacional de Growth",
-    description: "Córtex de inteligência, automação e arquitetura de funil de elite.",
-    siteName: "VRTICE ORION",
+    url: "https://marcozero.app",
+    title: "Marco Zero",
+    description: "Estudo de público, monitoramento de mercado e criação de conteúdo autoral para o seu negócio.",
+    siteName: "Marco Zero",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VRTICE ORION | Córtex Operacional",
-    description: "Engenharia de Monopólio B2B e Growth Intelligence.",
+    title: "Marco Zero",
+    description: "Estudo de público, monitoramento de mercado e criação de conteúdo autoral para o seu negócio.",
   },
 };
 
@@ -66,21 +50,42 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html 
-      lang="pt-BR" 
-      className={`${abhaya.variable} ${montserrat.variable}`}
-      suppressHydrationWarning 
-    >
-      <body 
-        className="bg-[#0a0a0a] text-[#F8F9FA] font-montserrat antialiased h-screen w-screen overflow-hidden selection:bg-[#d4af37] selection:text-black overscroll-none"
+    <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}>
+      <html
+        lang="pt-BR"
+        data-theme="sovereign"
+        data-scroll-behavior="smooth"
+        className={`scroll-smooth ${abhayaLibre.variable} ${montserrat.variable} ${jetbrainsMono.variable}`}
+        suppressHydrationWarning
       >
-        {/* A NAVE MÃE: TenantProvider */}
-        <TenantProvider>
-          {/* O Robô que reescreve a aba do navegador em tempo real */}
-          <DynamicTitleWatcher />
-          {children}
-        </TenantProvider>
-      </body>
-    </html>
+        <head>
+          <Script
+            id="gtm-script"
+            strategy="afterInteractive"
+            src="https://www.googletagmanager.com/gtag/js?id=G-THWRY46SCN"
+          />
+          <Script
+            id="gtm-config"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-THWRY46SCN', {
+                  send_page_view: true
+                });
+              `,
+            }}
+          />
+        </head>
+        <body className="bg-[#F0EBE1] text-[#3E2B1E] font-montserrat antialiased min-h-screen w-full selection:bg-[#C7A96F] selection:text-[#090909] overflow-x-hidden">
+          <TenantProvider>
+            <DynamicTitleWatcher />
+            {children}
+          </TenantProvider>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

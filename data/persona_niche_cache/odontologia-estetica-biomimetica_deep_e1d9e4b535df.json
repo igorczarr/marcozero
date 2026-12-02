@@ -1,0 +1,161 @@
+{
+  "cache_key": "odontologia-estetica-biomimetica_deep_e1d9e4b535df",
+  "niche": "Odontologia Estética Biomimética",
+  "keywords": [
+    "lente dental sem desgaste"
+  ],
+  "mode": "deep",
+  "ttl_hours": 168,
+  "cached_at": "2026-11-27T19:06:15.452476+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=odontologia-estetica-biomimetica\\signals.parquet",
+    "signals_count": 18,
+    "sample_signals": [
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"lente de contato dental sem desgaste dentário funciona\"",
+        "engagement": 35
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"faceta em resina ou porcelana sem ficar sorriso artificial\"",
+        "engagement": 41
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"vergonha de sorrir dente amarelado bruxismo desgaste\"",
+        "engagement": 47
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"mock up 3d odontologia biomimética preço consulta\"",
+        "engagement": 53
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Sei que parece bobo mas tenho vergonha de admitir meu pavor daquele sorriso artificial branco demais de chiclete após desgaste dentário.",
+        "engagement": 59
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já passei em dois dentistas que queriam desgastar meus dentes saudáveis sem fazer mock-up reversível nem explicar a oclusão do bruxismo.",
+        "engagement": 35
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Quero recuperar a anatomia natural do meu sorriso com odontologia biomimética sem desgaste dentário e com previsibilidade no mock-up 3D.",
+        "engagement": 59
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Fui numa franquia odontológica popular pelo preço baixo, desgastaram meu esmalte dentário, a gengiva inflamou e o pós-venda sumiu.",
+        "engagement": 41
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Prometeram transformação em uma sessão, mas as facetas soltaram em dois meses por causa do bruxismo não tratado e zero suporte.",
+        "engagement": 47
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "No meu dia a dia em reuniões executivas escondo o sorriso, mas tenho pavor de desgaste dentário irreversível só por estética.",
+        "engagement": 53
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Depois que vi um colega com lente artificial horrível, decidi buscar odontologia biomimética conservadora com planejamento digital 3D.",
+        "engagement": 59
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Já gastei com clareamento caseiro e resina mal polida que manchou rápido; busco especialista sério em reabilitação estética natural.",
+        "engagement": 35
+      },
+      {
+        "platform": "amazon",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Usei placa genérica para bruxismo e fitas clareadoras, gastei dinheiro e só aumentou a sensibilidade dentária sem resolver o desgaste.",
+        "engagement": 41
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Atendimento ético e didático: mostraram o mock-up 3D na boca antes de tocar no esmalte dentário, resultado natural e seguro.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Explicaram cada detalhe da oclusão e preservaram 100% da estrutura saudável sem desgaste dentário desnecessário, alívio total.",
+        "engagement": 41
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Não é pelo preço do tratamento odontológico, o problema é confiar que não vão destruir meu esmalte dentário com sorriso padronizado.",
+        "engagement": 47
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "Clínica concorrente empurrando pacote de 10 lentes de porcelana com promessa imediata sem diagnóstico de bruxismo ou gengiva.",
+        "engagement": 53
+      },
+      {
+        "platform": "tiktok",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Ninguém fala sobre o arrependimento de quem fez desgaste dentário agressivo em franquia barata e perdeu a naturalidade do sorriso.",
+        "engagement": 47
+      }
+    ]
+  }
+}

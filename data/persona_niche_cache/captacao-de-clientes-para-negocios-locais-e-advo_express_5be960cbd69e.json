@@ -1,0 +1,562 @@
+{
+  "cache_key": "captacao-de-clientes-para-negocios-locais-e-advo_express_5be960cbd69e",
+  "niche": "Captação de Clientes para Negócios Locais e Advocacia",
+  "keywords": [
+    "captar clientes advocacia",
+    "vendas instagram negocio local"
+  ],
+  "mode": "express",
+  "ttl_hours": 168,
+  "cached_at": "2026-11-27T18:14:36.068036+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=captacao-de-clientes-para-negocios-locais-e-advo\\signals.parquet",
+    "signals_count": 68,
+    "sample_signals": [
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"captar clientes advocacia criminal\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"captar clientes advocacia previdenciária\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"captar clientes advocacia jusbrasil\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como captar clientes advocacia pela internet\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como captar clientes advocacia tributária\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"sites para captar clientes advocacia\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como captar clientes advocacia criminal\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como captar clientes na advocacia previdenciária\"",
+        "engagement": 25
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Descubra as verdades sobre o Marketing Digital, o que é verdade e mentira? https://www.youtube.com/watch?v=fp6P4iGjRXc",
+        "engagement": 421
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Desenhou tudo, pegou geral pela mão e apontou o passo a passo. Se com isso, vc não conseguir começar agora, não começa mais.",
+        "engagement": 1545
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "A verdade é que eu não quero passar o resto da minha vida trabalhando para os outros, eu quero ganhar meu dinheiro trabalhando para mim mesmo. E eu não vou desistir.",
+        "engagement": 1260
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Semana passada fiz minha primeira venda, comecei faz 1 mês, essa semana já consegui 300 reais, é pouco mas vamo crescendo aos poucos 🍀",
+        "engagement": 416
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Você leu? Abençoado seja. Legal cara!",
+        "engagement": 55
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "espero les haya servido este video y NUNCA SUBESTIMEN SU TRABAJO! Su tiempo vale muchísimo <3 ilyyy",
+        "engagement": 3107
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Que a prosperidade se faça presente diariamente na vida de cada um de nós. Quem acreditar curte e comenta",
+        "engagement": 4162
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Eu só queria o suficiente para pagar minha sonhada graduação em Medicina!!!! Quem lê esse comentário, que Deus faça chover prosperidade na vida de vocês!!!!",
+        "engagement": 1068
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Quero dar meu testemunho inauguramos um bar quarta e não entrava dinheiro hoje chorei muito e apareceu esse mantra eu juro coloquei faz uma meia hora e chegou vários clientes já vendi mas de 300 reais",
+        "engagement": 4106
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Essa semana inaugurei minha primeira barbearia na garagem de casa e estou mentalizando que serei próspero e ficarei muito rico curta pra eu voltar aqui em breve",
+        "engagement": 411
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Gratidao universo Sou milionária E quem ta lendo esse comentários tabm",
+        "engagement": 645
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "ATENÇÃO 🚨: Recomendamos seguir no https://www.instagram.com/eurisson.lima/",
+        "engagement": 412
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Melhores produtos para vender no instagram em 2022: Descubra os melhores produtos para vender no Instagram e também dicas de como potencializar os seus ganhos nessa rede.",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "5 canais de vendas para você não perder nenhum negócio: Por exemplo, hoje em dia o Facebook e o Instagram, já oferecem opções para vendas de produtos e serviços. No Facebook, é possível além de ...",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Restrição de acesso ao Instagram impede vendas e prejudica ...: Meu instagram foi restringido sem motivo algum, eu uso essa ferramenta para vendas, estou com grande impacto, mais de 24hrs sem acesso.",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "CAPTAÇÃO DE CLIENTES INDEVIDA E ANTIETICA ...: Obtendo orientação jurídica, o estabelecimento fez e faz captação de cliente de forma a ferir a ética estabelecida pela OAB, entrando em contato ...",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Captação indevida de clientela e mercantilização da ...: Ressaltamos que não há qualquer intenção de interferir na relação entre advogado e cliente ou de induzir a contratação de nossos serviços.",
+        "engagement": 40
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Queda drástica na captação de clientes após mudança na ...: Nosso foco está em: - Aumentar o número de casos chegando até o Escritório Online;. - Distribuir melhor esses casos entre os advogados. A partir ...",
+        "engagement": 40
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Pior que depende de qual negocio é se for físico e dependendo do local taxa e outras despesas tem rever bem se não vc não vai aguentar ante o negócio estabilizar pq quando vc começa no físico vc gasta muito de início e depois talvez os três primeiros meses não ganhe nada ou ante perca um pouco por isso é difícil, mas não é impossível ainda mais se tiver “gestão” O que eu recomendo primeiro estudo mas estude muito tipo 2h por dia todo dia estude vendas depois comece revenden",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "es",
+        "text": "¡Claro que sí! Buenísima pregunta, me trae recuerdos. Olvídate de los gurús y las fórmulas mágicas. Te cuento mi experiencia real, de persona a persona. Para mí, el \"clic\" no fue una idea de negocio millonaria, sino algo mucho más simple. Estaba en la universidad, sin un peso, y necesitaba dinero para mis cosas. Mi \"desde cero\" se basó en una sola idea: **resolverle un problema pequeño a alguien que tuviera más dinero que tiempo.** Así lo hice yo: **1. El inventario de ha",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "es",
+        "text": "Local no te hace falta, te hace falta publicidad, vende exclusivamente por Instagram o TikTok, asi surgieron marcas como Socipo, hoy en dia ya tienen locales, a base de comerles la cabeza a las adolecentes con posteos diarios, una pequeña inversion en redes es el negocio hoy en dia, segundo paso cuando vendas lo que tenes, buscate talleres de ropa, el costo de la compra es menor, no compres en Once o Avellaneda. Mucha suerte",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "es",
+        "text": "El de abajo puso buenos consejos, en lo personal te diría 4 cosas solamente para no ser redundante: 1. Siempre ingredientes frescos, no seas flojo y compra temprano las cosas todos los días para hacer las cosas el mismo día que las vendas, incluso si tu pollo no es muy especial tiene que ser fresco. 2. Se proactivo, el de abajo dice que pongas 2x1 es una gran idea, pero tal vez vender pollo afuera de tu local, con tarjetas para que conozcan tu dirección es buena ide",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "es",
+        "text": "Respuesta corta: No se que es lo que pretenderas vender, pero rotundo no. Respuesta larga: Todo ese tiempo que vas a invertir en la calle recibiendo constantes rechazos e incomodando a la gente es mejor invertirlo en redes sociales, el único caso medianamente aceptable es que sean panificados y cosas así (pero es mejor idea ir a los almacenes y vender al por mayor) pero de cualquier forma, sea lo que sea que vayas a vender, ármate tu mini negocio por redes (instagram, Facebo",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "es",
+        "text": "Si queres dedicarte a algo de ilustración/diseño gráfico, te recomiendo que trabajes en tu marca personal y te \"vendas\" por instagram. Planeá un calendario de contenido con un feed visualmente atractivo donde hagas posteos con tus diseños. También podés mostrar proyectos personales para practicar y seguir demostrando tus habilidades. Ej: un diseño para una cafetería, un negocio de hamburguesas, un local de ropa de niños... te sirve para practicar tu creatividad y de paso dem",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "A parte mais difícil, em qualquer área da advocacia, é captar clientes. Se você for um bom vendedor, em uma cidade com muitos crimes, consegue sim.",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Depois de 6 anos trabalhando com marketing (métricas, dados, jornadas do cliente, etc), pedi demissão e estou iniciando na advocacia (faço 1 mês amanhã, inclusive). E meio que entendo essa sensação de recomeço. Sobre o seu relato, acho que você não deveria tentar reproduzir exatamente os números de uma realidade que não existe mais. Aqueles resultados aconteceram em outro contexto: outro mercado, outra estrutura, outro momento profissional e, principalmente, outra pesso",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Contador tem a vantagem de poder fazer propaganda à vontade (ou quase). Se você usar a contabilidade para captar clientes para a sua advocacia, talvez tenha um pouco mais de sucesso. Mas tem que tomar cuidado com a OAB... Eles não costumam implicar muito com isso, mas você não pode ter as duas atividades no mesmo escritório.",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Olha, não sou muito diferente de você, sempre fui desapegado das redes sociais. No início da advocacia nem cogitei criar um perfil jurídico e postar conteúdo informativo, inclusive ainda não faço isso, mas com o tempo percebi que é importante marcar presença no ambiente virtual de alguma forma. Para quem é mais reservado e não quer fazer dancinha ou trend idiota no instagram, uma possibilidade é investir na criação de um site e no google ads, por exemplo. Hoje quando alguém",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Sim, pode ser tentativa de golpe. E sim, pode ser \"equipe de vendas\" de um escritório de advocacia tentando captar clientes aleatórios lendo despachos no Diário da Justiça.",
+        "engagement": 11
+      },
+      {
+        "platform": "reddit",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Um negócio de apenas 4K quase não é investimento. E você quer entrar num nicho bem específico e sem experiência. Pela sua urgência de começar lucrar, começar do zero não atende a pressa. Agora, você ficou de saco cheio de advocacia? Se for isso e quer largar ok, siga em frente. Agora se não pretende largar, ela é seu maior ativo (faculdade + OAB vale uns 100.000 reais no mínimo kkk) Poderia investir na carreira e captar clientes de contrato rápido (divórcio, alimentos,",
+        "engagement": 15
+      },
+      {
+        "platform": "amazon",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Impulsione seu Negócio Local: Estratégias de Marketing Digital ... — Impulsione seu Negócio Local: Estratégias de Marketing Digital no Instagram\" eBook : Silva , Joel : Amazon.com.br: Livros.",
+        "engagement": 22
+      },
+      {
+        "platform": "amazon",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Instagram para Negócios: Aprenda a vender todos os dias ... — Compre online Instagram para Negócios: Aprenda a vender todos os dias transformando seguidores em clientes, de Munhoz, Júlia na Amazon.",
+        "engagement": 22
+      },
+      {
+        "platform": "amazon",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Marketing para negocios Locais (1 livros) Edição para Kindle — A Série Marketing Local de Impacto foi criada para empreendedores, comerciantes e profissionais que desejam entender o jogo do marketing moderno e aplicá-lo de ...",
+        "engagement": 22
+      },
+      {
+        "platform": "amazon",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Advocacia Autônoma: Estratégias Práticas para Captar ... — Você advogado deseja impulsionar sua advocacia autônoma e conquistar clientes, mas não sabe por onde começar? Este ebook foi feito para você.",
+        "engagement": 22
+      },
+      {
+        "platform": "amazon",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "um novo cliente na advocacia todo santo dia: Descubra os ... — Visão geral do livro · Implementar uma equipe de prospecção eficaz para ampliar a captação de clientes; · Aplicar estratégias robustas de crescimento para ...",
+        "engagement": 22
+      },
+      {
+        "platform": "amazon",
+        "territory": "voz_consumidor",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Captação Ética De Clientes Na Advocacia eBook — ... livro oferece estratégias práticas e comprovadas para divulgar serviços jurídicos, atrair clientes qualificados, converter leads e fidelizar clientes ...",
+        "engagement": 22
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Modaelli Advogados Associados' (Serviços jurídicos) avaliado com nota 4.9/5 em 312 avaliações públicas (Av. Paulista, 807 - 14º Andar - CJ 1416 e 1417 - Cerqueira César, São Paulo - SP, 01311-100).",
+        "engagement": 50
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'HMGC Advogados - Advocacia Empresarial' (Advogado) avaliado com nota 5/5 em 11 avaliações públicas (Av. Ibirapuera, 2120 - 20º Andar - Indianópolis, São Paulo - SP, 04028-001).",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Barbosa & Veiga Advogados Associados' (Escritório de advocacia) avaliado com nota 4.7/5 em 59 avaliações públicas (Av. Nove de Julho, 40 - Conj 6-F - Bela Vista, São Paulo - SP, 01343-901).",
+        "engagement": 11
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Paulo Leite Advogados Associados - Consultoria Jurídica Empresarial' (Advogado(a) empresarial) avaliado com nota 4.8/5 em 31 avaliações públicas (Av. Zaki Narchi, 1378 - 1º andar - Santana, São Paulo - SP, 02029-001).",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Advocacia Barreto Takeshita - Advogado / Advogada - Cível - Inventário - Trabalhista - Imobiliário - Empresarial' (Advogado) avaliado com nota 5/5 em 25 avaliações públicas (Av. Brig. Faria Lima, 1461 - 4º andar - Pinheiros, São Paulo - SP, 04571-000).",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Battaglia & Pedrosa Advogados' (Serviços jurídicos) avaliado com nota 5/5 em 56 avaliações públicas (R. Funchal, 573 - Conj 51/52 - Vila Olímpia, São Paulo - SP, 04551-060).",
+        "engagement": 11
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Um ponto sobre vendas que eu entendi no Twitter: Sem dúvidas, a rede social mais fácil de se vender coisas é o Instagram, especialmente se você ...",
+        "engagement": 18
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Consultor de Marketing. Ajudo PME's em todo a terem mais resultados em #VENDAS através do Marketing na Internet desde 2009.",
+        "engagement": 18
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Seu Instagram parece bonito mas não traz cliente? Pode ser falta de ajuste, não falta de esforço. O Sebrae Goiás tem o Avalie seu Instagram, um diagnóstico ...",
+        "engagement": 18
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "O advogado não deve captar clientes de maneira predatória, conforme determina o Estatuto da Advocacia. TJ-MG condena advogado por captação ilegal na internet.",
+        "engagement": 18
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Pra captar vc tem fazer algo que a maioria dos advogados não fazem, oferecer algo quase exclusivo.",
+        "engagement": 18
+      },
+      {
+        "platform": "x",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "A única Plataforma de Inteligência Legal do Brasil que auxilia mais de 20 mil profissionais a serem mais eficientes todos os dias. - Grupo Softplan.",
+        "engagement": 18
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "Todo negócio local precisa ter essas campanhas ativa ... — Seu negócio local precisa de mais do que um anúncio para vender! Existem 3 campanhas que trabalham juntas para fortalecer sua presença ...",
+        "engagement": 20
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "Melhores campanhas para negócio local — Seu negócio local precisa de mais do que um anúncio para vender! Existem 3 campanhas que trabalham juntas para fortalecer sua presença ...",
+        "engagement": 20
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "Dono de negócio local que já vende e quer vender mais: ... — Eu cuido dos seus anúncios no Instagram, Facebook e Google. Você não precisa entender de painel, público ou configuração, só do seu negócio.",
+        "engagement": 20
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "Se seu objetivo for captar clientes para a sua advocacia ... — Prospectar cliente sem parecer que tá vendendo é possível e é o jeito certo de fazer isso dentro das normas da advocacia. ‍⚖️ Muita gente ...",
+        "engagement": 20
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "⚖️ Cuidado com os “captadores de clientes” na advocacia ... — Você sabia que o Código de Ética da OAB proíbe a utilização de terceiros para captar clientes em benefício de advogados ou escritórios? Essa ...",
+        "engagement": 20
+      },
+      {
+        "platform": "instagram",
+        "territory": "concorrencia",
+        "evidence_type": "oferta",
+        "lang": "pt",
+        "text": "Como captar os primeiros clientes? — Como captar clientes na advocacia: o cliente não contrata o melhor advogado, contrata o que encontrou primeiro. Se você é advogado(a) e ...",
+        "engagement": 20
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Instagram para empresas locais: como atrair clientes ... — Defina seu público-alvo e as dores que seu produto resolve. 2. Estruture a bio com oferta e contato. 3. Planeje conteúdos semanais que eduquem, ...",
+        "engagement": 20
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Venda mais com Instagram: estratégias e dicas essenciais — Descubra como usar o Instagram para vender diariamente e escalar seu negócio com técnicas e estratégias. [usuário] Ladeira.",
+        "engagement": 20
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Instagram para Negócios: Conexão e Vendas — Invista em conteúdo que mostre quem você é e o que faz, e veja seu Instagram se tornar uma poderosa ferramenta de vendas. #InstagramParaNegocios ...",
+        "engagement": 20
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Como prospectar clientes na advocacia sem tráfego pago — Uma das estratégias mais simples é criar uma meta diária de comunicação. A proposta é falar para pelo menos cinco pessoas por dia que você é ...",
+        "engagement": 20
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Como Captar Clientes na Advocacia Usando TikTok — A maioria dos meus clientes online vem do TikTok. Ele permite entregar conteúdos simples para um público maior, com menos concorrência. Além ...",
+        "engagement": 20
+      },
+      {
+        "platform": "tiktok",
+        "territory": "concorrencia",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Quatro formas do advogado conseguir clientes — Existe uma estratégia para gerar renda rápida na advocacia: usar plataformas que conectam advogados a clientes. Duas plataformas excelentes ...",
+        "engagement": 20
+      }
+    ]
+  }
+}

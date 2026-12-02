@@ -1,0 +1,148 @@
+{
+    "1_anthropologist": {
+        "mimetic_desire": {
+            "mediator": "Flavio, Thiago e outros influenciadores de sucesso em vendas e empreendedorismo.",
+            "rival": "Concorrentes que cobram mais e entregam menos, além de vendedores que não são autênticos."
+        },
+        "jungian_shadow": "Sentimentos de inadequação e vergonha por não ter um negócio profissional ou por se sentir amador.",
+        "lexicon": {
+            "tribal_words": [
+                "KKKKK",
+                "obg",
+                "trampo",
+                "bicho",
+                "salve"
+            ],
+            "taboo_words": [
+                "golpe",
+                "amador",
+                "vergonha"
+            ]
+        },
+        "jtbd_3d": {
+            "functional": "Fornecer dicas e estratégias para empreender e ter sucesso nas vendas.",
+            "emotional": "Sentir-se confiante e capaz de enfrentar desafios.",
+            "social": "Ser visto como um empreendedor sério e respeitado, com um negócio profissional."
+        }
+    },
+    "2_brand_book": {
+        "category_pov": "O primeiro guia de empreendedorismo autêntico para iniciantes.",
+        "narrative": {
+            "the_inevitable_shift": "A era da informação e das redes sociais transformou o empreendedorismo, tornando acessível a todos, mas também saturando o mercado com promessas vazias e vendedores não autênticos.",
+            "the_enemy": "Os concorrentes que cobram mais e entregam menos, perpetuando a vergonha e a inadequação entre os aspirantes a empreendedores.",
+            "the_magic_vehicle": "Nosso curso é a única ponte que oferece um caminho claro e autêntico para o sucesso, com dicas práticas e estratégias que realmente funcionam."
+        },
+        "brand_constraints": {
+            "archetype": "O Sábio - porque buscamos educar e empoderar os nossos clientes com conhecimento valioso e verdadeiro, ajudando-os a superar suas inseguranças.",
+            "tone_of_voice": "Acolhedor e encorajador, transmitindo confiança e autenticidade em cada comunicação."
+        },
+        "the_cult": {
+            "rituals": [
+                "Compartilhar uma conquista semanal com a comunidade",
+                "Participar de sessões de feedback e aprendizado em grupo"
+            ],
+            "insiders_vs_outsiders": "Chamamos nossos seguidores de 'Empreendedores Autênticos' e os ignorantes de 'Vendedores de Promessas Vazias'."
+        }
+    },
+    "3_product_engineering": {
+        "errc_matrix": {
+            "eliminar": [
+                "Cursos que ensinam dancinhas ou produção massiva de conteúdo sem foco em vendas efetivas."
+            ],
+            "reduzir": [
+                "Teorias complexas de tráfego e marketing que confundem em vez de esclarecer."
+            ],
+            "elevar": [
+                "Prontidão e simplicidade dos processos de vendas, garantindo que sejam práticos e fáceis de implementar."
+            ],
+            "criar": [
+                "Um sistema de vendas passo a passo adaptado para profissionais que não têm tempo a perder, com foco em resultados rápidos e diretos."
+            ]
+        },
+        "refined_product_name": "Vendas Instantâneas: O Guia Prático para Profissionais Ocupados",
+        "ideal_format": "Mentoria em grupo com sessões semanais e acesso a uma comunidade online, pois isso permite interação, suporte contínuo e aprendizado colaborativo, atendendo à necessidade de praticidade e feedback.",
+        "unique_mechanism": "O 'Método de Implementação Rápida' que permite que os usuários apliquem imediatamente as estratégias de vendas sem se perder em teorias, focando em ações práticas e resultados mensuráveis.",
+        "core_promise": "Transforme seu tempo em lucro com estratégias de vendas que realmente funcionam, sem complicações e sem dançarinas.",
+        "features_to_cut": [
+            "Aulas teóricas extensas sobre tráfego, que não ajudam na prática imediata."
+        ],
+        "must_have_features": [
+            "Checklists de implementação rápida e templates prontos para uso que simplificam o processo de vendas."
+        ],
+        "price_anchor_logic": "Ancorar o preço em comparação a cursos caros que prometem muito e entregam pouco, destacando o valor de um método prático que realmente funciona."
+    },
+    "4_copy_and_conversion": {
+        "offer_engineering": {
+            "unique_mechanism": "Método de Implementação Rápida",
+            "risk_reversal": "Garantia de Satisfação Total: Se em 30 dias você não estiver aplicando estratégias práticas que gerem resultados, devolvemos seu investimento sem perguntas."
+        },
+        "vsl_liquid_blocks": [
+            {
+                "type": "Pattern Interrupt",
+                "copy": "Você está cansado de promessas vazias e cursos que não entregam resultados? É hora de dar um basta!"
+            },
+            {
+                "type": "Shadow Agitation",
+                "copy": "Quantas vezes você se sentiu inadequado por não ter um negócio profissional, enquanto outros parecem ter tudo sob controle?"
+            },
+            {
+                "type": "Mechanism Reveal",
+                "copy": "Apresentamos o 'Método de Implementação Rápida' - a única solução que transforma seu tempo em lucro, com estratégias de vendas práticas e diretas."
+            },
+            {
+                "type": "Decoy Price Drop",
+                "copy": "Enquanto outros cursos cobram milhares e entregam pouco, nosso guia prático oferece tudo que você precisa por um valor acessível. Não perca essa oportunidade!"
+            }
+        ],
+        "angle_based_remarketing": [
+            {
+                "day": 1,
+                "angle": "Lógica / ROI",
+                "ad_copy": "Investir em nosso guia é garantir que cada minuto seu se converta em lucro. Veja como as estratégias práticas podem mudar seu negócio."
+            },
+            {
+                "day": 2,
+                "angle": "Medo / Escassez",
+                "ad_copy": "As vagas para a mentoria em grupo são limitadas. Não fique de fora e perca a chance de se tornar um 'Empreendedor Autêntico'!"
+            },
+            {
+                "day": 3,
+                "angle": "Identidade / Ego",
+                "ad_copy": "Você merece ser reconhecido como um empreendedor sério e respeitado. Dê o passo que transforma sua identidade profissional!"
+            }
+        ]
+    },
+    "5_macro_strategy": {
+        "strategy_overview": {
+            "core_objective": "Lançar o novo curso de vendas no Instagram, posicionando-o como a única solução autêntica para aspirantes a empreendedores, e escalar para 8 dígitos de faturamento em 12 meses.",
+            "viral_angle_selected": "Utilizar a estrutura PAS (Problem Agitate Solve) com foco na emoção de pertencimento e na dor do cliente, incorporando prova social e autoridade."
+        },
+        "delegation_to_copy_chief": [
+            {
+                "generator_type": "vsl",
+                "briefing": "Criar um VSL que identifique a dor do cliente em relação à saturação do mercado e a falta de autenticidade nas promessas de vendas. Agitar essa dor mostrando as consequências de não agir e, em seguida, apresentar o curso como a solução mágica que oferece um caminho claro e autêntico para o sucesso. Incluir depoimentos de alunos que alcançaram resultados reais como prova social.",
+                "tessera_column": "VSLs"
+            },
+            {
+                "generator_type": "meta_ads",
+                "briefing": "Desenvolver anúncios que abordem a frustração dos aspirantes a empreendedores com vendedores de promessas vazias. Usar a estrutura PAS para destacar a transformação que o curso oferece. Incluir elementos de prova social e autoridade, como estatísticas de sucesso e depoimentos de alunos.",
+                "tessera_column": "Anúncios"
+            },
+            {
+                "generator_type": "promo_emails",
+                "briefing": "Escrever uma sequência de e-mails promocionais que comece com uma história de um 'Empreendedor Autêntico' que superou desafios e encontrou sucesso através do curso. Incluir gatilhos emocionais que reforcem o pertencimento e a autenticidade, além de um convite para participar de uma sessão de feedback e aprendizado em grupo.",
+                "tessera_column": "Emails Promocionais"
+            },
+            {
+                "generator_type": "advertorial",
+                "briefing": "Criar um advertorial que discorra sobre a transformação do empreendedorismo na era digital, enfatizando a necessidade de autenticidade e a importância de escolher o curso certo. Usar a estrutura PAS para conectar com a dor do cliente e apresentar o curso como a única solução que realmente funciona, incluindo estudos de caso e depoimentos.",
+                "tessera_column": "Advertorials"
+            },
+            {
+                "generator_type": "hooks",
+                "briefing": "Desenvolver hooks impactantes que chamem a atenção dos aspirantes a empreendedores, abordando diretamente a dor da falta de autenticidade no mercado. Usar perguntas provocativas e afirmações que gerem curiosidade, como 'Você está cansado de promessas vazias?' ou 'Descubra o segredo dos Empreendedores Autênticos'.",
+                "tessera_column": "Hooks"
+            }
+        ]
+    }
+}

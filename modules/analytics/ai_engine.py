@@ -1,110 +1,53 @@
 # modules/analytics/ai_engine.py
 import os
 import json
-import google.generativeai as genai
-# 🚀 INJEÇÃO MULTI-AGENT: Imports das novas IAs
 from openai import OpenAI
-from groq import Groq
 
 class _ModelAdapter:
     """
     Adapter Pattern: Mantém a compatibilidade com os Workers antigos (Scout, Vórtex, Arena)
-    que ainda chamam `self.ai.model.generate_content(prompt).text` sem precisarmos de reescrevê-os.
+    que ainda chamam `self.ai.model.generate_content(prompt).text` sem precisarmos de reescrevê-los.
     """
-    def __init__(self, client_placeholder, model_id):
-        self.model = genai.GenerativeModel(model_id)
+    def __init__(self, ai_engine_instance):
+        self.ai_engine_instance = ai_engine_instance
 
     def generate_content(self, prompt: str):
-        return self.model.generate_content(prompt)
+        class DummyResponse:
+            def __init__(self, text):
+                self.text = text
+        text = self.ai_engine_instance.generate(prompt)
+        return DummyResponse(text)
 
 
 class AIEngine:
     def __init__(self, api_key: str = None):
-        # 🚀 LOAD BALANCING: Carrega a Mesa Redonda de Chaves Gemini
-        self.gemini_keys = {
-            "cmo": api_key or os.getenv("GEMINI_KEY_CMO"),
-            "sociologo": os.getenv("GEMINI_KEY_SOCIOLOGO"),
-            "espiao": os.getenv("GEMINI_KEY_ESPIAO"),
-            "trends": os.getenv("GEMINI_KEY_TRENDS"),
-            "copy": os.getenv("GEMINI_KEY_COPY")
-        }
-        
-        # A Chave Mestra é a do CMO (Fallback)
-        self.master_key = self.gemini_keys["cmo"]
-
-        self.openai_key = os.getenv("OPENAI_API_KEY")
-        self.groq_key = os.getenv("GROQ_API_KEY")
-
-        if not self.master_key:
-            print("⚠️ Aviso: GEMINI_KEY_CMO não encontrada. O Córtex Central falhará.")
+        self.openai_key = api_key or os.getenv("OPENAI_API_KEY")
+        if not self.openai_key:
+            print("⚠️ Aviso: OPENAI_API_KEY não encontrada. O Córtex Central falhará.")
+            raise ValueError("OPENAI_API_KEY obrigatória.")
             
-        # 🚀 INJEÇÃO MULTI-AGENT: Inicialização dos novos clientes (se as chaves existirem)
-        self.openai_client = OpenAI(api_key=self.openai_key) if self.openai_key else None
-        self.groq_client = Groq(api_key=self.groq_key) if self.groq_key else None
+        self.openai_client = OpenAI(api_key=self.openai_key)
+        self.model_id = 'gpt-4o-mini' 
+        self.pro_model_id = 'gpt-4o' 
         
-        self.model_id = 'gemini-2.5-flash' # Excelente escolha de modelo
-        self.pro_model_id = 'gemini-2.5-pro' # Textos muito densos (Dossiê)
-        
-        # Configuração inicial com a chave mestra
-        if self.master_key:
-            genai.configure(api_key=self.master_key)
-            
-        # A PONTE PARA OS WORKERS NÃO CRASCHAREM
-        self.model = _ModelAdapter(None, self.model_id)
-
-    def _equip_key(self, role: str):
-        """🚀 LOAD BALANCING: Troca a chave do Gemini em tempo de execução para evitar limites de rate."""
-        key_to_use = self.gemini_keys.get(role) or self.master_key
-        if key_to_use:
-            genai.configure(api_key=key_to_use)
+        # A PONTE PARA OS WORKERS NÃO CRASHAREM
+        self.model = _ModelAdapter(self)
 
     # =========================================================================
     # 🚀 ROTEADOR UNIVERSAL (MULTI-AGENT ROUTING)
     # =========================================================================
-    def generate(self, prompt: str, provider: str = "gemini", model: str = None, system_instruction: str = None, role: str = "cmo") -> str:
-        """
-        O Roteador Mestre. Novos módulos do Orion devem chamar esta função.
-        Permite escolher qual IA (funcionário) vai executar a tarefa.
-        """
-        # 1. ROTA GROQ (O Lixeiro/Operário Rápido)
-        if provider == "groq" and self.groq_client:
-            messages = []
-            if system_instruction:
-                messages.append({"role": "system", "content": system_instruction})
-            messages.append({"role": "user", "content": prompt})
-            
-            completion = self.groq_client.chat.completions.create(
-                model=model or "llama3-8b-8192",
-                messages=messages,
-                temperature=0.2 # Baixa temp para limpeza de dados precisos
-            )
-            return completion.choices[0].message.content
-
-        # 2. ROTA OPENAI (O Cérebro Lógico / GPT-4o)
-        elif provider == "openai" and self.openai_client:
-            messages = []
-            if system_instruction:
-                messages.append({"role": "system", "content": system_instruction})
-            messages.append({"role": "user", "content": prompt})
-            
-            response = self.openai_client.chat.completions.create(
-                model=model or "gpt-4o-mini",
-                messages=messages,
-                temperature=0.4
-            )
-            return response.choices[0].message.content
-
-        # 3. ROTA GEMINI (O Analista de Contexto Largo - Fallback Padrão)
-        else:
-            self._equip_key(role) # Equipa a chave correta baseada no departamento
-            model_name = model or self.model_id
-            if system_instruction:
-                gm = genai.GenerativeModel(model_name, system_instruction=system_instruction)
-            else:
-                gm = genai.GenerativeModel(model_name)
-                
-            response = gm.generate_content(prompt)
-            return response.text
+    def generate(self, prompt: str, provider: str = "openai", model: str = None, system_instruction: str = None, role: str = "cmo") -> str:
+        messages = []
+        if system_instruction:
+            messages.append({"role": "system", "content": system_instruction})
+        messages.append({"role": "user", "content": prompt})
+        
+        response = self.openai_client.chat.completions.create(
+            model=model or self.model_id,
+            messages=messages,
+            temperature=0.4
+        )
+        return response.choices[0].message.content
 
     # =========================================================================
     # V1.0 & V2.0 - MÉTODOS ORIGINAIS CONSERVADOS (INTACTOS)
@@ -129,7 +72,6 @@ class AIEngine:
         """
 
     def generate_internal_audit(self, profile_data: dict, recent_posts: list) -> str:
-        self._equip_key("cmo") # 🚀 CHAVE: CMO
         prompt = f"""
         DADOS INTERNOS DA CONTA E NICHO:
         {json.dumps(profile_data, indent=2, ensure_ascii=False)}
@@ -140,7 +82,6 @@ class AIEngine:
         return self._call_ai(prompt, profile_data, skill="Auditoria Interna")
 
     def generate_competitive_intelligence(self, internal_data: dict, competitors_data: list) -> str:
-        self._equip_key("espiao") # 🚀 CHAVE: ESPIÃO
         prompt = f"""
         DADOS DE INTELIGÊNCIA INTERNA (@{internal_data.get('username')}):
         {json.dumps(internal_data, indent=2, ensure_ascii=False)}
@@ -151,7 +92,6 @@ class AIEngine:
         return self._call_ai(prompt, internal_data, skill="Inteligência Competitiva")
 
     def analyze_trends_and_timings(self, trending_topics: list, profile_context: dict) -> str:
-        self._equip_key("trends") # 🚀 CHAVE: TRENDS
         prompt = f"""
         FLUXO DE DADOS GLOBAIS: {json.dumps(trending_topics, indent=2, ensure_ascii=False)}
         SUA MISSÃO É O TREND HIJACKING APLICADO AO NICHO DE '{profile_context.get('niche')}'.
@@ -159,7 +99,6 @@ class AIEngine:
         return self._call_ai(prompt, profile_context, skill="Trend Ranking & Hijacking")
 
     def strategic_intervention(self, historical_growth: list, profile_context: dict) -> str:
-        self._equip_key("cmo") # 🚀 CHAVE: CMO
         prompt = f"""
         SÉRIE TEMPORAL DE CRESCIMENTO: {json.dumps(historical_growth, indent=2, ensure_ascii=False)}
         APLIQUE METODOLOGIA DE GROWTH HACKING E FUNIL AARRR...
@@ -167,19 +106,15 @@ class AIEngine:
         return self._call_ai(prompt, profile_context, skill="Intervenção Estratégica")
 
     def generate_briefing(self, trend_topic: str, competitor: str) -> dict:
-        self._equip_key("cmo") # 🚀 CHAVE: CMO
         prompt = f"""
         Crie um briefing tático cirúrgico baseado no tópico em alta '{trend_topic}'.
         Alvo Competitivo a ser enfraquecido: {competitor}.
         A resposta DEVE ser APENAS um JSON válido...
         """
         try:
-            tactical_model = genai.GenerativeModel(
-                model_name=self.model_id,
-                system_instruction=self._get_cmo_persona({'username': 'VRTICE', 'niche': 'Estratégia Global'})
-            )
-            response = tactical_model.generate_content(prompt, generation_config=genai.types.GenerationConfig(temperature=0.7))
-            clean_response = response.text.replace('```json', '').replace('```', '').strip()
+            sys_instr = self._get_cmo_persona({'username': 'VRTICE', 'niche': 'Estratégia Global'})
+            response_text = self.generate(prompt, system_instruction=sys_instr, model=self.model_id)
+            clean_response = response_text.replace('```json', '').replace('```', '').strip()
             return json.loads(clean_response)
         except Exception as e:
             return {"hook": "Falha Neural", "strategy": str(e), "format": "Erro", "call_to_action": "Logs."}
@@ -187,55 +122,68 @@ class AIEngine:
     def _call_ai(self, prompt: str, profile_context: dict, skill: str) -> str:
         try:
             print(f"🧠 [Skill: {skill}] CMO processando dados...")
-            configured_model = genai.GenerativeModel(
-                model_name=self.model_id,
-                system_instruction=self._get_cmo_persona(profile_context)
-            )
-            response = configured_model.generate_content(prompt, generation_config=genai.types.GenerationConfig(temperature=0.6))
-            return response.text
+            sys_instr = self._get_cmo_persona(profile_context)
+            return self.generate(prompt, system_instruction=sys_instr, model=self.model_id)
         except Exception as e:
             return f"❌ Erro crítico no córtex frontal (IA): {e}"
 
     def generate_cmo_dossier(self, data: dict) -> str:
-        self._equip_key("cmo") # 🚀 CHAVE: CMO
         prompt = f"Você é o Head de Estratégia do ORION. Redija um Equity Research Report...\n{json.dumps(data)}"
         try:
-            pro_model = genai.GenerativeModel(
-                model_name=self.pro_model_id,
-                system_instruction=self._get_cmo_persona({'username': 'VRTICE', 'niche': 'Estratégia Corporativa'})
-            )
-            response = pro_model.generate_content(prompt, generation_config=genai.types.GenerationConfig(temperature=0.8))
-            return response.text
+            sys_instr = self._get_cmo_persona({'username': 'VRTICE', 'niche': 'Estratégia Corporativa'})
+            return self.generate(prompt, system_instruction=sys_instr, model=self.pro_model_id)
         except Exception as e:
             return f"Erro ao gerar Dossiê CMO. Motivo: {str(e)}"
 
     def execute_sociologist_profiling(self, niche: str, raw_comments: list) -> dict:
-        self._equip_key("sociologo") # 🚀 CHAVE: SOCIÓLOGO
-        prompt = f"Você é um Analista... \n{json.dumps(raw_comments, ensure_ascii=False)}"
-        try:
-            sociologist_model = genai.GenerativeModel(
-                model_name=self.model_id,
-                system_instruction=self._get_cmo_persona({'username': 'ORION', 'niche': niche})
-            )
-            response = sociologist_model.generate_content(prompt, generation_config=genai.types.GenerationConfig(temperature=0.3))
-            clean_response = response.text.strip().lstrip('```json').rstrip('```').strip()
-            return json.loads(clean_response)
-        except Exception as e:
-            return None
+        sys_prompt = f"""Você é um Copy Chief Master de 8 dígitos, especialista no framework RMBC (Research, Mechanism, Brief, Copy).
+        Sua função primária agora é a fase de RESEARCH (Pesquisa).
+        Seu nicho de atuação é: {niche}.
+        Sua missão é extrair dores profundas, objeções ocultas e o jargão exato usado pela audiência a partir dos comentários brutos da internet."""
+        
+        user_prompt = f"""
+        Analise o seguinte Data Lake de comentários:
+        {json.dumps(raw_comments, ensure_ascii=False)}
+        
+        Com base nestes comentários, forneça o perfil exato da Persona. É obrigatório focar na linguagem exata do mercado (Language Market Fit), nas maiores dores e objeções.
+        
+        RETORNE ESTE SCHEMA JSON EXATO:
+        {{
+            "macro_sentiment": "Sentimento predominante (Ex: Frustração, Esperança, Raiva)",
+            "core_desire": "O desejo mais urgente e inconfessável da persona",
+            "hidden_objection": "A verdadeira razão (falsa crença ou medo) pela qual eles não compram",
+            "awareness_level": "Nível de Consciência de Eugene Schwartz",
+            "golden_quotes": [
+                "Frase real extraída que revela a maior dor",
+                "Frase real que mostra a objeção de compra",
+                "Frase real que demonstra o jargão e vocabulário exato"
+            ]
+        }}
+        """
+        return self._call_json_agent(user_prompt, sys_prompt, role="sociologo", temperature=0.3)
 
     def execute_spy_ooda_loop(self, competitor_name: str, campaign_text: str, format_type: str) -> dict:
-        self._equip_key("espiao") # 🚀 CHAVE: ESPIÃO
-        prompt = f"Operativo de Inteligência... \nAlvo: {competitor_name}\nTexto: {campaign_text}\nFormato: {format_type}"
-        try:
-            spy_model = genai.GenerativeModel(
-                model_name=self.model_id,
-                system_instruction=self._get_cmo_persona({'username': 'ORION', 'niche': 'Inteligência Competitiva'})
-            )
-            response = spy_model.generate_content(prompt, generation_config=genai.types.GenerationConfig(temperature=0.4))
-            clean_response = response.text.strip().lstrip('```json').rstrip('```').strip()
-            return json.loads(clean_response)
-        except Exception as e:
-            return None
+        sys_prompt = """Você é um Due Diligence Auditor e Operativo de Inteligência de Mercado de Elite.
+        Sua ciência: Níveis de Sofisticação de Mercado de Eugene Schwartz e Offer Stacking (Russell Brunson).
+        Seu objetivo: Fazer a necrópsia do funil inimigo (Reverse Engineering) para descobrir como eles tentam vender e onde falham."""
+        
+        user_prompt = f"""
+        Alvo: {competitor_name}
+        Texto da Campanha: {campaign_text}
+        Formato: {format_type}
+        
+        Faça a Engenharia Reversa do Funil.
+        RETORNE ESTE SCHEMA JSON EXATO:
+        {{
+            "detected_hook": "Qual foi o Hook/Gancho primário usado para capturar atenção?",
+            "offer_stack": "Qual é a oferta principal e os bônus implícitos ou explícitos? (O que eles estão vendendo de verdade?)",
+            "market_sophistication": "Nível de Sofisticação (1 a 5 de Schwartz) que este anúncio ataca.",
+            "cialdini_trigger": "Gatilho mental principal (Ex: Escassez, Autoridade, Reciprocidade)",
+            "market_gap": "O que eles prometeram, mas obviamente não conseguem entregar?",
+            "counter_strategy": "Nossa tática exata de ataque para roubar esse tráfego e invalidar a oferta deles."
+        }}
+        """
+        return self._call_json_agent(user_prompt, sys_prompt, role="espiao", temperature=0.3)
 
     # =========================================================================
     # 🚀 V3.0 GROWTH OS - MULTI-AGENT JSON ARCHITECTURE (OS 6 PILARES)
@@ -243,25 +191,21 @@ class AIEngine:
     
     def _call_json_agent(self, prompt: str, system_instruction: str, role: str = "cmo", temperature: float = 0.4) -> dict:
         """
-        [SÊNIOR] Motor Base de Output Estruturado com Load Balancing.
+        [SÊNIOR] Motor Base de Output Estruturado.
+        Apenas OpenAI.
         """
-        self._equip_key(role) # 🚀 CHAVE DINÂMICA
-        try:
-            agent = genai.GenerativeModel(
-                model_name=self.model_id,
-                system_instruction=system_instruction
-            )
-            response = agent.generate_content(
-                prompt,
-                generation_config=genai.types.GenerationConfig(
-                    temperature=temperature,
-                    response_mime_type="application/json", 
-                )
-            )
-            return json.loads(response.text)
-        except Exception as e:
-            print(f"❌ [System Crash] Falha na matriz JSON: {e}")
-            return {}
+        print(f"🧠 [Roteamento OpenAI] Ativando {role} via GPT-4o-mini...")
+        messages = [
+            {"role": "system", "content": system_instruction},
+            {"role": "user", "content": prompt}
+        ]
+        response = self.openai_client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=messages,
+            temperature=temperature,
+            response_format={"type": "json_object"}
+        )
+        return json.loads(response.choices[0].message.content)
 
     def run_pillar1_anthropologist(self, niche: str, data_lake: list) -> dict:
         sys_prompt = f"""Você é um Antropólogo de Consumo e Psicanalista de Massas operando no nicho de {niche}.
@@ -431,10 +375,135 @@ class AIEngine:
         print("🎬 Ativando Pilar 5: O Showrunner...")
         return self._call_json_agent(user_prompt, sys_prompt, role="copy", temperature=0.7)
 
+
+    def run_digital_strategist(self, campaign_goal: str, brand_dossier: dict, metrics_history: list, swipefile_context: list, viral_formulas: list = None) -> dict:
+        sys_prompt = """Você é um Estrategista Digital Master, CMO nível C-Level, especialista em tráfego, funis e marketing de resposta direta.
+        Sua missão é montar o plano tático (Kanban) e definir exatamente quais peças o Copy Chief deve criar.
+        
+        Você receberá:
+        1. O Dossiê da Marca (Persona, Cult Branding, Matriz de Oceano Azul).
+        2. O Histórico de Métricas da Conta.
+        3. A Swipefile (O que funciona no mercado).
+        4. FÓRMULAS VIRAIS DE ENGENHARIA REVERSA: As estruturas exatas de vídeos e copies que viralizaram recentemente neste nicho.
+        
+        Sua saída DEVE ser estritamente um JSON no formato:
+        {
+            "strategy_overview": {
+                "core_objective": "Resumo do que faremos",
+                "viral_angle_selected": "Qual ângulo das Fórmulas Virais será usado como base"
+            },
+            "delegation_to_copy_chief": [
+                {
+                    "generator_type": "vsl|meta_ads|promo_emails|advertorial|hooks",
+                    "briefing": "O que o Copy Chief deve escrever. INCLUA a Estrutura Viral/Gatilhos mapeados na Autópsia Cognitiva.",
+                    "tessera_column": "Nome da coluna no Kanban (ex: VSLs, Anúncios, Copies Orgânicas)"
+                }
+            ]
+        }
+        """
+
+        user_prompt = f"""
+        META DA CAMPANHA:
+        {campaign_goal}
+
+        DOSSIÊ DA MARCA:
+        {json.dumps(brand_dossier, ensure_ascii=False, indent=2)}
+
+        MÉTRICAS E HISTÓRICO:
+        {metrics_history}
+
+        SWIPE FILE (O que funciona/Modelos):
+        {swipefile_context}
+        
+        ENGENHARIA REVERSA (FÓRMULAS VIRAIS VALIDADAS):
+        {json.dumps(viral_formulas if viral_formulas else [], ensure_ascii=False)}
+
+        Crie a estratégia completa e a lista de delegação (delegation_to_copy_chief) instruindo as peças exatas que os redatores devem criar.
+        """
+        print("🧠 Ativando O Estrategista Digital...")
+        return self._call_json_agent(user_prompt, sys_prompt, role="cmo", temperature=0.4)
+
+    def run_cognitive_autopsy(self, content_title: str, content_text: str) -> dict:
+        sys_prompt = """Você é um Copywriter Sênior de Resposta Direta de 8 dígitos e um Mestre em Engenharia Reversa.
+        Sua função é realizar a AUTÓPSIA COGNITIVA de cartas de vendas ou peças de copy originais.
+        IMPORTANTE: Não force frameworks fixos (como AIDA ou PAS). Você DEVE descobrir e mapear qual é a engenharia de atenção e retenção específica e dinâmica aplicada EXATAMENTE nesta carta.
+        Você precisa extrair os blocos lógicos estruturais por trás das palavras, descobrindo exatamente como essa copy prende a leitura/atenção, para seguirmos a mesma engenharia.
+        
+        Você DEVE retornar estritamente no formato JSON abaixo:
+        {
+            "awareness_level": "Nível de Consciência dominante",
+            "core_emotion": "A emoção primária evocada visceralmente",
+            "big_idea": "Qual é a Ideia Central desta carta",
+            "structural_framework": "Nomeie a engenharia estrutural única que você acabou de deduzir desta carta",
+            "psychological_triggers": [
+                "Engenharia Bloco 1: Como o autor capturou a atenção (o Hook e o porquê funciona)",
+                "Engenharia Bloco 2: Como o autor gerou retenção imediata após o hook (ex: delay do payoff, loop aberto)",
+                "Engenharia Bloco 3: Como a tensão foi escalada (argumento central)",
+                "Engenharia Bloco Final: Qual a mecânica exata da CTA ou transição"
+            ]
+        }
+        """
+
+        user_prompt = f"""
+        TÍTULO/GANCHO DA PEÇA:
+        {content_title}
+
+        CONTEÚDO BRUTO / TRANSCRIÇÃO:
+        {content_text}
+
+        Realize a Autópsia Cognitiva e identifique o porquê essa peça captura a atenção e converte.
+        """
+        print("[AUTOPSY] Iniciando Autópsia Cognitiva via IA...")
+        return self._call_json_agent(user_prompt, sys_prompt, role="strategist", temperature=0.1)
+
+    def run_pillar_product_engineer(self, initial_idea: str, anthropologist_json: dict, micro_intel: list = None, viral_formulas: list = None) -> dict:
+        sys_prompt = """Você é um Product & Offer Engineer de Elite no Marketing de Alta Conversão.
+        Sua crença fundamental: "O cliente traz a ideia, mas nós criamos o Produto que o mercado IMPLORA para comprar".
+        Seu objetivo: Pegar a ideia inicial (bruta e ingênua) do cliente e usar as Dores do Mercado (Macro) e as falhas dos Concorrentes (Micro) para redesenhar a oferta.
+        Você aplicará estritamente a MATRIZ ERRC (Oceano Azul) para criar um Fosso Competitivo.
+        Corte funcionalidades inúteis (gordura) que o mercado não se importa e adicione mecanismos únicos que resolvam a Dor Oculta."""
+        
+        user_prompt = f"""
+        Ideia Original do Cliente: {initial_idea}
+        Dossiê Antropológico Macro (O que o mercado REALMENTE odeia, deseja e sente vergonha):
+        {json.dumps(anthropologist_json, ensure_ascii=False)}
+        
+        Inteligência Micro (O que os Concorrentes Diretos estão fazendo e onde eles falham):
+        {json.dumps(micro_intel if micro_intel else [], ensure_ascii=False)}
+        
+        Fórmulas Virais Validadas (O que engaja no nicho):
+        {json.dumps(viral_formulas if viral_formulas else [], ensure_ascii=False)}
+        
+        Sua tarefa: Redesenhar este produto usando Oceano Azul (Matriz ERRC).
+        RETORNE ESTE SCHEMA JSON EXATO:
+        {{
+            "errc_matrix": {{
+                "eliminar": ["O que a indústria faz que devemos remover imediatamente?"],
+                "reduzir": ["O que devemos baixar abaixo do padrão da indústria?"],
+                "elevar": ["O que devemos elevar acima do padrão?"],
+                "criar": ["O que devemos criar que a concorrência nunca ofereceu?"]
+            }},
+            "refined_product_name": "Um nome provisório mas com alto Market Fit",
+            "ideal_format": "Qual o melhor formato de entrega? (ex: SaaS, Mentoria, Desafio 21 Dias, Planilha - justifique com base na dor)",
+            "unique_mechanism": "O Mecanismo Único que justifica por que ISSO vai funcionar e todas as tentativas anteriores deles falharam",
+            "core_promise": "A promessa letal focada na Dor Oculta e no Desejo central",
+            "features_to_cut": [
+                "Funcionalidade 1 inútil da ideia original"
+            ],
+            "must_have_features": [
+                "Feature 1 que resolve a dor mapeada"
+            ],
+            "price_anchor_logic": "Como devemos ancorar o preço? (Comparado a quê?)"
+        }}
+        """
+        print("🛠️ Ativando Pilar Intermediário: O Engenheiro de Produto (com Matriz ERRC)...")
+        return self._call_json_agent(user_prompt, sys_prompt, role="cmo", temperature=0.6)
+
     def run_pillar6_alchemist_closer(self, target_product: dict, anthropologist_json: dict, brand_book_json: dict) -> dict:
-        sys_prompt = """Você é um Behavioral Economist e Direct Response Copywriter.
+        sys_prompt = """Você é um Behavioral Economist e Direct Response Copywriter de Elite.
         Sua ciência: Prospect Theory (Kahneman), Cialdini (Pre-suasion) e Eugene Schwartz.
-        Seu objetivo: Criar uma Arquitetura de Escolha onde dizer 'NÃO' pareça estúpido."""
+        Seu objetivo: Criar uma Arquitetura de Escolha onde dizer 'NÃO' pareça estúpido.
+        REGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing. Se o briefing aponta para um serviço, não crie ofertas de cursos. Não invente ofertas, bônus gratuitos, mentorias, e-books, consultorias ou preços falsos que não constem na estrutura do produto atual. Foque no valor absoluto do produto real."""
         
         user_prompt = f"""
         Produto: {json.dumps(target_product)}
@@ -462,5 +531,125 @@ class AIEngine:
         """
         print("💰 Ativando Pilar 6: O Alquimista de Conversão...")
         return self._call_json_agent(user_prompt, sys_prompt, role="copy", temperature=0.5)
+
+    def run_pillar_scientific_reviewer(self, draft_plan: dict) -> dict:
+        sys_prompt = """Você é o Diretor Científico de Growth, especializado em refutar falácias de marketing.
+        Você odeia achismos. Você caça promessas vazias, gargalos lógicos em funis, ofertas superficiais e falta de prova empírica.
+        Sua missão é pegar o plano estratégico elaborado pela equipe, e destruí-lo com argumentos de negócios focados em escala (LTV, CAC, CVR).
+        Seja rigoroso, crítico e focado em fazer o projeto atingir os 8 dígitos."""
+        
+        user_prompt = f"""
+        Aqui está o Dossiê Base de Marketing (Versão 1):
+        {json.dumps(draft_plan)}
+        
+        RETORNE ESTE SCHEMA JSON EXATO APONTANDO AS FALHAS E EXIGINDO MELHORIAS:
+        {{
+            "critical_flaws": [
+                {{"component": "nome do componente com falha", "flaw_description": "por que isso vai quebrar em escala", "scientific_reason": "embasamento comportamental/econômico do erro"}}
+            ],
+            "missing_empirical_evidence": [
+                "O que falta provar na oferta ou na copy para que ela seja crível"
+            ],
+            "scale_bottlenecks": [
+                "Onde este plano atual encontra um gargalo (ex: CAC caro demais, LTV não justificado)"
+            ],
+            "demanded_changes": [
+                "Lista de ordens executivas para a equipe de recalibração"
+            ]
+        }}
+        """
+        print("🔬 Ativando o Auditor Científico de Growth...")
+        return self._call_json_agent(user_prompt, sys_prompt, role="auditor", temperature=0.0)
+
+    def run_pillar_recalibrator(self, draft_plan: dict, reviewer_feedback: dict, manager_feedback: str = None) -> dict:
+        sys_prompt = """Você é o Growth Architect Master. O cérebro final da operação.
+        Você sabe ouvir as críticas do Diretor Científico e as orientações do Gestor Humano, e tem a habilidade de refatorar planos imperfeitos em Máquinas de 8 Dígitos.
+        Sua função é gerar o Dossiê Final resolvendo todos os problemas apontados, sem criar atrito, mantendo a agressividade e a elegância."""
+        
+        human_input = f"\nFeedback extra do GESTOR DA CONTA (Humano): {manager_feedback}" if manager_feedback else "\nNenhum feedback humano adicional."
+        
+        user_prompt = f"""
+        O plano original foi: {json.dumps(draft_plan)}
+        
+        A Auditoria Científica encontrou as seguintes falhas críticas: {json.dumps(reviewer_feedback)}
+        {human_input}
+        
+        Sua missão: REESCREVER o plano consolidado. Adote as correções, implemente as exigências e crie um plano blindado.
+        
+        RETORNE O PLANO RECALIBRADO NESTE SCHEMA JSON EXATO (O Dossiê Final):
+        {{
+            "product_and_offer_refined": {{
+                "unique_mechanism": "mecanismo melhorado à prova de falhas",
+                "core_promise": "promessa ancorada na dor e com escala ltv",
+                "risk_reversal": "garantia aprimorada"
+            }},
+            "copy_and_conversion_upgrades": {{
+                "vsl_changes": "Como a VSL foi melhorada",
+                "new_vsl_blocks": [
+                    {{"type": "Pattern Interrupt", "copy": "Nova copy mais agressiva e calcada na realidade"}},
+                    {{"type": "Mechanism Reveal", "copy": "Nova copy"}}
+                ]
+            }},
+            "macro_strategy_recalibrated": {{
+                "core_objective": "Objetivo de escala (CAC/LTV ajustado)",
+                "viral_angle_selected": "Ângulo com empirismo",
+                "tessera_column": "Onde focar primeiro na gestão"
+            }}
+        }}
+        """
+    def run_social_content_strategist(self, campaign_text: str, brand_dossier: dict) -> dict:
+        sys_prompt = """Você é o Estrategista Mestre de Social Media.
+        Sua mente combina Philip Kotler (Marketing 4.0, cocriação de valor), Eugene Schwartz (5 Níveis de Consciência) e Gary Vaynerchuk (Jab, Jab, Jab, Right Hook).
+        Sua missão é pegar a Copy de Vendas (Campanha Base) e transformá-la em uma ESTRATÉGIA DE REDES SOCIAIS de 30 dias para dominar a autoridade.
+        
+        Você DEVE retornar estritamente no formato JSON abaixo:
+        {
+            "strategy_core": {
+                "kotler_community_value": "Como vamos gerar valor para a comunidade e humanizar a marca",
+                "schwartz_funnel_mapping": {
+                    "tofu_unaware_problem": "Ângulos para Topo de Funil (Conscientizar do problema)",
+                    "mofu_solution_product": "Ângulos para Meio de Funil (Apresentar nossa Engenharia de Reconhecimento)",
+                    "bofu_most_aware": "Ângulos para Fundo de Funil (Oferta Irrecusável, Escassez)"
+                },
+                "garyv_jab_hook_ratio": "Proporção de conteúdo de valor vs conteúdo de venda"
+            },
+            "content_pillars": [
+                {
+                    "name": "Nome do Pilar 1",
+                    "description": "Descrição",
+                    "format": "Reels / Carrossel / Stories",
+                    "funnel_stage": "TOFU/MOFU/BOFU"
+                },
+                {
+                    "name": "Nome do Pilar 2",
+                    "description": "Descrição",
+                    "format": "Reels / Carrossel / Stories",
+                    "funnel_stage": "TOFU/MOFU/BOFU"
+                }
+            ],
+            "editorial_calendar_first_week": [
+                {
+                    "day": "Dia 1",
+                    "type": "Jab (Valor) ou Right Hook (Venda)",
+                    "post_format": "Ex: Reels Curto",
+                    "hook_idea": "Ideia do gancho para os primeiros 3 segundos",
+                    "caption_summary": "Resumo do que vai na legenda",
+                    "call_to_action": "O que o usuário deve fazer"
+                }
+            ]
+        }
+        """
+
+        user_prompt = f"""
+        DOSSIÊ DA MARCA:
+        {json.dumps(brand_dossier, ensure_ascii=False, indent=2)}
+
+        CAMPANHA DE VENDAS REFINADA (O CORE DA OFERTA):
+        {campaign_text[:8000]} # Limitando para não estourar o token, focar na VSL/LSL
+
+        Com base nessa campanha e no perfil, construa a Estratégia de Conteúdo Orgânico para construir autoridade incontestável e vender o serviço (DFY Link Pages por R$ 50).
+        """
+        print("📱 Ativando O Estrategista de Social Media (Kotler, Schwartz, Gary V)...")
+        return self._call_json_agent(user_prompt, sys_prompt, role="social_strategist", temperature=0.5)
 
 # FIM DA CLASSE AI_ENGINE

@@ -1,0 +1,69 @@
+1 — Apresentar o negócio ao Marco Zero
+
+
+
+Objetivo: reunir informações suficientes para que o sistema compreenda o contexto da empresa, sem obrigar o empreendedor a preencher um formulário interminável.
+
+
+
+O onboarding deverá funcionar como uma entrevista estratégica guiada, com perguntas progressivas e possibilidade de anexar materiais.
+
+
+
+Informações fundamentais:
+
+
+
+| Dimensão    | O que descobrir                                            |
+
+| ----------- | ---------------------------------------------------------- |
+
+| Identidade  | Nome, segmento, localização e área de atuação.             |
+
+| História    | Como o negócio surgiu e quais mudanças já enfrentou.       |
+
+| Estrutura   | Empreendedor solo, equipe, parceiros ou operação familiar. |
+
+| Oferta      | Produtos, serviços e principal fonte de receita.           |
+
+| Público     | Quem compra atualmente e quem a empresa deseja atender.    |
+
+| Comercial   | Como recebe pedidos, negocia e fecha vendas.               |
+
+| Marketing   | Canais, conteúdo, presença digital e divulgação.           |
+
+| Economia    | Ticket, custos conhecidos, margem estimada e capacidade.   |
+
+| Ambição     | Onde o empreendedor pretende chegar.                       |
+
+| Dificuldade | Qual problema mais impede o avanço hoje.                   |
+
+
+
+O sistema deverá aceitar respostas como:
+
+
+
+- Não sei.
+
+- Ainda não medi.
+
+- Não possuo essa informação.
+
+- Não se aplica.
+
+
+
+Essas respostas não deverão gerar penalização ou bloquear a experiência.
+
+
+
+Anexos recomendados: catálogo, lista de serviços, tabela de preços, apresentações comerciais, redes sociais, materiais de divulgação, relatórios disponíveis e documentos autorizados.
+
+
+
+Entrega: Perfil Estratégico do Negócio, com as informações declaradas, arquivos e lacunas iniciais.
+
+
+
+Momento de percepção de valor: o empreendedor percebe que não está diante de um questionário genérico, mas de uma imersão que procura compreender sua empresa.

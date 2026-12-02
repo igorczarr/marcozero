@@ -12,6 +12,9 @@ out/
 build/
 .DS_Store
 database/chroma_db/
+output/
+data/prisma_lake/
+data/prisma_chroma/
 *.mp4
 *.mov
 *.avi

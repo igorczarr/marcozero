@@ -1,0 +1,56 @@
+{
+  "macro_slug": "odontologia",
+  "subniche_slug": "custom_odontologia_estetica_biomimetica_clinica_boutique_de_reabilitacao_estetica_biomimetic",
+  "subniche_name": "Odontologia Estética Biomimética Clínica boutique de reabilitação estética biomimética sem desgaste agressivo. Odontologia Estética Biomimética",
+  "studies_contributed_count": 4,
+  "schwartz_sophistication_stage": 5,
+  "absa_pain_matrix": {
+    "preco": {
+      "negative_rate": 0.835,
+      "positive_rate": 0.072,
+      "mentions": 12
+    },
+    "suporte": {
+      "negative_rate": 0.88,
+      "positive_rate": 0.063,
+      "mentions": 12
+    },
+    "resultado": {
+      "negative_rate": 0.807,
+      "positive_rate": 0.167,
+      "mentions": 32
+    },
+    "prazo": {
+      "negative_rate": 0.795,
+      "positive_rate": 0.11,
+      "mentions": 8
+    },
+    "bonus_entregaveis": {
+      "negative_rate": 0.575,
+      "positive_rate": 0.353,
+      "mentions": 12
+    },
+    "confianca": {
+      "negative_rate": 0.825,
+      "positive_rate": 0.124,
+      "mentions": 8
+    }
+  },
+  "reference_competitors_count": 8,
+  "public_lexicon_top": [
+    "desgaste",
+    "dentário",
+    "desgaste dentário",
+    "bruxismo",
+    "mock",
+    "odontologia biomimética",
+    "esmalte dentário",
+    "sorriso",
+    "artificial",
+    "natural",
+    "sorriso artificial",
+    "lente"
+  ],
+  "lgpd_tenant_isolated": true,
+  "updated_at": "2026-12-02T20:54:14.940743+00:00"
+}
