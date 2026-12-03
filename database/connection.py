@@ -19,9 +19,11 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise ValueError("⚠️ ALERTA: DATABASE_URL não foi encontrada. Verifique se o ficheiro .env existe na raiz do projeto!")
 
-# Correção de segurança
+# Correção de segurança (SQLAlchemy 2.1+ usa psycopg v3 por padrão em postgresql://)
 if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 # Cria o Motor de Conexão para a Nuvem
 engine = create_engine(DATABASE_URL, pool_pre_ping=True, echo=False)
