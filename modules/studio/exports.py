@@ -361,6 +361,7 @@ def build_prisma_dossier_html(
         if isinstance(p, dict)
     )
     annex_html = _render_annex_h_html_block(annex_h, conf_rep, claims)
+    empty_pos_row = '<tr><td colspan="3">Em síntese.</td></tr>'
 
     return (
         f"<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
@@ -373,7 +374,7 @@ def build_prisma_dossier_html(
         f"</div>"
         f"<h2>Opções de Posicionamento &amp; Oceano Azul</h2>"
         f"<table><thead><tr><th>Opção</th><th>Tese Central</th><th>Trade-offs</th></tr></thead>"
-        f"<tbody>{pos_rows or '<tr><td colspan=\"3\">Em síntese.</td></tr>'}</tbody></table>"
+        f"<tbody>{pos_rows or empty_pos_row}</tbody></table>"
         f"<h2>Plano Acionável de 90 Dias</h2>"
         f"<div class='meta-box'>"
         f"<div><strong>Mês 1:</strong> {_e(((fa.get('roadmap') or {}).get('mes_1') or {}).get('focus'))}</div>"
