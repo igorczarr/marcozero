@@ -264,6 +264,7 @@ _default_origins = [
     "https://www.vrtice.com.br",
     "https://vrtice.com.br",
     "https://orion.vrtice.com.br",
+    "https://marcozero.vrtice.com.br",
 ]
 _extra_origins = [
     o.strip()
@@ -275,7 +276,7 @@ origins = list(dict.fromkeys(_default_origins + _extra_origins))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_origin_regex=r"https://(.*\.vercel\.app|.*\.vrtice\.com\.br)",
     allow_credentials=True,  # 🔴 CRÍTICO: Deve ser True para aceitar o Bearer Token do JWT
     allow_methods=["*"],
     allow_headers=["*"],
