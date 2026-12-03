@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 # Adiciona a raiz do projeto ao path para conseguir importar o models
 
 from database.models import Base
+import database.cost_models  # noqa: F401 - registra tabelas de unit economics e heartbeats no Base.metadata
+import database.growth_models  # noqa: F401 - registra tabelas P1 (Raio-X, Relatorios, WhatsApp, Parceiros)
 
 # Carrega as variáveis ocultas do ficheiro .env
 load_dotenv()

@@ -319,16 +319,18 @@ def test_frente3_cohort_store_and_pilot_enrollment(tmp_path: Path, db_session: S
     assert summary["pmf_very_disappointed_pct"] == 50.0
     assert summary["gate_ready_to_scale"] is False  # Ainda falta completar os 10 pilotos
 
-    # Valida novos valores anuais oficiais
+    # Valida novos valores oficiais P0.3 (SaaS Recorrente vs. Consultoria Avulsa R$ 1.000)
     pro = get_plan_by_id("pro")
+    growth = get_plan_by_id("growth")
     consultoria = get_plan_by_id("consultoria_anual")
     partner = get_plan_by_id("partner")
-    assert pro["monthly_brl"] == 29.0
-    assert pro["annual_total_brl"] == 247.0
-    assert consultoria["annual_total_brl"] == 597.0
-    assert consultoria["annual_only"] is True
-    assert partner["annual_total_brl"] == 1497.0
-    assert partner["annual_only"] is True
+    assert pro["monthly_brl"] == 49.0
+    assert pro["annual_total_brl"] == 490.0
+    assert growth["monthly_brl"] == 147.0
+    assert consultoria["annual_total_brl"] == 1000.0
+    assert consultoria["billing_model"] == "one_time_service"
+    assert partner["monthly_brl"] == 297.0
+    assert partner["extra_workspace_monthly_brl"] == 59.0
 
 
 def test_real_time_views_simulator_and_lead_capture():

@@ -31,6 +31,29 @@ from .base import Collector, CollectorResult, RawSignal, hash_author, infer_evid
 logger = logging.getLogger("prisma.collectors.sources")
 
 
+def is_strict_commercial_mode() -> bool:
+    """
+    Governança P0.1: Em modo comercial estrito (padrão de produção), desativa
+    endpoints não-oficiais sem licença comercial (Pullpush / DDGS scraping).
+    Use `COLLECTOR_COMPLIANCE_MODE=research_permissive` apenas em ambientes de pesquisa/teste.
+    """
+    mode = os.getenv("COLLECTOR_COMPLIANCE_MODE", "strict_commercial").strip().lower()
+    return mode not in {"research_permissive", "permissive", "off", "false", "0"}
+
+
+DATA_GOVERNANCE_MATRIX: Dict[str, Dict[str, Any]] = {
+    "google_autocomplete": {"tier": 1, "commercial_safe": True, "cost_model": "free_public_rate_limited"},
+    "youtube": {"tier": 1, "commercial_safe": True, "cost_model": "official_api_quota_units"},
+    "google_business": {"tier": 1, "commercial_safe": True, "cost_model": "serper_places_per_query"},
+    "reclame_aqui": {"tier": 1, "commercial_safe": True, "cost_model": "serper_public_index"},
+    "amazon": {"tier": 1, "commercial_safe": True, "cost_model": "serper_public_index"},
+    "x": {"tier": 1, "commercial_safe": True, "cost_model": "serper_public_index_no_burner"},
+    "reddit": {"tier": 2, "commercial_safe": True, "cost_model": "serper_public_index_pullpush_disabled_in_strict"},
+    "instagram": {"tier": 2, "commercial_safe": True, "cost_model": "serper_public_or_capped_apify_competitors"},
+    "tiktok": {"tier": 2, "commercial_safe": True, "cost_model": "serper_public_index_only"},
+}
+
+
 def _serper_search(
     query: str,
     *,
@@ -58,7 +81,9 @@ def _serper_search(
 
 
 def _ddgs_fallback(query: str, max_results: int = 6) -> List[Dict[str, str]]:
-    """Fallback público via `ddgs` com captura segura de `DDGSException` quando sem resultados."""
+    """Fallback público via `ddgs` (bloqueado automaticamente em `COLLECTOR_COMPLIANCE_MODE=strict_commercial`)."""
+    if is_strict_commercial_mode():
+        return []
     try:
         from ddgs import DDGS
 
@@ -264,46 +289,47 @@ class RedditCollector(Collector):
     ) -> Tuple[List[RawSignal], Optional[str]]:
         signals: List[RawSignal] = []
 
-        # Camada 1: Pullpush API pública de comentários do Reddit (zero autenticação)
-        try:
-            resp = requests.get(
-                "https://api.pullpush.io/reddit/search/comment/",
-                params={"q": query, "size": min(25, max(limit, 8)), "sort": "desc"},
-                headers={"User-Agent": "MarcoZeroResearch/3.0"},
-                timeout=10,
-            )
-            if resp.status_code == 200:
-                for item in (resp.json().get("data") or []):
-                    body = str(item.get("body") or "").strip()
-                    if not body or body in ("[deleted]", "[removed]") or len(body) < 25:
-                        continue
-                    sub = item.get("subreddit") or "reddit"
-                    permalink = item.get("permalink") or f"/r/{sub}"
-                    created_utc = item.get("created_utc")
-                    pub_str = (
-                        datetime.fromtimestamp(int(created_utc), tz=timezone.utc).strftime("%Y-%m")
-                        if created_utc
-                        else None
-                    )
-                    signals.append(
-                        RawSignal(
-                            platform=self.source,
-                            territory=self.territory,
-                            source_url=f"https://www.reddit.com{permalink}",
-                            source_title=f"r/{sub} · discussão sobre {query}",
-                            query=query,
-                            text=body[:480],
-                            author_hash=hash_author(item.get("author")),
-                            published_at=pub_str,
-                            engagement=max(5, int(item.get("score") or 0) + 10),
-                            evidence_type=infer_evidence_type(body, default="dor"),
-                            context=f"Relato espontâneo na comunidade r/{sub}",
+        # Camada 1: Pullpush API (desativada em modo comercial estrito — Reddit exige licença comercial)
+        if not is_strict_commercial_mode():
+            try:
+                resp = requests.get(
+                    "https://api.pullpush.io/reddit/search/comment/",
+                    params={"q": query, "size": min(25, max(limit, 8)), "sort": "desc"},
+                    headers={"User-Agent": "MarcoZeroResearch/3.0"},
+                    timeout=10,
+                )
+                if resp.status_code == 200:
+                    for item in (resp.json().get("data") or []):
+                        body = str(item.get("body") or "").strip()
+                        if not body or body in ("[deleted]", "[removed]") or len(body) < 25:
+                            continue
+                        sub = item.get("subreddit") or "reddit"
+                        permalink = item.get("permalink") or f"/r/{sub}"
+                        created_utc = item.get("created_utc")
+                        pub_str = (
+                            datetime.fromtimestamp(int(created_utc), tz=timezone.utc).strftime("%Y-%m")
+                            if created_utc
+                            else None
                         )
-                    )
-                    if len(signals) >= limit:
-                        return signals, None
-        except Exception as exc:
-            logger.debug("[RedditCollector] Pullpush falhou em '%s': %s", query, exc)
+                        signals.append(
+                            RawSignal(
+                                platform=self.source,
+                                territory=self.territory,
+                                source_url=f"https://www.reddit.com{permalink}",
+                                source_title=f"r/{sub} · discussão sobre {query}",
+                                query=query,
+                                text=body[:480],
+                                author_hash=hash_author(item.get("author")),
+                                published_at=pub_str,
+                                engagement=max(5, int(item.get("score") or 0) + 10),
+                                evidence_type=infer_evidence_type(body, default="dor"),
+                                context=f"Relato espontâneo na comunidade r/{sub}",
+                            )
+                        )
+                        if len(signals) >= limit:
+                            return signals, None
+            except Exception as exc:
+                logger.debug("[RedditCollector] Pullpush falhou em '%s': %s", query, exc)
 
         # Camada 2: Fallback Serper em `site:reddit.com`
         for r in _serper_search(f"site:reddit.com {query}", num=limit):
@@ -587,16 +613,10 @@ class TikTokPublicCollector(Collector):
         deg_reason: Optional[str] = None
         signals: List[RawSignal] = []
 
+        # P0.1: TikTok opera exclusivamente via índice público autorizado (sem Research API não-comercial
+        # e sem debitar cota Apify desnecessariamente).
         if run_live_apify and is_competitor:
-            alloc = self.quota.request_allocation(
-                source=self.source,
-                target=query,
-                study_id=study_id,
-                estimated_cost_usd=0.06,
-                is_competitor=True,
-            )
-            if not alloc.granted:
-                deg_reason = alloc.reason
+            deg_reason = "tiktok_public_index_only_commercial_policy"
 
         clean_q = query.replace("@", "")
         rows = _serper_search(f"site:tiktok.com {clean_q}", num=limit)

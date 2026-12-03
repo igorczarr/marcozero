@@ -161,3 +161,31 @@ def get_niche_benchmarks(
     tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
     target = (niche or (tenant.niche if tenant else "") or "Marketing & Gestão").strip()
     return compute_niche_benchmarks(db=db, target_niche=target)
+
+
+# =====================================================================
+# P1.3: PROGRAMA DE PARCEIROS E INDICAÇÕES RASTREÁVEIS (INCLUSIVE WHITE-LABEL)
+# =====================================================================
+@router.get("/partner/referrals")
+def get_partner_referrals(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Retorna código único de indicação, links PLG e comissões recorrentes do parceiro."""
+    from modules.scale.partner_program import get_partner_program_summary
+
+    return get_partner_program_summary(db, current_user)
+
+
+@router.post("/partner/referrals/track")
+def track_partner_referral_click(
+    referral_code: str,
+    event_type: str = "click",
+    db: Session = Depends(get_db),
+):
+    """Registra clique ou cadastro atribuído ao código de um parceiro."""
+    from modules.scale.partner_program import track_referral_event
+
+    ref = track_referral_event(db, referral_code, event_type=event_type)
+    return {"tracked": bool(ref), "referral_code": ref.referral_code if ref else None}
+

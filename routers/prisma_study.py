@@ -985,3 +985,19 @@ def trigger_flywheel_retrain_endpoint(
     tenant = _tenant_for(db, current_user)
     min_gate = float(payload.min_auc_gate) if payload else 0.70
     return run_flywheel_retraining_cycle(db, tenant_id=tenant.id, min_auc_gate=min_gate)
+
+
+# =====================================================================
+# P1.4: MEMÓRIA ESTRATÉGICA CONTÍNUA ("O QUE MUDOU NO SEU MERCADO")
+# =====================================================================
+@router.get("/studies/diff")
+def get_prisma_study_temporal_diff(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Compara os dois diagnósticos concluídos mais recentes para evidenciar mudanças de mercado."""
+    from modules.prisma_engine.study_diff import compute_study_temporal_diff
+
+    tenant = _get_or_create_user_tenant(db, current_user)
+    return compute_study_temporal_diff(db, tenant.id)
+

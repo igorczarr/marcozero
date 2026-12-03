@@ -255,23 +255,28 @@ app = FastAPI(
 )
 
 # =====================================================================
-# 🛡️ CONFIGURAÇÃO DE CORS (Autorizações do Frontend)
+# 🛡️ CONFIGURAÇÃO DE CORS (Autorizações do Frontend — P0.5 Estrito)
 # =====================================================================
-origins = [
+_default_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "https://orion-social-suite.vercel.app",
     "https://www.vrtice.com.br",
     "https://vrtice.com.br",
     "https://orion.vrtice.com.br",
-    "*" # Wildcard ativado para flexibilidade em fase de homologação
 ]
+_extra_origins = [
+    o.strip()
+    for o in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")
+    if o.strip() and o.strip() != "*"
+]
+origins = list(dict.fromkeys(_default_origins + _extra_origins))
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins, 
-    allow_origin_regex=r"https://.*\.vercel\.app", 
-    allow_credentials=True, # 🔴 CRÍTICO: Deve ser True para aceitar o Bearer Token do JWT
+    allow_origins=origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=True,  # 🔴 CRÍTICO: Deve ser True para aceitar o Bearer Token do JWT
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -281,19 +286,22 @@ app.add_middleware(
 # =====================================================================
 app.include_router(auth.router)
 app.include_router(tenants.router)    # Gestão de Leads/Clientes
-app.include_router(dashboard.router)  # Trackrecord God Mode
+app.include_router(dashboard.router)  # Trackrecord God Mode & Unit Economics (P0.2)
 app.include_router(scout.router)      # Scout, Persona & Inteligência Competitiva
-app.include_router(oracle.router)     # Regressão Linear & Mapa Termal
 app.include_router(branding.router)   # Brand Equity (DNA da Marca)
-app.include_router(showrunner.router) # Engenharia de Mídia (Soap Opera Sequence)
-app.include_router(copy_chief.router) # O Fechador (Exportação de Funis)
-app.include_router(tessera.router)    # Gestão de Projetos (Kanban)
 app.include_router(campaigns.router)  # Campanhas e Metas Institucionais
-app.include_router(campaign_architect.router) # Campaign Architect (8-Figure Briefing)
-app.include_router(content_forge.router) # Content Forge (Criação Orgânica)
-app.include_router(persona_engine.router) # Persona Research Engine (Extração & Psicografia)
-app.include_router(funnel.router)         # Funil de Vendas, Auditoria & Diagnóstico Orion (410 Gone)
+app.include_router(campaign_architect.router) # Campaign Architect (Briefing e Campanhas)
+app.include_router(persona_engine.router) # Fachada depreciada RFC 8594 -> PRISMA v3
 app.include_router(checkup.router)        # Check-up Honesto de Presença Digital (D1)
+
+# P0.5: Routers legados desativados por padrão em produção (ative via ENABLE_LEGACY_ROUTERS=true se necessário)
+if os.getenv("ENABLE_LEGACY_ROUTERS", "false").strip().lower() in {"1", "true", "yes", "on"}:
+    app.include_router(oracle.router)
+    app.include_router(showrunner.router)
+    app.include_router(copy_chief.router)
+    app.include_router(tessera.router)
+    app.include_router(content_forge.router)
+    app.include_router(funnel.router)
 from routers import asaas, client_portal, central, billing
 app.include_router(asaas.router)          # Asaas Webhook (Criação automática de usuários)
 app.include_router(billing.router)        # Financeiro, Entitlements & Trial de 7 Dias
@@ -322,6 +330,11 @@ app.include_router(conversion.router)     # Marco Zero: Conversao Pragmatica, Co
 app.include_router(scale.router)          # Marco Zero: Modo Partner White-Label, PMF Sean Ellis & Benchmarks LGPD
 app.include_router(consultoria.router)    # Marco Zero: Consultoria Estratégica, Deck de Slides & 4 Dossiês em PDF
 app.include_router(public_simulator.router) # Marco Zero: Simulador Público de Views em Tempo Real & Captura de Leads
+from routers import market_xray, public_reports, whatsapp_attribution, public_research
+app.include_router(market_xray.router)          # Marco Zero P1.1: Raio-X de Mercado Gratuito (Aquisição PLG)
+app.include_router(public_reports.router)       # Marco Zero P1.2: Relatórios Compartilháveis (/r/[token])
+app.include_router(whatsapp_attribution.router) # Marco Zero P1.4: Links WhatsApp (/w/[code]) & Métrica Norteadora (NSM)
+app.include_router(public_research.router)      # Marco Zero P2.2: Marco Zero Research (/mercado/[slug])
 
 from fastapi.responses import RedirectResponse
 @app.get("/api/growth/radar", include_in_schema=False)

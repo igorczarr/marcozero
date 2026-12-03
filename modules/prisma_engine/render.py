@@ -40,13 +40,19 @@ def render_markdown(res: Dict[str, Any]) -> str:
     lines.append("")
 
     # Resumo Executivo e Estatísticas de Coleta
-    lines.append("## 1. Resumo Executivo & Estatísticas de Campo")
+    lines.append("## 1. Resumo Executivo & Transparência da Amostra")
     lines.append("")
-    lines.append(f"Este dossiê consolida a análise estratégica de mercado para **{study_name}**, pautada em dados empíricos coletados diretamente dos canais públicos onde a demanda se manifesta.")
+    lines.append(
+        f"Este diagnóstico consolida **padrões comportamentais observados, linguagem recorrente do consumidor, objeções documentadas e hipóteses de posicionamento** para **{study_name}**, com base em sinais públicos verificáveis."
+    )
     lines.append("")
-    lines.append(f"- **Total de Evidências Rastreadas**: `{stats.get('total_evidences', 0)}` sinais catalogados.")
-    lines.append(f"- **Territórios de Pesquisa Cobertos**: `{stats.get('territories_covered', 0)}` dimensões.")
-    lines.append(f"- **Plataformas Analisadas**: {', '.join(f'`{p}`' for p in stats.get('platforms_analyzed', []))}.")
+    lines.append(
+        "> **Nota de Rigor e Limites da Amostra:** As segmentações e tendências apresentadas refletem padrões observados na amostra pública coletada neste período e servem como hipóteses estratégicas acionáveis — não substituem pesquisa clínica/psicométrica individual nem constituem garantia causal isolada de vendas."
+    )
+    lines.append("")
+    lines.append(f"- **Amostra Analisada ($N$)**: `{stats.get('total_evidences', 0)}` sinais públicos catalogados.")
+    lines.append(f"- **Dimensões de Mercado Cobertas**: `{stats.get('territories_covered', 0)}` frentes.")
+    lines.append(f"- **Fontes Consultadas**: {', '.join(f'`{p}`' for p in stats.get('platforms_analyzed', []))}.")
     lines.append(f"- **Sinais de Alta Confiança**: `{stats.get('high_confidence_count', 0)}`.")
     lines.append("")
 

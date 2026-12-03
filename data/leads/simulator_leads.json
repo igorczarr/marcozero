@@ -1,5 +1,22 @@
 [
   {
+    "created_at": "2026-12-03T05:31:06.891503+00:00",
+    "name": "Dr. Rafael Nutricionista",
+    "email": "rafael.nutri@test.com",
+    "phone": "11999998888",
+    "niche": "Nutrição Clínica & Emagrecimento",
+    "followers_band": "5k_25k",
+    "swipe_template_id": "carta_01_bifurcacao",
+    "script": {
+      "hook_text": "Temos lado a lado duas pessoas igualmente disciplinadas. Uma já eliminou 10kg. A outra ainda depende de dietas restritivas. O que separou as duas?",
+      "myth_break_text": "Não é metabolismo acelerado, nem o treino em dobro, tampouco fármacos. O corpo não reage a quem trabalha dobrado — reage a quem reproduz o esforço certo.",
+      "mechanism_text": "Quando você ajusta a resposta inflamatória e a janela de saciedade no protocolo clínico, a fome noturna desaparece em 14 dias.",
+      "cta_text": "Comente METABOLISMO aqui embaixo que eu te envio no Direct os 3 marcadores que avalio na consulta."
+    },
+    "overall_score": 97.9,
+    "projected_views_mid": 374600
+  },
+  {
     "created_at": "2026-11-27T03:00:29.175340+00:00",
     "name": "Dr. Rafael Nutricionista",
     "email": "rafael.nutri@test.com",

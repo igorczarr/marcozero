@@ -66,14 +66,18 @@ def checkout_url(plan_id: str, cycle: str = "annual") -> str:
     Lê a URL de checkout hospedado do Asaas para um plano/ciclo específico.
     Variáveis suportadas:
       ASAAS_CHECKOUT_PRO_MONTHLY / ASAAS_CHECKOUT_PRO_ANNUAL
-      ASAAS_CHECKOUT_STUDIO_MONTHLY / ASAAS_CHECKOUT_STUDIO_ANNUAL (mapeia também Consultoria Anual)
+      ASAAS_CHECKOUT_GROWTH_MONTHLY / ASAAS_CHECKOUT_GROWTH_ANNUAL
       ASAAS_CHECKOUT_PARTNER_MONTHLY / ASAAS_CHECKOUT_PARTNER_ANNUAL
+      ASAAS_CHECKOUT_CONSULTORIA_AVULSA / ASAAS_CHECKOUT_CONSULTORIA_ANNUAL / ASAAS_CHECKOUT_STUDIO_ANNUAL
     """
     pid = (plan_id or "").strip().upper()
-    if pid in {"CONSULTORIA_ANUAL", "CONSULTORIA"}:
+    if pid in {"CONSULTORIA_ANUAL", "CONSULTORIA", "CONSULTORIA_AVULSA", "STUDIO"}:
+        direct = _get("ASAAS_CHECKOUT_CONSULTORIA_AVULSA")
+        if direct:
+            return direct
         pid = "STUDIO"
     cyc = "ANNUAL" if (cycle or "").strip().lower() in {"annual", "yearly", "anual"} else "MONTHLY"
-    if pid not in {"PRO", "STUDIO", "PARTNER"}:
+    if pid not in {"PRO", "GROWTH", "STUDIO", "PARTNER"}:
         return ""
     val = _get(f"ASAAS_CHECKOUT_{pid}_{cyc}")
     if not val and pid == "STUDIO":
@@ -87,5 +91,5 @@ def all_checkout_urls() -> dict:
             "monthly": checkout_url(pid, "monthly"),
             "annual": checkout_url(pid, "annual"),
         }
-        for pid in ("pro", "studio", "partner")
+        for pid in ("pro", "growth", "partner", "consultoria_avulsa")
     }

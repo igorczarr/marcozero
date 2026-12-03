@@ -96,11 +96,25 @@ def run_prisma_flywheel_retrain(tenant_id=None):
     from database.connection import SessionLocal, engine
     from modules.prisma_engine.schema_init import ensure_prisma_v3_s1_schema
     from modules.prisma_ml.flywheel import run_flywheel_retraining_cycle
+    from modules.telemetry.cost_ledger import record_worker_heartbeat
 
+    started = time.perf_counter()
     ensure_prisma_v3_s1_schema(engine)
     db = SessionLocal()
     try:
         report = run_flywheel_retraining_cycle(db, tenant_id=tenant_id)
+        elapsed_ms = int((time.perf_counter() - started) * 1000)
+        record_worker_heartbeat(
+            db,
+            worker_name="prisma_v3_flywheel_retrain",
+            status="ok",
+            duration_ms=elapsed_ms,
+            details={
+                "claims_updated": report["claims_recalibration"]["claims_updated"],
+                "swipes_updated": report["swipe_performance"]["swipes_updated"],
+                "challenger_auc": report["ltr_retraining"]["challenger_auc"],
+            },
+        )
         print(
             f"✅ [Flywheel PRISMA] Claims atualizados={report['claims_recalibration']['claims_updated']} | "
             f"Swipes={report['swipe_performance']['swipes_updated']} | "
@@ -109,6 +123,14 @@ def run_prisma_flywheel_retrain(tenant_id=None):
         return report
     except Exception as e:
         db.rollback()
+        elapsed_ms = int((time.perf_counter() - started) * 1000)
+        record_worker_heartbeat(
+            db,
+            worker_name="prisma_v3_flywheel_retrain",
+            status="error",
+            duration_ms=elapsed_ms,
+            error_message=str(e),
+        )
         print(f"❌ ERRO no Flywheel PRISMA: {e}")
         raise
     finally:

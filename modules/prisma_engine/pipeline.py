@@ -370,6 +370,38 @@ class PrismaPipeline:
             study.completed_at = datetime.now(timezone.utc)
             self.db.commit()
 
+            # P0.2: Registro transacional de Unit Economics (custo real por estudo e workspace)
+            try:
+                from modules.telemetry.cost_ledger import record_usage
+
+                collector_runs = getattr(self, "_last_collector_runs_summary", []) or []
+                serper_q = sum(
+                    int(r.get("queries_attempted") or 0)
+                    for r in collector_runs
+                    if r.get("source") in {"reclame_aqui", "amazon", "google_business", "x", "reddit", "instagram", "tiktok"}
+                )
+                yt_units = sum(
+                    int(r.get("queries_attempted") or 0) * 100
+                    for r in collector_runs
+                    if r.get("source") == "youtube" and r.get("status") != "skipped"
+                )
+                apify_spent = float((getattr(self, "_last_apify_budget", {}) or {}).get("study_spent_usd") or 0.0)
+                record_usage(
+                    self.db,
+                    tenant_id=study.tenant_id,
+                    study_id=study.id,
+                    operation_type="prisma_study",
+                    provider="openai+collectors",
+                    prompt_tokens=int(self._prompt_tokens_used),
+                    completion_tokens=int(self._completion_tokens_used),
+                    serper_queries=serper_q,
+                    youtube_units=yt_units,
+                    apify_usd=apify_spent,
+                    metadata={"depth": depth, "evidences_count": len(evidences)},
+                )
+            except Exception as cost_exc:
+                logger.warning("[PRISMA P0.2] Aviso ao registrar custo do estudo %s: %s", study.id, cost_exc)
+
             # Sincroniza memórias de negócio e gera propostas `prisma_suggestions` (sem sobrescrever declarados)
             self._sync_business_memory(study, phase_s, phase_m, synthesis_result=synthesis_result, claims=created_claims)
 

@@ -302,3 +302,28 @@ async def apply_route_adjustment(tenant_id: int, req: AdjustmentRequest, db: Ses
         "message": f"Ajuste de rota aplicado: Prioridade total em {req.format_priority}.",
         "new_strategy_lock": True
     }
+
+
+# =====================================================================
+# ROTA 4 (P0.2 / P0.5): UNIT ECONOMICS, CUSTO POR WORKSPACE & SAÚDE
+# =====================================================================
+@router.get("/unit-economics")
+def get_admin_unit_economics(
+    days: int = Query(default=30, ge=1, le=365),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Retorna custo real por estudo, por workspace e margem estimada por plano (somente Staff)."""
+    if (current_user.role or "").lower() not in {"admin", "analyst", "manager", "gestor"}:
+        raise HTTPException(status_code=403, detail="Acesso restrito à equipe administrativa.")
+    from modules.telemetry.cost_ledger import get_unit_economics_summary, get_worker_heartbeats
+    from modules.prisma_engine.collectors.sources import DATA_GOVERNANCE_MATRIX, is_strict_commercial_mode
+
+    return {
+        "unit_economics": get_unit_economics_summary(db, days=days),
+        "workers": get_worker_heartbeats(db),
+        "data_governance": {
+            "strict_commercial_mode": is_strict_commercial_mode(),
+            "sources": DATA_GOVERNANCE_MATRIX,
+        },
+    }

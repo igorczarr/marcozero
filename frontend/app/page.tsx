@@ -171,76 +171,96 @@ const COMPARISON_ROWS = [
     agency: "Manual e lento",
   },
   {
-    feature: "Investimento mensal para ter tudo organizado no seu negócio",
-    mz: "R$ 29/mês (ou R$ 247/ano)",
-    gpt: "R$ 115/mês + horas perdidas",
+    feature: "Investimento mensal para transformar sinais de mercado em decisões comerciais",
+    mz: "A partir de R$ 49/mês (SaaS)",
+    gpt: "R$ 115/mês + horas de pesquisa manual",
     agency: "R$ 2.500 – R$ 6.000/mês",
   },
 ];
 
 const PLANS = [
   {
-    id: "studio",
-    legacyId: "consultoria_anual",
-    name: "Consultoria Estratégica",
+    id: "pro",
+    legacyId: "pro",
+    name: "Pro · Entrada",
     tagline:
-      "Acompanhamento individual: os 4 Estudos completos em PDF + Reunião individual com Estrategista + 1 ano de acesso completo.",
-    monthly: 59.7,
-    annualTotal: 597,
-    annualMonthly: 49.75,
-    annualOnly: true,
+      "Para profissionais e pequenos negócios transformarem sinais reais de mercado em posicionamento claro e plano mensal.",
+    monthly: 49,
+    annualTotal: 490,
+    annualMonthly: 40.83,
+    annualOnly: false,
     featured: false,
-    badge: "Plano Anual · Com Estrategista",
-    cta: "Contratar Consultoria Anual",
+    badge: "Software Self-Service",
+    cta: "Começar no Pro · R$ 49/mês",
     items: [
-      "Reunião individual de alinhamento com estrategista sênior",
-      "Apresentação dos seus estudos em slides interativos na plataforma",
-      "4 Estudos completos em PDF: Público, Posicionamento, Linha Editorial e Roteiros",
-      `1 ano de acesso completo à plataforma + biblioteca com mais de ${SWIPE_VERIFIED_FLOOR} modelos`,
-      "Até 3 marcas ou projetos + atendimento prioritário",
+      "1 workspace com Memória Estratégica do seu negócio",
+      "Central de Decisões com 3 oportunidades acionáveis por ciclo",
+      "Diagnóstico de público e posicionamento baseado em evidências reais",
+      "Radar de Mercado semanal com fontes verificáveis",
+      "Estúdio guiado com 20 estruturas clássicas essenciais",
     ],
   },
   {
-    id: "pro",
-    legacyId: "pro",
-    name: "Acesso Marco Zero",
+    id: "growth",
+    legacyId: "growth",
+    name: "Crescimento · Especialista",
     tagline:
-      "Estudo de Público, Posicionamento, Linha Editorial, Radar de Mercado e Estúdio de Moldagem com Swipe File para usar todos os dias.",
-    monthly: 29,
-    annualTotal: 247,
-    annualMonthly: 20.58,
+      "Inteligência de mercado contínua, atribuição de conversas no WhatsApp e acesso integral ao acervo verificado.",
+    monthly: 147,
+    annualTotal: 1470,
+    annualMonthly: 122.5,
     annualOnly: false,
     featured: true,
-    badge: "501 negócios atendidos",
-    cta: "Começar Agora por R$ 29/mês",
+    badge: "Mais Recomendado · SaaS Completo",
+    cta: "Assinar Crescimento · R$ 147/mês",
     items: [
-      "Estudo de Público com dados reais + orientações práticas para criar conteúdo",
-      "Sugestões de chamadas para ação (CTA) e moldagem guiada em cada modelo",
-      "Conexão automática entre Público, Posicionamento, Linha Editorial e Roteiros",
-      "Radar de Mercado atualizado 24h com fontes reais",
-      "Acesso aos modelos essenciais do Swipe File",
-      "Menos de R$ 1 por dia · 15 dias de garantia",
+      "Até 2 workspaces com atualização mensal contínua de mercado",
+      "Radar Vivo diário 24h com alertas de oportunidades pouco exploradas",
+      `Acesso integral ao acervo verificado com mais de ${SWIPE_VERIFIED_FLOOR} estruturas`,
+      "Links rastreáveis de WhatsApp e acompanhamento de resultado comercial",
+      "Guardião de Marca e conformidade (CFM, CFO, OAB, CRP, CFC, CONAR)",
     ],
   },
   {
     id: "partner",
     legacyId: "partner",
-    name: "Agências e Consultorias",
+    name: "Partner · Agências",
     tagline:
-      "Para consultorias, estrategistas e agências que atendem múltiplos clientes e exportam os 4 Estudos com a própria marca.",
-    monthly: 149.7,
-    annualTotal: 1497,
-    annualMonthly: 124.75,
+      "Para agências e consultorias que gerenciam carteiras de clientes com portal de aprovação e entregas White-Label.",
+    monthly: 297,
+    annualTotal: 2970,
+    annualMonthly: 247.5,
+    annualOnly: false,
+    featured: false,
+    badge: "3 Marcas Inclusas · +R$ 59/marca",
+    cta: "Contratar Partner · R$ 297/mês",
+    items: [
+      "3 workspaces de clientes inclusos (+ R$ 59/mês por marca adicional, até 15)",
+      "Portal de Aprovação e Colaboração por link sem senha para clientes",
+      "Exportação White-Label de diagnósticos e planos com a sua marca",
+      `Acervo completo (${SWIPE_VERIFIED_FLOOR} estruturas) + benchmarks por nicho`,
+      "Programa de Parceiros com indicação rastreável e segurança 2FA",
+    ],
+  },
+  {
+    id: "consultoria_avulsa",
+    legacyId: "consultoria_anual",
+    name: "Consultoria Estratégica Avulsa",
+    tagline:
+      "Serviço high-ticket independente do software: 4 Dossiês completos em PDF, apresentação em slides e reunião individual.",
+    monthly: 1000,
+    annualTotal: 1000,
+    annualMonthly: 1000,
     annualOnly: true,
     featured: false,
-    badge: "Sua Marca · Até 15 Clientes",
-    cta: "Contratar Plano Agências",
+    badge: "Serviço Avulso · Pagamento Único",
+    cta: "Contratar Consultoria · R$ 1.000",
     items: [
-      "Até 15 ambientes separados para os clientes da sua carteira",
-      "Exportação dos 4 Estudos em PDF com a marca da sua agência ou consultoria",
-      "Apresentação em slides personalizada para reuniões com seus clientes",
-      `Comparativos de mercado por segmento + acervo completo com mais de ${SWIPE_VERIFIED_FLOOR} modelos`,
-      "Segurança para equipe com autenticação em duas etapas (2FA)",
+      "Pagamento único de R$ 1.000 — desacoplado de assinatura recorrente",
+      "Reunião individual de alinhamento estratégico com consultor sênior",
+      "Apresentação executiva dos estudos em slides interativos",
+      "4 Dossiês curados em PDF: Público, Posicionamento, Linha Editorial e Mensagem",
+      "Ideal para estruturar sua tese comercial antes de escalar no software",
     ],
   },
 ];
@@ -550,40 +570,40 @@ export default function MarcoZeroLandingPage() {
               </button>
             </div>
 
-            {/* HEADLINE EM DUAS LINHAS */}
+            {/* HEADLINE EM DUAS LINHAS — POSICIONAMENTO P0.4 */}
             <div className="max-w-[1280px] mx-auto text-center space-y-6">
               <h1 className="font-abhaya text-[26px] sm:text-[42px] md:text-[50px] lg:text-[58px] xl:text-[64px] font-bold text-[#090909] leading-[1.06] tracking-[-0.028em]">
                 <span className="block sm:whitespace-nowrap">
-                  Dois profissionais. O mesmo talento.
+                  Seu negócio não precisa de mais conteúdo.
                 </span>
                 <span className="block text-[#8A6832] sm:whitespace-nowrap">
-                  Resultados completamente diferentes.
+                  Precisa saber o que dizer, para quem e por quê.
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-[#56463A] max-w-2xl mx-auto leading-relaxed font-normal">
-                Um abre o celular e encontra clientes decididos a contratar. O outro recebe curtidas
-                que não viram vendas enquanto concorrentes menos preparados ocupam o espaço.{" "}
+                O Marco Zero transforma sinais reais de mercado em decisões estratégicas,
+                posicionamento diferenciado e execução comercial.{" "}
                 <strong className="text-[#090909] font-semibold">
-                  A diferença não está na técnica — está em falar sobre o problema real do cliente
-                  logo nos primeiros segundos.
+                  Entenda o que seu mercado está demandando, o que seus concorrentes ignoram e qual
+                  mensagem gera clientes de verdade.
                 </strong>
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <Link
-                  href="/trial"
+                  href="/raio-x"
                   className="mz-btn-primary w-full sm:w-auto px-8 py-4 text-sm font-semibold inline-flex items-center justify-center gap-2"
                 >
-                  Testar grátis por 7 dias
+                  Gerar meu Raio-X de Mercado grátis
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="#moldagem"
+                  href="#planos"
                   className="mz-btn-secondary w-full sm:w-auto px-7 py-4 text-sm font-semibold inline-flex items-center justify-center gap-2 bg-[#FFFFFF]/90"
                 >
                   <FileSearch className="w-4 h-4 text-[#8A6832]" />
-                  Ver exemplos práticos por área
+                  Ver planos para empresas e agências
                 </a>
               </div>
             </div>

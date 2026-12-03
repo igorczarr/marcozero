@@ -16,9 +16,13 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy.orm import Session
 
+from database.growth_models import CommercialAttribution
 from database.marco_zero_models import ContentAsset
 from database.models import Tenant
 from modules.conversion.attribution_loop import OutcomeStore, _extract_xray_from_piece
+
+# P2.1: Limiar estrito de k-anonimato LGPD para publicação de taxas comerciais agregadas
+MIN_K_ANONYMITY_TENANTS = 10
 
 
 def _norm_niche(text: str) -> str:
@@ -127,15 +131,49 @@ def compute_niche_benchmarks(
     )[:5]
 
     sample_tenants = len(matching_ids)
+    k_anonymity_met = sample_tenants >= MIN_K_ANONYMITY_TENANTS
     confidence = (
         "alta"
-        if sample_tenants >= 10 and total_outcomes >= 20
+        if k_anonymity_met and total_outcomes >= 20
         else ("moderada" if sample_tenants >= 3 and len(pieces) >= 5 else "sinal_inicial")
     )
+
+    # P2.1: Benchmarks comerciais agregados (WhatsApp -> Conversa -> Venda) protegidos por k-anonimato >= 10
+    if k_anonymity_met:
+        attrs = (
+            db.query(CommercialAttribution)
+            .filter(CommercialAttribution.tenant_id.in_(matching_ids))
+            .all()
+        )
+        clicks = sum(1 for a in attrs if a.stage == "whatsapp_click")
+        convs = sum(1 for a in attrs if a.stage == "conversation_started")
+        sales = sum(1 for a in attrs if a.stage == "sale_closed")
+        commercial_benchmark: Dict[str, Any] = {
+            "suppressed_for_k_anonymity": False,
+            "min_k_required": MIN_K_ANONYMITY_TENANTS,
+            "current_tenants": sample_tenants,
+            "whatsapp_to_conversation_pct": round((convs / clicks) * 100.0, 1) if clicks else None,
+            "conversation_to_sale_pct": round((sales / convs) * 100.0, 1) if convs else None,
+            "total_commercial_events": len(attrs),
+        }
+    else:
+        commercial_benchmark = {
+            "suppressed_for_k_anonymity": True,
+            "min_k_required": MIN_K_ANONYMITY_TENANTS,
+            "current_tenants": sample_tenants,
+            "whatsapp_to_conversation_pct": None,
+            "conversation_to_sale_pct": None,
+            "note": (
+                f"Taxas comerciais agregadas exigem no mínimo {MIN_K_ANONYMITY_TENANTS} contas distintas "
+                "no segmento (proteção LGPD k-anonimato)."
+            ),
+        }
 
     return {
         "niche": target_niche,
         "lgpd_anonymized": True,
+        "k_anonymity_threshold": MIN_K_ANONYMITY_TENANTS,
+        "k_anonymity_met": k_anonymity_met,
         "sample_tenants": sample_tenants,
         "sample_pieces": len(pieces),
         "sample_outcomes": total_outcomes,
@@ -143,8 +181,9 @@ def compute_niche_benchmarks(
         "avg_stepps_score": round(sum(stepps_vals) / len(stepps_vals), 1) if stepps_vals else None,
         "top_swipe_structures": top_swipes,
         "top_cialdini_levers": top_levers,
+        "commercial_conversion_benchmark": commercial_benchmark,
         "transparency_note": (
-            f"Agregado anonimizado (LGPD) sobre {sample_tenants} conta(s) e {len(pieces)} peça(s) "
-            f"no nicho '{target_niche}'. Nenhuma identidade individual é exposta."
+            f"Agregado anonimizado (LGPD, k>={MIN_K_ANONYMITY_TENANTS} para conversão comercial) sobre "
+            f"{sample_tenants} conta(s) e {len(pieces)} peça(s) no nicho '{target_niche}'. Nenhuma identidade individual é exposta."
         ),
     }

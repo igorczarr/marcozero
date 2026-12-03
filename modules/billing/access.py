@@ -49,6 +49,7 @@ ALL_FEATURES: FrozenSet[str] = frozenset({
 
 _PARTNER_AGENCY_ONLY = {"white_label_export", "agency_mode", "external_approval_links"}
 _CORE_PAID = ALL_FEATURES - ({"partner_multi_workspace", "consultoria_dossiers", "consultoria_meeting"} | _PARTNER_AGENCY_ONLY) | {"library_limited"}
+_GROWTH_PAID = (_CORE_PAID | {"library_full", "niche_benchmarks"})
 
 TIER_FEATURES: Dict[str, FrozenSet[str]] = {
     "staff": ALL_FEATURES,
@@ -57,7 +58,9 @@ TIER_FEATURES: Dict[str, FrozenSet[str]] = {
     "annual": ALL_FEATURES - _PARTNER_AGENCY_ONLY,
     "consultoria": ALL_FEATURES - _PARTNER_AGENCY_ONLY,
     "consultoria_anual": ALL_FEATURES - _PARTNER_AGENCY_ONLY,
+    "consultoria_avulsa": ALL_FEATURES - _PARTNER_AGENCY_ONLY,
     "studio": ALL_FEATURES - _PARTNER_AGENCY_ONLY,
+    "growth": _GROWTH_PAID,
     "pro": _CORE_PAID - {"library_full"},
     "recurring": _CORE_PAID - {"library_full", "linkpage"},
     "trial": frozenset(),
@@ -65,13 +68,13 @@ TIER_FEATURES: Dict[str, FrozenSet[str]] = {
 
 FEATURE_LABELS = {
     "linkpage": "Sua página (Linkpage)",
-    "persona_study": "Estudo de Persona",
-    "prisma_study": "Motor PRISMA",
-    "library_full": "Acervo completo (526+ cartas e swipe files)",
-    "library_limited": "Acervo essencial (swipe files selecionados)",
-    "content_generate": "Geração de conteúdo",
+    "persona_study": "Estudo de Público",
+    "prisma_study": "Inteligência de Mercado e Posicionamento",
+    "library_full": "Acervo completo (230+ estruturas verificadas)",
+    "library_limited": "Acervo essencial (20 estruturas selecionadas)",
+    "content_generate": "Execução guiada de comunicação",
     "instagram_sync": "Sincronização do Instagram",
-    "radar_scout": "Radar e Scout de mercado",
+    "radar_scout": "Radar de Mercado",
     "community_write": "Publicar na comunidade",
     "journey_full": "Trilha completa de 12 meses",
     "partner_multi_workspace": "Gestão multi-workspaces de clientes",
@@ -79,7 +82,7 @@ FEATURE_LABELS = {
     "agency_mode": "Modo Agência (equipe por papel e painel multi-cliente)",
     "external_approval_links": "Link externo de aprovação de peças sem login",
     "niche_benchmarks": "Benchmarks anonimizados por nicho",
-    "consultoria_dossiers": "Estudos e Apresentação da Consultoria Estratégica",
+    "consultoria_dossiers": "4 Dossiês e Apresentação da Consultoria Estratégica",
     "consultoria_meeting": "Reunião Estratégica individual com Consultor",
 }
 
