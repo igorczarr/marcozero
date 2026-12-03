@@ -1,7 +1,14 @@
 import time
 from typing import List, Dict
-from playwright.sync_api import sync_playwright
-from playwright_stealth import Stealth
+
+try:
+    from playwright.sync_api import sync_playwright
+    from playwright_stealth import Stealth
+    PLAYWRIGHT_AVAILABLE = True
+except ImportError:
+    sync_playwright = None
+    Stealth = None
+    PLAYWRIGHT_AVAILABLE = False
 
 class AmazonReviewsExtractor:
     """
@@ -71,6 +78,8 @@ class AmazonReviewsExtractor:
     def extract(self, keyword: str, products_limit: int = 3, reviews_per_product: int = 10) -> Dict[str, List[Dict]]:
         """Orquestra a busca e extração de objeções na Amazon."""
         results = {"keyword": keyword, "objections": []}
+        if not PLAYWRIGHT_AVAILABLE:
+            return results
         
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=['--disable-blink-features=AutomationControlled'])

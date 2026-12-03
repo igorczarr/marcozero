@@ -16,8 +16,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
 
-from database.marco_zero_models import ContentAsset
 from database.models import Tenant, User, Post, PostSnapshot
+from database.marco_zero_models import ContentAsset
 
 
 def normalize_text(text: str) -> str:

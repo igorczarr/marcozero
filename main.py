@@ -209,7 +209,7 @@ async def lifespan(app: FastAPI):
         scheduler_path = os.path.join(os.path.dirname(__file__), "scheduler.py")
         if os.path.exists(scheduler_path):
             try:
-                subprocess.Popen(["python", scheduler_path], close_fds=True)
+                subprocess.Popen([sys.executable, scheduler_path], close_fds=True)
                 print("[SCHEDULER] Scheduler iniciado em processo paralelo.")
             except Exception as e:
                 print(f"[SCHEDULER] Erro scheduler: {e}")
@@ -235,7 +235,7 @@ async def lifespan(app: FastAPI):
     queue_worker_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "queue_worker.py")
     if os.path.exists(queue_worker_path):
         try:
-            subprocess.Popen(["python", queue_worker_path], close_fds=True)
+            subprocess.Popen([sys.executable, queue_worker_path], close_fds=True)
             print("[WORKER] Queue Worker do Motor V8 iniciado em background.")
         except Exception as e:
             print(f"[WORKER] Erro ao iniciar queue worker: {e}")

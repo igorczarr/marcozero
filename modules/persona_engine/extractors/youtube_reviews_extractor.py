@@ -1,8 +1,14 @@
 import json
 import time
-from playwright.sync_api import sync_playwright
-from youtube_comment_downloader import YoutubeCommentDownloader, SORT_BY_POPULAR
 from typing import Dict, List
+from youtube_comment_downloader import YoutubeCommentDownloader, SORT_BY_POPULAR
+
+try:
+    from playwright.sync_api import sync_playwright
+    PLAYWRIGHT_AVAILABLE = True
+except ImportError:
+    sync_playwright = None
+    PLAYWRIGHT_AVAILABLE = False
 
 class YoutubeReviewsExtractor:
     """
@@ -15,6 +21,8 @@ class YoutubeReviewsExtractor:
 
     def _get_top_videos(self, search_query: str, max_videos: int = 1) -> List[Dict]:
         """Faz a busca visual no Youtube via Playwright para contornar bibliotecas quebradas."""
+        if not PLAYWRIGHT_AVAILABLE:
+            return []
         video_data = []
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)

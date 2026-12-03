@@ -7,7 +7,10 @@ import urllib.parse
 import traceback
 import requests
 from typing import List, Dict, Any, Tuple
-from duckduckgo_search import DDGS
+try:
+    from ddgs import DDGS
+except ImportError:
+    from duckduckgo_search import DDGS
 
 try:
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
@@ -17,7 +20,11 @@ except ImportError:
     print("[GoogleBusinessExtractor] ⚠️ Playwright not installed. Will use DuckDuckGo fallback.")
 
 # Ensure utf-8 encoding for prints
-sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 class GoogleBusinessExtractor:
     def __init__(self):
