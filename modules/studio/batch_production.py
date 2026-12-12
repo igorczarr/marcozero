@@ -14,14 +14,16 @@ Responsabilidades:
 """
 from __future__ import annotations
 
+import logging
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence
 
 from sqlalchemy.orm import Session
 
 from database.marco_zero_models import ContentAsset
 from database.models import Tenant, User
 from database.studio_v3_models import StudioPlan, StudioPlanItem
+from modules.prisma_engine.xray_validators import is_regulated_niche
 from modules.studio.domain_vocabulary import (
     PlanItemStatus,
     can_transition_item_status,
@@ -31,10 +33,11 @@ from modules.studio.editorial_blueprint import (
     get_swipe_highlights,
     render_caption_template,
     render_content_template_blocks,
-    transpose_swipe_to_prisma_dna,
 )
 from modules.studio.planning_engine import PrismaPrerequisiteError
-from modules.triangulation import StyleMemoryStore
+from modules.triangulation.style_memory_hydration import record_style_edit_safely
+
+logger = logging.getLogger("marco_zero.studio.batch_production")
 
 
 FORMAT_TO_DISPLAY: Dict[str, str] = {
@@ -199,21 +202,55 @@ def craft_draft_for_plan_item(
     if swipe_override is None and swipe_by_id:
         swipe_override = next(iter(swipe_by_id.values()))
 
-    content_rendered = render_content_template_blocks(
-        template_id=tpl_id,
-        dna=dna,
-        topic=item.title,
-        format_name=display_fmt,
-        pillar=item.pillar_name,
-        swipe_override=swipe_override,
-    )
-    caption_rendered = render_caption_template(
-        caption_template_id=cap_tpl_id,
-        dna=dna,
-        topic=item.title,
-        pillar=item.pillar_name,
-        swipe_override=swipe_override,
-    )
+    tenant_obj = db.query(Tenant).filter(Tenant.id == item.tenant_id).first()
+    olavo_snapshot: Optional[Dict[str, Any]] = None
+    olavo_evidences: List[str] = []
+    if tenant_obj is not None:
+        from modules.copywriter_agent.olavo_studio_service import draft_piece_with_olavo
+
+        olavo_draft = draft_piece_with_olavo(
+            db,
+            tenant=tenant_obj,
+            item=item,
+            plan=plan,
+            swipe_override=swipe_override,
+        )
+        blocks = olavo_draft["script_blocks"]
+        assembled_script = olavo_draft["assembled_script"]
+        cap_hook = olavo_draft["caption_hook"]
+        cap_body = olavo_draft["caption_body"]
+        cap_cta = olavo_draft["caption_cta"]
+        assembled_caption = olavo_draft["assembled_caption"]
+        olavo_snapshot = olavo_draft["olavo_formula_snapshot"]
+        olavo_evidences = olavo_draft["cited_evidences"]
+    else:
+        content_rendered = render_content_template_blocks(
+            template_id=tpl_id,
+            dna=dna,
+            topic=item.title,
+            format_name=display_fmt,
+            pillar=item.pillar_name,
+            swipe_override=swipe_override,
+        )
+        caption_rendered = render_caption_template(
+            caption_template_id=cap_tpl_id,
+            dna=dna,
+            topic=item.title,
+            pillar=item.pillar_name,
+            swipe_override=swipe_override,
+        )
+        blocks = content_rendered.get("blocks") or []
+        assembled_script = "\n\n".join(
+            f"[{idx + 1}. {b.get('tag', 'Bloco')}]\n{str(b.get('content', '')).strip()}"
+            for idx, b in enumerate(blocks)
+        )
+        raw_tpl_hook = (caption_rendered.get("hook_line") or "").strip()
+        cap_hook = (item.title or raw_tpl_hook).strip()
+        raw_body = (caption_rendered.get("body") or "").strip()
+        cap_body = "\n\n".join(part for part in [raw_tpl_hook, raw_body] if part) if (raw_tpl_hook and raw_tpl_hook.lower() != cap_hook.lower()) else raw_body
+        cap_cta = (caption_rendered.get("cta_line") or "").strip()
+        assembled_caption = "\n\n".join(part for part in [cap_hook, cap_body, cap_cta] if part)
+
     visual_brief = build_visual_direction_brief(
         format_slug=fmt_slug,
         role_family=item.role_family,
@@ -222,21 +259,6 @@ def craft_draft_for_plan_item(
         distinctive_assets=plan.distinctive_assets_snapshot or {},
         dna=dna,
     )
-
-    blocks = content_rendered.get("blocks") or []
-    assembled_script = "\n\n".join(
-        f"[{idx + 1}. {b.get('tag', 'Bloco')}]\n{str(b.get('content', '')).strip()}"
-        for idx, b in enumerate(blocks)
-    )
-    raw_tpl_hook = (caption_rendered.get("hook_line") or "").strip()
-    cap_hook = (item.title or raw_tpl_hook).strip()
-    raw_body = (caption_rendered.get("body") or "").strip()
-    if raw_tpl_hook and raw_tpl_hook.lower() != cap_hook.lower():
-        cap_body = "\n\n".join(part for part in [raw_tpl_hook, raw_body] if part)
-    else:
-        cap_body = raw_body
-    cap_cta = (caption_rendered.get("cta_line") or "").strip()
-    assembled_caption = "\n\n".join(part for part in [cap_hook, cap_body, cap_cta] if part)
 
     item_claim_ids = list(item.claim_ids or (item.metadata_json or {}).get("claim_ids") or [])
     if not item_claim_ids:
@@ -256,22 +278,26 @@ def craft_draft_for_plan_item(
     )
 
     source_meta = {
-        "created_in": "Studio_Batch_v3",
+        "created_in": "Olavo_Studio_v1" if olavo_snapshot else "Studio_Batch_v3",
         "plan_id": plan.id,
         "plan_item_id": item.id,
         "claim_ids": item_claim_ids,
         "cep_code": item_cep_code,
         "why_swipe_selected": (swipe_override or {}).get("why_selected") or (item.metadata_json or {}).get("why_swipe_selected") or "",
         "content_template_id": tpl_id,
-        "template": content_rendered.get("swipe_letter") or item.swipe_study_label or "Swipe File",
+        "template": (swipe_override or {}).get("title") or item.swipe_study_label or "Swipe File",
         "caption_template_id": cap_tpl_id,
-        "caption_template_name": caption_rendered.get("caption_template_name") or "Legenda Swipe File",
+        "caption_template_name": "Olavo Copywriter Sênior" if olavo_snapshot else "Legenda Swipe File",
         "watched_caption_hook": cap_hook,
         "caption_body": cap_body,
         "caption_text": assembled_caption,
         "script_blocks": blocks,
         "art_brief": visual_brief,
         "review_notes": "",
+        "cited_evidences": olavo_evidences,
+        "olavo_formula_snapshot": olavo_snapshot,
+        "formula_override_acknowledged": False,
+        "formula_divergence_warnings": [],
     }
 
     sched_dt = datetime(
@@ -418,6 +444,9 @@ def serialize_production_queue_item(item: StudioPlanItem, asset: Optional[Conten
             "visual_direction": (asset.visual_direction if asset else "") or "",
             "art_brief": art_brief,
             "review_notes": meta.get("review_notes") or "",
+            "olavo_formula_snapshot": meta.get("olavo_formula_snapshot"),
+            "formula_override_acknowledged": bool(meta.get("formula_override_acknowledged", False)),
+            "formula_divergence_warnings": meta.get("formula_divergence_warnings") or [],
         },
     }
 
@@ -567,6 +596,7 @@ def save_and_transition_queue_item(
     visual_direction: Optional[str] = None,
     review_notes: Optional[str] = None,
     target_status: Optional[PlanItemStatus] = None,
+    acknowledge_formula_override: bool = False,
 ) -> Dict[str, Any]:
     """
     Salva edições de roteiro, legenda, direção de arte e observações de revisão de um item
@@ -636,6 +666,25 @@ def save_and_transition_queue_item(
     if review_notes is not None:
         meta["review_notes"] = review_notes.strip()
 
+    formula_snap = meta.get("olavo_formula_snapshot")
+    if isinstance(formula_snap, dict):
+        from modules.copywriter_agent.olavo_studio_service import detect_formula_divergence
+
+        div = detect_formula_divergence(
+            formula_snapshot=formula_snap,
+            edited_blocks=meta.get("script_blocks") or [],
+            edited_hook=eff_hook,
+            edited_caption_body=eff_cap_body,
+            edited_cta=eff_cta,
+            is_regulated=is_regulated_niche(tenant.niche or "", ""),
+        )
+        meta["formula_divergence_warnings"] = div["warnings"]
+        if div["diverged"] and acknowledge_formula_override:
+            meta["formula_override_acknowledged"] = True
+            meta["formula_override_at"] = datetime.now(timezone.utc).isoformat()
+        elif not div["diverged"]:
+            meta["formula_override_acknowledged"] = False
+
     if target_status is not None:
         curr_st = PlanItemStatus(item.status)
         # Flexibiliza avanço fluido dentro da esteira de produção (ex.: planned -> in_review/approved após rascunhar)
@@ -674,6 +723,9 @@ def save_and_transition_queue_item(
     elif item.status == PlanItemStatus.PLANNED.value:
         item.status = PlanItemStatus.DRAFTING.value
 
+    if asset.body and asset.body.strip() != prev_body.strip() and prev_body.strip():
+        meta.setdefault("original_ai_draft", prev_body)
+
     asset.sources_cited = [meta]
     asset.updated_at = datetime.now(timezone.utc)
     item.updated_at = datetime.now(timezone.utc)
@@ -681,19 +733,20 @@ def save_and_transition_queue_item(
     db.refresh(item)
     db.refresh(asset)
 
-    # Alimenta Style Memory quando o cliente edita o roteiro
+    # Alimenta Style Memory quando o cliente edita o roteiro (com re-hidratação híbrida no cold-start)
     if asset.body and asset.body.strip() != prev_body.strip():
         try:
-            StyleMemoryStore().record_edit_delta(
-                tenant_id=tenant.id,
+            record_style_edit_safely(
+                db,
+                tenant.id,
                 piece_id=asset.id,
                 format_type=asset.format or "reels",
                 ai_draft=prev_body or asset.body,
                 client_final=asset.body,
                 hook_final=eff_hook,
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Falha ao atualizar StyleMemory na fila do Estúdio: %s", exc)
 
     return serialize_production_queue_item(item, asset)
 

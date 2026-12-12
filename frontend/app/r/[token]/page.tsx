@@ -116,6 +116,28 @@ export default function PublicSharedReportPage() {
           {report.subtitle && (
             <p className="text-sm text-[#56463A]">{report.subtitle}</p>
           )}
+          {report.report_type === "market_xray" && (
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={`${API_URL}/api/public/market-xray/${encodeURIComponent(token)}/pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111113] text-[#C7A96F] text-xs font-bold hover:bg-[#261810] transition-colors"
+              >
+                Baixar Estudo em PDF
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={`${API_URL}/api/public/market-xray/${encodeURIComponent(token)}/html`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#3E2B1E]/25 bg-white text-[#261810] text-xs font-bold hover:border-[#8C6C38] transition-colors"
+              >
+                Abrir Edição Interativa
+                <ExternalLink className="w-3.5 h-3.5 text-[#8C6C38]" />
+              </a>
+            </div>
+          )}
         </div>
 
         {/* Caso seja um Mapa de Oportunidades / Radar */}
@@ -164,9 +186,49 @@ export default function PublicSharedReportPage() {
         {/* Caso seja um Raio-X de Mercado compartilhado */}
         {report.payload?.positioning_opportunity && (
           <section className="space-y-4">
+            {report.payload?.client_instagram?.captured && (
+              <div className="rounded-2xl border border-[#3E2B1E]/12 bg-[#F3EFE6] p-6 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#8C6C38]">
+                  Auditoria Real do Instagram · @{report.payload.client_instagram.username}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div className="rounded-xl bg-white p-3">
+                    <div className="text-lg font-bold text-[#090909]">
+                      {report.payload.client_instagram.followers_count ?? 0}
+                    </div>
+                    <div className="text-[#6E5D4F]">Seguidores</div>
+                  </div>
+                  <div className="rounded-xl bg-white p-3">
+                    <div className="text-lg font-bold text-[#090909]">
+                      {report.payload.client_instagram.posts_count ?? 0}
+                    </div>
+                    <div className="text-[#6E5D4F]">Publicações</div>
+                  </div>
+                  <div className="rounded-xl bg-white p-3">
+                    <div className="text-lg font-bold text-[#090909]">
+                      {report.payload.client_instagram.engagement_rate_pct ?? 0}%
+                    </div>
+                    <div className="text-[#6E5D4F]">Engajamento</div>
+                  </div>
+                  <div className="rounded-xl bg-white p-3">
+                    <div className="text-lg font-bold text-[#090909]">
+                      {report.payload.source_telemetry?.total_evidence_corpus ?? 0}
+                    </div>
+                    <div className="text-[#6E5D4F]">Sinais auditados</div>
+                  </div>
+                </div>
+                {report.payload?.pillar1_persona?.client_profile_audit?.immediate_fix && (
+                  <p className="text-xs text-[#261810] border-l-2 border-[#C7A96F] pl-3">
+                    <strong>Ajuste em 24h:</strong>{" "}
+                    {report.payload.pillar1_persona.client_profile_audit.immediate_fix}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="rounded-2xl border border-[#3E2B1E]/15 bg-white p-6 space-y-2">
               <p className="text-xs font-bold uppercase tracking-wider text-[#8A6832]">
-                Oportunidade de Posicionamento
+                Posicionamento &amp; Oceano Azul
               </p>
               <h2 className="text-xl font-bold">
                 {report.payload.positioning_opportunity.title}
@@ -174,19 +236,105 @@ export default function PublicSharedReportPage() {
               <p className="text-sm text-[#56463A] leading-relaxed">
                 {report.payload.positioning_opportunity.summary}
               </p>
+              {report.payload?.pillar3_branding?.proprietary_mechanism?.name && (
+                <div className="pt-2 border-t border-[#3E2B1E]/10 text-xs text-[#261810] space-y-1">
+                  <div className="font-bold text-[#8C6C38]">
+                    Método Próprio Sugerido: {report.payload.pillar3_branding.proprietary_mechanism.name}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {(report.payload.pillar3_branding.proprietary_mechanism.how_it_works_3_steps || []).map(
+                      (st: string, i: number) => (
+                        <span key={i} className="px-2.5 py-1 rounded-md bg-[#F3EFE6] text-[#261810]">
+                          {st}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {pains.length > 0 && (
               <div className="rounded-2xl border border-[#3E2B1E]/15 bg-white p-6 space-y-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#8A6832]">
-                  Principais Dores da Audiência
+                  Falas & Objeções Reais da Audiência
                 </p>
                 {pains.map((p: any, idx: number) => (
-                  <div key={idx} className="p-3 rounded-xl bg-[#FAF8F4] border border-[#3E2B1E]/10">
-                    <p className="text-sm font-semibold">{p.pain}</p>
-                    <p className="text-xs text-[#56463A] mt-1">{p.commercial_impact}</p>
+                  <div key={idx} className="p-3 rounded-xl bg-[#FAF8F4] border border-[#3E2B1E]/10 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold">{p.pain}</p>
+                      {p.evidence_code && p.evidence_code !== "N/A" && (
+                        <span className="font-mono text-[10px] font-bold text-[#8A6832]">
+                          [{p.evidence_code}] · {p.source_platform || "web"}
+                        </span>
+                      )}
+                    </div>
+                    {p.buyer_inner_monologue && (
+                      <p className="text-xs italic text-[#261810]">“{p.buyer_inner_monologue}”</p>
+                    )}
+                    <p className="text-xs text-[#56463A]">{p.commercial_impact}</p>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {Array.isArray(report.payload?.market_snapshot?.local_competitors) &&
+              report.payload.market_snapshot.local_competitors.length > 0 && (
+                <div className="rounded-2xl border border-[#3E2B1E]/15 bg-white p-6 space-y-3">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#8A6832]">
+                    Concorrentes Reais da Praça (Google Maps)
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {report.payload.market_snapshot.local_competitors.slice(0, 4).map((c: any, idx: number) => (
+                      <div key={idx} className="p-3 rounded-xl bg-[#FAF8F4] border border-[#3E2B1E]/10 text-xs space-y-1">
+                        <div className="font-bold text-[#090909]">
+                          {c.name} {c.rating != null ? `· ★ ${c.rating} (${c.reviews ?? 0})` : ""}
+                        </div>
+                        {c.observed_promise && <p className="text-[#56463A] line-clamp-2">{c.observed_promise}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            {(report.payload?.studio_sample?.available ||
+              Array.isArray(report.payload?.pillar4_studio?.reels_50_50_blocks)) && (
+              <div className="rounded-2xl border border-[#C7A96F]/45 bg-white p-6 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#8A6832]">
+                  Estúdio 50/50 · Estrutura do Swipe File: {report.payload.studio_sample?.letter?.title || "Carta Clássica"}
+                </p>
+                {report.payload?.pillar4_studio?.studio_editorial_rationale && (
+                  <p className="text-xs text-[#56463A]">
+                    {report.payload.pillar4_studio.studio_editorial_rationale}
+                  </p>
+                )}
+                <div className="space-y-2">
+                  {(
+                    report.payload?.pillar4_studio?.reels_50_50_blocks ||
+                    report.payload?.studio_sample?.blocks ||
+                    []
+                  ).map((b: any, idx: number) => (
+                    <div
+                      key={idx}
+                      className={`p-3 rounded-xl border text-xs space-y-1 ${
+                        b.role === "identity_50"
+                          ? "bg-[#F3EFE6] text-[#261810] border-dashed border-[#8C6C38]"
+                          : "bg-[#FAF8F4] text-[#090909] border-[#3E2B1E]/10"
+                      }`}
+                    >
+                      <div className="font-mono text-[10px] font-bold text-[#8A6832]">
+                        {b.stage || b.tag} ·{" "}
+                        {b.role === "identity_50" ? "SUA PROVA REAL (PREENCHA)" : "ESTRUTURA SWIPE 50%"}
+                      </div>
+                      {b.swipe_structure_origin && (
+                        <div className="font-mono text-[10px] text-[#6E5D4F]">
+                          {b.swipe_structure_origin}
+                        </div>
+                      )}
+                      <p>{b.spoken_copy || b.content}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </section>

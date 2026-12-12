@@ -418,7 +418,7 @@ export function MeuNegocioTabs() {
           fetch(`${API_URL}/api/business-memory/business-profile`, { headers }),
           fetch(`${API_URL}/api/instagram/metrics`, { headers }),
           fetch(`${API_URL}/api/instagram/posts?limit=6`, { headers }),
-          fetch(`${API_URL}/api/landing-page/me`, { headers }),
+          fetch(`${API_URL}/api/client-portal/linkpage/stats`, { headers }),
         ]);
 
       if (journeyRes.status === "fulfilled" && journeyRes.value.ok) {
@@ -441,7 +441,13 @@ export function MeuNegocioTabs() {
         setIgPosts(list);
       }
       if (lpRes.status === "fulfilled" && lpRes.value.ok) {
-        setLpData(await lpRes.value.json());
+        const rawLp = await lpRes.value.json();
+        const st = rawLp?.stats || {};
+        setLpData({
+          ...rawLp,
+          views: st.pageview ?? 0,
+          clicks: (st.click_whatsapp ?? 0) + (st.click_website ?? 0) + (st.click_instagram ?? 0),
+        });
       }
     } catch {
       // Silencioso

@@ -32,6 +32,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useMarcoZeroTheme } from "./ThemeContext";
 import { getSafeAvatarUrl } from "@/lib/avatar";
+import { GlobalClientSelector } from "./GlobalClientSelector";
 
 // Animação contínua e sempre ativa em outline para a marca oficial Vértice
 const outlineLoopVariants: Variants = {
@@ -140,12 +141,21 @@ export function TopBar() {
     },
     {
       id: "nav-persona",
-      title: "Público e Estratégia",
-      subtitle: "Estudo completo de Público, Mercado, Posicionamento, Diferencial e Linha Editorial",
+      title: "PRISMA · Estudo Completo",
+      subtitle: "Pesquisa de Público, Mercado, Concorrentes, Posicionamento e Plano em 6 Módulos",
       category: "Navegação",
       icon: UserSearch,
-      href: "/dashboard/persona",
-      badge: "Estudo",
+      href: "/dashboard/prisma",
+      badge: "PRISMA",
+    },
+    {
+      id: "nav-copywriter",
+      title: "Copywriter · Agente por Cliente",
+      subtitle: "Espaço de criação por cliente com contexto do PRISMA, @Instagram e Swipe File",
+      category: "Navegação",
+      icon: PenTool,
+      href: "/dashboard/copywriter",
+      badge: "Copywriter",
     },
     {
       id: "nav-comunidade",
@@ -159,7 +169,7 @@ export function TopBar() {
     {
       id: "nav-studio",
       title: "Estúdio de Conteúdo",
-      subtitle: "Moldagem de roteiros e legendas usando a Linha Editorial e o Swipe File",
+      subtitle: "Escreva roteiros e legendas usando sua linha editorial e o Swipe File",
       category: "Navegação",
       icon: PenTool,
       href: "/dashboard/conteudo",
@@ -374,7 +384,7 @@ export function TopBar() {
   }, []);
 
   const displayName = founderName || clientInfo?.client_name || "Estrategista";
-  const displayProject = brandName || clientInfo?.project_name || "Presença Autoral";
+  const displayProject = brandName || clientInfo?.project_name || "Sua Marca";
   const initial = displayName.charAt(0).toUpperCase();
 
   const rawAvatar =
@@ -385,18 +395,35 @@ export function TopBar() {
 
   const getSectionTitle = () => {
     if (pathname === "/dashboard") return "Início";
-    if (pathname.startsWith("/dashboard/persona")) return "Público e Estratégia";
-    if (pathname.startsWith("/dashboard/radar")) return "Radar de Mercado";
-    if (pathname.startsWith("/dashboard/conteudo")) return "Estúdio de Conteúdo";
-    if (pathname.startsWith("/dashboard/biblioteca")) return "Biblioteca & Swipe File";
-    if (pathname.startsWith("/dashboard/meu-negocio")) return "Meu Negócio";
-    if (pathname.startsWith("/dashboard/estrategia")) return "Meu Negócio";
-    if (pathname.startsWith("/dashboard/pagina")) return "Página de Links";
-    if (pathname.startsWith("/dashboard/resultados")) return "Resultados";
-    if (pathname.startsWith("/dashboard/projetos")) return "Calendário de Conteúdo";
-    if (pathname.startsWith("/dashboard/consultoria")) return "Consultoria";
-    if (pathname.startsWith("/dashboard/partner")) return "Agências e Consultorias";
-    if (pathname.startsWith("/dashboard/comunidade")) return "Comunidade";
+    if (
+      pathname.startsWith("/dashboard/prisma") ||
+      pathname.startsWith("/dashboard/persona") ||
+      pathname.startsWith("/dashboard/radar") ||
+      pathname.startsWith("/dashboard/meu-negocio") ||
+      pathname.startsWith("/dashboard/estrategia") ||
+      pathname.startsWith("/dashboard/pagina")
+    ) {
+      return "PRISMA";
+    }
+    if (pathname.startsWith("/dashboard/copywriter") || pathname.startsWith("/dashboard/biblioteca")) {
+      return "Copywriter";
+    }
+    if (
+      pathname.startsWith("/dashboard/conteudo") ||
+      pathname.startsWith("/dashboard/plano") ||
+      pathname.startsWith("/dashboard/mapa") ||
+      pathname.startsWith("/dashboard/projetos")
+    ) {
+      return "Plano & Calendário";
+    }
+    if (
+      pathname.startsWith("/dashboard/resultados") ||
+      pathname.startsWith("/dashboard/consultoria") ||
+      pathname.startsWith("/dashboard/partner") ||
+      pathname.startsWith("/dashboard/comunidade")
+    ) {
+      return "Resultados";
+    }
     if (pathname.startsWith("/dashboard/configuracoes")) return "Configurações";
     return "Painel";
   };
@@ -444,6 +471,8 @@ export function TopBar() {
                 {getSectionTitle()}
               </span>
             </div>
+
+            <GlobalClientSelector />
           </div>
 
           {/* =================================================================

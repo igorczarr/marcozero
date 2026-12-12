@@ -674,7 +674,7 @@ export function DossieVantagemPanel({
   const copyExecutiveSummary = () => {
     const s = study?.result;
     const effectiveBrand = s?.briefing_summary?.study_name || brandName;
-    const text = `DOSSIÊ DE VANTAGEM COMPETITIVA — ${effectiveBrand.toUpperCase()}
+    const text = `ESTUDO DE POSICIONAMENTO — ${effectiveBrand.toUpperCase()}
 ======================================================================
 METODOLOGIA PRISMA / MIMD (Pesquisa, Rastreamento, Interpretação, Síntese, Mensagem e Ação)
 Score de Auditoria: ${study?.quality_gate?.score || 94}/100 · ${study?.stats?.total_evidences || 68} Evidências Analisadas
@@ -754,7 +754,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
                 )}
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-100">
-                Seu Dossiê Estratégico está sendo gerado
+                Seu Estudo Estratégico está sendo gerado
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
                 Fase atual: <strong className="text-amber-300">{study.phase}</strong>. Nosso motor está minerando sinais no Google Autocomplete, Reclame Aqui e YouTube para entregar inteligência profunda sobre o seu nicho.
@@ -813,7 +813,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
                 Inteligência de Mercado PRISMA
               </span>
               <h2 className="text-2xl font-bold text-slate-100">
-                Gere seu Dossiê de Vantagem Competitiva
+                Gere seu Estudo de Posicionamento
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
                 Preencha o briefing com a sua oferta, público e diferencial. Nossa inteligência fará a varredura profunda de mercado e entregará os 5 volumes e a tese de posicionamento defensável.
@@ -839,7 +839,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
                   <Compass className="mr-1.5 h-3.5 w-3.5" />
-                  Dossiê de Vantagem Estratégica v1.0
+                  Estudo de Posicionamento v1.0
                 </span>
                 <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
                   <ShieldCheck className="mr-1.5 h-3.5 w-3.5 text-emerald-400" />
@@ -1778,7 +1778,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
                   <span className="font-bold text-emerald-300 block uppercase tracking-wider text-[11px]">Criar</span>
                   <ul className="list-disc list-inside text-slate-300 space-y-1 leading-snug">
                     {(study?.result?.fase_s?.errc_matrix?.criar || [
-                      "Dossiê Diagnóstico Soberano exclusivo do negócio.",
+                      "Estudo de Posicionamento exclusivo do negócio.",
                       "Roteiro de triagem e alinhamento no WhatsApp.",
                       "Painel de marcos claros para visualização de progresso.",
                     ]).map((it, i) => (
@@ -2062,7 +2062,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
               </div>
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
                 &ldquo;{study?.result?.fase_m?.verbal_system?.elevator_pitch_30s ||
-                  `Você já notou como o mercado de ${effectiveNiche} está saturado de promessas repetidas que não funcionam na prática? Ajudamos clientes a construir uma vantagem competitiva inegociável através de um método estruturado com foco em resultados mensuráveis.`}&rdquo;
+                  `Você já notou como o mercado de ${effectiveNiche} está saturado de promessas repetidas que não funcionam na prática? Ajudamos clientes a sair da briga por preço com um método claro e provas reais do que entregam.`}&rdquo;
               </p>
             </div>
 
@@ -2279,7 +2279,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
             <div className="grid gap-4 sm:grid-cols-3 text-xs">
               <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2 border-t-2 border-emerald-500">
                 <span className="text-xs font-bold text-emerald-300 block">Mês 01 · Fundação Estratégica</span>
-                <p className="text-slate-300 font-semibold">{study?.result?.fase_a?.roadmap?.mes_1?.focus || "Dossiê, validação da oferta campeã e canal comercial organizado."}</p>
+                <p className="text-slate-300 font-semibold">{study?.result?.fase_a?.roadmap?.mes_1?.focus || "Estudo, validação da oferta campeã e canal comercial organizado."}</p>
                 <ul className="list-disc list-inside text-slate-400 space-y-1 pt-1">
                   <li>Alinhamento da promessa e biografia</li>
                   <li>Padronização do roteiro de WhatsApp</li>
@@ -2349,7 +2349,7 @@ Mês 3: ${s?.fase_a?.roadmap?.mes_3?.focus || "Consolidação de conversão e ro
                       Anexo H Oficial · Método, Validação Científica & Falsificacionismo Red Team (S7)
                     </span>
                     <h4 className="text-sm font-bold text-slate-100 mt-0.5">
-                      Auditoria Epistêmica dos 7 Indicadores Científicos do Dossiê
+                      Auditoria dos 7 Indicadores do Estudo
                     </h4>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">

@@ -86,6 +86,8 @@ export default function MarcoZeroLoginPage() {
   const { isLoaded: isSignInLoaded, signIn: clerkSignIn, setActive: setActiveSignIn } = useSignIn();
   const { isLoaded: isSignUpLoaded, signUp: clerkSignUp, setActive: setActiveSignUp } = useSignUp();
   const hasAutoExchangedRef = useRef(false);
+  const emailCheckTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const emailCheckAbortRef = useRef<AbortController | null>(null);
 
   // === STATE MACHINE: PRELOADER OFICIAL COM ANIMAÇÃO DA LOGO ===
   const [appState, setAppState] = useState<"preloading" | "auth">("preloading");
@@ -194,12 +196,16 @@ export default function MarcoZeroLoginPage() {
 
         const data = await res.json().catch(() => ({}));
 
-        if (res.status === 403) {
+        if (res.status === 403 || data?.action === "require_totp") {
           // Admin tentou entrar pelo Clerk -> encerra sessão Clerk e direciona ao Google Authenticator
           await clerk.signOut().catch(() => {});
+          if (data?.email) {
+            setEmail((prev) => (prev.trim() ? prev : String(data.email)));
+          }
           setAuthMode("access_code");
           setDetectedRoleLabel("Administrador");
-          setErrorMessage(
+          setErrorMessage("");
+          setSuccessBanner(
             data?.detail ||
               "Contas de Administrador acessam exclusivamente pelo Google Authenticator. Digite seu e-mail e o código de 6 dígitos."
           );
@@ -210,6 +216,10 @@ export default function MarcoZeroLoginPage() {
 
         if (!res.ok) {
           throw new Error(data?.detail || "Falha ao sincronizar sua conta com o Marco Zero.");
+        }
+
+        if (!data?.access_token) {
+          throw new Error(data?.detail || "Sessão não autorizada para acesso direto.");
         }
 
         sessionStorage.setItem("orion_token", data.access_token);
@@ -228,6 +238,10 @@ export default function MarcoZeroLoginPage() {
           router.push("/dashboard");
         }, 850);
       } catch (err: any) {
+        await clerk.signOut().catch(() => {});
+        if (typeof window !== "undefined" && window.location.search.includes("clerk_sync=")) {
+          window.history.replaceState({}, "", "/login");
+        }
         setErrorMessage(err?.message || "Erro ao validar sua sessão Clerk.");
         setIsVerifying(false);
         setIsClerkOAuthLoading(false);
@@ -240,21 +254,33 @@ export default function MarcoZeroLoginPage() {
 
   // 1C. Auto-sincronização quando o cliente volta do OAuth/Clerk (?clerk_sync=1 ou sessão Clerk ativa)
   useEffect(() => {
-    if (!isClerkAuthLoaded || !isClerkSignedIn || authSuccess || hasAutoExchangedRef.current) {
+    if (
+      !isClerkAuthLoaded ||
+      !isClerkSignedIn ||
+      authSuccess ||
+      authMode === "access_code" ||
+      hasAutoExchangedRef.current
+    ) {
       return;
     }
     if (typeof window !== "undefined") {
+      if (localStorage.getItem("orion_token") || sessionStorage.getItem("orion_token")) {
+        return;
+      }
       const params = new URLSearchParams(window.location.search);
       if (params.get("logged_out") === "1") {
         // Garante encerramento limpo da sessão Clerk após logout explícito
         clerk.signOut().catch(() => {});
         return;
       }
+      if (params.get("clerk_sync") === "1") {
+        window.history.replaceState({}, "", "/login");
+      }
     }
     hasAutoExchangedRef.current = true;
     setAppState("auth");
     exchangeClerkSession();
-  }, [isClerkAuthLoaded, isClerkSignedIn, authSuccess, clerk, exchangeClerkSession]);
+  }, [isClerkAuthLoaded, isClerkSignedIn, authSuccess, authMode, clerk, exchangeClerkSession]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "sovereign" ? "legacy" : "sovereign";
@@ -292,20 +318,37 @@ export default function MarcoZeroLoginPage() {
     setAppState("auth");
   };
 
+  useEffect(() => {
+    return () => {
+      if (emailCheckTimerRef.current) clearTimeout(emailCheckTimerRef.current);
+      emailCheckAbortRef.current?.abort();
+    };
+  }, []);
+
   // 3. Verificação dinâmica de e-mail (detecta Admin, Gestor, Colaborador)
   const checkEmailProfile = async (targetEmail: string) => {
+    if (emailCheckTimerRef.current) {
+      clearTimeout(emailCheckTimerRef.current);
+      emailCheckTimerRef.current = null;
+    }
     const clean = targetEmail.trim().toLowerCase();
     if (!clean || !clean.includes("@") || !clean.includes(".")) {
+      emailCheckAbortRef.current?.abort();
       setAuthMode("password");
       setDetectedRoleLabel(null);
       return;
     }
+
+    emailCheckAbortRef.current?.abort();
+    const controller = new AbortController();
+    emailCheckAbortRef.current = controller;
 
     try {
       const res = await fetch(`${API_URL}/api/auth/check-email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: clean }),
+        signal: controller.signal,
       });
       if (res.ok) {
         const data = await res.json();
@@ -318,7 +361,7 @@ export default function MarcoZeroLoginPage() {
         }
       }
     } catch {
-      // Fallback gracioso
+      // Ignora AbortError ou falha transitória de rede
     }
   };
 
@@ -326,6 +369,11 @@ export default function MarcoZeroLoginPage() {
     setEmail(newVal);
     setErrorMessage("");
     setSuccessBanner("");
+
+    if (emailCheckTimerRef.current) {
+      clearTimeout(emailCheckTimerRef.current);
+      emailCheckTimerRef.current = null;
+    }
 
     const clean = newVal.trim().toLowerCase();
     // Heurística imediata para rápida transição de UI
@@ -342,7 +390,9 @@ export default function MarcoZeroLoginPage() {
     }
 
     if (clean.includes("@") && clean.includes(".")) {
-      checkEmailProfile(clean);
+      emailCheckTimerRef.current = setTimeout(() => {
+        checkEmailProfile(clean);
+      }, 300);
     }
   };
 
@@ -362,6 +412,7 @@ export default function MarcoZeroLoginPage() {
       }
 
       setIsVerifying(true);
+      const startedAt = Date.now();
       try {
         const response = await fetch(`${API_URL}/api/auth/login-access-code`, {
           method: "POST",
@@ -373,7 +424,13 @@ export default function MarcoZeroLoginPage() {
         });
 
         if (!response.ok) {
+          const elapsedMs = Date.now() - startedAt;
           const errData = await response.json().catch(() => null);
+          if (response.status === 401 && elapsedMs > 15000) {
+            throw new Error(
+              "O servidor estava iniciando e o código de 30s expirou no trajeto. Digite o código atual do Google Authenticator."
+            );
+          }
           throw new Error(errData?.detail || "Código de acesso incorreto ou expirado.");
         }
 
@@ -586,6 +643,9 @@ export default function MarcoZeroLoginPage() {
     }
     setIsClerkOAuthLoading(true);
     try {
+      if (isClerkSignedIn) {
+        await clerk.signOut().catch(() => {});
+      }
       await clerkSignIn.authenticateWithRedirect({
         strategy: "oauth_google",
         redirectUrl: "/login/sso-callback",

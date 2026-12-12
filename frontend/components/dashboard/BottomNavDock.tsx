@@ -4,11 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Compass,
-  Briefcase,
   Layers,
-  Users,
-  PenTool,
-  BookOpen,
+  Calendar,
   BarChart3,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,52 +21,54 @@ type DockItem = {
 
 const DOCK_ITEMS: DockItem[] = [
   {
-    id: "comando",
-    label: "Hoje",
-    title: "Hoje · 3 Oportunidades e Decisões Prioritárias",
+    id: "inicio",
+    label: "Início",
+    title: "Início · Perfis de Instagram, Metas e Próximos Passos",
     href: "/dashboard",
     icon: Compass,
     matchPrefixes: ["/dashboard"],
   },
   {
-    id: "estudo",
-    label: "Mercado",
-    title: "Mercado e Público · Sinais Reais, Concorrentes e Meu Negócio",
-    href: "/dashboard/persona",
+    id: "prisma",
+    label: "PRISMA",
+    title: "PRISMA · Briefing, Estudo Completo e Concorrentes",
+    href: "/dashboard/prisma",
     icon: Layers,
     matchPrefixes: [
+      "/dashboard/prisma",
+      "/dashboard/meu-negocio",
       "/dashboard/persona",
       "/dashboard/estrategia",
-      "/dashboard/meu-negocio",
-      "/dashboard/pagina",
       "/dashboard/radar",
+      "/dashboard/pagina",
     ],
   },
   {
-    id: "estudio",
-    label: "Execução",
-    title: "Execução Comercial · Plano de Ação, Campanhas e Referências",
+    id: "plano",
+    label: "Plano & Calendário",
+    title: "Plano & Calendário · Horizontes, Estúdio com Olavo e Aprovações",
     href: "/dashboard/conteudo",
-    icon: PenTool,
+    icon: Calendar,
     matchPrefixes: [
       "/dashboard/conteudo",
-      "/dashboard/biblioteca",
       "/dashboard/plano",
       "/dashboard/mapa",
+      "/dashboard/projetos",
+      "/dashboard/biblioteca",
+      "/dashboard/copywriter",
     ],
   },
   {
     id: "resultados",
     label: "Resultados",
-    title: "Resultados, Conversas WhatsApp, Agências e Acompanhamento",
+    title: "Resultados · Atribuição, Consultoria e Comunidade",
     href: "/dashboard/resultados",
     icon: BarChart3,
     matchPrefixes: [
       "/dashboard/resultados",
-      "/dashboard/projetos",
-      "/dashboard/partner",
       "/dashboard/consultoria",
       "/dashboard/comunidade",
+      "/dashboard/partner",
     ],
   },
 ];
@@ -79,7 +78,7 @@ export function BottomNavDock() {
   const router = useRouter();
 
   const isActive = (item: DockItem) => {
-    if (item.id === "comando") {
+    if (item.id === "inicio") {
       return pathname === "/dashboard";
     }
     return item.matchPrefixes.some(

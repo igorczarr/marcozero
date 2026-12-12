@@ -116,7 +116,7 @@ def test_phase7_workspace_limits_and_agency_guard(db_session: Session):
 
     # Pro cria seu 1º workspace
     ws1 = agency_create_workspace(
-        WorkspaceCreateIn(name="Marca Solo 01", niche="Arquitetura"),
+        WorkspaceCreateIn(name="Marca Solo 01", niche="Arquitetura", social_handle="@marcasolo01"),
         current_user=pro_user,
         db=db_session,
     )
@@ -125,7 +125,7 @@ def test_phase7_workspace_limits_and_agency_guard(db_session: Session):
     # Pro não pode criar um 2º workspace nem abrir Modo Agência
     with pytest.raises(HTTPException) as exc_limit:
         agency_create_workspace(
-            WorkspaceCreateIn(name="Marca Solo 02", niche="Design"),
+            WorkspaceCreateIn(name="Marca Solo 02", niche="Design", social_handle="@marcasolo02"),
             current_user=pro_user,
             db=db_session,
         )

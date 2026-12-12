@@ -551,7 +551,7 @@ export function ClientOnboarding() {
                     rows={3}
                     value={answers.buyer_audience || ""}
                     onChange={(e) => handleFieldChange("buyer_audience", e.target.value)}
-                    placeholder="Ex: Mulheres entre 30 e 50 anos que buscam autocuidado e valorizam atendimento humanizado..."
+                    placeholder="Ex: Mulheres entre 30 e 50 anos que buscam autocuidado e valorizam atendimento próximo e claro..."
                     className="w-full bg-[#050811] border border-[#334155] focus:border-[#C5A059] rounded-xl p-4 text-sm text-[#F8FAFC] placeholder-[#475569] focus:outline-none"
                   />
                 </div>

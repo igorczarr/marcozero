@@ -107,7 +107,7 @@ export function StrategyHub() {
           fetch(`${API_URL}/api/business-memory/business-profile`, { headers }),
           fetch(`${API_URL}/api/instagram/metrics`, { headers }),
           fetch(`${API_URL}/api/instagram/posts?limit=8`, { headers }),
-          fetch(`${API_URL}/api/landing-page/me`, { headers }),
+          fetch(`${API_URL}/api/client-portal/linkpage/stats`, { headers }),
           fetch(`${API_URL}/api/funnel/Blueprint`, { headers }),
         ]);
 
@@ -128,7 +128,13 @@ export function StrategyHub() {
         setIgPosts(list);
       }
       if (lpRes.status === "fulfilled" && lpRes.value.ok) {
-        setLpData(await lpRes.value.json());
+        const rawLp = await lpRes.value.json();
+        const st = rawLp?.stats || {};
+        setLpData({
+          ...rawLp,
+          views: st.pageview ?? 0,
+          clicks: (st.click_whatsapp ?? 0) + (st.click_website ?? 0) + (st.click_instagram ?? 0),
+        });
       }
       if (funnelRes.status === "fulfilled" && funnelRes.value.ok) {
         setFunnelData(await funnelRes.value.json());

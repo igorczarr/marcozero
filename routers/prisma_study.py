@@ -10,33 +10,40 @@ MARCO ZERO - Rotas do Motor PRISMA (Pesquisa, Rastreamento, Interpretacao, Sinte
 - GET  /api/prisma/studies/{id}/markdown  dossie em Markdown
 """
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user, get_db
-from database.connection import SessionLocal, engine
-from database.marco_zero_models import PrismaCollectorRun, PrismaEvidence
-from database.models import Base, ClientBriefing, PersonaStudy, Tenant, User
+from database.connection import engine
+from database.marco_zero_models import PrismaEvidence
+from database.models import ClientBriefing, PersonaStudy, Tenant, User
 from modules.billing.access import require_active_access, require_feature
 from modules.prisma_engine import briefing as prisma_briefing
-from modules.prisma_engine.dossier_store import get_latest_study_attempt, is_prisma_study
-from modules.prisma_engine.fields import build_schema, is_authorized
+from modules.prisma_engine.dossier_store import get_latest_study_attempt
+from modules.prisma_engine.fields import FIELDS, build_schema, is_authorized
 from modules.prisma_engine.queue_manager import (
+    STALE_HEARTBEAT_AFTER,
     get_collector_health_panel,
     get_queue_metrics,
+    is_study_stale,
+    is_worker_running,
+    reap_stale_prisma_studies,
     trigger_queue_worker,
 )
+from modules.studio.agency import accessible_tenants
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 
 logger = logging.getLogger("prisma.router")
 
 router = APIRouter(prefix="/api/prisma", tags=["Motor PRISMA - Inteligencia de Mercado"])
 
 RUNNING_STATUSES = {"queued", "pending", "extracting", "cleaning", "analyzing", "synthesizing"}
-STALE_AFTER = timedelta(hours=3)
+STALE_AFTER = STALE_HEARTBEAT_AFTER
 
 _TABLES_READY = False
 
@@ -55,13 +62,17 @@ def _ensure_tables() -> None:
 
 class LaunchPayload(BaseModel):
     depth: Optional[str] = None  # essencial | avancado | profundo (padrao: valor do briefing)
+    tenant_id: Optional[int] = None
+    data_authorization: Optional[bool] = None
 
 
-def _tenant_for(db: Session, user: User) -> Tenant:
-    tenant = db.query(Tenant).filter(Tenant.owner_id == user.id).first()
-    if not tenant:
+def _tenant_for(db: Session, user: User, tenant_id: Optional[int] = None) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
         raise HTTPException(status_code=404, detail="Tenant não configurado.")
-    return tenant
 
 
 def _briefing_values(db: Session, tenant: Tenant) -> Dict[str, str]:
@@ -85,11 +96,17 @@ def _as_utc(dt: Optional[datetime]) -> Optional[datetime]:
 
 def _study_view(study: PersonaStudy, include_result: bool, db: Optional[Session] = None) -> Dict[str, Any]:
     result = study.synthesis_result if isinstance(study.synthesis_result, dict) else {}
-    status = study.status
-    phase = study.phase
-    started = _as_utc(study.started_at or study.created_at)
-    if status in RUNNING_STATUSES and started and datetime.now(timezone.utc) - started > STALE_AFTER:
-        status, phase = "error", "Execução interrompida (servidor reiniciado ou tempo excedido). Inicie novamente."
+    if is_study_stale(study, stale_after=STALE_AFTER):
+        if db is not None:
+            reap_stale_prisma_studies(db, tenant_id=study.tenant_id, stale_after=STALE_AFTER)
+            db.refresh(study)
+            status = study.status
+            phase = study.phase
+        else:
+            status, phase = "error", "Execução interrompida (tempo excedido ou servidor reiniciado). Inicie novamente."
+    else:
+        status = study.status
+        phase = study.phase
 
     queue_metrics: Dict[str, Any] = {}
     active_contract = "v3"
@@ -180,14 +197,18 @@ def get_prisma_subniche_pre_study(
 
 @router.get("/briefing/integrity")
 def briefing_integrity(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for(db, current_user)
+    tenant = _tenant_for(db, current_user, tenant_id=tenant_id)
     values = _briefing_values(db, tenant)
+    missing_req = prisma_briefing.missing_required(values)
+    label_map = {f.key: f.label for f in FIELDS}
     return {
         "warnings": prisma_briefing.check_integrity(values),
-        "missing_required": prisma_briefing.missing_required(values),
+        "missing_required": missing_req,
+        "missing_labels": [label_map.get(k, k) for k in missing_req],
     }
 
 
@@ -195,25 +216,50 @@ def briefing_integrity(
 def launch_study(
     payload: LaunchPayload,
     background_tasks: BackgroundTasks,
-    current_user: User = Depends(require_feature("persona_study")),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_feature("persona_study")),
     db: Session = Depends(get_db),
 ):
     """Cria o estudo a partir do briefing salvo e executa o pipeline PRISMA em background."""
     _ensure_tables()
-    tenant = _tenant_for(db, current_user)
+    tenant = _tenant_for(db, current_user, tenant_id=payload.tenant_id)
     values = prisma_briefing.normalize(_briefing_values(db, tenant))
 
+    if payload.data_authorization is True and not is_authorized(values.get("data_authorization")):
+        briefing_row = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
+        if not briefing_row:
+            briefing_row = ClientBriefing(tenant_id=tenant.id, raw_data={}, answers={})
+            db.add(briefing_row)
+            db.flush()
+        raw = dict(briefing_row.raw_data or {})
+        draft = dict(raw.get("study_draft") or {})
+        fields = dict(draft.get("fields") or {})
+        fields["data_authorization"] = "sim"
+        draft["fields"] = fields
+        draft["saved_at"] = datetime.now(timezone.utc).isoformat()
+        raw["study_draft"] = draft
+        raw["data_authorization"] = "sim"
+        briefing_row.raw_data = raw
+        db.flush()
+        values["data_authorization"] = "sim"
+
+    label_map = {f.key: f.label for f in FIELDS}
     missing = prisma_briefing.missing_required(values)
     if missing:
         raise HTTPException(status_code=422, detail={
             "message": "Preencha os campos obrigatórios do briefing antes de iniciar o estudo.",
             "missing_required": missing,
+            "missing_labels": [label_map.get(k, k) for k in missing],
         })
     if not is_authorized(values.get("data_authorization")):
         raise HTTPException(status_code=422, detail={
             "message": "É necessário autorizar a coleta pública e agregada de dados.",
             "missing_required": ["data_authorization"],
+            "missing_labels": [label_map.get("data_authorization", "Autorização para Mineração Pública Agregada")],
         })
+
+    # Persiste erro em estudos PRISMA órfãos/expirados antes da trava de duplicidade
+    reap_stale_prisma_studies(db, tenant_id=tenant.id, stale_after=STALE_AFTER)
 
     # Evita disparos duplicados enquanto outro estudo PRISMA do tenant ainda esta rodando
     recent = (
@@ -224,10 +270,14 @@ def launch_study(
         .all()
     )
     for study in recent:
-        if _is_prisma(study) and _study_view(study, False)["status"] in RUNNING_STATUSES:
+        if _is_prisma(study) and _study_view(study, False, db=db)["status"] in RUNNING_STATUSES:
+            if study.status in ("queued", "pending") and not is_worker_running():
+                trigger_queue_worker()
             raise HTTPException(status_code=409, detail={
                 "message": "Já existe um estudo em andamento.",
                 "study_id": study.id,
+                "status": study.status,
+                "phase": study.phase,
             })
 
     depth = (payload.depth or values.get("research_depth") or "essencial").lower()
@@ -281,47 +331,82 @@ def launch_study(
     }
 
 
-@router.get("/studies/latest")
+@router.get("/studies/latest", dependencies=[Depends(require_active_access)])
 def latest_study(
-    current_user: User = Depends(require_active_access),
+    tenant_id: Optional[int] = Query(None),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for(db, current_user)
+    tenant = _tenant_for(db, current_user, tenant_id=tenant_id)
     study = get_latest_study_attempt(db, tenant.id, prisma_only=True)
     if study:
         return _study_view(study, include_result=study.status in ("complete", "completed"), db=db)
     return None
 
 
-@router.get("/collectors/health")
+# =====================================================================
+# P1.4: MEMÓRIA ESTRATÉGICA CONTÍNUA ("O QUE MUDOU NO SEU MERCADO")
+# =====================================================================
+@router.get("/studies/diff")
+def get_prisma_study_temporal_diff(
+    tenant_id: Optional[int] = Query(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Compara os dois diagnósticos concluídos mais recentes para evidenciar mudanças de mercado."""
+    from modules.prisma_engine.study_diff import compute_study_temporal_diff
+
+    if tenant_id is not None:
+        try:
+            tenant = resolve_authorized_tenant(db, current_user, tenant_id=tenant_id)
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+        except LookupError:
+            tenant = None
+    else:
+        tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
+
+    if not tenant:
+        return {
+            "has_comparison": False,
+            "status": "no_studies",
+            "summary": "Conclua seu primeiro diagnóstico de mercado para iniciar a memória estratégica contínua.",
+            "changes": {},
+        }
+    return compute_study_temporal_diff(db, tenant.id)
+
+
+@router.get("/collectors/health", dependencies=[Depends(require_active_access)])
 def collectors_health(
     study_id: Optional[int] = Query(None),
+    tenant_id: Optional[int] = Query(None),
     limit: int = Query(100, ge=1, le=500),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """Painel de saúde por fonte (`prisma_collector_runs`) do tenant atual."""
     _ensure_tables()
-    tenant = _tenant_for(db, current_user)
+    tenant = _tenant_for(db, current_user, tenant_id=tenant_id)
     if study_id is not None:
         _owned_study(db, current_user, study_id)
     return get_collector_health_panel(db, tenant_id=tenant.id, study_id=study_id, limit=limit)
 
 
 def _owned_study(db: Session, user: User, study_id: int) -> PersonaStudy:
-    tenant = _tenant_for(db, user)
-    study = db.query(PersonaStudy).filter(
-        PersonaStudy.id == study_id, PersonaStudy.tenant_id == tenant.id
-    ).first()
+    allowed_ids = {t.id for t in accessible_tenants(db, user)}
+    study = db.query(PersonaStudy).filter(PersonaStudy.id == study_id).first()
     if not study or not _is_prisma(study):
         raise HTTPException(status_code=404, detail="Estudo PRISMA não encontrado.")
+    if study.tenant_id not in allowed_ids:
+        raise HTTPException(status_code=403, detail="Sem permissão para acessar este estudo PRISMA.")
     return study
 
 
 @router.get("/studies/{study_id}")
 def get_study(
     study_id: int,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     return _study_view(_owned_study(db, current_user, study_id), include_result=True, db=db)
@@ -337,7 +422,8 @@ def get_evidence(
     code: Optional[str] = Query(None, description="Lista de codigos separados por virgula (ex.: E001,E014)"),
     limit: int = Query(50, ge=1, le=300),
     offset: int = Query(0, ge=0),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Base de evidencias de um estudo: permite abrir 'Por que isso foi recomendado?'."""
@@ -391,7 +477,8 @@ def get_study_lake_analytics(
     study_id: int,
     q: Optional[str] = Query(None, description="Consulta semântica opcional no índice vetorial do estudo"),
     limit: int = Query(8, ge=1, le=30),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """
@@ -429,7 +516,8 @@ def get_study_claims(
     study_id: int,
     status_filter: Optional[str] = Query(None, alias="status"),
     pillar: Optional[str] = Query(None),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Retorna o Claim Ledger (`prisma_claims`) e o relatório de confiança do estudo."""
@@ -465,7 +553,8 @@ def get_study_claims(
 @router.get("/studies/{study_id}/markdown")
 def get_markdown(
     study_id: int,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     from modules.prisma_engine.render import render_markdown
@@ -474,6 +563,66 @@ def get_markdown(
     if study.status != "complete" or not isinstance(study.synthesis_result, dict):
         raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
     return {"markdown": render_markdown(study.synthesis_result)}
+
+
+@router.get("/studies/{study_id}/complete-modules", dependencies=[Depends(require_active_access)])
+def get_complete_modules(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Retorna o Estudo PRISMA Completo estruturado em 6 Módulos Estratégicos + Evidências [E0xx]."""
+    from modules.prisma_engine.complete_study_adapter import build_prisma_complete_modules
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    return build_prisma_complete_modules(study, tenant, evidences)
+
+
+@router.get("/studies/{study_id}/editorial-html", response_class=HTMLResponse, dependencies=[Depends(require_active_access)])
+def get_editorial_html(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Renderiza a versão HTML editorial oficial VRTICE dos 6 Módulos do Estudo PRISMA Completo."""
+    from modules.exports.prisma_complete_pdf import build_prisma_complete_html
+    from modules.prisma_engine.complete_study_adapter import build_prisma_complete_modules
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    payload = build_prisma_complete_modules(study, tenant, evidences)
+    return HTMLResponse(content=build_prisma_complete_html(payload))
+
+
+@router.get("/studies/{study_id}/editorial-pdf", dependencies=[Depends(require_active_access)])
+def get_editorial_pdf(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Compila e baixa o PDF editorial oficial VRTICE do Estudo PRISMA Completo."""
+    from modules.exports.prisma_complete_pdf import render_prisma_complete_pdf_bytes
+    from modules.prisma_engine.complete_study_adapter import build_prisma_complete_modules
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    payload = build_prisma_complete_modules(study, tenant, evidences)
+    pdf_bytes, filename = render_prisma_complete_pdf_bytes(payload)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 # =====================================================================
@@ -490,7 +639,8 @@ class AnnotationReviewPayload(BaseModel):
 def seed_study_annotations(
     study_id: int,
     max_items: int = Query(20, ge=1, le=60),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Enfileira sinais do estudo em `prisma_annotations` para revisão humana supervisionada (S3)."""
@@ -506,7 +656,8 @@ def seed_study_annotations(
 def list_study_annotations(
     study_id: int,
     status_filter: Optional[str] = Query(None, alias="status"),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Lista anotações (pendentes e revisadas) de um estudo PRISMA."""
@@ -530,7 +681,8 @@ def list_study_annotations(
 def submit_annotation_review(
     annotation_id: int,
     payload: AnnotationReviewPayload,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Aprova, corrige ou rejeita os rótulos de um sinal para compor o dataset do classificador."""
@@ -559,7 +711,8 @@ def submit_annotation_review(
 @router.get("/annotations/dataset")
 def get_verified_annotation_dataset(
     study_id: Optional[int] = Query(None),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Exporta o dataset supervisionado (`approved` + `corrected`) revisado por humanos (S3)."""
@@ -579,7 +732,8 @@ def get_verified_annotation_dataset(
 def get_study_international_radar(
     study_id: int,
     sync_radar: bool = Query(False),
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Retorna os Opportunity Briefs internacionais, defasagem de difusão e sazonalidade 12m do estudo (S5)."""
@@ -602,7 +756,8 @@ def get_study_international_radar(
 def import_study_intl_brief_to_studio(
     study_id: int,
     brief_code: str,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Transforma um Opportunity Brief internacional em `Opportunity(origin='intl')` + `ContentAsset` Pauta Importada."""
@@ -641,7 +796,8 @@ class SyntheticPersonaEvalPayload(BaseModel):
 def evaluate_study_brand_guard(
     study_id: int,
     payload: BrandGuardCheckPayload,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Audita um microtexto ou rascunho de peça contra o `brand_system` verificável do estudo (S6)."""
@@ -677,7 +833,8 @@ def evaluate_study_brand_guard(
 def evaluate_study_synthetic_persona_panel(
     study_id: int,
     payload: SyntheticPersonaEvalPayload,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """
@@ -735,7 +892,8 @@ class DeltaStudyPayload(BaseModel):
 
 @router.get("/deep-dossier/quota")
 def get_deep_dossier_quota_endpoint(
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Retorna elegibilidade (`consultoria_dossiers`) e saldo mensal de Dossiês Profundos do workspace (S7)."""
@@ -749,7 +907,8 @@ def get_deep_dossier_quota_endpoint(
 @router.post("/studies/delta", status_code=202)
 def launch_delta_study_endpoint(
     payload: Optional[DeltaStudyPayload] = None,
-    current_user: User = Depends(require_feature("persona_study")),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_feature("persona_study")),
     db: Session = Depends(get_db),
 ):
     """
@@ -826,7 +985,8 @@ def launch_delta_study_endpoint(
 @router.get("/studies/{study_id}/annex-h")
 def get_study_annex_h_endpoint(
     study_id: int,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Retorna o Anexo H completo (Krippendorff α, Saturação, Auditoria de Claims, Red Team e Limitações)."""
@@ -851,7 +1011,8 @@ def get_study_annex_h_endpoint(
 @router.post("/studies/{study_id}/red-team")
 def run_study_red_team_endpoint(
     study_id: int,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Executa ou reexecuta o Agente Red Team e a auditoria de suporte sobre os claims do estudo (S7)."""
@@ -876,7 +1037,8 @@ def curate_study_claim_endpoint(
     study_id: int,
     claim_code: str,
     payload: ClaimCuratePayload,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Curadoria humana especialista sobre um Claim individual do Dossiê PRISMA (S7)."""
@@ -904,7 +1066,8 @@ def curate_study_claim_endpoint(
 def signoff_study_curation_endpoint(
     study_id: int,
     payload: StudyCurationSignoffPayload,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Chancela final da Curadoria Humana Especialista no Dossiê Profundo (S7)."""
@@ -934,7 +1097,8 @@ class FlywheelRetrainPayload(BaseModel):
 
 @router.get("/flags")
 def get_prisma_flags_endpoint(
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Retorna o estado ativo das feature flags PRISMA v3 do workspace (`PRISMA_V3_DEFAULT` e retenção v1)."""
@@ -948,7 +1112,8 @@ def get_prisma_flags_endpoint(
 @router.put("/flags")
 def update_prisma_flags_endpoint(
     payload: PrismaFlagsUpdatePayload,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Atualiza flags PRISMA v3 por tenant (ex.: desligar `PRISMA_V3_DEFAULT=False` faz rollback imediato ao v1)."""
@@ -961,7 +1126,8 @@ def update_prisma_flags_endpoint(
 
 @router.get("/flywheel/status")
 def get_flywheel_status_endpoint(
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Retorna o status vivo do Flywheel PRISMA v3, modelos campeões ativos e KPIs de integração (§8)."""
@@ -975,7 +1141,8 @@ def get_flywheel_status_endpoint(
 @router.post("/flywheel/retrain")
 def trigger_flywheel_retrain_endpoint(
     payload: Optional[FlywheelRetrainPayload] = None,
-    current_user: User = Depends(require_active_access),
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
     db: Session = Depends(get_db),
 ):
     """Dispara sob demanda um ciclo idempotente do Flywheel PRISMA v3 para o workspace autenticado."""
@@ -985,19 +1152,4 @@ def trigger_flywheel_retrain_endpoint(
     tenant = _tenant_for(db, current_user)
     min_gate = float(payload.min_auc_gate) if payload else 0.70
     return run_flywheel_retraining_cycle(db, tenant_id=tenant.id, min_auc_gate=min_gate)
-
-
-# =====================================================================
-# P1.4: MEMÓRIA ESTRATÉGICA CONTÍNUA ("O QUE MUDOU NO SEU MERCADO")
-# =====================================================================
-@router.get("/studies/diff")
-def get_prisma_study_temporal_diff(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """Compara os dois diagnósticos concluídos mais recentes para evidenciar mudanças de mercado."""
-    from modules.prisma_engine.study_diff import compute_study_temporal_diff
-
-    tenant = _get_or_create_user_tenant(db, current_user)
-    return compute_study_temporal_diff(db, tenant.id)
 

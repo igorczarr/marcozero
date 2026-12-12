@@ -15,7 +15,8 @@ import logging
 import os
 import re
 import time
-from datetime import datetime, timezone
+from dataclasses import asdict, is_dataclass
+from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from openai import OpenAI
@@ -34,6 +35,7 @@ from modules.prisma_engine.collectors import (
     build_default_collectors,
 )
 from modules.prisma_engine.lake import PrismaDataLake
+from modules.prisma_engine.queue_manager import touch_study_heartbeat
 from modules.prisma_engine.subniche_memory import (
     accrue_public_market_learnings_to_subniche,
     build_cached_system_prompt_prefix,
@@ -65,11 +67,30 @@ def _sanitize_text(text: str) -> str:
     return clean
 
 
+def _json_safe(obj: Any) -> Any:
+    """Converte estruturas aninhadas (dataclasses, datas, sets/tuplas) em tipos JSON seguros."""
+    if obj is None or isinstance(obj, (str, int, float, bool)):
+        return obj
+    if is_dataclass(obj) and not isinstance(obj, type):
+        return _json_safe(asdict(obj))
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    if isinstance(obj, dict):
+        return {str(k): _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple, set)):
+        return [_json_safe(v) for v in obj]
+    return str(obj)
+
+
 class PrismaPipeline:
     def __init__(self, db: Session):
         self.db = db
         self.openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-        self.client = OpenAI(api_key=self.openai_key) if self.openai_key else None
+        self.client = (
+            OpenAI(api_key=self.openai_key, timeout=90.0, max_retries=2)
+            if self.openai_key
+            else None
+        )
         self.autocomplete = GoogleAutocompleteExtractor()
         self.ra_extractor = ReclameAquiMassiveExtractor()
         self.yt_extractor = YoutubeMassiveExtractorV3()
@@ -98,8 +119,11 @@ class PrismaPipeline:
             return
 
         study.started_at = datetime.now(timezone.utc)
-        study.status = "extracting"
-        study.phase = "Fase P · Diagnóstico de Realidade e Alavancas Comerciais"
+        touch_study_heartbeat(
+            study,
+            status="extracting",
+            phase="Fase P · Diagnóstico de Realidade e Alavancas Comerciais",
+        )
         self.db.commit()
 
         self._last_persona_ml = {}
@@ -171,29 +195,44 @@ class PrismaPipeline:
             phase_p = self._run_phase_p(briefing)
 
             # 3. Fase R: Rastreamento do Mercado Multi-Fonte
-            study.phase = "Fase R · Rastreamento de Mercado Multi-Fonte (9 Fontes Públicas & Data Lake)"
+            touch_study_heartbeat(
+                study,
+                phase="Fase R · Rastreamento de Mercado Multi-Fonte (9 Fontes Públicas & Data Lake)",
+            )
             self.db.commit()
             evidences = self._run_phase_r(study, briefing, depth)
 
             # 4. Fase I: Interpretação da Demanda (JTBD & ODI)
-            study.status = "analyzing"
-            study.phase = "Fase I · Interpretação da Demanda (JTBD, Forças & ODI)"
+            touch_study_heartbeat(
+                study,
+                status="analyzing",
+                phase="Fase I · Interpretação da Demanda (JTBD, Forças & ODI)",
+            )
             self.db.commit()
             phase_i = self._run_phase_i(briefing, phase_p, evidences)
 
             # 5. Fase S: Síntese de Vantagem Competitiva, Oceano Azul & Inteligência de Mercado (S4)
-            study.status = "synthesizing"
-            study.phase = "Fase S · Síntese de Vantagem Competitiva & Posicionamento"
+            touch_study_heartbeat(
+                study,
+                status="synthesizing",
+                phase="Fase S · Síntese de Vantagem Competitiva & Posicionamento",
+            )
             self.db.commit()
             phase_s = self._run_phase_s(briefing, phase_p, evidences, phase_i, study=study)
 
             # 6. Fase M: Marca Verificável, Sistema Verbal, Copy 5x5, LTR & Schwartz (S6)
-            study.phase = "Fase M · Sistema Verbal, Brand Guard & Ranking LTR de Mensagem"
+            touch_study_heartbeat(
+                study,
+                phase="Fase M · Sistema Verbal, Brand Guard & Ranking LTR de Mensagem",
+            )
             self.db.commit()
             phase_m = self._run_phase_m(briefing, phase_p, phase_s, evidences, study=study, phase_i=phase_i)
 
             # 7. Fase A: Plano de 90 Dias & Quality Gate Audit
-            study.phase = "Fase A · Plano de 90 Dias & Portão de Qualidade"
+            touch_study_heartbeat(
+                study,
+                phase="Fase A · Plano de 90 Dias & Portão de Qualidade",
+            )
             self.db.commit()
             phase_a, quality_gate = self._run_phase_a(briefing, phase_p, phase_s, evidences)
 
@@ -274,6 +313,11 @@ class PrismaPipeline:
             }
 
             # 8.5 Shadow Mode PRISMA v3 (S1): Claim Ledger + Confidence Report sem alterar chaves v1
+            touch_study_heartbeat(
+                study,
+                phase="Fase A · Auditando Claims, Confiança & Red Team",
+            )
+            self.db.commit()
             created_claims = []
             briefing_row = self.db.query(ClientBriefing).filter(ClientBriefing.tenant_id == study.tenant_id).first()
             raw_b_flags = briefing_row.raw_data if (briefing_row and isinstance(briefing_row.raw_data, dict)) else {}
@@ -364,9 +408,41 @@ class PrismaPipeline:
                 except Exception as acc_exc:
                     logger.warning("[PRISMA S4] Aviso ao acumular memória pública do subnicho: %s", acc_exc)
 
-            study.synthesis_result = synthesis_result
-            study.status = "complete"
-            study.phase = "Estudo PRISMA Concluído com Sucesso"
+            # 8.9 Enriquecimento v2 (Instagram, Meta Ads, SEO) + Auditoria Regulatória
+            touch_study_heartbeat(
+                study,
+                phase="Fase A · Enriquecimento Instagram, Meta Ads & SEO",
+            )
+            self.db.commit()
+            tenant_row = self.db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+            enrichment_v2 = self._collect_enrichment_v2(briefing, tenant_row)
+            if enrichment_v2:
+                synthesis_result["enrichment_v2"] = enrichment_v2
+            try:
+                from modules.prisma_engine.xray_validators import find_regulatory_violations, is_regulated_niche
+
+                reg_flag = is_regulated_niche(
+                    str(briefing.get("business_type") or (tenant_row.niche if tenant_row else "") or ""),
+                    str((self._last_subniche_resolved or {}).get("macro_slug") or ""),
+                )
+                reg_hits = find_regulatory_violations(
+                    {"fase_s": phase_s, "fase_m": phase_m, "fase_a": phase_a},
+                    regulated=reg_flag,
+                )
+                synthesis_result["regulatory_audit"] = {
+                    "regulated": reg_flag,
+                    "passed": len(reg_hits) == 0,
+                    "violations": reg_hits,
+                }
+            except Exception as reg_exc:
+                logger.warning("[PRISMA] Aviso na auditoria regulatória do estudo %s: %s", study.id, reg_exc)
+
+            study.synthesis_result = _json_safe(synthesis_result)
+            touch_study_heartbeat(
+                study,
+                status="complete",
+                phase="Estudo PRISMA Concluído com Sucesso",
+            )
             study.completed_at = datetime.now(timezone.utc)
             self.db.commit()
 
@@ -415,10 +491,53 @@ class PrismaPipeline:
                 if fresh_study is not None:
                     fresh_study.status = "error"
                     fresh_study.phase = f"Erro na execução: {str(exc)[:120]}"
-                    fresh_study.error_log = str(exc)
+                    fresh_study.error_log = str(exc)[:4000]
+                    fresh_study.completed_at = datetime.now(timezone.utc)
                     self.db.commit()
             except Exception:
                 self.db.rollback()
+
+    def _collect_enrichment_v2(
+        self,
+        briefing: Dict[str, Any],
+        tenant: Optional[Tenant],
+        *,
+        allow_in_pytest: bool = False,
+    ) -> Dict[str, Any]:
+        """Coleta resiliente de Instagram, Meta Ads e SEO sem bloquear o pipeline PRISMA."""
+        if "PYTEST_CURRENT_TEST" in os.environ and not allow_in_pytest:
+            return {}
+        out: Dict[str, Any] = {}
+        handle = (briefing.get("owner_instagram") or (tenant.social_handle if tenant else "") or "").strip()
+        lp = tenant.linkpage_data if (tenant and isinstance(tenant.linkpage_data, dict)) else {}
+        if isinstance(lp.get("instagram_real"), dict) and lp["instagram_real"].get("followers"):
+            out["client_instagram"] = lp["instagram_real"]
+        elif handle:
+            try:
+                from modules.prisma_engine.collectors.client_instagram_apify import capture_client_instagram
+
+                out["client_instagram"] = capture_client_instagram(handle)
+            except Exception as exc:
+                logger.warning("[PRISMA] Falha nao bloqueante no Instagram Apify: %s", exc)
+
+        base_term = str(briefing.get("subniche_name") or briefing.get("business_type") or (tenant.niche if tenant else "") or "").strip()
+        if base_term:
+            try:
+                from modules.prisma_engine.collectors.meta_ads_apify import capture_meta_ad_library
+
+                meta_res = capture_meta_ad_library([base_term], count=20, use_cache=True)
+                out["meta_ads"] = meta_res[0] if isinstance(meta_res, tuple) else meta_res
+            except Exception as exc:
+                logger.warning("[PRISMA] Falha nao bloqueante em Meta Ads: %s", exc)
+            try:
+                from modules.prisma_engine.collectors.seo_serp_collector import collect_seo_and_serp
+
+                city = str(briefing.get("city") or "Brasil").strip()
+                seo_res = collect_seo_and_serp(base=base_term, aliases=[base_term], city=city)
+                out["seo_dossier"] = seo_res[0] if isinstance(seo_res, tuple) else seo_res
+            except Exception as exc:
+                logger.warning("[PRISMA] Falha nao bloqueante em SEO/SERP: %s", exc)
+        return out
 
     def _extract_briefing_dict(self, study: PersonaStudy) -> Dict[str, Any]:
         cfg = study.platforms_config or {}

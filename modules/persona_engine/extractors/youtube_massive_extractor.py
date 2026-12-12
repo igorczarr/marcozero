@@ -2,74 +2,84 @@ import os
 import sys
 import time
 from collections import Counter
-from typing import List, Dict, Any
+from typing import Any, Dict, List, Optional
 
-sys.stdout.reconfigure(encoding='utf-8')
+import requests
 
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3"
+
+
+class YoutubeApiError(RuntimeError):
+    def __init__(self, status_code: int, message: str):
+        super().__init__(message)
+        self.status_code = status_code
+
 
 class YoutubeMassiveExtractorV3:
-    def __init__(self, api_key: str = None):
-        self.api_key = api_key or os.getenv('YOUTUBE_API_KEY')
+    def __init__(self, api_key: Optional[str] = None):
+        self.api_key = api_key or os.getenv("YOUTUBE_API_KEY")
         if not self.api_key:
             print("[YouTube V3] ❌ Erro: YOUTUBE_API_KEY não encontrada.")
-            self.youtube = None
+            self.youtube: Optional[requests.Session] = None
         else:
-            try:
-                self.youtube = build('youtube', 'v3', developerKey=self.api_key)
-            except Exception as e:
-                print(f"[YouTube V3] ❌ Erro ao inicializar cliente do YouTube: {e}")
-                self.youtube = None
+            # Usa requests.Session (nunca bool True!) para respeitar SSL_CERT_FILE/CA do sistema sem falha do httplib2.
+            self.youtube = requests.Session()
+
+    def _yt_get(self, endpoint: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not self.youtube or not self.api_key:
+            return {}
+        q_params = dict(params)
+        q_params["key"] = self.api_key
+        resp = self.youtube.get(f"{YOUTUBE_API_BASE}/{endpoint}", params=q_params, timeout=15)
+        if resp.status_code != 200:
+            raise YoutubeApiError(resp.status_code, resp.text[:400])
+        return resp.json() or {}
 
     def _search_videos(self, keyword: str, order: str, max_results: int, language: str, market: str) -> List[str]:
-        if not self.youtube: return []
+        if not self.youtube:
+            return []
         print(f"[YouTube V3] 🔍 Buscando top {max_results} ({order}) para '{keyword}'...")
-        video_ids = []
+        video_ids: List[str] = []
         try:
-            request = self.youtube.search().list(
-                part="id",
-                q=keyword,
-                type="video",
-                order=order,
-                maxResults=min(max_results, 50),
-                relevanceLanguage=language,
-                regionCode=market
+            response = self._yt_get(
+                "search",
+                {
+                    "part": "id",
+                    "q": keyword,
+                    "type": "video",
+                    "order": order,
+                    "maxResults": min(max_results, 50),
+                    "relevanceLanguage": language,
+                    "regionCode": market,
+                },
             )
-            response = request.execute()
-            time.sleep(0.5)
-            
+            time.sleep(0.3)
             for item in response.get("items", []):
-                if item["id"]["kind"] == "youtube#video":
+                if item.get("id", {}).get("kind") == "youtube#video":
                     video_ids.append(item["id"]["videoId"])
-        except HttpError as e:
-            print(f"[YouTube V3] ❌ Erro na busca ({order}): {e}")
+        except YoutubeApiError as e:
+            print(f"[YouTube V3] ❌ Erro na busca ({order}): HTTP {e.status_code} {e}")
         except Exception as e:
             print(f"[YouTube V3] ❌ Erro inesperado na busca ({order}): {e}")
-            
         return video_ids
 
     def _get_videos_details(self, video_ids: List[str]) -> Dict[str, Any]:
-        if not self.youtube or not video_ids: return {}
-        
+        if not self.youtube or not video_ids:
+            return {}
         print(f"[YouTube V3] 🔍 Obtendo detalhes de {len(video_ids)} vídeos em lote...")
-        details = {}
-        
+        details: Dict[str, Any] = {}
         for i in range(0, len(video_ids), 50):
-            batch_ids = video_ids[i:i+50]
+            batch_ids = video_ids[i : i + 50]
             try:
-                request = self.youtube.videos().list(
-                    part="snippet,statistics",
-                    id=",".join(batch_ids)
-                )
-                response = request.execute()
-                time.sleep(0.5)
-                
+                response = self._yt_get("videos", {"part": "snippet,statistics", "id": ",".join(batch_ids)})
+                time.sleep(0.3)
                 for item in response.get("items", []):
                     vid = item["id"]
                     snippet = item.get("snippet", {})
                     stats = item.get("statistics", {})
-                    
                     details[vid] = {
                         "video_id": vid,
                         "title": snippet.get("title", ""),
@@ -79,48 +89,49 @@ class YoutubeMassiveExtractorV3:
                         "published_at": snippet.get("publishedAt", ""),
                         "view_count": int(stats.get("viewCount", 0) or 0),
                         "like_count": int(stats.get("likeCount", 0) or 0),
-                        "comment_count": int(stats.get("commentCount", 0) or 0)
+                        "comment_count": int(stats.get("commentCount", 0) or 0),
                     }
-            except HttpError as e:
-                print(f"[YouTube V3] ❌ Erro ao obter detalhes dos vídeos: {e}")
+            except YoutubeApiError as e:
+                print(f"[YouTube V3] ❌ Erro ao obter detalhes dos vídeos: HTTP {e.status_code} {e}")
             except Exception as e:
                 print(f"[YouTube V3] ❌ Erro inesperado ao obter detalhes: {e}")
-                
         return details
 
     def _get_comments(self, video_id: str, max_comments: int) -> List[Dict[str, Any]]:
-        if not self.youtube: return []
-        
-        comments = []
+        if not self.youtube:
+            return []
+        comments: List[Dict[str, Any]] = []
         try:
-            request = self.youtube.commentThreads().list(
-                part="snippet",
-                videoId=video_id,
-                maxResults=min(max_comments, 100),
-                order="relevance",
-                textFormat="plainText"
+            response = self._yt_get(
+                "commentThreads",
+                {
+                    "part": "snippet",
+                    "videoId": video_id,
+                    "maxResults": min(max_comments, 100),
+                    "order": "relevance",
+                    "textFormat": "plainText",
+                },
             )
-            response = request.execute()
-            time.sleep(0.5)
-            
+            time.sleep(0.3)
             for item in response.get("items", []):
                 snippet = item["snippet"]["topLevelComment"]["snippet"]
-                comments.append({
-                    "text": snippet.get("textDisplay", ""),
-                    "like_count": int(snippet.get("likeCount", 0) or 0),
-                    "author": snippet.get("authorDisplayName", ""),
-                    "published_at": snippet.get("publishedAt", ""),
-                    "reply_count": int(item["snippet"].get("totalReplyCount", 0) or 0)
-                })
-        except HttpError as e:
-            error_content = str(e).lower()
-            if e.resp.status in (403, 400) and ("disabled" in error_content or "forbidden" in error_content or "commentsdisabled" in error_content):
+                comments.append(
+                    {
+                        "text": snippet.get("textDisplay", ""),
+                        "like_count": int(snippet.get("likeCount", 0) or 0),
+                        "author": snippet.get("authorDisplayName", ""),
+                        "published_at": snippet.get("publishedAt", ""),
+                        "reply_count": int(item["snippet"].get("totalReplyCount", 0) or 0),
+                    }
+                )
+        except YoutubeApiError as e:
+            low = str(e).lower()
+            if e.status_code in (403, 400) and ("disabled" in low or "forbidden" in low or "commentsdisabled" in low):
                 print(f"[YouTube V3] ⚠️ Comentários desativados para o vídeo {video_id}.")
             else:
-                print(f"[YouTube V3] ❌ Erro ao buscar comentários do vídeo {video_id}: {e}")
+                print(f"[YouTube V3] ❌ Erro ao buscar comentários do vídeo {video_id}: HTTP {e.status_code}")
         except Exception as e:
             print(f"[YouTube V3] ❌ Erro inesperado ao buscar comentários: {e}")
-            
         return comments
 
     def extract(self, keyword: str, language: str = 'pt', market: str = 'BR', max_videos_per_order: int = 30, max_comments_per_video: int = 50) -> dict:

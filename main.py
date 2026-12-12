@@ -65,6 +65,17 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         print(f"[INIT] Falha ao sincronizar tabelas/check-up: {e}")
 
+    try:
+        from modules.prisma_engine.queue_manager import recover_orphaned_prisma_studies
+        with SessionLocal() as prisma_db:
+            rec = recover_orphaned_prisma_studies(
+                prisma_db,
+                start_worker="PYTEST_CURRENT_TEST" not in os.environ,
+            )
+        print(f"[INIT] PRISMA boot recovery: {rec}")
+    except Exception as prisma_exc:
+        print(f"[INIT] Aviso na recuperacao de fila PRISMA: {prisma_exc}")
+
     print("[INIT] Executando diagnostico de colunas no PostgreSQL da Nuvem...")
     try:
         with engine.connect() as conn:
@@ -282,6 +293,24 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.exception_handler(Exception)
+async def _unhandled_exception_with_cors(request, exc):
+    import logging
+    import re
+    from fastapi.responses import JSONResponse
+
+    logging.getLogger("marco_zero.api").exception("Unhandled exception on %s: %s", request.url.path, exc)
+    origin = request.headers.get("origin", "")
+    headers = {}
+    if origin and (
+        origin in origins
+        or re.match(r"^https://(.*\.vercel\.app|.*\.vrtice\.com\.br)$", origin)
+    ):
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
+    return JSONResponse(status_code=500, content={"detail": "Erro interno no servidor."}, headers=headers)
+
 # =====================================================================
 # 🔌 LIGAÇÃO DOS MÓDULOS (O ROTEAMENTO DA PLACA MÃE)
 # =====================================================================
@@ -327,6 +356,8 @@ app.include_router(integrations.router)   # Marco Zero: Auditoria de Conexoes & 
 app.include_router(instagram.router)      # Marco Zero: Metricas & Sincronizacao Direta Apify
 app.include_router(community.router)      # Marco Zero: Comunidade Exclusiva & Market de Networking
 app.include_router(prisma_study.router)   # Marco Zero: Motor PRISMA (Inteligencia de Mercado e Diferenciacao)
+from routers import copywriter_agent
+app.include_router(copywriter_agent.router) # Marco Zero Fase 3: Copywriter Dedicado por Cliente
 app.include_router(conversion.router)     # Marco Zero: Conversao Pragmatica, Cofre de Provas & Relatorio Assinatura
 app.include_router(scale.router)          # Marco Zero: Modo Partner White-Label, PMF Sean Ellis & Benchmarks LGPD
 app.include_router(consultoria.router)    # Marco Zero: Consultoria Estratégica, Deck de Slides & 4 Dossiês em PDF

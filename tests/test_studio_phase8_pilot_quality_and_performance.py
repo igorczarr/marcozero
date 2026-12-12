@@ -76,8 +76,13 @@ def db_session():
 
 
 def _bootstrap_client(db: Session, *, user: User, name: str, niche: str, offer: str) -> Tenant:
+    import re
+    import unicodedata
+
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii").lower()
+    slug = re.sub(r"[^a-z0-9_]+", "_", ascii_name).strip("_")[:24] or "cliente"
     ws = agency_create_workspace(
-        WorkspaceCreateIn(name=name, niche=niche),
+        WorkspaceCreateIn(name=name, niche=niche, social_handle=f"@{slug}"),
         current_user=user,
         db=db,
     )

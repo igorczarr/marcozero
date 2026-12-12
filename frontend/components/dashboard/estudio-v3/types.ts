@@ -385,6 +385,28 @@ export interface ProductionQueueItem {
       checklist: string[];
     };
     review_notes: string;
+    olavo_formula_snapshot?: {
+      formula_version?: string;
+      generated_at?: string;
+      context_hash?: string;
+      debriefing_skeleton?: {
+        title?: string;
+        format?: string;
+        pillar_name?: string;
+        cep_code?: string;
+        cep_trigger?: string;
+        target_kpi?: string;
+        swipe_letter?: string;
+      };
+      prisma_thesis?: string;
+      cited_evidences?: string[];
+      original_hook?: string;
+      original_blocks?: ProductionDraftBlock[];
+      original_caption_body?: string;
+      original_cta?: string;
+    } | null;
+    formula_override_acknowledged?: boolean;
+    formula_divergence_warnings?: string[];
   };
 }
 
@@ -648,6 +670,12 @@ export interface AgencyClientPortfolioCard {
   name: string;
   niche: string;
   social_handle: string;
+  instagram_handle?: string;
+  instagram_synced?: boolean;
+  followers?: number | null;
+  engagement_rate?: number | null;
+  avatar_url?: string;
+  last_synced_at?: string | null;
   my_role: string;
   my_role_label: string;
   has_plan: boolean;

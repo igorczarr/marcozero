@@ -36,3 +36,19 @@ dependencies = [
 [tool.setuptools.packages.find]
 where = ["."]
 exclude = ["frontend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "frontend",
+    "backup",
+    "archive",
+    "scratch",
+    "storage",
+    "data",
+    "Galeria",
+]

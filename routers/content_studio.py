@@ -2,6 +2,7 @@
 MARCO ZERO - Rotas da API de Estudio de Conteudo (Briefing §8, §11.3, AC-11).
 """
 from datetime import datetime, timezone
+import logging
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -12,12 +13,16 @@ from api.dependencies import get_current_user, get_db
 from database.marco_zero_models import ContentAsset, LibraryItem, Opportunity
 from database.models import User, Tenant
 from modules.triangulation import (
-    StyleMemoryStore,
     TriangulationEngine,
     evaluate_stepps_and_slop,
 )
+from modules.triangulation.style_memory_hydration import (
+    ensure_style_memory_hydrated,
+    record_style_edit_safely,
+)
 
 router = APIRouter(prefix="/api/content", tags=["Estúdio de Conteúdo"])
+logger = logging.getLogger("marco_zero.content_studio")
 
 
 class GenerateContentRequest(BaseModel):
@@ -166,7 +171,7 @@ def get_style_memory(
     tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
     if not tenant:
         raise HTTPException(status_code=404, detail="Tenant não encontrado.")
-    return StyleMemoryStore().get_profile(tenant.id)
+    return ensure_style_memory_hydrated(db, tenant.id)
 
 
 @router.post("/evaluate-stepps")
@@ -286,14 +291,21 @@ def update_content_piece(
         if val is not None:
             setattr(piece, field, val)
 
+    if payload.body and payload.body.strip() != previous_body.strip() and previous_body.strip():
+        existing_sources = list(piece.sources_cited or []) if isinstance(piece.sources_cited, list) else []
+        first_meta = dict(existing_sources[0]) if existing_sources and isinstance(existing_sources[0], dict) else {}
+        first_meta.setdefault("original_ai_draft", previous_body)
+        piece.sources_cited = [first_meta] + existing_sources[1:]
+
     piece.updated_at = datetime.now(timezone.utc)
     db.commit()
 
     style_profile = None
     if payload.body and payload.body.strip() != previous_body.strip():
         try:
-            style_profile = StyleMemoryStore().record_edit_delta(
-                tenant_id=tenant.id,
+            style_profile = record_style_edit_safely(
+                db,
+                tenant.id,
                 piece_id=piece.id,
                 format_type=piece.format or "post",
                 ai_draft=previous_body,
@@ -301,7 +313,7 @@ def update_content_piece(
                 hook_final=piece.hook or "",
             )
         except Exception:
-            pass
+            style_profile = None
 
     return {
         "success": True,
@@ -402,6 +414,8 @@ def save_studio_script(
         "reference_id": payload.reference_id,
         "created_in": "Studio",
     }
+    if payload.original_ai_draft:
+        source_entry["original_ai_draft"] = payload.original_ai_draft
     if payload.xray:
         source_entry["xray"] = payload.xray
 
@@ -427,8 +441,9 @@ def save_studio_script(
     # Captura Delta de Edição na Style Memory (Data Moat por marca)
     style_profile = None
     try:
-        style_profile = StyleMemoryStore().record_edit_delta(
-            tenant_id=tenant.id,
+        style_profile = record_style_edit_safely(
+            db,
+            tenant.id,
             piece_id=piece.id,
             format_type=payload.format.lower(),
             ai_draft=payload.original_ai_draft or payload.body,
@@ -436,7 +451,7 @@ def save_studio_script(
             hook_final=clean_hook,
         )
     except Exception:
-        pass
+        style_profile = None
 
     return {
         "success": True,
@@ -879,16 +894,17 @@ def mark_content_ready_and_watch(
 
     # Registra na Style Memory para o motor aprender continuamente o estilo autoral do cliente
     try:
-        StyleMemoryStore().record_edit_delta(
-            tenant_id=tenant.id,
+        record_style_edit_safely(
+            db,
+            tenant.id,
             piece_id=piece.id,
             format_type=(payload.format or "reels").lower(),
             ai_draft=payload.assembled_script,
             client_final=payload.assembled_script,
             hook_final=watched_caption_hook,
         )
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("Falha ao atualizar StyleMemory em ready-monitoring: %s", exc)
 
     return {
         "success": True,

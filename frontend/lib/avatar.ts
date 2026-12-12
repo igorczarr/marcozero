@@ -13,17 +13,22 @@ export function getSafeAvatarUrl(url?: string | null): string | null {
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
+  const withBust = (raw: string): string => {
+    if (!raw.includes("/api/instagram/avatar/") || raw.includes("v=")) return raw;
+    return `${raw}${raw.includes("?") ? "&" : "?"}v=ig2`;
+  };
+
   // Se já for uma rota relativa da API
   if (trimmed.startsWith("/api/")) {
-    return `${API_URL}${trimmed}`;
+    return `${API_URL}${withBust(trimmed)}`;
   }
 
   // Se for uma rota que já é o proxy da nossa API com domínio completo
   if (trimmed.includes("/api/instagram/avatar")) {
     if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-      return trimmed;
+      return withBust(trimmed);
     }
-    return `${API_URL}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+    return `${API_URL}${trimmed.startsWith("/") ? "" : "/"}${withBust(trimmed)}`;
   }
 
   // Se for URL externa do Instagram ou Facebook CDN sujeita a bloqueio CORP (NotSameOrigin)

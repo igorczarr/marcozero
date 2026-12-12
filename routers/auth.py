@@ -1,4 +1,5 @@
 # routers/auth.py
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
@@ -14,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 from database.models import User
 from api.dependencies import get_db, create_access_token, get_current_user
 from api.utils import verify_password, get_password_hash
+
+logger = logging.getLogger("marco_zero.auth")
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication & Security"])
 
@@ -166,8 +169,8 @@ def verify_2fa(req: TwoFactorVerifyRequest, db: Session = Depends(get_db)):
             raise HTTPException(status_code=400, detail="Segredo do Google Authenticator não configurado. Conclua a ativação via QR Code.")
         
         totp = pyotp.TOTP(user.totp_secret)
-        # valid_window=1 tolera desvio de até 30s no relógio do dispositivo
-        if not totp.verify(req.code.strip(), valid_window=1):
+        # valid_window=2 tolera desvio/cold start de até 60s
+        if not totp.verify(req.code.strip(), valid_window=2):
             raise HTTPException(status_code=401, detail="Código do Google Authenticator inválido ou expirado. Verifique os números no seu celular.")
             
         # Garante flag ativada
@@ -451,6 +454,7 @@ def login_access_code(req: LoginAccessCodeRequest, db: Session = Depends(get_db)
     user = db.query(User).filter(User.email == clean_email).first()
 
     if not user:
+        logger.warning("login-access-code 401: user_not_found email=%s", clean_email)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Credenciais inválidas. Usuário não encontrado."
@@ -473,7 +477,7 @@ def login_access_code(req: LoginAccessCodeRequest, db: Session = Depends(get_db)
         # Se o usuário já enviou um código válido para ativar o setup
         if req.code and len(req.code.strip()) == 6 and req.code.strip() != "000000":
             totp = pyotp.TOTP(user.totp_secret)
-            if totp.verify(req.code.strip(), valid_window=1):
+            if totp.verify(req.code.strip(), valid_window=2):
                 user.is_totp_enabled = True
                 db.commit()
                 access_token = create_access_token(data={"sub": user.email})
@@ -513,7 +517,8 @@ def login_access_code(req: LoginAccessCodeRequest, db: Session = Depends(get_db)
         )
 
     totp = pyotp.TOTP(user.totp_secret)
-    if not totp.verify(req.code.strip(), valid_window=1):
+    if not totp.verify(req.code.strip(), valid_window=2):
+        logger.warning("login-access-code 401: totp_invalid_or_expired email=%s role=%s", user.email, user.role)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Código do Google Authenticator inválido ou expirado. Verifique os números no seu celular."
@@ -648,11 +653,18 @@ def clerk_session_exchange(req: ClerkExchangeRequest, db: Session = Depends(get_
     user = db.query(User).filter(User.email == email).first()
 
     # 1. Bloqueia login de Admin/Staff via Clerk (exclusivo Google Authenticator)
+    # Retorna 200 estruturado sem emitir access_token para evitar 403 ruidoso no console do navegador.
     if user and user.role and user.role.lower() in TOTP_MANDATORY_ROLES:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Contas de Administrador acessam exclusivamente pelo Google Authenticator. Digite seu e-mail e o código de 6 dígitos na tela de login.",
-        )
+        return {
+            "status": "requires_totp",
+            "action": "require_totp",
+            "email": user.email,
+            "role": user.role,
+            "detail": (
+                "Contas de Administrador acessam exclusivamente pelo Google Authenticator. "
+                "Digite seu e-mail e o código de 6 dígitos na tela de login."
+            ),
+        }
 
     now = datetime.now(timezone.utc)
     trial_days = billing_config.trial_days()

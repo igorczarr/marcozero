@@ -9,15 +9,14 @@ MARCO ZERO — Modo Agência (Fase 7) & Otimização de Portfólio (Fase 8):
 from __future__ import annotations
 
 import re
-import unicodedata
 from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
-from sqlalchemy import func, or_
+from sqlalchemy import desc, func, or_
 from sqlalchemy.orm import Session
 
-from database.marco_zero_models import ContentAsset
-from database.models import Tenant, User
+from database.models import ProfileHistory, Tenant, TrackedProfile, User
 from database.studio_v3_models import (
     StudioApprovalRequest,
     StudioPlan,
@@ -69,11 +68,43 @@ class AgencyAccessError(PermissionError):
     pass
 
 
-def _slugify_handle(name: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", name or "")
-    ascii_str = nfkd.encode("ASCII", "ignore").decode("utf-8").lower()
-    clean = re.sub(r"[^a-z0-9_]+", "_", ascii_str).strip("_")
-    return f"@{clean[:28] or 'cliente'}"
+INTERNAL_SEED_EMAILS = frozenset({
+    "admin@marcozero.com",
+    "gestor@marcozero.com",
+    "colaborador@marcozero.com",
+    "admin@vrtice.com",
+})
+
+_IG_USERNAME_RE = re.compile(r"^[a-zA-Z0-9._]{1,30}$")
+
+
+def normalize_and_validate_instagram_handle(raw: Optional[str]) -> str:
+    """
+    Normaliza e valida um @ do Instagram (aceita @handle, handle ou URL instagram.com/handle).
+    Exige formato oficial do Instagram e rejeita vazios/inválidos.
+    """
+    text = (raw or "").strip()
+    if not text:
+        raise ValueError("Informe um @ do Instagram válido (ex: @suamarca) para vincular este cliente ao estúdio.")
+
+    if "instagram.com" in text.lower():
+        if not text.lower().startswith(("http://", "https://")):
+            text = f"https://{text}"
+        parsed = urlparse(text)
+        parts = [p for p in (parsed.path or "").split("/") if p]
+        text = parts[0] if parts else ""
+
+    text = text.lstrip("@").split("?")[0].split("/")[0].strip().lower()
+    if (
+        not text
+        or not _IG_USERNAME_RE.match(text)
+        or ".." in text
+        or text.startswith(".")
+        or text.endswith(".")
+        or text in {"p", "reel", "reels", "stories", "explore", "accounts", "direct"}
+    ):
+        raise ValueError("Informe um @ do Instagram válido (ex: @suamarca) para vincular este cliente ao estúdio.")
+    return f"@{text}"
 
 
 def require_agency_mode(db: Session, user: User):
@@ -130,15 +161,32 @@ def ensure_permission(db: Session, user: User, tenant: Tenant, permission: str, 
 
 
 def accessible_tenants(db: Session, user: User) -> List[Tenant]:
-    if (user.role or "").lower() in STAFF_ROLES:
-        return db.query(Tenant).order_by(Tenant.id.asc()).all()
-    member_ids = [
+    member_ids = {
         m.tenant_id
         for m in db.query(WorkspaceMember)
         .filter(WorkspaceMember.user_id == user.id, WorkspaceMember.is_active.is_(True))
         .all()
-    ]
-    q = db.query(Tenant).filter(or_(Tenant.owner_id == user.id, Tenant.id.in_(member_ids or [-1])))
+    }
+    if (user.role or "").lower() in STAFF_ROLES:
+        seed_owner_ids = {
+            u.id
+            for u in db.query(User.id, User.email)
+            .filter(func.lower(User.email).in_(INTERNAL_SEED_EMAILS))
+            .all()
+        }
+        all_rows = db.query(Tenant).order_by(Tenant.id.asc()).all()
+        filtered: List[Tenant] = []
+        for t in all_rows:
+            t_name = (t.name or "").strip()
+            if t_name.upper().startswith("[LEAD]"):
+                continue
+            if t.owner_id != user.id and t.id not in member_ids and t.owner_id in seed_owner_ids:
+                continue
+            filtered.append(t)
+        filtered.sort(key=lambda t: (0 if t.owner_id == user.id else 1, t.id))
+        return filtered
+
+    q = db.query(Tenant).filter(or_(Tenant.owner_id == user.id, Tenant.id.in_(list(member_ids) or [-1])))
     return q.order_by(Tenant.id.asc()).all()
 
 
@@ -177,6 +225,37 @@ def accessible_workspaces_summary(db: Session, user: User) -> Dict[str, Any]:
     }
 
 
+def _upsert_client_tracked_profile(db: Session, *, tenant: Tenant, clean_username: str) -> None:
+    tp = (
+        db.query(TrackedProfile)
+        .filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account.is_(True))
+        .first()
+    )
+    if tp:
+        tp.username = clean_username
+        tp.niche = tenant.niche or tp.niche or "Consultoria & Serviços"
+        tp.is_active = True
+        return
+    existing_same = (
+        db.query(TrackedProfile)
+        .filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.username == clean_username)
+        .first()
+    )
+    if existing_same:
+        existing_same.is_client_account = True
+        existing_same.is_active = True
+        return
+    db.add(
+        TrackedProfile(
+            tenant_id=tenant.id,
+            username=clean_username,
+            niche=tenant.niche or "Consultoria & Serviços",
+            is_client_account=True,
+            is_active=True,
+        )
+    )
+
+
 def create_client_workspace(
     db: Session,
     *,
@@ -185,7 +264,7 @@ def create_client_workspace(
     niche: str,
     social_handle: Optional[str] = None,
 ) -> Tenant:
-    """Cria um novo workspace de cliente respeitando o limite `max_workspaces` do plano."""
+    """Cria um novo workspace de cliente respeitando `max_workspaces` e exigindo `@instagram` válido."""
     ctx = resolve_access(db, owner)
     caps = resolve_studio_capabilities(ctx.tier, is_staff=ctx.is_staff)
     owned_count = db.query(func.count(Tenant.id)).filter(Tenant.owner_id == owner.id).scalar() or 0
@@ -198,10 +277,7 @@ def create_client_workspace(
     if len(clean_name) < 2:
         raise ValueError("Informe um nome válido para o cliente/marca.")
     clean_niche = (niche or "Consultoria & Serviços").strip()[:160]
-    raw_handle = (social_handle or "").strip()
-    if raw_handle and not raw_handle.startswith("@"):
-        raw_handle = f"@{raw_handle}"
-    final_handle = raw_handle[:80] if raw_handle else _slugify_handle(clean_name)
+    final_handle = normalize_and_validate_instagram_handle(social_handle)
 
     tenant = Tenant(
         owner_id=owner.id,
@@ -210,6 +286,31 @@ def create_client_workspace(
         social_handle=final_handle,
     )
     db.add(tenant)
+    db.flush()
+    _upsert_client_tracked_profile(db, tenant=tenant, clean_username=final_handle.lstrip("@").lower())
+    db.commit()
+    db.refresh(tenant)
+    return tenant
+
+
+def update_client_instagram_handle(
+    db: Session,
+    *,
+    user: User,
+    tenant_id: int,
+    social_handle: str,
+) -> Tenant:
+    """Atualiza e valida o @instagram obrigatório de um cliente acessível."""
+    tenants = {t.id: t for t in accessible_tenants(db, user)}
+    tenant = tenants.get(tenant_id)
+    if not tenant:
+        raise LookupError("Cliente não encontrado ou sem permissão de acesso.")
+    if not (can(db, user, tenant, "manage_team") or can(db, user, tenant, "plan") or (user.role or "").lower() in STAFF_ROLES):
+        raise AgencyAccessError("Permissão insuficiente para alterar o @ do Instagram deste cliente.")
+
+    final_handle = normalize_and_validate_instagram_handle(social_handle)
+    tenant.social_handle = final_handle
+    _upsert_client_tracked_profile(db, tenant=tenant, clean_username=final_handle.lstrip("@").lower())
     db.commit()
     db.refresh(tenant)
     return tenant
@@ -359,7 +460,7 @@ def portfolio_overview(db: Session, user: User) -> Dict[str, Any]:
         .all()
     )
 
-    # 5. Papéis do usuário em lote
+    # 5. Papéis do usuário e snapshots recentes de Instagram em lote
     member_role_by_tenant: Dict[int, str] = {
         m.tenant_id: m.role
         for m in db.query(WorkspaceMember)
@@ -370,6 +471,22 @@ def portfolio_overview(db: Session, user: User) -> Dict[str, Any]:
         )
         .all()
     }
+    clean_handles = [
+        (t.social_handle or "").strip().lstrip("@").lower()
+        for t in tenants
+        if (t.social_handle or "").strip()
+    ]
+    latest_ph_by_user: Dict[str, ProfileHistory] = {}
+    if clean_handles:
+        for ph in (
+            db.query(ProfileHistory)
+            .filter(ProfileHistory.username.in_(clean_handles))
+            .order_by(desc(ProfileHistory.date))
+            .all()
+        ):
+            if ph.username not in latest_ph_by_user:
+                latest_ph_by_user[ph.username] = ph
+
     is_staff = (user.role or "").lower() in STAFF_ROLES
 
     clients: List[Dict[str, Any]] = []
@@ -379,6 +496,15 @@ def portfolio_overview(db: Session, user: User) -> Dict[str, Any]:
         my_role = "owner" if (is_staff or t.owner_id == user.id) else member_role_by_tenant.get(t.id, "strategist")
         plan_1m = latest_1m_by_tenant.get(t.id)
         plan_root = latest_root_by_tenant.get(t.id) or plan_1m
+        lp = t.linkpage_data if isinstance(t.linkpage_data, dict) else {}
+        ig_real = lp.get("instagram_real") if isinstance(lp.get("instagram_real"), dict) else {}
+        clean_handle = (t.social_handle or "").strip().lstrip("@").lower()
+        ph = latest_ph_by_user.get(clean_handle)
+        followers = ig_real.get("followers") if ig_real.get("followers") is not None else (ph.followers if ph else None)
+        engagement_rate = ig_real.get("engagement_rate")
+        last_synced_at = ig_real.get("last_synced_at") or (ph.date.isoformat() if ph and ph.date else None)
+        ig_synced = bool(clean_handle and (ig_real.get("followers") or (ph and ph.followers) or ig_real.get("last_synced_at")))
+        ig_handle_display = f"@{clean_handle}" if clean_handle else ""
 
         counts: Dict[str, int] = {}
         overdue = 0
@@ -417,7 +543,13 @@ def portfolio_overview(db: Session, user: User) -> Dict[str, Any]:
                 "tenant_id": t.id,
                 "name": t.name,
                 "niche": t.niche or "Posicionamento Autoral",
-                "social_handle": t.social_handle or "",
+                "social_handle": ig_handle_display,
+                "instagram_handle": ig_handle_display,
+                "instagram_synced": ig_synced,
+                "followers": int(followers) if isinstance(followers, (int, float)) else None,
+                "engagement_rate": float(engagement_rate) if isinstance(engagement_rate, (int, float)) else None,
+                "avatar_url": f"/api/instagram/avatar/{t.id}" if ig_synced else "",
+                "last_synced_at": last_synced_at,
                 "my_role": my_role,
                 "my_role_label": ROLE_LABELS_PT.get(my_role, my_role),
                 "has_plan": plan_root is not None,

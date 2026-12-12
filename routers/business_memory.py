@@ -20,6 +20,7 @@ from database.models import (
 from database.checkup_models import CheckupSession, CheckupResult
 from modules.central import map_engine, plan_engine
 from modules.billing.access import require_feature, require_active_access
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 
 router = APIRouter(prefix="/api/business-memory", tags=["Memória Estratégica & Meu Negócio"], dependencies=[Depends(require_active_access)])
 
@@ -746,8 +747,14 @@ def get_unified_business_analytics(
     }
 
 
-def run_live_apify_sync(handle: str, current_user: User, db: Session, run_apify_live: bool = True) -> Dict[str, Any]:
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
+def run_live_apify_sync(
+    handle: str,
+    current_user: User,
+    db: Session,
+    run_apify_live: bool = True,
+    target_tenant: Optional[Tenant] = None,
+) -> Dict[str, Any]:
+    tenant = target_tenant or db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
     if not tenant:
         raise HTTPException(status_code=404, detail="Tenant não configurado.")
 
@@ -809,10 +816,12 @@ def run_live_apify_sync(handle: str, current_user: User, db: Session, run_apify_
                 bio = p_item.get("biography", "") or ""
                 profile_pic = p_item.get("profilePicUrlHD") or p_item.get("profilePicUrl") or ""
 
-                # Cache local permanente da foto de perfil para evitar expiração do CDN Meta
+                # Cache local permanente da foto de perfil + cópia durável base64 no PostgreSQL
                 local_avatar_url = ""
+                profile_pic_b64 = ""
                 if profile_pic:
                     try:
+                        import base64
                         import urllib.request
                         base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
                         avatar_dir = os.path.join(base_dir, "storage", "avatars")
@@ -823,9 +832,13 @@ def run_live_apify_sync(handle: str, current_user: User, db: Session, run_apify_
                             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
                         )
                         with urllib.request.urlopen(req, timeout=12) as response:
+                            avatar_bytes = response.read()
+                        if avatar_bytes and len(avatar_bytes) > 512:
                             with open(avatar_path, "wb") as f:
-                                f.write(response.read())
-                        local_avatar_url = f"/api/instagram/avatar/{tenant.id}"
+                                f.write(avatar_bytes)
+                            local_avatar_url = f"/api/instagram/avatar/{tenant.id}"
+                            if len(avatar_bytes) <= 200_000:
+                                profile_pic_b64 = base64.b64encode(avatar_bytes).decode("ascii")
                     except Exception as e:
                         print(f"[AVATAR CACHE WARNING] Falha ao salvar avatar do Instagram: {e}")
 
@@ -922,6 +935,7 @@ def run_live_apify_sync(handle: str, current_user: User, db: Session, run_apify_
         "biography": bio,
         "profile_pic_url": final_pic_to_save,
         "profile_pic_raw_hd": profile_pic or (current_lp.get("instagram_real") or {}).get("profile_pic_raw_hd", ""),
+        "profile_pic_b64": (profile_pic_b64 if 'profile_pic_b64' in locals() and profile_pic_b64 else (current_lp.get("instagram_real") or {}).get("profile_pic_b64", "")),
         "followers": followers,
         "following": following,
         "posts_count": posts_count,
@@ -985,7 +999,7 @@ def get_business_profile(
     base_dir_avatars = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     avatar_disk_path = os.path.join(base_dir_avatars, "storage", "avatars", f"{tenant.id}.jpg")
     ig_pic = ig_real.get("profile_pic_url") or current_user.avatar_url or ""
-    if os.path.exists(avatar_disk_path):
+    if os.path.exists(avatar_disk_path) or ig_real.get("profile_pic_b64") or ig_pic.startswith("/api/instagram/avatar/"):
         ig_pic = f"/api/instagram/avatar/{tenant.id}"
     elif ig_pic and ("cdninstagram.com" in ig_pic or "fbcdn.net" in ig_pic):
         import urllib.parse
@@ -1317,6 +1331,7 @@ STUDY_TOTAL_STEPS = STEP_COUNT
 class StudyDraftPayload(BaseModel):
     fields: Dict[str, str] = {}
     step: Optional[int] = None
+    tenant_id: Optional[int] = None
 
 
 def _tenant_fallback(tenant: Tenant, field: str) -> str:
@@ -1375,15 +1390,23 @@ def _study_progress(values: Dict[str, str]) -> Dict[str, Any]:
     }
 
 
+def _resolve_draft_tenant(db: Session, current_user: User, tenant_id: Optional[int]) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, current_user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+
+
 @router.get("/study-draft")
 def get_study_draft(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """Estado unico do formulario: valores mesclados, progresso e etapa para retomar."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     raw = (briefing.raw_data or {}) if briefing else {}
     values = _merge_study_values(tenant, raw)
@@ -1406,9 +1429,7 @@ def save_study_draft(
     db: Session = Depends(get_db),
 ):
     """Autosave parcial: nao regenera o Mapa Estrategico nem marca o estudo como enviado."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=payload.tenant_id)
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     if not briefing:
         briefing = ClientBriefing(tenant_id=tenant.id, raw_data={}, answers={})

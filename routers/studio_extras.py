@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -436,7 +436,11 @@ def export_monthly_report_html(
 class WorkspaceCreateIn(BaseModel):
     name: str = Field(..., min_length=2, max_length=180)
     niche: str = Field(default="Consultoria & Serviços", min_length=2, max_length=160)
-    social_handle: Optional[str] = None
+    social_handle: str = Field(..., min_length=2, max_length=120)
+
+
+class WorkspaceInstagramUpdateIn(BaseModel):
+    social_handle: str = Field(..., min_length=2, max_length=120)
 
 
 class InviteIn(BaseModel):
@@ -485,7 +489,35 @@ def agency_create_workspace(payload: WorkspaceCreateIn, current_user: User = Dep
     except ag.AgencyAccessError as exc:
         raise HTTPException(403, str(exc))
     except ValueError as exc:
-        raise HTTPException(422, str(exc))
+        raise HTTPException(400, str(exc))
+
+
+@agency_router.patch("/workspaces/{tenant_id}/instagram")
+def agency_update_workspace_instagram(
+    tenant_id: int,
+    payload: WorkspaceInstagramUpdateIn,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Vincula ou atualiza o @instagram obrigatório de um cliente da carteira."""
+    try:
+        t = ag.update_client_instagram_handle(
+            db,
+            user=current_user,
+            tenant_id=tenant_id,
+            social_handle=payload.social_handle,
+        )
+        return {
+            "tenant_id": t.id,
+            "name": t.name,
+            "social_handle": t.social_handle,
+        }
+    except LookupError as exc:
+        raise HTTPException(404, str(exc))
+    except ag.AgencyAccessError as exc:
+        raise HTTPException(403, str(exc))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
 
 
 @agency_router.get("/portfolio")

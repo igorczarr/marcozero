@@ -31,10 +31,22 @@ type PillarGroup = {
 
 const GROUPS: PillarGroup[] = [
   {
-    id: "meu-negocio",
-    label: "Meu Negócio",
-    matchPrefixes: ["/dashboard/meu-negocio", "/dashboard/pagina"],
+    id: "prisma",
+    label: "PRISMA",
+    matchPrefixes: [
+      "/dashboard/prisma",
+      "/dashboard/meu-negocio",
+      "/dashboard/persona",
+      "/dashboard/estrategia",
+      "/dashboard/radar",
+      "/dashboard/pagina",
+    ],
     items: [
+      {
+        name: "Estudo PRISMA Completo",
+        href: "/dashboard/prisma",
+        icon: Layers,
+      },
       {
         name: "Dados do Negócio",
         href: "/dashboard/meu-negocio",
@@ -48,19 +60,30 @@ const GROUPS: PillarGroup[] = [
     ],
   },
   {
-    id: "estudio",
-    label: "Estúdio e Biblioteca",
-    matchPrefixes: ["/dashboard/conteudo", "/dashboard/biblioteca"],
+    id: "plano",
+    label: "Plano & Calendário",
+    matchPrefixes: [
+      "/dashboard/conteudo",
+      "/dashboard/plano",
+      "/dashboard/mapa",
+      "/dashboard/projetos",
+      "/dashboard/biblioteca",
+    ],
     items: [
       {
-        name: "Estúdio de Conteúdo",
+        name: "Plano & Estúdio",
         href: "/dashboard/conteudo",
         icon: PenTool,
       },
       {
-        name: "Biblioteca & Swipe File",
+        name: "Swipe File",
         href: "/dashboard/biblioteca",
         icon: Bookmark,
+      },
+      {
+        name: "Fila de Tarefas",
+        href: "/dashboard/projetos",
+        icon: KanbanSquare,
       },
     ],
   },
@@ -69,24 +92,25 @@ const GROUPS: PillarGroup[] = [
     label: "Resultados",
     matchPrefixes: [
       "/dashboard/resultados",
-      "/dashboard/projetos",
+      "/dashboard/consultoria",
+      "/dashboard/comunidade",
       "/dashboard/partner",
     ],
     items: [
       {
-        name: "Resultados e Provas",
+        name: "Resultados & Provas",
         href: "/dashboard/resultados",
         icon: TrendingUp,
       },
       {
-        name: "Calendário de Conteúdo",
-        href: "/dashboard/projetos",
-        icon: KanbanSquare,
+        name: "Consultoria",
+        href: "/dashboard/consultoria",
+        icon: Building2,
       },
       {
-        name: "Agências e Consultorias",
-        href: "/dashboard/partner",
-        icon: Building2,
+        name: "Comunidade",
+        href: "/dashboard/comunidade",
+        icon: Users,
       },
     ],
   },

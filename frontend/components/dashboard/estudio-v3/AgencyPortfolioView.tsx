@@ -16,7 +16,9 @@ import {
   FileText,
   Layers,
   ShieldCheck,
+  Instagram,
 } from "lucide-react";
+import { getSafeAvatarUrl } from "@/lib/avatar";
 import {
   AccessibleWorkspacesSummary,
   AgencyApprovalQueueItem,
@@ -164,7 +166,15 @@ export default function AgencyPortfolioView({
 
   const handleCreateClient = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanHandle = newClientHandle.trim().replace(/^@+/, "");
     if (!newClientName.trim()) return;
+    if (!cleanHandle || !/^[a-zA-Z0-9._]{1,30}$/.test(cleanHandle)) {
+      setFeedback({
+        type: "err",
+        text: "Informe um @ do Instagram válido (ex.: @suamarca) para vincular o cliente ao estúdio.",
+      });
+      return;
+    }
     setCreatingClient(true);
     setFeedback(null);
     try {
@@ -174,7 +184,7 @@ export default function AgencyPortfolioView({
         body: JSON.stringify({
           name: newClientName.trim(),
           niche: newClientNiche.trim() || "Consultoria & Serviços",
-          social_handle: newClientHandle.trim() || undefined,
+          social_handle: `@${cleanHandle}`,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -450,13 +460,14 @@ export default function AgencyPortfolioView({
           </div>
           <div className="md:col-span-2">
             <label className="font-mono text-[10px] font-bold uppercase text-[var(--mz-muted)] block mb-1">
-              @ Instagram
+              @ Instagram *
             </label>
             <input
               type="text"
+              required
               value={newClientHandle}
               onChange={(e) => setNewClientHandle(e.target.value)}
-              placeholder="@cliente"
+              placeholder="@perfil_do_cliente"
               className="w-full px-3 py-2 rounded-xl bg-[var(--mz-bg)] border border-[var(--mz-rule)] text-xs text-[var(--mz-text)]"
             />
           </div>
@@ -535,15 +546,39 @@ export default function AgencyPortfolioView({
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="font-mono text-[9.5px] font-bold uppercase text-[var(--mz-gold-text)]">
-                        {client.niche} {client.social_handle ? `· ${client.social_handle}` : ""}
-                      </span>
-                      <h3 className="font-abhaya text-2xl font-bold text-[var(--mz-text)] leading-tight">
-                        {client.name}
-                      </h3>
+                    <div className="flex items-center gap-3 min-w-0">
+                      {client.avatar_url && getSafeAvatarUrl(client.avatar_url) ? (
+                        <img
+                          src={getSafeAvatarUrl(client.avatar_url) || ""}
+                          alt={client.name}
+                          className="w-10 h-10 rounded-full object-cover border border-[#C7A86F]/50 shrink-0"
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-full bg-[#131E34] text-[#EFEBE0] flex items-center justify-center font-abhaya text-lg font-bold shrink-0">
+                          {(client.name || "C").charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <span className="font-mono text-[9.5px] font-bold uppercase text-[var(--mz-gold-text)] block truncate">
+                          {client.niche}
+                        </span>
+                        <h3 className="font-abhaya text-2xl font-bold text-[var(--mz-text)] leading-tight truncate">
+                          {client.name}
+                        </h3>
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--mz-muted)] mt-0.5">
+                          <Instagram className="w-3 h-3 text-[#C7A86F]" />
+                          <span>{client.instagram_handle || client.social_handle || "Sem @ vinculado"}</span>
+                          {client.instagram_synced && typeof client.followers === "number" ? (
+                            <span className="text-[10px] font-bold text-emerald-700">
+                              · {client.followers.toLocaleString("pt-BR")} seg.
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-amber-700">· Aguardando sync</span>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--mz-subtle)] border border-[var(--mz-rule)] font-mono text-[9.5px] font-bold text-[var(--mz-text)]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--mz-subtle)] border border-[var(--mz-rule)] font-mono text-[9.5px] font-bold text-[var(--mz-text)] shrink-0">
                       {client.my_role_label}
                     </span>
                   </div>

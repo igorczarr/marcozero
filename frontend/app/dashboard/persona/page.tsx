@@ -83,6 +83,13 @@ export default function PersonaPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
+            href="/dashboard/prisma"
+            className="mz-btn-primary px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            Abrir Nova Visão 6 Módulos
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link
             href="/dashboard/meu-negocio"
             className="mz-btn-secondary px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-1.5"
           >
@@ -91,7 +98,7 @@ export default function PersonaPage() {
           </Link>
           <Link
             href="/dashboard/conteudo"
-            className="mz-btn-primary px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-1.5"
+            className="mz-btn-secondary px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-1.5"
           >
             Produzir no Estúdio
             <ArrowRight className="w-3.5 h-3.5" />

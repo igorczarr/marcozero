@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from database.models import Base
 import database.cost_models  # noqa: F401 - registra tabelas de unit economics e heartbeats no Base.metadata
 import database.growth_models  # noqa: F401 - registra tabelas P1 (Raio-X, Relatorios, WhatsApp, Parceiros)
+import database.copywriter_models  # noqa: F401 - registra tabelas Fase 3 (Copywriter Dedicado por Cliente)
 
 # Carrega as variáveis ocultas do ficheiro .env
 load_dotenv()

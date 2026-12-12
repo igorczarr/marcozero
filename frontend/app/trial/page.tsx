@@ -23,27 +23,45 @@ const PLAN_LABELS: Record<
   { name: string; monthly: number; annualTotal: number; isConsulting: boolean }
 > = {
   pro: {
-    name: "Acesso Marco Zero",
-    monthly: 29,
-    annualTotal: 247,
+    name: "Marco Zero · Pro",
+    monthly: 49,
+    annualTotal: 490,
     isConsulting: false,
   },
-  studio: {
-    name: "Consultoria Estratégica (Plano Anual)",
-    monthly: 597,
-    annualTotal: 597,
+  growth: {
+    name: "Marco Zero · Crescimento",
+    monthly: 147,
+    annualTotal: 1470,
+    isConsulting: false,
+  },
+  crescimento: {
+    name: "Marco Zero · Crescimento",
+    monthly: 147,
+    annualTotal: 1470,
+    isConsulting: false,
+  },
+  partner: {
+    name: "Marco Zero · Partner (Agências)",
+    monthly: 297,
+    annualTotal: 2970,
+    isConsulting: false,
+  },
+  consultoria_avulsa: {
+    name: "Consultoria Estratégica Avulsa",
+    monthly: 1000,
+    annualTotal: 1000,
     isConsulting: true,
   },
   consultoria_anual: {
-    name: "Consultoria Estratégica (Plano Anual)",
-    monthly: 597,
-    annualTotal: 597,
+    name: "Consultoria Estratégica Avulsa",
+    monthly: 1000,
+    annualTotal: 1000,
     isConsulting: true,
   },
-  partner: {
-    name: "Agências e Consultorias",
-    monthly: 1497,
-    annualTotal: 1497,
+  studio: {
+    name: "Consultoria Estratégica Avulsa",
+    monthly: 1000,
+    annualTotal: 1000,
     isConsulting: true,
   },
 };
@@ -53,17 +71,14 @@ function TrialSignupForm() {
   const searchParams = useSearchParams();
   const { isLoaded: isSignInLoaded, signIn: clerkSignIn } = useSignIn();
   const [googleLoading, setGoogleLoading] = useState(false);
-  const selectedPlanId = (searchParams.get("plan") || "pro").toLowerCase();
+  const selectedPlanId = (searchParams.get("plan") || "growth").toLowerCase();
+  const selectedPlan = PLAN_LABELS[selectedPlanId] || PLAN_LABELS.growth;
   const rawCycle = searchParams.get("cycle");
-  const selectedCycle =
-    rawCycle === "annual"
-      ? "annual"
-      : rawCycle === "monthly"
-      ? "monthly"
-      : selectedPlanId === "pro"
-      ? "monthly"
-      : "annual";
-  const selectedPlan = PLAN_LABELS[selectedPlanId] || PLAN_LABELS.pro;
+  const selectedCycle = selectedPlan.isConsulting
+    ? "annual"
+    : rawCycle === "annual"
+    ? "annual"
+    : "monthly";
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -194,12 +209,16 @@ function TrialSignupForm() {
               <div className="mt-4 p-3 rounded-2xl bg-[#FAF8F4] border border-[#C7A96F]/35 text-left flex items-center justify-between gap-3">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-wider text-[#8A6832] font-semibold">
-                    {selectedPlan.isConsulting ? "Pacote de Consultoria Anual" : "Assinatura de Software"}
+                    {selectedPlan.isConsulting
+                      ? "Serviço High-Ticket · Pagamento Único"
+                      : "Assinatura de Software · 7 Dias Livres"}
                   </div>
                   <div className="text-xs font-bold text-[#261810] mt-0.5">
                     {selectedPlan.name} ·{" "}
                     <span className="font-mono">
-                      {selectedPlan.isConsulting || selectedCycle === "annual"
+                      {selectedPlan.isConsulting
+                        ? `R$ ${selectedPlan.annualTotal.toLocaleString("pt-BR")} único`
+                        : selectedCycle === "annual"
                         ? `R$ ${selectedPlan.annualTotal.toLocaleString("pt-BR")}/ano`
                         : `R$ ${selectedPlan.monthly.toLocaleString("pt-BR")}/mês`}
                     </span>

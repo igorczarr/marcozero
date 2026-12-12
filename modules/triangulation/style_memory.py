@@ -48,27 +48,29 @@ class StyleMemoryStore:
     def _path(self, tenant_id: int) -> str:
         return os.path.join(self.memory_dir, f"tenant_{tenant_id}.json")
 
+    def has_local_state(self, tenant_id: int) -> bool:
+        """Indica se já existe arquivo de memória local em disco para o tenant."""
+        return os.path.exists(self._path(tenant_id))
+
+    @staticmethod
+    def _empty_state(tenant_id: int) -> Dict[str, Any]:
+        return {
+            "tenant_id": tenant_id,
+            "updated_at": None,
+            "edits": [],
+            "preferred_terms": {},
+            "avoided_terms": {},
+        }
+
     def _load(self, tenant_id: int) -> Dict[str, Any]:
         path = self._path(tenant_id)
         if not os.path.exists(path):
-            return {
-                "tenant_id": tenant_id,
-                "updated_at": None,
-                "edits": [],
-                "preferred_terms": {},
-                "avoided_terms": {},
-            }
+            return self._empty_state(tenant_id)
         try:
             with open(path, "r", encoding="utf-8") as fh:
                 return json.load(fh)
         except Exception:
-            return {
-                "tenant_id": tenant_id,
-                "updated_at": None,
-                "edits": [],
-                "preferred_terms": {},
-                "avoided_terms": {},
-            }
+            return self._empty_state(tenant_id)
 
     def _save(self, tenant_id: int, data: Dict[str, Any]) -> None:
         path = self._path(tenant_id)
@@ -77,27 +79,26 @@ class StyleMemoryStore:
             json.dump(data, fh, ensure_ascii=False, indent=2)
         os.replace(tmp, path)
 
-    def record_edit_delta(
-        self,
-        tenant_id: int,
-        piece_id: Optional[int],
+    @staticmethod
+    def _apply_edit_delta(
+        state: Dict[str, Any],
+        piece_id: Optional[Any],
         format_type: str,
         ai_draft: str,
         client_final: str,
         hook_final: str = "",
-    ) -> Dict[str, Any]:
-        """Registra um par de edição e atualiza termos preferidos/evitados do cliente."""
+        recorded_at: Optional[str] = None,
+    ) -> bool:
         draft_clean = (ai_draft or "").strip()
         final_clean = (client_final or "").strip()
         if not final_clean:
-            return self.get_profile(tenant_id)
+            return False
 
-        state = self._load(tenant_id)
         draft_terms = _extract_terms(draft_clean)
         final_terms = _extract_terms(final_clean)
 
-        added = [w for w, c in (final_terms - draft_terms).most_common(12)]
-        removed = [w for w, c in (draft_terms - final_terms).most_common(12)]
+        added = [w for w, _ in (final_terms - draft_terms).most_common(12)]
+        removed = [w for w, _ in (draft_terms - final_terms).most_common(12)]
 
         pref = state.setdefault("preferred_terms", {})
         avoid = state.setdefault("avoided_terms", {})
@@ -106,13 +107,12 @@ class StyleMemoryStore:
         for w in removed:
             avoid[w] = int(avoid.get(w, 0)) + 1
 
-        # Calcula métrica simples de distância de edição (razão de mudança)
-        changed = draft_clean != final_clean
+        timestamp = recorded_at or datetime.now(timezone.utc).isoformat()
         record = {
             "piece_id": piece_id,
             "format": format_type,
-            "changed": changed,
-            "recorded_at": datetime.now(timezone.utc).isoformat(),
+            "changed": draft_clean != final_clean,
+            "recorded_at": timestamp,
             "hook_final": (hook_final or "")[:240],
             "ai_draft_excerpt": draft_clean[:400],
             "client_final_excerpt": final_clean[:600],
@@ -122,11 +122,58 @@ class StyleMemoryStore:
 
         edits: List[Dict[str, Any]] = state.setdefault("edits", [])
         edits.append(record)
-        # Mantém as 40 edições mais recentes no arquivo leve
         state["edits"] = edits[-40:]
-        state["updated_at"] = record["recorded_at"]
-        self._save(tenant_id, state)
+        state["updated_at"] = timestamp
+        return True
 
+    def record_edit_delta(
+        self,
+        tenant_id: int,
+        piece_id: Optional[Any],
+        format_type: str,
+        ai_draft: str,
+        client_final: str,
+        hook_final: str = "",
+    ) -> Dict[str, Any]:
+        """Registra um par de edição e atualiza termos preferidos/evitados do cliente."""
+        state = self._load(tenant_id)
+        if self._apply_edit_delta(
+            state=state,
+            piece_id=piece_id,
+            format_type=format_type,
+            ai_draft=ai_draft,
+            client_final=client_final,
+            hook_final=hook_final,
+        ):
+            self._save(tenant_id, state)
+        return self.get_profile(tenant_id)
+
+    def rehydrate_from_records(
+        self,
+        tenant_id: int,
+        records: List[Dict[str, Any]],
+        force: bool = False,
+    ) -> Dict[str, Any]:
+        """Reconstrói o cache JSON em disco a partir de registros persistidos no PostgreSQL."""
+        if self.has_local_state(tenant_id) and not force:
+            return self.get_profile(tenant_id)
+
+        state = self._empty_state(tenant_id)
+        applied = False
+        for item in records:
+            ok = self._apply_edit_delta(
+                state=state,
+                piece_id=item.get("piece_id"),
+                format_type=str(item.get("format_type") or "reels"),
+                ai_draft=str(item.get("ai_draft") or ""),
+                client_final=str(item.get("client_final") or ""),
+                hook_final=str(item.get("hook_final") or ""),
+                recorded_at=item.get("recorded_at"),
+            )
+            applied = applied or ok
+
+        if applied:
+            self._save(tenant_id, state)
         return self.get_profile(tenant_id)
 
     def get_profile(self, tenant_id: int) -> Dict[str, Any]:

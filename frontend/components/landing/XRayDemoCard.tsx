@@ -100,7 +100,7 @@ const SWIPE_CASE_STUDIES: Record<CaseId, SwipeCaseStudy> = {
         templateWithMarkers:
           "“Comente [PALAVRA-CHAVE DO SEU NICHO] aqui embaixo que eu te envio no Direct [DIAGNÓSTICO / PROTOCOLO PRÁTICO DA SUA CONSULTA].”",
         personalizedText:
-          "“Comente METABOLISMO aqui embaixo que eu te envio no Direct os 3 marcadores que avalio na primeira consulta para destravar a perda de gordura.”",
+          "“Comente METABOLISMO aqui embaixo que eu te envio no Direct os 3 marcadores que avalio na primeira consulta para acelerar a perda de gordura.”",
         alteredPoints: ["METABOLISMO", "os 3 marcadores que avalio na primeira consulta"],
       },
     ],
@@ -298,7 +298,7 @@ const SWIPE_CASE_STUDIES: Record<CaseId, SwipeCaseStudy> = {
       {
         tag: "BLOCO 4 · CONVITE PARA AVALIAÇÃO",
         templateWithMarkers:
-          "“Comente [PALAVRA-CHAVE PREMIUM] para receber no Direct [ESTUDO DE CASOS / DOSSIÊ VISUAL].”",
+          "“Comente [PALAVRA-CHAVE PREMIUM] para receber no Direct [ESTUDO DE CASOS / GUIA VISUAL].”",
         personalizedText:
           "“Comente NATURAL aqui embaixo que eu te envio no Direct 4 estudos de caso mostrando a diferença entre a porcelana industrial e a escultura translúcida.”",
         alteredPoints: [
@@ -370,12 +370,12 @@ export function XRayDemoCard() {
       <div className="px-5 sm:px-7 py-5 border-b border-[#3E2B1E]/12 bg-[#111113] text-[#FAF8F4] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C7A96F] font-bold">
-            {SWIPE_VERIFIED_FLOOR}+ MODELOS NO SWIPE FILE · MOLDAGEM PARA CADA OBJETIVO
+            ACERVO DE {SWIPE_VERIFIED_FLOOR}+ CARTAS CLÁSSICAS · MOLDAGEM AUTORAL 85/15
           </div>
           <p className="text-xs text-[#FAF8F4]/80">
-            Alterne entre as áreas abaixo: veja como usamos{" "}
-            <strong className="text-[#FAF8F4]">estruturas diferentes do Swipe File</strong> para cada objetivo
-            de conteúdo e indicamos exatamente onde você faz a moldagem para o seu negócio:
+            Alterne entre as quatro operações abaixo: veja como o Marco Zero seleciona{" "}
+            <strong className="text-[#FAF8F4]">estruturas distintas do Swipe File</strong> conforme
+            o nível de consciência da categoria e destaca em dourado os 15% da sua autoralidade:
           </p>
         </div>
 
@@ -574,20 +574,18 @@ export function XRayDemoCard() {
             <p className="text-xs text-[#56463A] leading-relaxed">{study.radarSignal}</p>
           </div>
 
-          {/* 4. Orientação + Sugestões de CTAs */}
+          {/* 4. Orientação + Brand Guard */}
           <div className="p-4 rounded-2xl bg-[#111113] text-[#FAF8F4] border border-[#C7A96F]/40 space-y-2">
             <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#C7A96F] font-bold">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A96F]" />
-              CHAMADAS E TRECHOS SUGERIDOS AUTOMATICAMENTE
+              MODELO 85/15 + BRAND GUARD REGULATÓRIO
             </div>
             <p className="text-xs text-[#FAF8F4]/85 leading-relaxed">
-              Você não precisa adivinhar o que alterar: o Marco Zero sugere as{" "}
-              <strong className="text-[#FAF8F4]">chamadas para ação (CTA)</strong> e cada trecho que
-              você deve completar no modelo — usando diretamente o seu{" "}
-              <strong className="text-[#C7A96F]">
-                Estudo de Público, Posicionamento, Linha Editorial e Mercado
-              </strong>
-              .
+              A engenharia entrega 85% da estrutura pronta — com{" "}
+              <strong className="text-[#FAF8F4]">chamada para ação (CTA)</strong>, voz literal do
+              público e blindagem contra clichês de IA e normas de conselhos (CFM, CFO, OAB, CRP,
+              CFC, CONAR) — enquanto você assina os{" "}
+              <strong className="text-[#C7A96F]">15% autorais</strong> com seus casos e critérios.
             </p>
           </div>
         </div>

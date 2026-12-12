@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy import or_, and_, desc
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database.marco_zero_models import ScoutItemHistory, ScoutRunLog
@@ -256,7 +257,17 @@ def get_active_scout_data(
         db.add(run_record)
         today_run = run_record
 
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing_run = db.query(ScoutRunLog).filter(
+            ScoutRunLog.tenant_id == tenant.id,
+            ScoutRunLog.run_date == today,
+        ).first()
+        if existing_run:
+            return _assemble_scout_from_db(db, tenant.id, existing_run)
+        raise
 
     return _assemble_scout_from_db(db, tenant.id, today_run, sources_override=fresh_scout.get("sources"))
 

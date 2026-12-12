@@ -243,7 +243,7 @@ export function ConsultoriaHub() {
       const data = await res.json();
       setSelectedEixoModal(data);
     } catch (err: any) {
-      alert("Não foi possível abrir o dossiê: " + err.message);
+      alert("Não foi possível abrir o estudo: " + err.message);
     } finally {
       setLoadingEixo(false);
     }
@@ -339,7 +339,7 @@ export function ConsultoriaHub() {
                   Pacote Ativo
                 </div>
                 <div className="text-xs font-bold text-[#261810]">
-                  Consultoria Anual + 4 Dossiês
+                  Consultoria Anual + 4 Estudos
                 </div>
               </div>
             </div>
@@ -549,7 +549,7 @@ export function ConsultoriaHub() {
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
-            Central dos 4 Dossiês em PDF
+            Central dos 4 Estudos em PDF
             <span className="font-mono text-[10px] opacity-75">
               (Persona · Branding · Linha · Copy)
             </span>
@@ -830,7 +830,7 @@ export function ConsultoriaHub() {
             {/* Cabeçalho Oficial do Dossiê */}
             <div className="border-b border-[#3E2B1E]/15 pb-5">
               <div className="flex items-center justify-between text-[11px] font-mono text-[#8A6832] uppercase tracking-wider mb-2">
-                <span>MARCO ZERO · DOSSIÊ ESTRATÉGICO OFICIAL</span>
+                <span>MARCO ZERO · ESTUDO ESTRATÉGICO OFICIAL</span>
                 <span>CONFIDENCIAL · USO EXCLUSIVO</span>
               </div>
               <h2 className="font-abhaya text-3xl sm:text-4xl font-bold text-[#090909]">
@@ -1032,7 +1032,7 @@ export function ConsultoriaHub() {
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#3E2B1E]/15 text-[#261810] focus:outline-none focus:border-[#8A6832]"
                   >
                     <option value="agendada">Agendada (Confirmada)</option>
-                    <option value="em_preparacao">Em Preparação dos Dossiês</option>
+                    <option value="em_preparacao">Em Preparação dos Estudos</option>
                     <option value="aguardando_agendamento">Aguardando Agendamento</option>
                     <option value="concluida">Concluída</option>
                   </select>

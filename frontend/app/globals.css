@@ -319,14 +319,14 @@ h3,
     display: none;
   }
 
-  /* Contêiner responsivo para monitores 720p, 1080p e 2160p (4K) com margens equilibradas */
+  /* Contêiner editorial equilibrado — evita achatamento em telas largas */
   .mz-shell {
     width: 100%;
-    max-width: 2400px;
+    max-width: 1280px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: clamp(1rem, 3vw, 4.5rem);
-    padding-right: clamp(1rem, 3vw, 4.5rem);
+    padding-left: clamp(1.25rem, 4vw, 3rem);
+    padding-right: clamp(1.25rem, 4vw, 3rem);
   }
 }
 

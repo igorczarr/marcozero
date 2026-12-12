@@ -18,6 +18,8 @@ import {
   Radar,
   Sliders,
 } from "lucide-react";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import OlavoStudioPanel from "./OlavoStudioPanel";
 import {
   PieceFormat,
   ProductionDraftBlock,
@@ -93,6 +95,9 @@ export default function BatchProductionView({
   const [batchAdvancing, setBatchAdvancing] = useState(false);
   const [copiedPiece, setCopiedPiece] = useState(false);
   const [feedbackToast, setFeedbackToast] = useState<string | null>(null);
+  const [divergenceWarnings, setDivergenceWarnings] = useState<string[]>([]);
+  const [overrideAcknowledged, setOverrideAcknowledged] = useState(false);
+  const { activeTenantId } = useActiveClient();
 
   const hydrateEditorFromItem = (item: ProductionQueueItem | undefined) => {
     if (!item) return;
@@ -104,6 +109,8 @@ export default function BatchProductionView({
     setEditCaptionCta(item.draft.caption_cta || "");
     setEditVisualDirection(item.draft.visual_direction || item.draft.art_brief?.summary || "");
     setEditReviewNotes(item.draft.review_notes || "");
+    setDivergenceWarnings(item.draft.formula_divergence_warnings || []);
+    setOverrideAcknowledged(Boolean(item.draft.formula_override_acknowledged));
     setCheckedArtItems({});
     setSelectedSwipeOverride(
       item.swipe_library_item_id ? `db-${item.swipe_library_item_id}` : swipeHighlights[0]?.id || ""
@@ -259,6 +266,7 @@ export default function BatchProductionView({
           visual_direction: editVisualDirection,
           review_notes: editReviewNotes,
           target_status: opts?.targetStatus || undefined,
+          acknowledge_formula_override: overrideAcknowledged,
         }),
       });
       if (res.ok) {
@@ -690,6 +698,37 @@ export default function BatchProductionView({
                   </div>
                 </div>
               </div>
+
+              {/* ASSISTENTE EMBUTIDO DO OLAVO (COPYWRITER SÊNIOR DA PEÇA) */}
+              <OlavoStudioPanel
+                apiUrl={apiUrl}
+                tenantId={activeTenantId}
+                activeItem={activeItem}
+                editBlocks={editBlocks}
+                editHook={editCaptionHook}
+                editCaptionBody={editCaptionBody}
+                editCta={editCaptionCta}
+                divergenceWarnings={divergenceWarnings}
+                overrideAcknowledged={overrideAcknowledged}
+                onToggleOverrideAcknowledged={setOverrideAcknowledged}
+                onApplyOlavoSuggestion={({ blocks, hook, captionBody, cta }) => {
+                  if (blocks) setEditBlocks(blocks);
+                  if (hook !== undefined) setEditCaptionHook(hook);
+                  if (captionBody !== undefined) setEditCaptionBody(captionBody);
+                  if (cta !== undefined) setEditCaptionCta(cta);
+                }}
+                onRestoreOriginalFormula={() => {
+                  const snap = activeItem.draft.olavo_formula_snapshot;
+                  if (!snap) return;
+                  if (snap.original_blocks) setEditBlocks(snap.original_blocks);
+                  if (snap.original_hook !== undefined) setEditCaptionHook(snap.original_hook);
+                  if (snap.original_caption_body !== undefined) setEditCaptionBody(snap.original_caption_body);
+                  if (snap.original_cta !== undefined) setEditCaptionCta(snap.original_cta);
+                  setDivergenceWarnings([]);
+                  setOverrideAcknowledged(false);
+                }}
+                getAuthHeaders={getAuthHeaders}
+              />
 
               {/* FRENTE 01: ROTEIRO EM BLOCOS (MÓDULO 3) */}
               {subTab === "script" && (

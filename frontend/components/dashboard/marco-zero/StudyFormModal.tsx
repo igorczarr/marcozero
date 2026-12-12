@@ -16,8 +16,9 @@ import {
   Compass,
   RotateCw,
 } from "lucide-react";
-import { apiFetch } from "./api";
+import { ApiError, apiFetch } from "./api";
 import { useBilling } from "@/components/dashboard/BillingGate";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
 
 interface StudyFormModalProps {
   isOpen: boolean;
@@ -77,6 +78,7 @@ export function StudyFormModal({
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState<number>(1);
   const [saving, setSaving] = useState<boolean>(false);
+  const { activeTenantId } = useActiveClient();
   const billing = useBilling();
   const canAccessPersonaStudy = billing?.canAccessPersonaStudy ?? true;
   const isTrial = billing?.isTrial ?? false;
@@ -142,7 +144,14 @@ export function StudyFormModal({
     try {
       const res = await apiFetch<{ saved_at: string; progress: { percent: number } }>(
         "/api/business-memory/study-draft",
-        { method: "PUT", body: JSON.stringify({ fields: fieldsToSave, step: stepRef.current }) }
+        {
+          method: "PUT",
+          body: JSON.stringify({
+            fields: fieldsToSave,
+            step: stepRef.current,
+            tenant_id: activeTenantId ?? undefined,
+          }),
+        }
       );
       setSavedAt(res.saved_at);
       setPercent(res.progress.percent);
@@ -167,8 +176,9 @@ export function StudyFormModal({
 
   const checkIntegrity = async () => {
     try {
+      const qs = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
       const res = await apiFetch<{ warnings: Array<IntegrityWarning | string>; missing_required: string[] }>(
-        "/api/prisma/briefing/integrity"
+        `/api/prisma/briefing/integrity${qs}`
       );
       setWarnings(res.warnings || []);
       setMissingRequired(res.missing_required || []);
@@ -188,6 +198,7 @@ export function StudyFormModal({
     setErrorMsg(null);
     setLoadingSchema(true);
 
+    const qs = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     Promise.all([
       apiFetch<PrismaSchema>("/api/prisma/schema"),
       apiFetch<{
@@ -196,8 +207,8 @@ export function StudyFormModal({
         resume_step: number;
         last_step: number | null;
         saved_at: string | null;
-      }>("/api/business-memory/study-draft"),
-      apiFetch<{ warnings: Array<IntegrityWarning | string>; missing_required: string[] }>("/api/prisma/briefing/integrity"),
+      }>(`/api/business-memory/study-draft${qs}`),
+      apiFetch<{ warnings: Array<IntegrityWarning | string>; missing_required: string[] }>(`/api/prisma/briefing/integrity${qs}`),
       apiFetch<{
         macros: Array<{
           slug: string;
@@ -260,6 +271,11 @@ export function StudyFormModal({
         method: "POST",
         body: JSON.stringify({
           depth: formData.research_depth || "essencial",
+          tenant_id: activeTenantId ?? undefined,
+          data_authorization:
+            formData.data_authorization === "sim" || formData.data_authorization === "true"
+              ? true
+              : undefined,
         }),
       });
 
@@ -275,6 +291,18 @@ export function StudyFormModal({
       }
       onClose();
     } catch (err) {
+      if (err instanceof ApiError && err.status === 409) {
+        onSuccess(
+          err.studyId
+            ? `Estudo PRISMA #${err.studyId} já está em andamento. Conectando ao acompanhamento em tempo real.`
+            : "Já existe um estudo PRISMA em andamento. Conectando ao acompanhamento."
+        );
+        if (onStudyStarted && err.studyId) {
+          onStudyStarted(err.studyId);
+        }
+        onClose();
+        return;
+      }
       setErrorMsg(
         (err as Error).message || "Erro ao disparar estudo PRISMA. Verifique os campos obrigatórios."
       );

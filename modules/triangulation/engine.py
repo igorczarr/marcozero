@@ -25,6 +25,7 @@ from modules.conversion.proof_vault import ProofVaultStore
 from modules.prisma_engine.dossier_store import get_latest_dossier, get_latest_study_attempt
 from modules.triangulation.stepps_evaluator import evaluate_stepps_and_slop
 from modules.triangulation.style_memory import StyleMemoryStore
+from modules.triangulation.style_memory_hydration import ensure_style_memory_hydrated
 from modules.triangulation.swipe_indexer import SwipeBlueprintIndexer
 
 logger = logging.getLogger("marco_zero.triangulation.engine")
@@ -345,7 +346,11 @@ class TriangulationEngine:
         # ------------------------------------------------------------------
         # 4. STYLE MEMORY & COFRE DE PROVA SOCIAL (LGPD AUTORIZADO)
         # ------------------------------------------------------------------
-        style_profile = self.style_memory.get_profile(tenant.id)
+        style_profile = ensure_style_memory_hydrated(
+            db,
+            tenant.id,
+            style_store=self.style_memory,
+        )
         matched_proof = self.proof_vault.match_proof_for_context(
             tenant_id=tenant.id,
             text_hint=f"{effective_topic} {persona_ctx['pain_point']} {persona_ctx['false_belief']}",

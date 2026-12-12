@@ -5,6 +5,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 export const API_BASE = API_URL;
 
+export class ApiError extends Error {
+  status: number;
+  detail: unknown;
+  studyId?: number;
+
+  constructor(message: string, status: number, detail: unknown = null, studyId?: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.detail = detail;
+    this.studyId = studyId;
+  }
+}
+
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
   return sessionStorage.getItem("orion_token") || localStorage.getItem("orion_token");
@@ -53,7 +67,30 @@ export async function apiFetch<T = unknown>(path: string, init: RequestInit = {}
   }
 
   if (!res.ok) {
-    throw new Error(body?.detail || body?.message || `Falha na requisição (${res.status}).`);
+    const rawDetail = body?.detail;
+    let message = "";
+    let studyId: number | undefined;
+    if (typeof rawDetail === "string") {
+      message = rawDetail;
+    } else if (Array.isArray(rawDetail)) {
+      message = rawDetail
+        .map((item) => (typeof item?.msg === "string" ? item.msg : ""))
+        .filter(Boolean)
+        .join("; ");
+    } else if (rawDetail && typeof rawDetail === "object") {
+      const baseMsg = typeof rawDetail.message === "string" ? rawDetail.message : "";
+      const labels = Array.isArray(rawDetail.missing_labels) ? rawDetail.missing_labels.filter(Boolean) : [];
+      message = labels.length > 0 && baseMsg ? `${baseMsg} (${labels.join(", ")})` : baseMsg;
+      if (typeof rawDetail.study_id === "number") {
+        studyId = rawDetail.study_id;
+      }
+    }
+    throw new ApiError(
+      message || body?.message || `Falha na requisição (${res.status}).`,
+      res.status,
+      rawDetail,
+      studyId
+    );
   }
   return body as T;
 }

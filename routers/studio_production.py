@@ -54,6 +54,7 @@ class QueueItemDraftUpdate(BaseModel):
     visual_direction: Optional[str] = None
     review_notes: Optional[str] = None
     target_status: Optional[PlanItemStatus] = None
+    acknowledge_formula_override: bool = False
 
 
 class BatchStatusTransitionRequest(BaseModel):
@@ -170,6 +171,7 @@ def update_queue_item_draft_endpoint(
             visual_direction=payload.visual_direction,
             review_notes=payload.review_notes,
             target_status=payload.target_status,
+            acknowledge_formula_override=payload.acknowledge_formula_override,
         )
         return {"success": True, "item": updated}
     except ValueError as exc:
