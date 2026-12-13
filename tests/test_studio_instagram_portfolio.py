@@ -140,6 +140,7 @@ def test_deep_instagram_profile_metrics_goals_and_idor_protection():
                     "following": 310,
                     "posts_count": 48,
                     "engagement_rate": 3.4,
+                    "profile_pic_b64": "ZmFrZV9iNjRfY29udGVudF9mb3JfaGFzaF90ZXN0",
                     "last_synced_at": datetime.now(timezone.utc).isoformat(),
                 }
             },
@@ -197,16 +198,19 @@ def test_deep_instagram_profile_metrics_goals_and_idor_protection():
         owner_headers = {"Authorization": f"Bearer {create_access_token({'sub': owner.email})}"}
         outsider_headers = {"Authorization": f"Bearer {create_access_token({'sub': outsider.email})}"}
 
-        # 1) Portfolio profiles lista ambos os clientes reais
+        # 1) Portfolio profiles lista ambos os clientes reais e inclui ?v= no avatar_url
         res_port = client.get("/api/instagram/portfolio-profiles", headers=owner_headers)
         assert res_port.status_code == 200
         port_data = res_port.json()
         assert port_data["total"] == 2
+        synced_prof = next(p for p in port_data["profiles"] if p["tenant_id"] == tenant.id)
+        assert synced_prof["avatar_url"].startswith(f"/api/instagram/avatar/{tenant.id}?v=")
 
         # 2) Deep profile do tenant sincronizado calcula breakdown, delta real e metas dual-horizon
         res_deep = client.get(f"/api/instagram/deep-profile?tenant_id={tenant.id}", headers=owner_headers)
         assert res_deep.status_code == 200
         deep = res_deep.json()
+        assert deep["avatar_url"].startswith(f"/api/instagram/avatar/{tenant.id}?v=")
         assert deep["sync_status"] == "synced"
         assert deep["followers"] == 2500
         assert deep["growth"]["followers_delta_30d"] == 300
@@ -302,3 +306,23 @@ def test_avatar_migrates_legacy_id_persists_b64_and_never_caches_svg_immutable(m
         assert "no-store" in res_svg.headers.get("cache-control", "")
     finally:
         db.close()
+
+
+def test_avatar_proxy_fallback_no_store_and_no_cross_tenant_leak(monkeypatch, tmp_path):
+    fake_router_file = tmp_path / "routers" / "instagram.py"
+    fake_router_file.parent.mkdir(parents=True, exist_ok=True)
+    fake_router_file.write_text("# test path anchor", encoding="utf-8")
+    monkeypatch.setattr("routers.instagram.__file__", str(fake_router_file))
+
+    avatar_dir = tmp_path / "storage" / "avatars"
+    avatar_dir.mkdir(parents=True, exist_ok=True)
+    other_tenant_bytes = b"\xff\xd8\xff\xe0" + (b"\x22" * 700)
+    (avatar_dir / "888888.jpg").write_bytes(other_tenant_bytes)
+
+    client = _make_client()
+    res = client.get("/api/instagram/avatar-proxy?url=https://invalid.invalid/missing.jpg")
+    assert res.status_code == 200
+    assert res.headers["content-type"].startswith("image/svg+xml")
+    assert "no-store" in res.headers.get("cache-control", "")
+    assert "immutable" not in res.headers.get("cache-control", "")
+    assert res.content != other_tenant_bytes

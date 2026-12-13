@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getSafeAvatarUrl } from "@/lib/avatar";
 import {
   Instagram,
   Globe,
@@ -127,6 +128,7 @@ export function LinkpageClassic({ data }: { data: LinkpageData }) {
     : "bg-[#05070D]";
 
   const subdomainDisplay = data.slug ? `${data.slug}.vrtice.com.br` : "vrtice.com.br";
+  const safeAvatar = getSafeAvatarUrl(data.avatar_url);
 
   return (
     <div className={`max-w-md mx-auto min-h-screen ${themeBg} flex flex-col items-center py-12 px-5 sm:px-6 relative overflow-hidden font-inter text-[#F5F5F0]`}>
@@ -140,10 +142,11 @@ export function LinkpageClassic({ data }: { data: LinkpageData }) {
       {/* 1. HERO: AVATAR / MONOGRAMA + NOME + POSICIONAMENTO */}
       {/* ============================================================== */}
       <div className="z-10 flex flex-col items-center w-full text-center mb-6">
-        {data.avatar_url ? (
+        {safeAvatar ? (
           <img 
-            src={data.avatar_url} 
+            src={safeAvatar} 
             alt={data.name} 
+            referrerPolicy="no-referrer"
             className="w-24 h-24 rounded-full object-cover border-2 shadow-xl mb-4"
             style={{ borderColor: color }}
           />

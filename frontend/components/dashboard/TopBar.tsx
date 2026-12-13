@@ -32,6 +32,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useMarcoZeroTheme } from "./ThemeContext";
 import { getSafeAvatarUrl } from "@/lib/avatar";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
 import { GlobalClientSelector } from "./GlobalClientSelector";
 
 // Animação contínua e sempre ativa em outline para a marca oficial Vértice
@@ -102,6 +103,7 @@ export function TopBar() {
   const router = useRouter();
   const clerk = useClerk();
   const { theme, toggleTheme } = useMarcoZeroTheme();
+  const { activeClient } = useActiveClient();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [commandQuery, setCommandQuery] = useState("");
@@ -116,6 +118,7 @@ export function TopBar() {
   const [founderName, setFounderName] = useState<string>("");
   const [brandName, setBrandName] = useState<string>("");
   const [localAvatar, setLocalAvatar] = useState<string>("");
+  const [avatarFailed, setAvatarFailed] = useState<boolean>(false);
 
   const commandInputRef = useRef<HTMLInputElement>(null);
 
@@ -388,10 +391,15 @@ export function TopBar() {
   const initial = displayName.charAt(0).toUpperCase();
 
   const rawAvatar =
-    localAvatar ||
+    activeClient?.avatar_url ||
     clientInfo?.avatar_url ||
-    (clientInfo as any)?.metrics?.profile_pic_url;
+    (clientInfo as any)?.metrics?.profile_pic_url ||
+    localAvatar;
   const avatarSrc = getSafeAvatarUrl(rawAvatar);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [avatarSrc]);
 
   const getSectionTitle = () => {
     if (pathname === "/dashboard") return "Início";
@@ -530,14 +538,13 @@ export function TopBar() {
               >
                 {/* Avatar com Anel Escultural Soberano */}
                 <div className="p-[1.5px] rounded-full bg-gradient-to-tr from-[#8C6E38] via-[#DFBE8C] to-[#C7A96F] shrink-0">
-                  {avatarSrc ? (
+                  {avatarSrc && !avatarFailed ? (
                     <img
+                      key={avatarSrc}
                       src={avatarSrc}
                       alt={displayName}
                       referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
+                      onError={() => setAvatarFailed(true)}
                       className="w-7 h-7 rounded-full object-cover"
                     />
                   ) : (
@@ -576,11 +583,13 @@ export function TopBar() {
                     >
                       {/* Cabeçalho do Perfil */}
                       <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--mz-subtle)]/60 border border-[var(--mz-rule-subtle)] mb-2">
-                        {avatarSrc ? (
+                        {avatarSrc && !avatarFailed ? (
                           <img
+                            key={avatarSrc}
                             src={avatarSrc}
                             alt={displayName}
                             referrerPolicy="no-referrer"
+                            onError={() => setAvatarFailed(true)}
                             className="w-9 h-9 rounded-full object-cover shrink-0 border border-[var(--mz-gold)] shadow-xs"
                           />
                         ) : (

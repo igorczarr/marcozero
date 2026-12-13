@@ -15,7 +15,7 @@ export function getSafeAvatarUrl(url?: string | null): string | null {
 
   const withBust = (raw: string): string => {
     if (!raw.includes("/api/instagram/avatar/") || raw.includes("v=")) return raw;
-    return `${raw}${raw.includes("?") ? "&" : "?"}v=ig2`;
+    return `${raw}${raw.includes("?") ? "&" : "?"}v=ig3`;
   };
 
   // Se já for uma rota relativa da API

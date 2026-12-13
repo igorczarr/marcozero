@@ -183,6 +183,12 @@ export default function ConfiguracoesPage() {
   const [syncingApify, setSyncingApify] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState<string | null>(null);
   const [syncFeedback, setSyncFeedback] = useState<string | null>(null);
+  const [avatarImgFailed, setAvatarImgFailed] = useState<boolean>(false);
+
+  const resolvedConfigAvatar = getSafeAvatarUrl(profile.instagram_real?.profile_pic_url);
+  useEffect(() => {
+    setAvatarImgFailed(false);
+  }, [resolvedConfigAvatar]);
   const [taxonomyMacros, setTaxonomyMacros] = useState<
     Array<{
       slug: string;
@@ -534,14 +540,13 @@ export default function ConfiguracoesPage() {
 
           {/* Cartão de Identidade Visual Oficial (Foto do Perfil Importada via Apify) */}
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)]">
-            {profile.instagram_real?.profile_pic_url && getSafeAvatarUrl(profile.instagram_real.profile_pic_url) ? (
+            {resolvedConfigAvatar && !avatarImgFailed ? (
               <img
-                src={getSafeAvatarUrl(profile.instagram_real.profile_pic_url)!}
+                key={resolvedConfigAvatar}
+                src={resolvedConfigAvatar}
                 alt={profile.founder_name}
                 referrerPolicy="no-referrer"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
+                onError={() => setAvatarImgFailed(true)}
                 className="w-14 h-14 rounded-2xl object-cover border-2 border-[var(--mz-gold)] shadow-sm shrink-0"
               />
             ) : (

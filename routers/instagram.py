@@ -24,6 +24,7 @@ from database.models import (
 from modules.studio.instagram_analytics import (
     build_deep_instagram_profile,
     build_portfolio_instagram_profiles,
+    build_tenant_avatar_url,
     resolve_authorized_tenant,
 )
 
@@ -211,12 +212,9 @@ def get_instagram_metrics(
     posts_count = ig_real.get("posts_count", ph.posts_count if ph else 0)
     engagement_rate = ig_real.get("engagement_rate", 0.0)
     profile_pic = ig_real.get("profile_pic_url") or current_user.avatar_url or ""
-    if (
-        profile_pic.startswith("/api/instagram/avatar/")
-        or ig_real.get("profile_pic_b64")
-        or clean_handle
-    ):
-        profile_pic = f"/api/instagram/avatar/{tenant.id}"
+    resolved_avatar = build_tenant_avatar_url(tenant, has_real_sync=bool(clean_handle))
+    if resolved_avatar:
+        profile_pic = resolved_avatar
 
     return {
         "handle": ig_real.get("handle") or (f"@{clean_handle}" if clean_handle else ""),
@@ -244,7 +242,7 @@ def get_cached_avatar(tenant_id: int, db: Session = Depends(get_db)):
     image_headers = {
         "Cross-Origin-Resource-Policy": "cross-origin",
         "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": "public, max-age=3600, must-revalidate",
     }
     fallback_headers = {
         "Cross-Origin-Resource-Policy": "cross-origin",
@@ -355,65 +353,70 @@ def proxy_avatar(
     Proxy seguro para fotos de perfil do Instagram.
     Remove restrições de CORS e Cross-Origin-Resource-Policy da Meta (ERR_BLOCKED_BY_RESPONSE.NotSameOrigin).
     """
+    matched_tenant: Optional[Tenant] = None
     target_url = url
     if not target_url and handle:
         clean = clean_db_username(handle)
         tp = db.query(TrackedProfile).filter(TrackedProfile.username == clean).first()
         if tp:
-            tenant = db.query(Tenant).filter(Tenant.id == tp.tenant_id).first()
-            if tenant and tenant.linkpage_data:
+            matched_tenant = db.query(Tenant).filter(Tenant.id == tp.tenant_id).first()
+            if matched_tenant and matched_tenant.linkpage_data:
                 target_url = (
-                    tenant.linkpage_data.get("instagram_real", {}).get("profile_pic_raw_hd") or
-                    tenant.linkpage_data.get("instagram_real", {}).get("profile_pic_url")
+                    matched_tenant.linkpage_data.get("instagram_real", {}).get("profile_pic_raw_hd")
+                    or matched_tenant.linkpage_data.get("instagram_real", {}).get("profile_pic_url")
                 )
 
     if not target_url:
         raise HTTPException(status_code=400, detail="URL ou handle da imagem necessária.")
 
-    headers = {
+    image_headers = {
         "Cross-Origin-Resource-Policy": "cross-origin",
         "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "public, max-age=604800, immutable",
+        "Cache-Control": "public, max-age=3600, must-revalidate",
+    }
+    fallback_headers = {
+        "Cross-Origin-Resource-Policy": "cross-origin",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-store, max-age=0",
     }
 
     try:
-        import ssl
-        ssl_ctx = ssl._create_unverified_context()
         req = urllib.request.Request(
             target_url,
             headers={
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
                 "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
                 "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
-            }
+            },
         )
-        with urllib.request.urlopen(req, timeout=15, context=ssl_ctx) as response:
+        with urllib.request.urlopen(req, timeout=15, context=ssl._create_unverified_context()) as response:
             content = response.read()
-            content_type = response.headers.get("Content-Type") or "image/jpeg"
-            return Response(content=content, media_type=content_type, headers=headers)
-    except Exception:
-        # Se falhar o download direto, tenta checar se há avatar no diretório storage/avatars
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        avatar_dir = os.path.join(base_dir, "storage", "avatars")
-        if os.path.exists(avatar_dir):
-            for file in os.listdir(avatar_dir):
-                if file.endswith((".jpg", ".png", ".jpeg")):
-                    return FileResponse(os.path.join(avatar_dir, file), media_type="image/jpeg", headers=headers)
-        
-        # Fallback elegante em SVG soberano caso o CDN do Instagram bloqueie ou expire
-        svg_content = """<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-            <defs>
-                <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#8C6E38"/>
-                    <stop offset="50%" stop-color="#DFBE8C"/>
-                    <stop offset="100%" stop-color="#C7A96F"/>
-                </linearGradient>
-            </defs>
-            <rect width="200" height="200" fill="#18110B"/>
-            <circle cx="100" cy="100" r="92" fill="#241B14" stroke="url(#g)" stroke-width="4"/>
-            <text x="100" y="118" font-family="sans-serif" font-size="44" font-weight="bold" fill="#DFBE8C" text-anchor="middle">MZ</text>
-        </svg>"""
-        return Response(content=svg_content, media_type="image/svg+xml", headers=headers)
+            if _is_valid_raster_image(content):
+                return Response(
+                    content=content,
+                    media_type=_media_type_for_bytes(content),
+                    headers=image_headers,
+                )
+    except Exception as exc:
+        logger.warning("avatar-proxy falhou ao baixar imagem externa: %s", exc)
+
+    if matched_tenant is not None:
+        return get_cached_avatar(matched_tenant.id, db)
+
+    # Fallback SVG SEM cache permanente e sem vazar arquivos de outros tenants
+    svg_content = """<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+        <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8C6E38"/>
+                <stop offset="50%" stop-color="#DFBE8C"/>
+                <stop offset="100%" stop-color="#C7A96F"/>
+            </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="#18110B"/>
+        <circle cx="100" cy="100" r="92" fill="#241B14" stroke="url(#g)" stroke-width="4"/>
+        <text x="100" y="118" font-family="sans-serif" font-size="44" font-weight="bold" fill="#DFBE8C" text-anchor="middle">MZ</text>
+    </svg>"""
+    return Response(content=svg_content, media_type="image/svg+xml", headers=fallback_headers)
 
 
 @router.get("/post-cover/{shortcode}")

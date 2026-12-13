@@ -996,14 +996,17 @@ def get_business_profile(
             .first()
         )
 
-    base_dir_avatars = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    avatar_disk_path = os.path.join(base_dir_avatars, "storage", "avatars", f"{tenant.id}.jpg")
-    ig_pic = ig_real.get("profile_pic_url") or current_user.avatar_url or ""
-    if os.path.exists(avatar_disk_path) or ig_real.get("profile_pic_b64") or ig_pic.startswith("/api/instagram/avatar/"):
-        ig_pic = f"/api/instagram/avatar/{tenant.id}"
-    elif ig_pic and ("cdninstagram.com" in ig_pic or "fbcdn.net" in ig_pic):
-        import urllib.parse
-        ig_pic = f"/api/instagram/avatar-proxy?url={urllib.parse.quote(ig_pic, safe='')}"
+    from modules.studio.instagram_analytics import build_tenant_avatar_url
+
+    ig_pic = build_tenant_avatar_url(
+        tenant,
+        has_real_sync=bool(clean_ig or ig_real.get("last_synced_at")),
+    )
+    if not ig_pic:
+        ig_pic = ig_real.get("profile_pic_url") or current_user.avatar_url or ""
+        if ig_pic and ("cdninstagram.com" in ig_pic or "fbcdn.net" in ig_pic):
+            import urllib.parse
+            ig_pic = f"/api/instagram/avatar-proxy?url={urllib.parse.quote(ig_pic, safe='')}"
 
     from modules.prisma_engine.provenance import resolve_business_profile_with_provenance
     from modules.prisma_engine.suggestions import (

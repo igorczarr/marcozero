@@ -4,6 +4,7 @@ Consolida métricas reais por cliente (sem dados inventados) + Metas Sharp & Rom
 """
 from __future__ import annotations
 
+import hashlib
 import os
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
@@ -23,6 +24,32 @@ from database.models import (
 from database.studio_v3_models import StudioPlan, StudioPlanGoal
 from modules.studio.agency import accessible_tenants
 from modules.studio.domain_vocabulary import evaluate_goal_pace
+
+
+def build_tenant_avatar_url(tenant: Tenant, *, has_real_sync: bool = False) -> str:
+    """Gera a URL do avatar do tenant com assinatura determinística (cache-busting de navegador)."""
+    lp = tenant.linkpage_data if isinstance(tenant.linkpage_data, dict) else {}
+    ig_real = lp.get("instagram_real") if isinstance(lp.get("instagram_real"), dict) else {}
+    b64_raw = ig_real.get("profile_pic_b64")
+    sig = ""
+    if isinstance(b64_raw, str) and b64_raw.strip():
+        sig = hashlib.sha1(b64_raw.strip()[:256].encode("ascii", "ignore")).hexdigest()[:8]
+    else:
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        disk_path = os.path.join(base_dir, "storage", "avatars", f"{tenant.id}.jpg")
+        if os.path.exists(disk_path):
+            try:
+                st = os.stat(disk_path)
+                if st.st_size > 512:
+                    sig = hashlib.sha1(f"{st.st_size}:{int(st.st_mtime)}".encode()).hexdigest()[:8]
+            except OSError:
+                pass
+    if not sig:
+        if has_real_sync:
+            sig = "ig3"
+        else:
+            return ""
+    return f"/api/instagram/avatar/{tenant.id}?v={sig}"
 
 
 def resolve_authorized_tenant(db: Session, user: User, tenant_id: Optional[int] = None) -> Tenant:
@@ -103,7 +130,7 @@ def build_portfolio_instagram_profiles(db: Session, user: User) -> Dict[str, Any
             "niche": t.niche or "Posicionamento Estratégico",
             "social_handle": f"@{clean}" if clean else "",
             "clean_handle": clean,
-            "avatar_url": f"/api/instagram/avatar/{t.id}" if has_real_sync else "",
+            "avatar_url": build_tenant_avatar_url(t, has_real_sync=has_real_sync),
             "followers": int(followers) if isinstance(followers, (int, float)) else None,
             "posts_count": int(posts_count) if isinstance(posts_count, (int, float)) else None,
             "engagement_rate": round(float(eng_rate), 2) if isinstance(eng_rate, (int, float)) else None,
@@ -355,7 +382,7 @@ def build_deep_instagram_profile(db: Session, user: User, tenant_id: Optional[in
         "clean_handle": clean_handle,
         "full_name": ig_real.get("full_name") or tenant.name,
         "biography": ig_real.get("biography") or "",
-        "avatar_url": f"/api/instagram/avatar/{tenant.id}" if has_real_sync else "",
+        "avatar_url": build_tenant_avatar_url(tenant, has_real_sync=has_real_sync),
         "followers": int(followers) if isinstance(followers, (int, float)) else None,
         "following": int(following) if isinstance(following, (int, float)) else None,
         "posts_count": int(posts_count) if isinstance(posts_count, (int, float)) else None,

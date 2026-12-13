@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Instagram,
   ExternalLink,
@@ -117,6 +117,14 @@ export function InstagramDeepPanel({
   const [syncing, setSyncing] = useState(false);
   const [handleInput, setHandleInput] = useState("");
   const [syncMsg, setSyncMsg] = useState("");
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  const rawAvatarUrl = profile?.avatar_url;
+  const resolvedAvatarSrc = getSafeAvatarUrl(rawAvatarUrl);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [resolvedAvatarSrc]);
 
   if (!profile) {
     return (
@@ -131,7 +139,7 @@ export function InstagramDeepPanel({
     );
   }
 
-  const avatarSrc = getSafeAvatarUrl(profile.avatar_url);
+  const avatarSrc = resolvedAvatarSrc;
   const initial = (profile.client_name || "M").charAt(0).toUpperCase();
   const isSynced = profile.sync_status === "synced";
   const postsToShow =
@@ -193,11 +201,13 @@ export function InstagramDeepPanel({
         <div className="flex items-center gap-4 min-w-0">
           <div className="p-[3px] rounded-full bg-gradient-to-tr from-[#3E2B1D] via-[#C7A86F] to-[#EFEBE0] shrink-0">
             <div className="p-[2px] rounded-full bg-[var(--mz-surface)]">
-              {avatarSrc ? (
+              {avatarSrc && !avatarFailed ? (
                 <img
+                  key={avatarSrc}
                   src={avatarSrc}
                   alt={profile.client_name}
                   referrerPolicy="no-referrer"
+                  onError={() => setAvatarFailed(true)}
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover"
                 />
               ) : (

@@ -21,6 +21,7 @@ from database.mission_models import Asset, SupportRequest
 from modules.briefing.progressive import extract_prefill_data, calculate_completeness, merge_draft_answers
 from modules.page.qa_engine import run_page_qa
 from modules.page.launch_kit import generate_launch_kit
+from modules.studio.instagram_analytics import build_tenant_avatar_url, resolve_authorized_tenant
 from modules.telemetry.tracker import record_public_event
 
 router = APIRouter(prefix="/api/client-portal", tags=["Client Portal SaaS"])
@@ -499,6 +500,11 @@ def get_portal_status(db: Session = Depends(get_db), current_user: User = Depend
     """Verifica quais abas estão liberadas e o estágio atual do ciclo de vida."""
     tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
     if not tenant:
+        try:
+            tenant = resolve_authorized_tenant(db, current_user)
+        except (LookupError, PermissionError):
+            tenant = None
+    if not tenant:
         return {
             "onboarding_completed": False,
             "linkpage_completed": False,
@@ -542,13 +548,14 @@ def get_portal_status(db: Session = Depends(get_db), current_user: User = Depend
     eng_rate = ig_real.get("engagement_rate", 0.0)
     page_clicks = db.query(LinkpageEvent).filter(LinkpageEvent.tenant_id == tenant.id, LinkpageEvent.is_bot == False).count()
 
-    profile_pic = ig_real.get("profile_pic_url") or current_user.avatar_url or ""
-    avatar_local_path = os.path.join(BASE_DIR, "storage", "avatars", f"{tenant.id}.jpg")
-    if os.path.exists(avatar_local_path):
-        profile_pic = f"/api/instagram/avatar/{tenant.id}"
-    elif profile_pic and ("cdninstagram.com" in profile_pic or "fbcdn.net" in profile_pic):
-        import urllib.parse
-        profile_pic = f"/api/instagram/avatar-proxy?url={urllib.parse.quote(profile_pic, safe='')}"
+    resolved_avatar = build_tenant_avatar_url(tenant, has_real_sync=bool(clean_ig or followers))
+    if resolved_avatar:
+        profile_pic = resolved_avatar
+    else:
+        profile_pic = ig_real.get("profile_pic_url") or current_user.avatar_url or ""
+        if profile_pic and ("cdninstagram.com" in profile_pic or "fbcdn.net" in profile_pic):
+            import urllib.parse
+            profile_pic = f"/api/instagram/avatar-proxy?url={urllib.parse.quote(profile_pic, safe='')}"
 
     metrics_payload = {
         "followers": followers,
