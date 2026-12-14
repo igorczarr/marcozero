@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user, get_db
 from database.models import Tenant, User
+from modules.billing.access import require_active_access
 from modules.conversion import (
     ProofVaultStore,
     build_conversion_kit,
@@ -21,7 +22,11 @@ from modules.conversion import (
 )
 from modules.conversion.proof_vault import OBJECTION_CATALOG
 
-router = APIRouter(prefix="/api/conversion", tags=["Conversão, Provas & Loop de Aprendizado"])
+router = APIRouter(
+    prefix="/api/conversion",
+    tags=["Conversão, Provas & Loop de Aprendizado"],
+    dependencies=[Depends(require_active_access)],
+)
 
 
 class ProofCreateRequest(BaseModel):

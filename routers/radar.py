@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from api.dependencies import get_current_user, get_db
 from database.marco_zero_models import Opportunity
 from database.models import User, Tenant
+from modules.billing.access import require_active_access, require_feature, resolve_access
 from modules.radar.engine import (
     SCORING_VERSION_VERIFIED,
     accept_opportunity_idempotent,
@@ -24,7 +25,11 @@ from modules.radar.scout_service import get_active_scout_data, search_historical
 from modules.radar.studio import build_client_context, select_swipe_references, generate_script
 from modules.radar.feeds import _cached
 
-router = APIRouter(prefix="/api/radar", tags=["Radar de Mercado"])
+router = APIRouter(
+    prefix="/api/radar",
+    tags=["Radar de Mercado"],
+    dependencies=[Depends(require_active_access)],
+)
 
 
 class ManualSourceCreate(BaseModel):
@@ -76,7 +81,9 @@ def list_opportunities(
         for o in opportunities
     )
     if not has_verified and not status_filter:
-        opportunities = sync_real_opportunities_for_tenant(db, tenant.id, allow_live_fetch=True)
+        access = resolve_access(db, current_user)
+        if access.has("radar_scout"):
+            opportunities = sync_real_opportunities_for_tenant(db, tenant.id, allow_live_fetch=True)
 
     return {
         "tenant_id": tenant.id,
@@ -118,7 +125,7 @@ def list_opportunities(
     }
 
 
-@router.post("/opportunities/sync")
+@router.post("/opportunities/sync", dependencies=[Depends(require_feature("radar_scout"))])
 def sync_verified_opportunities(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -246,7 +253,7 @@ def add_manual_source(
     return {"success": True, "opportunity": {"id": opp.id, "title": opp.title, "relevance_score": opp.relevance_score}}
 
 
-@router.get("/feeds")
+@router.get("/feeds", dependencies=[Depends(require_feature("radar_scout"))])
 def radar_feeds(
     refresh: bool = Query(False, description="Ignora o cache de 30 min e recoleta as fontes."),
     current_user: User = Depends(get_current_user),
@@ -264,7 +271,7 @@ def radar_feeds(
     return collect_feeds(profile, force=refresh)
 
 
-@router.get("/scout")
+@router.get("/scout", dependencies=[Depends(require_feature("radar_scout"))])
 def radar_scout(
     refresh: bool = Query(False, description="Força nova coleta externa hoje."),
     current_user: User = Depends(get_current_user),
@@ -307,7 +314,7 @@ class ScriptRequest(BaseModel):
     regenerate: bool = False
 
 
-@router.post("/scout/script")
+@router.post("/scout/script", dependencies=[Depends(require_feature("radar_scout"))])
 def radar_scout_script(
     payload: ScriptRequest,
     current_user: User = Depends(get_current_user),

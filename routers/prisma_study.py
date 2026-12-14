@@ -171,7 +171,7 @@ def get_prisma_taxonomy(
     return get_public_taxonomy_tree(db)
 
 
-@router.get("/taxonomy/pre-study")
+@router.get("/taxonomy/pre-study", dependencies=[Depends(require_active_access)])
 def get_prisma_subniche_pre_study(
     macro_slug: Optional[str] = Query(None),
     subniche_slug: Optional[str] = Query(None),
@@ -195,7 +195,7 @@ def get_prisma_subniche_pre_study(
     )
 
 
-@router.get("/briefing/integrity")
+@router.get("/briefing/integrity", dependencies=[Depends(require_active_access)])
 def briefing_integrity(
     tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
@@ -347,7 +347,7 @@ def latest_study(
 # =====================================================================
 # P1.4: MEMÓRIA ESTRATÉGICA CONTÍNUA ("O QUE MUDOU NO SEU MERCADO")
 # =====================================================================
-@router.get("/studies/diff")
+@router.get("/studies/diff", dependencies=[Depends(require_active_access)])
 def get_prisma_study_temporal_diff(
     tenant_id: Optional[int] = Query(None),
     db: Session = Depends(get_db),

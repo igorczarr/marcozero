@@ -7,6 +7,7 @@ from typing import List
 # Importações Fundacionais
 from api.dependencies import get_db, get_current_user
 from database.models import User, Tenant, BrandIdentity
+from modules.billing.access import require_active_access
 
 # =========================================================================
 # SCHEMAS PYDANTIC (Espelho exato da interface BrandDNA do TypeScript)
@@ -39,7 +40,11 @@ class BrandDNAPayload(BaseModel):
 # =========================================================================
 # ROTAS DO CÓRTEX SEMIÓTICO
 # =========================================================================
-router = APIRouter(prefix="/api/branding", tags=["Brand Equity & Semiotics"])
+router = APIRouter(
+    prefix="/api/branding",
+    tags=["Brand Equity & Semiotics"],
+    dependencies=[Depends(require_active_access)],
+)
 
 @router.get("/{tenant_id}")
 def get_brand_dna(tenant_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):

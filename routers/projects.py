@@ -12,9 +12,14 @@ from sqlalchemy.orm import Session
 from api.dependencies import get_current_user, get_db
 from database.mission_models import ClientMission, ClientPlan, MissionEvent, Asset
 from database.models import User, Tenant
+from modules.billing.access import require_active_access
 from modules.central import plan_engine as engine
 
-router = APIRouter(prefix="/api/projects", tags=["Projetos e Tarefas"])
+router = APIRouter(
+    prefix="/api/projects",
+    tags=["Projetos e Tarefas"],
+    dependencies=[Depends(require_active_access)],
+)
 
 
 class TaskCreate(BaseModel):

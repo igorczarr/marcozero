@@ -124,16 +124,10 @@ class AccessContext:
 
     @property
     def is_consulting(self) -> bool:
-        """Indica se o cliente contratou o pacote com Consultoria Estratégica (vs Assinatura comum de software)."""
-        return "consultoria_dossiers" in self.features or self.tier in {
-            "consultoria",
-            "consultoria_anual",
-            "studio",
-            "annual",
-            "partner",
-            "staff",
-            "legacy",
-        }
+        """Indica se o cliente possui pacote de Consultoria Estratégica ativo (nunca verdadeiro quando bloqueado)."""
+        if self.blocked:
+            return False
+        return "consultoria_dossiers" in self.features
 
     def has(self, feature: str) -> bool:
         return feature in self.features

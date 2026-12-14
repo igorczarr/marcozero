@@ -3,6 +3,9 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { OrionAPI } from "@/lib/api";
+import { isPublicPathname } from "@/lib/publicRoutes";
+
+export { isPublicPathname };
 
 // Estrutura de Elite para os dados do cliente
 export interface TenantData {
@@ -22,26 +25,15 @@ interface TenantContextProps {
 const TenantContext = createContext<TenantContextProps | undefined>(undefined);
 
 export function TenantProvider({ children }: { children: React.ReactNode }) {
-  const [tenantInfo, setTenantInfo] = useState<TenantData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
+  const isPublic = isPublicPathname(pathname);
+  const [tenantInfo, setTenantInfo] = useState<TenantData | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(() => !isPublicPathname(pathname));
 
   useEffect(() => {
     // Rotas públicas que nunca exigem token de sessão
-    const isPublicRoute =
-      pathname === "/" ||
-      pathname === "/login" ||
-      pathname.startsWith("/login/sso-callback") ||
-      pathname === "/trial" ||
-      pathname === "/ativar" ||
-      pathname === "/reset-password" ||
-      pathname === "/seguranca" ||
-      pathname === "/changelog" ||
-      pathname === "/privacidade" ||
-      pathname.startsWith("/p/");
-
-    if (isPublicRoute) {
+    if (isPublic) {
       setIsLoading(false);
       return;
     }
@@ -58,7 +50,7 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
         sessionStorage.removeItem("orion_token");
       }
       setTenantInfo(null);
-      setIsLoading(false);
+      setIsLoading(true);
       router.replace("/login");
       return;
     }
@@ -84,11 +76,11 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     };
 
     fetchInitialTenant();
-  }, [pathname, router]);
+  }, [isPublic, pathname, router]);
 
   return (
     <TenantContext.Provider value={{ tenantInfo, setTenantInfo, isLoading }}>
-      {isLoading ? (
+      {!isPublic && isLoading ? (
         <div className="w-screen h-screen flex flex-col items-center justify-center bg-[#020202] text-[#d4af37] font-mono text-[10px] tracking-[0.3em] uppercase">
           <div className="w-16 h-16 border border-[#d4af37]/30 rounded-full border-t-[#d4af37] animate-spin mb-6 shadow-[0_0_15px_rgba(212,175,55,0.2)]"></div>
           Sincronizando Motor Lógico...

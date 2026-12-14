@@ -1,222 +1,339 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
-  Instagram,
-  CheckCircle2,
-  RefreshCw,
+  AlertCircle,
   ArrowUpRight,
-  KeyRound,
-  Radar,
+  CheckCircle2,
+  Instagram,
+  Link2,
+  RefreshCw,
+  ShieldCheck,
+  Unlink,
 } from "lucide-react";
+import { apiFetch } from "@/components/dashboard/marco-zero/api";
 import { Badge } from "@/components/dashboard/marco-zero/ui";
 
-interface IntegrationState {
-  instagramConnected: boolean;
-  instagramHandle: string;
-  instagramToken: string;
-  apifyConnected: boolean;
-  apifyNote: string;
+interface IntegrationItem {
+  provider: string;
+  name: string;
+  description: string;
+  type: string;
+  is_connected: boolean;
+  status: string;
+  scopes: string[];
+  account_identifier: string | null;
+  last_sync_at: string | null;
+  last_error: string | null;
+}
+
+interface IntegrationsResponse {
+  tenant_id: number;
+  integrations: IntegrationItem[];
+}
+
+function formatSyncDate(iso: string | null): string | null {
+  if (!iso) return null;
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return null;
+  return dt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 }
 
 export default function IntegracoesPage() {
-  const [state, setState] = useState<IntegrationState>({
-    instagramConnected: false,
-    instagramHandle: "@sua.marca",
-    instagramToken: "",
-    apifyConnected: true,
-    apifyNote: "Monitoramento de sinais de mercado ativo no backend",
-  });
+  const [integrations, setIntegrations] = useState<IntegrationItem[]>([]);
+  const [instagramHandle, setInstagramHandle] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  const loadIntegrations = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const data = await apiFetch<IntegrationsResponse>("/api/integrations");
+      const list = Array.isArray(data?.integrations) ? data.integrations : [];
+      setIntegrations(list);
+      const ig = list.find((item) => item.provider === "meta_instagram");
+      setInstagramHandle(ig?.account_identifier || "");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Não foi possível carregar as integrações.";
+      setLoadError(msg);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const checkStatus = async () => {
-      try {
-        const saved = localStorage.getItem("marco_zero_integrations_v2");
-        if (saved) {
-          setState(JSON.parse(saved));
-        }
+    try {
+      localStorage.removeItem("marco_zero_integrations_v2");
+    } catch {
+      // Ignora restrições de storage do navegador
+    }
+    loadIntegrations();
+  }, [loadIntegrations]);
 
-        const token =
-          localStorage.getItem("orion_token") ||
-          sessionStorage.getItem("orion_token");
-        const res = await fetch(`${API_URL}/api/client-portal/status`, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.instagram_handle || data?.instagram_connected) {
-            setState((prev) => ({
-              ...prev,
-              instagramConnected: Boolean(
-                data.instagram_connected || prev.instagramConnected
-              ),
-              instagramHandle: data.instagram_handle || prev.instagramHandle,
-            }));
-          }
-        }
-      } catch {
-        // Fallback silencioso
-      }
-    };
-    checkStatus();
-  }, [API_URL]);
-
-  const handleSaveInstagram = (e: React.FormEvent) => {
+  const handleSaveInstagram = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFeedback(null);
+    setActionError(null);
+
+    const rawHandle = instagramHandle.trim();
+    if (!rawHandle) {
+      setActionError("Informe o @ da conta profissional do Instagram antes de conectar.");
+      return;
+    }
+    const normalizedHandle = rawHandle.startsWith("@") ? rawHandle : `@${rawHandle}`;
+
     setSaving(true);
-    setTimeout(() => {
-      const updated: IntegrationState = {
-        ...state,
-        instagramConnected: true,
-      };
-      setState(updated);
-      localStorage.setItem(
-        "marco_zero_integrations_v2",
-        JSON.stringify(updated)
-      );
+    try {
+      await apiFetch("/api/integrations/meta_instagram/connect", {
+        method: "POST",
+        body: JSON.stringify({
+          account_identifier: normalizedHandle,
+          scopes: ["instagram_basic", "instagram_manage_insights"],
+        }),
+      });
+      await loadIntegrations();
+      setFeedback("Integração do Instagram registrada no backend com sucesso.");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Falha ao conectar o Instagram.";
+      setActionError(msg);
+    } finally {
       setSaving(false);
-      setFeedback("Conexão do Instagram atualizada com sucesso.");
-      setTimeout(() => setFeedback(null), 3000);
-    }, 400);
+    }
   };
+
+  const handleDisconnectInstagram = async () => {
+    setFeedback(null);
+    setActionError(null);
+    setDisconnecting(true);
+    try {
+      await apiFetch("/api/integrations/meta_instagram/disconnect", {
+        method: "DELETE",
+      });
+      await loadIntegrations();
+      setFeedback("Integração do Instagram desconectada e credenciais revogadas.");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Falha ao desconectar o Instagram.";
+      setActionError(msg);
+    } finally {
+      setDisconnecting(false);
+    }
+  };
+
+  const igItem = integrations.find((item) => item.provider === "meta_instagram");
+  const otherProviders = integrations.filter((item) => item.provider !== "meta_instagram");
+  const igConnected = Boolean(igItem?.is_connected);
+  const igSyncLabel = formatSyncDate(igItem?.last_sync_at || null);
 
   return (
     <div className="space-y-7 animate-fade-in-up">
       {/* PALCO SUPERIOR */}
       <div className="mz-stage p-6 sm:p-8">
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--mz-gold-text)] block mb-1.5">
-          Sincronização em Tempo Real
+          Conexões Oficiais do Workspace
         </span>
         <h1 className="font-abhaya text-3xl sm:text-5xl font-bold text-[var(--mz-text)] tracking-tight leading-none">
-          Integrações & Conexões Externas
+          Integrações &amp; Conexões Externas
         </h1>
         <p className="text-xs sm:text-sm text-[var(--mz-muted)] mt-2.5 max-w-2xl leading-relaxed">
-          Gerencie as fontes externas que alimentam o seu painel de Meu Negócio
-          e a Central de Oportunidades.
+          Status real das integrações autenticadas no servidor para alimentar o painel e a
+          telemetria do seu negócio.
         </p>
       </div>
 
       {feedback && (
-        <div className="mz-stage px-5 py-3.5 text-xs font-bold text-[var(--mz-text)] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[var(--mz-gold-text)]" />{" "}
-          {feedback}
+        <div className="mz-stage px-5 py-3.5 text-xs font-bold text-[var(--mz-text)] flex items-center gap-2 border border-[var(--mz-gold)]/40">
+          <CheckCircle2 className="w-4 h-4 text-[var(--mz-gold-text)] shrink-0" />
+          <span>{feedback}</span>
         </div>
       )}
 
-      {/* PALCO UNIFICADO DE CONEXÕES */}
-      <div className="mz-stage p-6 sm:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:divide-x lg:divide-[var(--mz-rule)]">
-          {/* 01. MEU INSTAGRAM */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="font-abhaya text-2xl sm:text-3xl font-bold text-[var(--mz-text)] flex items-center gap-2.5">
-                  <Instagram className="w-5 h-5 text-[var(--mz-gold-text)]" />
-                  Meu Instagram (Graph API)
-                </h2>
-                <p className="text-xs text-[var(--mz-muted)] mt-1">
-                  Sincroniza seguidores, alcance, engajamento e histórico de
-                  posts.
-                </p>
-              </div>
-              <Badge tone={state.instagramConnected ? "gold" : "muted"}>
-                {state.instagramConnected ? "Ativo" : "Aguardando"}
-              </Badge>
-            </div>
-
-            <form onSubmit={handleSaveInstagram} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--mz-muted)] mb-1.5">
-                  @ da Conta Profissional
-                </label>
-                <input
-                  type="text"
-                  value={state.instagramHandle}
-                  onChange={(e) =>
-                    setState({ ...state, instagramHandle: e.target.value })
-                  }
-                  placeholder="@seu.perfil"
-                  className="w-full rounded-xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] px-4 py-2.5 text-sm text-[var(--mz-text)] focus:outline-none focus:border-[var(--mz-gold)]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--mz-muted)] mb-1.5">
-                  Token de Acesso (Opcional se configurado no Servidor)
-                </label>
-                <div className="relative">
-                  <KeyRound className="w-3.5 h-3.5 text-[var(--mz-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="password"
-                    value={state.instagramToken}
-                    onChange={(e) =>
-                      setState({ ...state, instagramToken: e.target.value })
-                    }
-                    placeholder="IGQVJ..."
-                    className="w-full rounded-xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] pl-9 pr-4 py-2.5 text-xs text-[var(--mz-text)] focus:outline-none focus:border-[var(--mz-gold)]"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={saving}
-                className="mz-btn-primary inline-flex items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
-              >
-                <RefreshCw
-                  className={`w-3.5 h-3.5 text-[var(--mz-action-accent)] ${
-                    saving ? "animate-spin" : ""
-                  }`}
-                />
-                {saving ? "Sincronizando..." : "Salvar & Sincronizar"}
-              </button>
-            </form>
+      {(loadError || actionError) && (
+        <div className="mz-stage px-5 py-4 text-xs text-red-700 bg-red-50/90 border border-red-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 font-semibold">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{actionError || loadError}</span>
           </div>
+          {loadError && (
+            <button
+              type="button"
+              onClick={loadIntegrations}
+              className="mz-btn-secondary px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+            >
+              Tentar novamente
+            </button>
+          )}
+        </div>
+      )}
 
-          {/* 02. MOTOR DA CENTRAL DE OPORTUNIDADES */}
-          <div className="lg:col-span-6 lg:pl-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
+      {loading ? (
+        <div className="mz-stage p-8 flex items-center gap-3 text-xs text-[var(--mz-muted)]">
+          <RefreshCw className="w-4 h-4 animate-spin text-[var(--mz-gold-text)]" />
+          <span>Carregando status real das integrações no servidor...</span>
+        </div>
+      ) : (
+        <div className="mz-stage p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:divide-x lg:divide-[var(--mz-rule)]">
+            {/* 01. META / INSTAGRAM PROFISSIONAL */}
+            <div className="lg:col-span-6 space-y-6 min-w-0">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2 className="font-abhaya text-2xl sm:text-3xl font-bold text-[var(--mz-text)] flex items-center gap-2.5">
-                    <Radar className="w-5 h-5 text-[var(--mz-gold-text)]" />
-                    Motor da Central de Oportunidades
+                    <Instagram className="w-5 h-5 text-[var(--mz-gold-text)] shrink-0" />
+                    <span>Meta / Instagram Profissional</span>
                   </h2>
                   <p className="text-xs text-[var(--mz-muted)] mt-1">
-                    Coleta automática de sinais de mercado, ganchos virais e
-                    assuntos em ascensão.
+                    {igItem?.description ||
+                      "Sincroniza métricas autorizadas da conta profissional no backend."}
                   </p>
                 </div>
-                <Badge tone="gold">Conectado</Badge>
+                <Badge tone={igConnected ? "gold" : "muted"}>
+                  {igConnected ? "Ativo" : "Desconectado"}
+                </Badge>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[var(--mz-subtle)] space-y-2">
-                <p className="text-xs sm:text-sm text-[var(--mz-text)] leading-relaxed">
-                  O motor de inteligência analisa sinais do seu segmento e
-                  alimenta automaticamente o widget lateral{" "}
-                  <strong>Central de Oportunidades</strong> na aba{" "}
-                  <strong>Hoje</strong>.
-                </p>
-                <p className="text-[11px] text-[var(--mz-muted)]">
-                  Status atual: {state.apifyNote}
-                </p>
-              </div>
+              <form onSubmit={handleSaveInstagram} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="instagram-account-identifier"
+                    className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--mz-muted)] mb-1.5"
+                  >
+                    @ da Conta Profissional
+                  </label>
+                  <input
+                    id="instagram-account-identifier"
+                    type="text"
+                    value={instagramHandle}
+                    onChange={(e) => setInstagramHandle(e.target.value)}
+                    placeholder="@sua.marca"
+                    className="w-full rounded-xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] px-4 py-2.5 text-sm text-[var(--mz-text)] focus:outline-none focus:border-[var(--mz-gold)]"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] flex items-start gap-2.5 text-[11px] text-[var(--mz-muted)]">
+                  <ShieldCheck className="w-4 h-4 text-[var(--mz-gold-text)] shrink-0 mt-0.5" />
+                  <span>
+                    Credenciais OAuth e chaves de API são gerenciadas exclusivamente no servidor.
+                    Nenhum token é armazenado no navegador.
+                  </span>
+                </div>
+
+                {igSyncLabel && (
+                  <p className="text-[11px] text-[var(--mz-muted)]">
+                    Última atualização registrada: <strong>{igSyncLabel}</strong>
+                  </p>
+                )}
+
+                {igItem?.last_error && (
+                  <p className="text-[11px] text-red-700 font-medium">
+                    Último aviso do servidor: {igItem.last_error}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={saving || disconnecting}
+                    className="mz-btn-primary inline-flex items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer disabled:opacity-60"
+                  >
+                    <RefreshCw
+                      className={`w-3.5 h-3.5 text-[var(--mz-action-accent)] ${
+                        saving ? "animate-spin" : ""
+                      }`}
+                    />
+                    {saving ? "Conectando..." : igConnected ? "Atualizar Conexão" : "Conectar Instagram"}
+                  </button>
+
+                  {igConnected && (
+                    <button
+                      type="button"
+                      disabled={saving || disconnecting}
+                      onClick={handleDisconnectInstagram}
+                      className="mz-btn-secondary inline-flex items-center gap-2 px-4 py-3 text-xs font-semibold cursor-pointer disabled:opacity-60"
+                    >
+                      <Unlink className="w-3.5 h-3.5 text-[var(--mz-gold-text)]" />
+                      {disconnecting ? "Desconectando..." : "Desconectar"}
+                    </button>
+                  )}
+                </div>
+              </form>
             </div>
 
-            <a
-              href="/dashboard"
-              className="mz-btn-secondary w-fit inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold"
-            >
-              Ver Central de Oportunidades em Hoje{" "}
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--mz-gold-text)]" />
-            </a>
+            {/* 02. CONEXÕES & TELEMETRIA DO SERVIDOR */}
+            <div className="lg:col-span-6 lg:pl-8 flex flex-col justify-between space-y-6 min-w-0">
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="font-abhaya text-2xl sm:text-3xl font-bold text-[var(--mz-text)] flex items-center gap-2.5">
+                      <Link2 className="w-5 h-5 text-[var(--mz-gold-text)] shrink-0" />
+                      <span>Provedores &amp; Telemetria</span>
+                    </h2>
+                    <p className="text-xs text-[var(--mz-muted)] mt-1">
+                      Estado retornado em tempo real por <code className="text-[var(--mz-text)]">/api/integrations</code>.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={loadIntegrations}
+                    className="mz-btn-secondary px-3 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <RefreshCw className="w-3 h-3 text-[var(--mz-gold-text)]" />
+                    Atualizar
+                  </button>
+                </div>
+
+                {otherProviders.length === 0 ? (
+                  <div className="p-5 rounded-2xl bg-[var(--mz-subtle)] text-xs text-[var(--mz-muted)]">
+                    Nenhum provedor adicional retornado pelo backend para este workspace.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {otherProviders.map((prov) => (
+                      <div
+                        key={prov.provider}
+                        className="p-4 rounded-2xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] flex items-start justify-between gap-3"
+                      >
+                        <div className="min-w-0 space-y-1">
+                          <div className="text-xs sm:text-sm font-bold text-[var(--mz-text)]">
+                            {prov.name}
+                          </div>
+                          <p className="text-[11px] text-[var(--mz-muted)] leading-relaxed">
+                            {prov.description}
+                          </p>
+                          {prov.account_identifier && (
+                            <p className="text-[11px] font-mono text-[var(--mz-text)] truncate">
+                              Conta: {prov.account_identifier}
+                            </p>
+                          )}
+                          {prov.last_error && (
+                            <p className="text-[11px] text-red-700">{prov.last_error}</p>
+                          )}
+                        </div>
+                        <Badge tone={prov.is_connected ? "gold" : "muted"}>
+                          {prov.is_connected ? "Ativo" : "Desconectado"}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/dashboard"
+                className="mz-btn-secondary w-fit inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold"
+              >
+                Voltar à Visão Geral
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--mz-gold-text)]" />
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

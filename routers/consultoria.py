@@ -20,13 +20,17 @@ from api.dependencies import get_current_user, get_db
 from api.utils import get_password_hash
 from database.billing_models import AccountEntitlement
 from database.models import Tenant, User
-from modules.billing.access import invalidate as invalidate_access_cache, resolve_access
+from modules.billing.access import invalidate as invalidate_access_cache, require_active_access, resolve_access
 from modules.consultoria.cohort_store import CohortStore
 from modules.consultoria.dossier_engine import ConsultingDossierEngine
 from modules.consultoria.meeting_store import MeetingStore
 from modules.scale.pmf_survey import PMFSurveyStore
 
-router = APIRouter(prefix="/api/consultoria", tags=["Consultoria Estratégica & Dossiês"])
+router = APIRouter(
+    prefix="/api/consultoria",
+    tags=["Consultoria Estratégica & Dossiês"],
+    dependencies=[Depends(require_active_access)],
+)
 
 meeting_store = MeetingStore()
 cohort_store = CohortStore()
@@ -306,6 +310,12 @@ def sync_consultoria_dossiers(
     """Recalcula e sincroniza os 4 Dossiês com base em novos briefings ou evidências do tenant."""
     access = resolve_access(db, current_user)
     tenant = _resolve_target_tenant(db, current_user, access, tenant_id=tenant_id)
+    is_consulting = _is_tenant_consulting(db, tenant, access) or access.is_staff
+    if not is_consulting:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="A sincronização dos Estudos de Consultoria é exclusiva do Pacote de Consultoria Marco Zero.",
+        )
 
     engine = ConsultingDossierEngine(db)
     data = engine.build_all_dossiers(tenant)

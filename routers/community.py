@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 from api.dependencies import get_current_user, get_db
 from database.connection import engine
 from database.models import Base, ClientBriefing, Tenant, User
+from modules.billing.access import require_active_access, require_feature
 from database.marco_zero_models import (
     CommunityComment,
     CommunityMarketInquiry,
@@ -26,7 +27,11 @@ from database.marco_zero_models import (
     CommunityReaction,
 )
 
-router = APIRouter(prefix="/api/community", tags=["Comunidade & Market Marco Zero"])
+router = APIRouter(
+    prefix="/api/community",
+    tags=["Comunidade & Market Marco Zero"],
+    dependencies=[Depends(require_active_access)],
+)
 
 PRIVILEGED_ROLES = {"admin", "gestor", "colaborador", "superadmin", "team"}
 PRIVILEGED_EMAILS = {
@@ -266,7 +271,7 @@ def get_community_feed(
     }
 
 
-@router.post("/posts")
+@router.post("/posts", dependencies=[Depends(require_feature("community_write"))])
 def create_exclusive_post(
     payload: CommunityPostCreate,
     db: Session = Depends(get_db),
@@ -304,7 +309,7 @@ def create_exclusive_post(
     return {"success": True, "post_id": post.id}
 
 
-@router.delete("/posts/{post_id}")
+@router.delete("/posts/{post_id}", dependencies=[Depends(require_feature("community_write"))])
 def delete_exclusive_post(
     post_id: int,
     db: Session = Depends(get_db),
@@ -320,7 +325,7 @@ def delete_exclusive_post(
     return {"success": True}
 
 
-@router.post("/posts/{post_id}/react")
+@router.post("/posts/{post_id}/react", dependencies=[Depends(require_feature("community_write"))])
 def toggle_post_reaction(
     post_id: int,
     payload: CommunityReactPayload,
@@ -373,7 +378,7 @@ def toggle_post_reaction(
     }
 
 
-@router.post("/posts/{post_id}/comments")
+@router.post("/posts/{post_id}/comments", dependencies=[Depends(require_feature("community_write"))])
 def add_post_comment(
     post_id: int,
     payload: CommunityCommentCreate,
@@ -416,7 +421,7 @@ def add_post_comment(
     }
 
 
-@router.delete("/comments/{comment_id}")
+@router.delete("/comments/{comment_id}", dependencies=[Depends(require_feature("community_write"))])
 def delete_post_comment(
     comment_id: int,
     db: Session = Depends(get_db),
@@ -534,7 +539,7 @@ def list_market_listings(
     }
 
 
-@router.post("/market")
+@router.post("/market", dependencies=[Depends(require_feature("community_write"))])
 def create_market_listing(
     payload: MarketListingCreate,
     db: Session = Depends(get_db),
@@ -575,7 +580,7 @@ def create_market_listing(
     return {"success": True, "listing_id": listing.id}
 
 
-@router.delete("/market/{listing_id}")
+@router.delete("/market/{listing_id}", dependencies=[Depends(require_feature("community_write"))])
 def delete_market_listing(
     listing_id: int,
     db: Session = Depends(get_db),
@@ -591,7 +596,7 @@ def delete_market_listing(
     return {"success": True}
 
 
-@router.post("/market/{listing_id}/inquire")
+@router.post("/market/{listing_id}/inquire", dependencies=[Depends(require_feature("community_write"))])
 def send_market_inquiry(
     listing_id: int,
     payload: MarketInquiryCreate,
@@ -625,7 +630,7 @@ def send_market_inquiry(
     return {"success": True, "inquiry_id": inquiry.id}
 
 
-@router.patch("/market/inquiries/{inquiry_id}")
+@router.patch("/market/inquiries/{inquiry_id}", dependencies=[Depends(require_feature("community_write"))])
 def update_market_inquiry_status(
     inquiry_id: int,
     payload: MarketInquiryStatusUpdate,

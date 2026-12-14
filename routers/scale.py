@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user, get_db
 from database.models import Tenant, User
-from modules.billing.access import resolve_access
+from modules.billing.access import require_active_access, require_feature, resolve_access
 from modules.scale import (
     PMFSurveyStore,
     compute_niche_benchmarks,
@@ -48,7 +48,7 @@ class PMFResponseRequest(BaseModel):
 # ---------------------------------------------------------------------------
 # 1. MODO PARTNER — GESTÃO MULTI-CLIENTES & EXPORTAÇÃO WHITE-LABEL
 # ---------------------------------------------------------------------------
-@router.get("/partner/workspaces")
+@router.get("/partner/workspaces", dependencies=[Depends(require_active_access)])
 def get_partner_workspaces(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -57,7 +57,7 @@ def get_partner_workspaces(
     return list_partner_workspaces(db=db, user=current_user, tier=access.tier)
 
 
-@router.post("/partner/workspaces")
+@router.post("/partner/workspaces", dependencies=[Depends(require_active_access)])
 def create_client_workspace(
     payload: CreateClientWorkspaceRequest,
     current_user: User = Depends(get_current_user),
@@ -90,7 +90,10 @@ def create_client_workspace(
     }
 
 
-@router.post("/partner/workspaces/{tenant_id}/white-label-export")
+@router.post(
+    "/partner/workspaces/{tenant_id}/white-label-export",
+    dependencies=[Depends(require_feature("white_label_export"))],
+)
 def white_label_export(
     tenant_id: int,
     payload: WhiteLabelExportRequest,
@@ -117,12 +120,12 @@ def white_label_export(
 # ---------------------------------------------------------------------------
 # 2. SURVEY PMF (SEAN ELLIS >= 40%)
 # ---------------------------------------------------------------------------
-@router.get("/pmf/summary")
+@router.get("/pmf/summary", dependencies=[Depends(require_active_access)])
 def get_pmf_summary(current_user: User = Depends(get_current_user)):
     return PMFSurveyStore().summary()
 
 
-@router.post("/pmf/respond")
+@router.post("/pmf/respond", dependencies=[Depends(require_active_access)])
 def submit_pmf_response(
     payload: PMFResponseRequest,
     current_user: User = Depends(get_current_user),
@@ -152,7 +155,7 @@ def submit_pmf_response(
 # ---------------------------------------------------------------------------
 # 3. BENCHMARKS ANONIMIZADOS POR NICHO (DATA MOAT LGPD)
 # ---------------------------------------------------------------------------
-@router.get("/benchmarks")
+@router.get("/benchmarks", dependencies=[Depends(require_feature("niche_benchmarks"))])
 def get_niche_benchmarks(
     niche: Optional[str] = Query(None, description="Nicho opcional (padrão: nicho do tenant atual)"),
     current_user: User = Depends(get_current_user),
@@ -166,7 +169,7 @@ def get_niche_benchmarks(
 # =====================================================================
 # P1.3: PROGRAMA DE PARCEIROS E INDICAÇÕES RASTREÁVEIS (INCLUSIVE WHITE-LABEL)
 # =====================================================================
-@router.get("/partner/referrals")
+@router.get("/partner/referrals", dependencies=[Depends(require_active_access)])
 def get_partner_referrals(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),

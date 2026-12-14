@@ -11,8 +11,21 @@ from sqlalchemy.orm import Session
 from api.dependencies import get_current_user, get_db
 from database.marco_zero_models import IntegrationStatus
 from database.models import User, Tenant
+from modules.billing.access import require_active_access
 
-router = APIRouter(prefix="/api/integrations", tags=["Integrações"])
+router = APIRouter(
+    prefix="/api/integrations",
+    tags=["Integrações"],
+    dependencies=[Depends(require_active_access)],
+)
+
+ALLOWED_PROVIDERS = frozenset({
+    "first_party_tracker",
+    "asaas",
+    "meta_instagram",
+    "google_analytics",
+    "whatsapp",
+})
 
 
 class ConnectRequest(BaseModel):
@@ -113,6 +126,13 @@ def connect_integration(
     db: Session = Depends(get_db)
 ):
     """Conecta uma integracao e registra os escopos autorizados com seguranca (AC-13)."""
+    if provider not in ALLOWED_PROVIDERS:
+        raise HTTPException(status_code=400, detail=f"Provedor de integração inválido: {provider}")
+
+    account_identifier = (payload.account_identifier or "").strip()
+    if not account_identifier:
+        raise HTTPException(status_code=422, detail="Identificador da conta é obrigatório.")
+
     tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
     if not tenant:
         raise HTTPException(status_code=404, detail="Tenant não configurado.")
@@ -131,7 +151,7 @@ def connect_integration(
 
     record.is_connected = True
     record.status = "active"
-    record.account_identifier = payload.account_identifier
+    record.account_identifier = account_identifier
     record.scopes = payload.scopes
     record.last_sync_at = datetime.now(timezone.utc)
     record.last_error = None
@@ -139,7 +159,13 @@ def connect_integration(
         record.metadata_json = payload.metadata
 
     db.commit()
-    return {"success": True, "provider": provider, "status": "active"}
+    return {
+        "success": True,
+        "provider": provider,
+        "status": "active",
+        "account_identifier": record.account_identifier,
+        "last_sync_at": record.last_sync_at.isoformat() if record.last_sync_at else None,
+    }
 
 
 @router.delete("/{provider}/disconnect")
@@ -149,6 +175,9 @@ def disconnect_integration(
     db: Session = Depends(get_db)
 ):
     """Desconecta a integracao e revoga as credenciais com confirmacao explícita (Briefing §13.5, AC-13)."""
+    if provider not in ALLOWED_PROVIDERS:
+        raise HTTPException(status_code=400, detail=f"Provedor de integração inválido: {provider}")
+
     tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
     if not tenant:
         raise HTTPException(status_code=404, detail="Tenant não configurado.")

@@ -57,6 +57,7 @@ import {
   slugToPieceFormat,
 } from "@/components/dashboard/estudio-v3/types";
 import { exportStudioPieceToPdf } from "@/lib/exportContentPdf";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
 
 interface MarkerSuggestion {
   label: string;
@@ -214,9 +215,27 @@ function StudioMarcoZeroV3App() {
   const [productionMode, setProductionMode] = useState<"batch" | "standalone">(
     initialPauta || initialLetterId || initialFormatParam ? "standalone" : "batch"
   );
+  const { activeTenantId, selectClient } = useActiveClient();
   const [loadingWorkspace, setLoadingWorkspace] = useState(true);
   const [workspacesSummary, setWorkspacesSummary] = useState<AccessibleWorkspacesSummary | null>(null);
-  const [selectedTenantId, setSelectedTenantId] = useState<number | null>(null);
+  const [selectedTenantId, setSelectedTenantId] = useState<number | null>(activeTenantId);
+
+  useEffect(() => {
+    if (activeTenantId !== null && activeTenantId !== selectedTenantId) {
+      setSelectedTenantId(activeTenantId);
+    }
+  }, [activeTenantId, selectedTenantId]);
+
+  const handleSelectTenant = useCallback(
+    (tid: number) => {
+      if (!Number.isFinite(tid) || tid <= 0) return;
+      setSelectedTenantId(tid);
+      if (tid !== activeTenantId) {
+        selectClient(tid);
+      }
+    },
+    [activeTenantId, selectClient]
+  );
 
   // Gate PRISMA & Contexto Base
   const [studioUnlocked, setStudioUnlocked] = useState(false);
@@ -391,8 +410,8 @@ function StudioMarcoZeroV3App() {
       if (res.ok) {
         const data: AccessibleWorkspacesSummary = await res.json();
         setWorkspacesSummary(data);
-        if (!selectedTenantId && data.workspaces.length > 0) {
-          setSelectedTenantId(data.workspaces[0].tenant_id);
+        if (!selectedTenantId && !activeTenantId && data.workspaces.length > 0) {
+          handleSelectTenant(data.workspaces[0].tenant_id);
         }
         return data;
       }
@@ -400,7 +419,7 @@ function StudioMarcoZeroV3App() {
       // silencioso
     }
     return null;
-  }, [API_URL, getAuthHeaders, selectedTenantId]);
+  }, [API_URL, activeTenantId, getAuthHeaders, handleSelectTenant, selectedTenantId]);
 
   // Carrega os planos existentes do workspace e hidrata o plano imediato (1m) com seus itens
   const loadExistingPlans = useCallback(
@@ -465,7 +484,7 @@ function StudioMarcoZeroV3App() {
     try {
       const wsSummary = await loadWorkspacesSummary();
       const activeTid =
-        selectedTenantId || wsSummary?.workspaces?.[0]?.tenant_id || null;
+        selectedTenantId ?? activeTenantId ?? wsSummary?.workspaces?.[0]?.tenant_id ?? null;
       const tidAnd = activeTid ? `&tenant_id=${activeTid}` : "";
       const tidQ = activeTid ? `?tenant_id=${activeTid}` : "";
 
@@ -561,6 +580,7 @@ function StudioMarcoZeroV3App() {
     }
   }, [
     API_URL,
+    activeTenantId,
     applyTemplateToWorkbench,
     getAuthHeaders,
     initialFormatParam,
@@ -917,7 +937,7 @@ function StudioMarcoZeroV3App() {
               </span>
               <select
                 value={selectedTenantId || ""}
-                onChange={(e) => setSelectedTenantId(Number(e.target.value))}
+                onChange={(e) => handleSelectTenant(Number(e.target.value))}
                 aria-label="Alternar cliente ativo no Estúdio"
                 className="px-3 py-1.5 rounded-xl bg-[var(--mz-bg)] border border-[var(--mz-rule)] text-xs font-bold text-[var(--mz-text)]"
               >
@@ -1071,7 +1091,7 @@ function StudioMarcoZeroV3App() {
             <select
               id="studio-client-selector"
               value={selectedTenantId || ""}
-              onChange={(e) => setSelectedTenantId(Number(e.target.value))}
+              onChange={(e) => handleSelectTenant(Number(e.target.value))}
               className="px-3 py-1.5 rounded-xl bg-[var(--mz-bg)] border border-[var(--mz-rule)] text-xs font-bold text-[var(--mz-text)]"
             >
               {workspacesSummary.workspaces.map((w) => (
@@ -1933,7 +1953,7 @@ function StudioMarcoZeroV3App() {
           }
           workspacesSummary={workspacesSummary}
           onSelectClientWorkspace={(tid, targetTab) => {
-            setSelectedTenantId(tid);
+            handleSelectTenant(tid);
             setMainTab(targetTab || "plan");
           }}
           onWorkspacesChanged={async () => {
