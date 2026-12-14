@@ -32,6 +32,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useMarcoZeroTheme } from "@/components/dashboard/ThemeContext";
 import { getSafeAvatarUrl } from "@/lib/avatar";
 import { PrismaSuggestionsBanner } from "@/components/dashboard/marco-zero/PrismaSuggestionsBanner";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "@/components/dashboard/marco-zero/api";
 
 type TabId =
   | "identificacao"
@@ -175,6 +177,7 @@ const INITIAL_PROFILE: BusinessProfileData = {
 
 export default function ConfiguracoesPage() {
   const { theme, setTheme } = useMarcoZeroTheme();
+  const { activeTenantId } = useActiveClient();
 
   const [activeTab, setActiveTab] = useState<TabId>("identificacao");
   const [profile, setProfile] = useState<BusinessProfileData>(INITIAL_PROFILE);
@@ -182,8 +185,15 @@ export default function ConfiguracoesPage() {
   const [saving, setSaving] = useState(false);
   const [syncingApify, setSyncingApify] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [syncFeedback, setSyncFeedback] = useState<string | null>(null);
   const [avatarImgFailed, setAvatarImgFailed] = useState<boolean>(false);
+
+  const profileStorageKey = activeTenantId
+    ? `marco_zero_business_profile_v2_${activeTenantId}`
+    : "marco_zero_business_profile_v2";
+  const tenantQs = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
 
   const resolvedConfigAvatar = getSafeAvatarUrl(profile.instagram_real?.profile_pic_url);
   useEffect(() => {
@@ -223,62 +233,58 @@ export default function ConfiguracoesPage() {
     );
   };
 
-  // Carrega cadastro completo da API e localStorage
+  // Carrega cadastro completo da API e cache isolado por workspace
   const loadProfile = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
+    setSaveError(null);
+    setSavedSuccess(null);
 
-    // 1. Tenta carregar do localStorage
     if (typeof window !== "undefined") {
       try {
-        const localSaved = localStorage.getItem("marco_zero_business_profile_v2");
+        const localSaved = localStorage.getItem(profileStorageKey);
         if (localSaved) {
           const parsed = JSON.parse(localSaved);
-          setProfile((prev) => ({ ...prev, ...parsed }));
+          setProfile({ ...INITIAL_PROFILE, ...parsed });
+        } else {
+          setProfile(INITIAL_PROFILE);
         }
       } catch {
-        // ignore
+        setProfile(INITIAL_PROFILE);
       }
     }
 
-    // 2. Busca do backend
     try {
       const token = getToken();
       if (token) {
-        const res = await fetch(`${API_URL}/api/business-memory/business-profile`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.ok) {
-          const data = await res.json();
-          setProfile((prev) => ({
-            ...prev,
-            ...data,
-            editorial_pillars:
-              Array.isArray(data.editorial_pillars) && data.editorial_pillars.length > 0
-                ? data.editorial_pillars
-                : prev.editorial_pillars,
-            instagram_real: data.instagram_real || prev.instagram_real,
-          }));
+        const data = await apiFetch<Partial<BusinessProfileData>>(
+          `/api/business-memory/business-profile${tenantQs}`
+        );
+        setProfile((prev) => ({
+          ...prev,
+          ...data,
+          editorial_pillars:
+            Array.isArray(data.editorial_pillars) && data.editorial_pillars.length > 0
+              ? data.editorial_pillars
+              : prev.editorial_pillars,
+          instagram_real: data.instagram_real || prev.instagram_real,
+        }));
 
-          if (typeof window !== "undefined") {
-            localStorage.setItem(
-              "marco_zero_business_profile_v2",
-              JSON.stringify(data)
-            );
-            if (data.instagram_handle) {
-              localStorage.setItem(
-                "marco_zero_instagram_handle",
-                data.instagram_handle
-              );
-            }
+        if (typeof window !== "undefined") {
+          localStorage.setItem(profileStorageKey, JSON.stringify(data));
+          if (data.instagram_handle) {
+            localStorage.setItem("marco_zero_instagram_handle", data.instagram_handle);
           }
         }
       }
-    } catch (err) {
-      console.warn("Erro ao carregar business profile:", err);
+    } catch (err: any) {
+      setLoadError(
+        err?.message || "Não foi possível carregar os dados do negócio no servidor."
+      );
     } finally {
       setLoading(false);
     }
-  }, [API_URL]);
+  }, [profileStorageKey, tenantQs]);
 
   useEffect(() => {
     loadProfile();
@@ -292,34 +298,21 @@ export default function ConfiguracoesPage() {
     }));
   };
 
-  // Salva o cadastro completo no banco de dados e no localStorage
+  // Salva o cadastro completo no banco de dados (zero falso sucesso em erro HTTP)
   const handleSaveAll = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setSaving(true);
     setSavedSuccess(null);
+    setSaveError(null);
 
     try {
-      const token = getToken();
-      if (token) {
-        const res = await fetch(`${API_URL}/api/business-memory/business-profile`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(profile),
-        });
-
-        if (!res.ok) {
-          throw new Error("Erro ao salvar no servidor.");
-        }
-      }
+      await apiFetch(`/api/business-memory/business-profile${tenantQs}`, {
+        method: "PUT",
+        body: JSON.stringify(profile),
+      });
 
       if (typeof window !== "undefined") {
-        localStorage.setItem(
-          "marco_zero_business_profile_v2",
-          JSON.stringify(profile)
-        );
+        localStorage.setItem(profileStorageKey, JSON.stringify(profile));
         localStorage.setItem(
           "marco_zero_instagram_handle",
           profile.instagram_handle
@@ -339,8 +332,10 @@ export default function ConfiguracoesPage() {
       setSavedSuccess("Cadastro do negócio e parâmetros salvos com sucesso no banco de dados.");
       setTimeout(() => setSavedSuccess(null), 4500);
     } catch (err: any) {
-      setSavedSuccess("Salvo localmente com sucesso.");
-      setTimeout(() => setSavedSuccess(null), 3500);
+      setSaveError(
+        err?.message ||
+          "Erro ao salvar no servidor. Nenhuma alteração foi persistida no banco."
+      );
     } finally {
       setSaving(false);
     }
@@ -350,35 +345,24 @@ export default function ConfiguracoesPage() {
   const handleSyncApify = async () => {
     const handleClean = profile.instagram_handle.replace(/^@/, "").trim();
     if (!handleClean) {
-      alert("Por favor, preencha o @ do Instagram antes de sincronizar.");
+      setSaveError("Por favor, preencha o @ do Instagram antes de sincronizar.");
       return;
     }
 
+    setSaveError(null);
     setSyncingApify(true);
     setSyncFeedback("Sincronizando dados públicos do seu perfil no Instagram...");
 
     try {
-      const token = getToken();
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-      };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-
-      const res = await fetch(`${API_URL}/api/business-memory/sync-instagram`, {
+      const data = await apiFetch<any>(`/api/business-memory/sync-instagram${tenantQs}`, {
         method: "POST",
-        headers,
+        timeoutMs: 45_000,
         body: JSON.stringify({
           handle: handleClean,
           run_apify_live: true,
         }),
       });
 
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.detail || "Falha na sincronização via Apify.");
-      }
-
-      const data = await res.json();
       if (data.metrics) {
         const updatedProfile = {
           ...profile,
@@ -392,10 +376,7 @@ export default function ConfiguracoesPage() {
             "marco_zero_instagram_handle",
             data.handle || `@${handleClean}`
           );
-          localStorage.setItem(
-            "marco_zero_business_profile_v2",
-            JSON.stringify(updatedProfile)
-          );
+          localStorage.setItem(profileStorageKey, JSON.stringify(updatedProfile));
           window.dispatchEvent(
             new CustomEvent("marco_zero_profile_updated", { detail: updatedProfile })
           );
@@ -483,6 +464,35 @@ export default function ConfiguracoesPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {(loadError || saveError) && (
+        <div className="mz-stage p-4 text-xs font-semibold text-red-700 bg-red-50/90 border border-red-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{saveError || loadError}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            {loadError && (
+              <button
+                type="button"
+                onClick={loadProfile}
+                className="mz-btn-secondary px-3 py-1.5 text-xs font-bold cursor-pointer"
+              >
+                Tentar novamente
+              </button>
+            )}
+            {saveError && (
+              <button
+                type="button"
+                onClick={() => handleSaveAll()}
+                className="mz-btn-secondary px-3 py-1.5 text-xs font-bold cursor-pointer"
+              >
+                Tentar novamente
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* PAINEL O PRISMA DESCOBRIU (PROPOSTAS AUDITÁVEIS SEM SOBRESCRITA) */}
       <PrismaSuggestionsBanner onUpdated={loadProfile} />

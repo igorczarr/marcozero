@@ -21,7 +21,7 @@ html[data-theme="sovereign"] {
   --theme-text-strong: #090909;
   --theme-text-muted: #6E5D4F;
   --theme-gold: #C7A96F;
-  --theme-gold-deep: #8C6C38;
+  --theme-gold-deep: #6E5020;
   --theme-brown: #3E2B1E;
   --theme-navy: #131D33;
 
@@ -49,7 +49,7 @@ html[data-theme="sovereign"] {
   --mz-muted: #6E5D4F;
 
   --mz-gold: #C7A96F;
-  --mz-gold-text: #8A6832;
+  --mz-gold-text: #6E5020;
   --mz-gold-soft: rgba(199, 169, 111, 0.16);
 
   --mz-action-bg: #2B1C12;

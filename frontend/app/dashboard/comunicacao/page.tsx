@@ -152,7 +152,7 @@ export default function ComunicacaoPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C5A059]/10 border border-[#C5A059]/30 rounded-full text-xs font-semibold uppercase tracking-widest text-[#C5A059] mb-3">
             <span>Canal Direto & Suporte Estratégico</span>
             <span>·</span>
-            <span>Equipe Orion</span>
+            <span>Equipe Marco Zero</span>
           </div>
           <h1 className="text-3xl font-playfair font-bold text-white mb-2 flex items-center gap-3">
             <MessageSquare className="w-8 h-8 text-[#C5A059]" />
@@ -202,7 +202,7 @@ export default function ComunicacaoPage() {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span>Equipe Estratégica Orion</span>
+                  <span>Equipe Estratégica Marco Zero · VRTICE</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 </h3>
                 <span className="text-[11px] text-[#9CA3AF]">
@@ -222,9 +222,9 @@ export default function ComunicacaoPage() {
             {/* Mensagem Inicial de Boas-Vindas */}
             <div className="flex flex-col items-start max-w-lg">
               <div className="bg-[#162032] border border-[#1E293B] text-white p-4 rounded-2xl rounded-tl-sm text-xs leading-relaxed shadow-md">
-                Olá! Seja muito bem-vindo ao Orion. Nossa equipe e nossos agentes acompanham cada etapa da sua jornada. Sempre que tiver dúvidas sobre uma missão, quiser refinar um texto da sua página ou precisar de apoio em uma decisão estratégica, envie sua mensagem aqui.
+                Olá! Seja muito bem-vindo ao Marco Zero. Nossa equipe e nossos agentes acompanham cada etapa da sua jornada. Sempre que tiver dúvidas sobre uma missão, quiser refinar um texto da sua página ou precisar de apoio em uma decisão estratégica, envie sua mensagem aqui.
               </div>
-              <span className="text-[10px] text-[#64748B] mt-1 ml-1">Equipe Orion · Suporte Oficial</span>
+              <span className="text-[10px] text-[#64748B] mt-1 ml-1">Equipe Marco Zero · Suporte Oficial</span>
             </div>
 
             {/* Histórico do Banco */}
@@ -247,7 +247,7 @@ export default function ComunicacaoPage() {
                     {m.content}
                   </div>
                   <span className="text-[10px] text-[#64748B] mt-1 px-1">
-                    {isMe ? "Você" : "Equipe Orion"}
+                    {isMe ? "Você" : "Equipe Marco Zero"}
                     {m.created_at && ` · ${new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`}
                   </span>
                 </div>

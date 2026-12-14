@@ -7,7 +7,7 @@ missoes ou ativos de outro tenant.
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from sqlalchemy import func
@@ -22,6 +22,7 @@ from modules.central import plan_engine as engine
 from modules.central import map_engine
 from modules.central import practical_library
 from modules.billing.access import require_active_access
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 
 router = APIRouter(prefix="/api/central", tags=["Central Orion"], dependencies=[Depends(require_active_access)])
 
@@ -95,11 +96,13 @@ class DirectMessageCreate(BaseModel):
     sender_type: Optional[str] = None
 
 
-def _tenant(db: Session, user: User) -> Tenant:
-    tenant = db.query(Tenant).filter(Tenant.owner_id == user.id).first()
-    if not tenant:
+def _tenant(db: Session, user: User, tenant_id: Optional[int] = None) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
         raise HTTPException(status_code=404, detail="Projeto não encontrado.")
-    return tenant
 
 
 def _mission(db: Session, tenant: Tenant, mission_id: int) -> ClientMission:
@@ -118,20 +121,32 @@ def _guard(action):
 
 
 @router.get("/today")
-def today(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def today(
+    tenant_id: Optional[int] = Query(None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     """A tela inicial Hoje v2: a prioridade atual, a semana, o progresso e o estado da interface."""
-    return engine.today_view(db, _tenant(db, user), user)
+    return engine.today_view(db, _tenant(db, user, tenant_id=tenant_id), user)
 
 
 @router.get("/journey")
-def journey(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def journey(
+    tenant_id: Optional[int] = Query(None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     """Trilha perene de 12 meses: fases, missoes de cada fase, progresso e proxima acao."""
-    return engine.journey_view(db, _tenant(db, user), user)
+    return engine.journey_view(db, _tenant(db, user, tenant_id=tenant_id), user)
 
 
 @router.get("/plan")
-def plan(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return engine.plan_view(db, _tenant(db, user), user)
+def plan(
+    tenant_id: Optional[int] = Query(None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    return engine.plan_view(db, _tenant(db, user, tenant_id=tenant_id), user)
 
 
 @router.post("/plan/generate")
@@ -439,16 +454,25 @@ def create_support_request(body: SupportCreateBody, db: Session = Depends(get_db
 
 # --------------------------------------------------------------------------- Mapa Estratégico (Fase 5 - Spec §5.2, §8, AC-09, D4)
 @router.get("/map")
-def get_strategic_map(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def get_strategic_map(
+    tenant_id: Optional[int] = Query(None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     """Retorna a visão do Mapa Estratégico em 5 pilares com governança de Drip-Feed."""
-    tenant = _tenant(db, user)
+    tenant = _tenant(db, user, tenant_id=tenant_id)
     return map_engine.build_map_view(db, tenant)
 
 
 @router.post("/map/review/{pillar_slug}")
-def review_map_pillar(pillar_slug: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def review_map_pillar(
+    pillar_slug: str,
+    tenant_id: Optional[int] = Query(None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     """Marca o pilar como revisado pelo cliente (Spec §8)."""
-    tenant = _tenant(db, user)
+    tenant = _tenant(db, user, tenant_id=tenant_id)
     valid_slugs = ["persona", "branding", "mercado", "copywriting", "editorial"]
     if pillar_slug not in valid_slugs:
         raise HTTPException(status_code=400, detail="Pilar inválido.")

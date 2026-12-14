@@ -1,56 +1,77 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Target, CheckCircle2, Circle, Clock } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { AlertCircle, Target, CheckCircle2, Circle, Clock, RefreshCw } from "lucide-react";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "@/components/dashboard/marco-zero/api";
 
 export default function PlanoPage() {
+  const { activeTenantId } = useActiveClient();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<any>(null);
 
+  const fetchPlan = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const qs = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+      const json = await apiFetch<any>(`/api/central/plan${qs}`);
+      setData(json);
+    } catch (err: any) {
+      setData(null);
+      setError(err?.message || "Não foi possível carregar o plano de ação.");
+    } finally {
+      setLoading(false);
+    }
+  }, [activeTenantId]);
+
   useEffect(() => {
-    const fetchPlan = async () => {
-      try {
-        const token = localStorage.getItem("orion_token") || sessionStorage.getItem("orion_token");
-        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-        
-        const res = await fetch(`${API_URL}/api/central/plan`, {
-          headers: {
-            "Authorization": `Bearer ${token}`
-          }
-        });
-        
-        if (res.ok) {
-          const json = await res.json();
-          setData(json);
-        }
-      } catch (err) {
-        console.error("Erro ao checar plano:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchPlan();
-  }, []);
+  }, [fetchPlan]);
 
   if (loading) {
     return (
-      <div className="flex h-[60vh] items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#4A3B32]/30 border-t-[#C5A059] rounded-full animate-spin"></div>
+      <div className="flex h-[60vh] flex-col items-center justify-center gap-3">
+        <div className="w-12 h-12 border-4 border-[#3E2B1D]/20 border-t-[#6E5020] rounded-full animate-spin" />
+        <p className="text-xs text-[var(--mz-muted)]">Carregando seu plano de ação...</p>
       </div>
     );
   }
 
-  if (!data) return null;
+  if (error || !data) {
+    return (
+      <div className="max-w-2xl mx-auto py-12">
+        <div className="mz-stage p-8 text-center space-y-4">
+          <AlertCircle className="w-8 h-8 text-red-700 mx-auto" />
+          <h2 className="font-abhaya text-2xl font-bold text-[var(--mz-text-strong)]">
+            Não foi possível carregar o Plano de Ação
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--mz-muted)]">
+            {error || "Nenhum dado retornado pelo servidor para este workspace."}
+          </p>
+          <button
+            type="button"
+            onClick={fetchPlan}
+            className="mz-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-[var(--mz-action-accent)]" />
+            Tentar novamente
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto py-8">
-      <div className="mb-8 border-b border-[#4A3B32]/30 pb-6">
-        <h2 className="text-3xl font-playfair font-bold text-white mb-2 flex items-center gap-3">
-          <Target className="w-8 h-8 text-[#C5A059]" />
+      <div className="mb-8 border-b border-[var(--mz-rule)] pb-6">
+        <h1 className="text-3xl sm:text-4xl font-abhaya font-bold text-[var(--mz-text-strong)] mb-2 flex items-center gap-3">
+          <Target className="w-8 h-8 text-[var(--mz-gold-text)]" />
           Seu Plano de Ação
-        </h2>
-        <p className="text-[#9CA3AF]">
-          Abaixo está o seu mapa tático para os próximos 30 dias. 
+        </h1>
+        <p className="text-sm text-[var(--mz-muted)]">
+          Abaixo está o seu mapa tático para os próximos 30 dias.
           Estas missões foram customizadas para o momento atual do seu negócio.
         </p>
       </div>

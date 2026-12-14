@@ -57,7 +57,7 @@ function MarketXRayContent() {
           </span>
           <h1 className="font-abhaya text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] text-[#090909]">
             Descubra em 30 segundos o que o seu mercado demanda — e onde seus concorrentes estão{" "}
-            <span className="text-[#8A6832]">cegos.</span>
+            <span className="text-[#6E5020]">cegos.</span>
           </h1>
           <p className="text-sm sm:text-base text-[#56463A] leading-relaxed max-w-2xl mx-auto">
             100% gratuito e sem cartão. Informe seu segmento, receba o{" "}
@@ -73,7 +73,7 @@ function MarketXRayContent() {
         {/* Rodapé de Lastro */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 space-y-1">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8A6832]">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6E5020]">
               01 · ZERO IMPROVISO
             </div>
             <p className="text-xs text-[#56463A] leading-relaxed">
@@ -82,7 +82,7 @@ function MarketXRayContent() {
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 space-y-1">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8A6832]">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6E5020]">
               02 · {SWIPE_VERIFIED_FLOOR}+ CARTAS CLÁSSICAS
             </div>
             <p className="text-xs text-[#56463A] leading-relaxed">
@@ -91,9 +91,9 @@ function MarketXRayContent() {
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-[#8A6832] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-[#6E5020] shrink-0 mt-0.5" />
             <div>
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8A6832]">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6E5020]">
                 03 · TRANSPARÊNCIA TOTAL
               </div>
               <p className="text-xs text-[#56463A] leading-relaxed mt-0.5">

@@ -9,13 +9,21 @@ export class ApiError extends Error {
   status: number;
   detail: unknown;
   studyId?: number;
+  isTimeout: boolean;
 
-  constructor(message: string, status: number, detail: unknown = null, studyId?: number) {
+  constructor(
+    message: string,
+    status: number,
+    detail: unknown = null,
+    studyId?: number,
+    isTimeout = false
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.detail = detail;
     this.studyId = studyId;
+    this.isTimeout = isTimeout;
   }
 }
 
@@ -25,16 +33,61 @@ export function getToken(): string | null {
 }
 export const getAuthToken = getToken;
 
-export async function apiFetch<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
+export interface ApiFetchOptions extends RequestInit {
+  timeoutMs?: number;
+}
+
+export async function apiFetch<T = unknown>(path: string, init: ApiFetchOptions = {}): Promise<T> {
   const token = getToken();
-  const res = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(init.headers || {}),
-    },
-  });
+  const { timeoutMs = 15_000, signal: externalSignal, headers: initHeaders, ...restInit } = init;
+
+  const controller = new AbortController();
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+    }
+  }
+
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...restInit,
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(initHeaders || {}),
+      },
+    });
+  } catch (err: any) {
+    if (timedOut) {
+      throw new ApiError(
+        "Tempo limite excedido ao comunicar com o servidor. Verifique sua conexão e tente novamente.",
+        408,
+        null,
+        undefined,
+        true
+      );
+    }
+    if (err?.name === "AbortError") {
+      throw new ApiError("Requisição cancelada.", 499, null, undefined, false);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener("abort", onExternalAbort);
+    }
+  }
 
   if (res.status === 401) {
     if (typeof window !== "undefined") {
@@ -47,7 +100,10 @@ export async function apiFetch<T = unknown>(path: string, init: RequestInit = {}
 
   let body: any = null;
   try {
-    body = await res.json();
+    const rawText = await res.text();
+    if (rawText && rawText.trim().length > 0) {
+      body = JSON.parse(rawText);
+    }
   } catch {
     body = null;
   }

@@ -21,6 +21,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { apiFetch } from "./api";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
 
 interface EvidenceItem {
   code: string;
@@ -475,6 +476,7 @@ function ClaimLedgerSection({
 }
 
 export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
+  const { activeTenantId } = useActiveClient();
   const [mounted, setMounted] = useState(false);
   const [study, setStudy] = useState<PrismaStudyData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -497,14 +499,15 @@ export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
 
   const fetchLatest = useCallback(async () => {
     try {
-      const data = await apiFetch<PrismaStudyData | null>("/api/prisma/studies/latest");
+      const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+      const data = await apiFetch<PrismaStudyData | null>(`/api/prisma/studies/latest${tenantQuery}`);
       setStudy(data);
     } catch {
       // falha silenciosa se backend reiniciar
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [activeTenantId]);
 
   const fetchFlywheel = useCallback(async () => {
     try {
@@ -577,13 +580,13 @@ export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `dossie_prisma_${study.id}.md`;
+      a.download = `estudo_prisma_${study.id}.md`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch {
-      alert("Não foi possível gerar o arquivo Markdown do dossiê.");
+      alert("Não foi possível gerar o arquivo Markdown do estudo.");
     } finally {
       setDownloading(false);
     }
@@ -606,7 +609,7 @@ export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
         </div>
         <div className="max-w-md space-y-2">
           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--mz-gold-text)]">
-            Dossiê PRISMA v3 · 4 Abas Rastreáveis
+            Estudo PRISMA v3 · 4 Abas Rastreáveis
           </span>
           <h2 className="font-abhaya text-2xl sm:text-3xl font-bold text-[var(--mz-text)]">
             Nenhum Estudo Gerado Ainda
@@ -711,7 +714,7 @@ export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
     notes: "Estudo auditado pelo Motor PRISMA v3.",
   };
   const bSummary = r.briefing_summary || {
-    study_name: "Dossiê Estratégico PRISMA",
+    study_name: "Estudo Estratégico PRISMA",
     owner_name: "Especialista",
     business_type: "Serviço",
     price_range: "Padrão",
@@ -769,7 +772,7 @@ export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
 
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-3.5 items-stretch relative">
-      {/* Header Executivo do Dossiê PRISMA v3 */}
+      {/* Header Executivo do Estudo PRISMA v3 */}
       <div className="mz-stage px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-xl border border-[var(--mz-gold)] bg-[var(--mz-subtle)] flex items-center justify-center text-[var(--mz-gold)] shrink-0">
@@ -778,7 +781,7 @@ export function PrismaStudyPanel({ onOpenBriefing }: PrismaStudyPanelProps) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--mz-gold-text)]">
-                Dossiê PRISMA {study.active_contract === "v1" ? "v1 (Compatibilidade)" : "v3 Padrão"}
+                Estudo PRISMA {study.active_contract === "v1" ? "v1 (Compatibilidade)" : "v3 Padrão"}
               </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[var(--mz-subtle)] text-[var(--mz-text)]">
                 {bSummary.business_type} · {bSummary.price_range}

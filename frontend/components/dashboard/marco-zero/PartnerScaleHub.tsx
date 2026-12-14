@@ -319,7 +319,7 @@ export function PartnerScaleHub() {
                 type="text"
                 value={agencyTagline}
                 onChange={(e) => setAgencyTagline(e.target.value)}
-                placeholder="Subtítulo institucional do dossiê"
+                placeholder="Subtítulo institucional do estudo"
                 className="w-full px-3.5 py-2 rounded-xl bg-[var(--mz-surface-solid)] border border-[var(--mz-rule)]"
               />
               <label className="flex items-center gap-2 text-[var(--mz-muted)] cursor-pointer pt-1">
@@ -328,7 +328,7 @@ export function PartnerScaleHub() {
                   checked={hideBranding}
                   onChange={(e) => setHideBranding(e.target.checked)}
                 />
-                Ocultar 100% da marca Marco Zero no dossiê exportado
+                Ocultar 100% da marca Marco Zero no estudo exportado
               </label>
             </div>
           </div>
@@ -374,7 +374,7 @@ export function PartnerScaleHub() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="font-mono text-[10px] uppercase text-[var(--mz-gold-text)] font-semibold">
-                      DOSSIÊ WHITE-LABEL PRONTO · {exportPreview.filename}
+                      ESTUDO WHITE-LABEL PRONTO · {exportPreview.filename}
                     </div>
                     <p className="text-xs text-[var(--mz-muted)]">
                       Cliente: {exportPreview.client_name}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Compass,
   Users,
@@ -18,8 +18,11 @@ import {
   Search,
   MessageSquare,
   AlertCircle,
+  RefreshCw,
 } from "lucide-react";
 import Link from "next/link";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "@/components/dashboard/marco-zero/api";
 
 interface RecommendedMission {
   code: string;
@@ -80,56 +83,47 @@ const PILLAR_ICONS: Record<string, any> = {
 };
 
 export default function MapaEstrategicoPage() {
+  const { activeTenantId } = useActiveClient();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<MapData | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string>("persona");
   const [reviewing, setReviewing] = useState(false);
   const [reviewSuccessMsg, setReviewSuccessMsg] = useState(false);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  const tenantQs = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
 
-  const getHeaders = () => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("orion_token") || sessionStorage.getItem("orion_token") : "";
-    return {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`
-    };
-  };
-
-  const loadMap = async () => {
+  const loadMap = useCallback(async () => {
+    setLoading(true);
+    setError(null);
     try {
-      const res = await fetch(`${API_URL}/api/central/map`, {
-        headers: getHeaders()
-      });
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
-      }
-    } catch (err) {
-      console.error("Erro ao carregar mapa estratégico:", err);
+      const json = await apiFetch<MapData>(`/api/central/map${tenantQs}`);
+      setData(json);
+    } catch (err: any) {
+      setData(null);
+      setError(err?.message || "Não foi possível carregar o mapa estratégico.");
     } finally {
       setLoading(false);
     }
-  };
+  }, [tenantQs]);
 
   useEffect(() => {
     loadMap();
-  }, []);
+  }, [loadMap]);
 
   const handleReviewPillar = async (slug: string) => {
     setReviewing(true);
+    setError(null);
     try {
-      const res = await fetch(`${API_URL}/api/central/map/review/${slug}`, {
+      await apiFetch(`/api/central/map/review/${slug}${tenantQs}`, {
         method: "POST",
-        headers: getHeaders()
       });
-      if (res.ok) {
-        setReviewSuccessMsg(true);
-        setTimeout(() => setReviewSuccessMsg(false), 3000);
-        loadMap();
-      }
-    } catch (err) {
-      console.error("Erro ao registrar revisão:", err);
+      setReviewSuccessMsg(true);
+      setTimeout(() => setReviewSuccessMsg(false), 3000);
+      await loadMap();
+    } catch (err: any) {
+      setError(err?.message || "Erro ao registrar revisão do pilar.");
     } finally {
       setReviewing(false);
     }
@@ -137,13 +131,36 @@ export default function MapaEstrategicoPage() {
 
   if (loading) {
     return (
-      <div className="flex h-[60vh] items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#C5A059]/20 border-t-[#C5A059] rounded-full animate-spin" />
+      <div className="flex h-[60vh] flex-col items-center justify-center gap-3">
+        <div className="w-12 h-12 border-4 border-[#3E2B1D]/20 border-t-[#6E5020] rounded-full animate-spin" />
+        <p className="text-xs text-[var(--mz-muted)]">Carregando mapa estratégico...</p>
       </div>
     );
   }
 
-  if (!data) return null;
+  if (error || !data) {
+    return (
+      <div className="max-w-2xl mx-auto py-12 px-4">
+        <div className="mz-stage p-8 text-center space-y-4">
+          <AlertCircle className="w-8 h-8 text-red-700 mx-auto" />
+          <h2 className="font-abhaya text-2xl font-bold text-[var(--mz-text-strong)]">
+            Não foi possível carregar o Mapa Estratégico
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--mz-muted)]">
+            {error || "Nenhum dado estratégico disponível para este workspace."}
+          </p>
+          <button
+            type="button"
+            onClick={loadMap}
+            className="mz-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-[var(--mz-action-accent)]" />
+            Tentar novamente
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const currentPillar = data.pillars.find((p) => p.slug === selectedSlug) || data.pillars[0];
   const IconComponent = PILLAR_ICONS[currentPillar.slug] || Compass;

@@ -14,12 +14,22 @@ from database.mission_models import ClientMission, ClientPlan, MissionEvent, Ass
 from database.models import User, Tenant
 from modules.billing.access import require_active_access
 from modules.central import plan_engine as engine
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 
 router = APIRouter(
     prefix="/api/projects",
     tags=["Projetos e Tarefas"],
     dependencies=[Depends(require_active_access)],
 )
+
+
+def _resolve_tenant(db: Session, current_user: User, tenant_id: Optional[int] = None) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, current_user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
 
 
 class TaskCreate(BaseModel):
@@ -47,13 +57,12 @@ class TaskUpdate(BaseModel):
 def list_tasks(
     view: str = Query("kanban", description="Visualização: kanban, list ou calendar"),
     status_filter: Optional[str] = Query(None),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Retorna as tarefas e missões sincronizadas do tenant no formato Kanban (5 colunas), Lista ou Calendário."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     # Garante que o plano inicial e a jornada estejam instanciados
     try:
@@ -139,13 +148,12 @@ def list_tasks(
 @router.post("/tasks")
 def create_custom_task(
     payload: TaskCreate,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Cria uma nova tarefa personalizada integrada ao plano do negócio."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     plan = db.query(ClientPlan).filter(ClientPlan.tenant_id == tenant.id).first()
     if not plan:
@@ -197,13 +205,12 @@ def create_custom_task(
 def update_task(
     task_id: int,
     payload: TaskUpdate,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Atualiza o estado, checklist ou propriedades da tarefa no Kanban."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     mission = db.query(ClientMission).filter(
         ClientMission.id == task_id,
@@ -267,13 +274,12 @@ def complete_task(
     task_id: int,
     completion_note: Optional[str] = None,
     evidence_url: Optional[str] = None,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Conclui a tarefa gerando o ativo perene correspondente e avançando o plano (Briefing §5.2, AC-03)."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     mission = db.query(ClientMission).filter(
         ClientMission.id == task_id,

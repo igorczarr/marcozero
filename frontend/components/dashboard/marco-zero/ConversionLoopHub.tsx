@@ -2,6 +2,8 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "./api";
 import {
   Award,
   BarChart3,
@@ -30,6 +32,7 @@ function authHeaders(): Record<string, string> {
 }
 
 export function ConversionLoopHub() {
+  const { activeTenantId } = useActiveClient();
   const [activeTab, setActiveTab] = useState<HubTab>("report");
 
   // 1. Weekly Report & Leaderboard
@@ -80,30 +83,31 @@ export function ConversionLoopHub() {
   const [copiedKit, setCopiedKit] = useState(false);
 
   const loadAll = useCallback(async () => {
-    const headers = authHeaders();
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+    const tenantAmp = activeTenantId ? `&tenant_id=${activeTenantId}` : "";
     try {
-      const [repRes, lbRes, prRes, pcRes] = await Promise.all([
-        fetch(`${API_URL}/api/conversion/weekly-report?days=7`, { headers }),
-        fetch(`${API_URL}/api/conversion/leaderboard`, { headers }),
-        fetch(`${API_URL}/api/conversion/proofs`, { headers }),
-        fetch(`${API_URL}/api/content/pieces`, { headers }),
+      const [repRes, lbRes, prRes, pcRes] = await Promise.allSettled([
+        apiFetch<any>(`/api/conversion/weekly-report?days=7${tenantAmp}`),
+        apiFetch<any>(`/api/conversion/leaderboard${tenantQuery}`),
+        apiFetch<any>(`/api/conversion/proofs${tenantQuery}`),
+        apiFetch<any>(`/api/content/pieces${tenantQuery}`),
       ]);
-      if (repRes.ok) setReport(await repRes.json());
-      if (lbRes.ok) setLeaderboard(await lbRes.json());
-      if (prRes.ok) {
-        const prData = await prRes.json();
-        setProofs(prData.proofs || []);
-        setProofCoverage(prData.coverage || null);
-        if (prData.objection_catalog) setObjectionCatalog(prData.objection_catalog);
+      if (repRes.status === "fulfilled") setReport(repRes.value);
+      if (lbRes.status === "fulfilled") setLeaderboard(lbRes.value);
+      if (prRes.status === "fulfilled") {
+        const prData = prRes.value;
+        setProofs(prData?.proofs || []);
+        setProofCoverage(prData?.coverage || null);
+        if (prData?.objection_catalog) setObjectionCatalog(prData.objection_catalog);
       }
-      if (pcRes.ok) {
-        const pcData = await pcRes.json();
-        setPieces((pcData.pieces || []).slice(0, 20));
+      if (pcRes.status === "fulfilled") {
+        const pcData = pcRes.value;
+        setPieces((pcData?.pieces || []).slice(0, 20));
       }
     } catch {
       // mantém estado gracioso
     }
-  }, []);
+  }, [activeTenantId]);
 
   useEffect(() => {
     loadAll();
@@ -111,9 +115,8 @@ export function ConversionLoopHub() {
 
   const recalcTrueFans = useCallback(async () => {
     try {
-      const res = await fetch(`${API_URL}/api/conversion/true-fans`, {
+      const data = await apiFetch<any>("/api/conversion/true-fans", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({
           monthly_revenue_goal: goalMonthly,
           average_ticket: avgTicket,
@@ -121,7 +124,7 @@ export function ConversionLoopHub() {
           current_active_fans: currentFans,
         }),
       });
-      if (res.ok) setFansResult(await res.json());
+      setFansResult(data);
     } catch {
       // ignore
     }
@@ -135,10 +138,10 @@ export function ConversionLoopHub() {
     e.preventDefault();
     setSavingOutcome(true);
     setOutcomeFeedback("");
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     try {
-      const res = await fetch(`${API_URL}/api/conversion/outcomes`, {
+      await apiFetch(`/api/conversion/outcomes${tenantQuery}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({
           piece_id: outcomePieceId ? Number(outcomePieceId) : null,
           dm_conversations: outcomeDms,
@@ -147,14 +150,14 @@ export function ConversionLoopHub() {
           revenue_brl: Number(outcomeRevenue.replace(",", ".")) || 0,
         }),
       });
-      if (res.ok) {
-        setOutcomeDms(0);
-        setOutcomeLeads(0);
-        setOutcomeSales(0);
-        setOutcomeRevenue("");
-        setOutcomeFeedback("Retorno registrado e atribuído ao Swipe File!");
-        await loadAll();
-      }
+      setOutcomeDms(0);
+      setOutcomeLeads(0);
+      setOutcomeSales(0);
+      setOutcomeRevenue("");
+      setOutcomeFeedback("Retorno registrado e atribuído ao Swipe File!");
+      await loadAll();
+    } catch (err: any) {
+      setOutcomeFeedback(err?.message || "Erro ao registrar retorno.");
     } finally {
       setSavingOutcome(false);
     }
@@ -164,10 +167,10 @@ export function ConversionLoopHub() {
     e.preventDefault();
     if (!pTitle.trim() || !pQuote.trim()) return;
     setSavingProof(true);
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     try {
-      const res = await fetch(`${API_URL}/api/conversion/proofs`, {
+      await apiFetch(`/api/conversion/proofs${tenantQuery}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({
           title: pTitle,
           quote: pQuote,
@@ -177,38 +180,36 @@ export function ConversionLoopHub() {
           lgpd_consent: pConsent,
         }),
       });
-      if (res.ok) {
-        setPTitle("");
-        setPQuote("");
-        setPContext("");
-        setPMetric("");
-        await loadAll();
-      }
+      setPTitle("");
+      setPQuote("");
+      setPContext("");
+      setPMetric("");
+      await loadAll();
     } finally {
       setSavingProof(false);
     }
   };
 
   const handleDeleteProof = async (proofId: string) => {
-    await fetch(`${API_URL}/api/conversion/proofs/${proofId}`, {
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+    await apiFetch(`/api/conversion/proofs/${proofId}${tenantQuery}`, {
       method: "DELETE",
-      headers: authHeaders(),
     });
     await loadAll();
   };
 
   const handleGenerateDmKit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch(`${API_URL}/api/conversion/dm-kit`, {
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+    const data = await apiFetch<any>(`/api/conversion/dm-kit${tenantQuery}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...authHeaders() },
       body: JSON.stringify({
         offer_name: kitOffer,
         keyword: kitKeyword,
         whatsapp_number: kitWhatsapp,
       }),
     });
-    if (res.ok) setKitResult(await res.json());
+    setKitResult(data);
   };
 
   const handleCopyReport = () => {

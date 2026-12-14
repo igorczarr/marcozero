@@ -1,0 +1,19 @@
+{
+  "tenant_id": 14,
+  "updated_at": "2026-12-13T00:32:50.293447",
+  "edits": [
+    {
+      "piece_id": 1,
+      "format": "carta_vendas",
+      "changed": false,
+      "recorded_at": "2026-12-13T00:32:50.293447",
+      "hook_final": "Qual é a perda máxima ao comprar uma opção? — o critério real sobre Quando surge a demanda crítica 1 em Saúde e Medicina Particular.",
+      "ai_draft_excerpt": "[1. 1. Abertura & Tensão (Carta 30 — Empiricus: Flash )]\nConecte com a dor real da audiência (Dores reais do mercado.) sem rodeios.\n\n[2. 2. Espaço Autoral 50/50 (Sua Prova Real)]\n[SEU TOQUE AUTORAL: insira aqui um caso real, bastidor ou critério prático da sua equipe.]\n\n[3. 3. Mecanismo & Virada Estratégica]\nApresente a tese central de Clínica Camila Dermatologia: Ordem gera progresso.. Meta: qual",
+      "client_final_excerpt": "[1. 1. Abertura & Tensão (Carta 30 — Empiricus: Flash )]\nConecte com a dor real da audiência (Dores reais do mercado.) sem rodeios.\n\n[2. 2. Espaço Autoral 50/50 (Sua Prova Real)]\n[SEU TOQUE AUTORAL: insira aqui um caso real, bastidor ou critério prático da sua equipe.]\n\n[3. 3. Mecanismo & Virada Estratégica]\nApresente a tese central de Clínica Camila Dermatologia: Ordem gera progresso.. Meta: qualified_leads.",
+      "added_terms": [],
+      "removed_terms": []
+    }
+  ],
+  "preferred_terms": {},
+  "avoided_terms": {}
+}

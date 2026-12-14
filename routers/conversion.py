@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from api.dependencies import get_current_user, get_db
 from database.models import Tenant, User
 from modules.billing.access import require_active_access
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 from modules.conversion import (
     ProofVaultStore,
     build_conversion_kit,
@@ -78,11 +79,13 @@ class OutcomeRecordRequest(BaseModel):
     notes: str = ""
 
 
-def _tenant_for_user(db: Session, user: User) -> Tenant:
-    tenant = db.query(Tenant).filter(Tenant.owner_id == user.id).first()
-    if not tenant:
+def _tenant_for_user(db: Session, user: User, tenant_id: Optional[int] = None) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
         raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
-    return tenant
 
 
 # ---------------------------------------------------------------------------
@@ -92,10 +95,11 @@ def _tenant_for_user(db: Session, user: User) -> Tenant:
 def list_social_proofs(
     objection_tag: Optional[str] = Query(None),
     only_publishable: bool = Query(False),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     store = ProofVaultStore()
     proofs = store.list_proofs(
         tenant.id,
@@ -113,10 +117,11 @@ def list_social_proofs(
 @router.post("/proofs")
 def create_social_proof(
     payload: ProofCreateRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     store = ProofVaultStore()
     entry = store.add_proof(
         tenant_id=tenant.id,
@@ -136,10 +141,11 @@ def create_social_proof(
 def patch_social_proof(
     proof_id: str,
     payload: ProofUpdateRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     store = ProofVaultStore()
     updated = store.update_proof(tenant.id, proof_id, payload.model_dump(exclude_unset=True))
     if not updated:
@@ -150,10 +156,11 @@ def patch_social_proof(
 @router.delete("/proofs/{proof_id}")
 def remove_social_proof(
     proof_id: str,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     store = ProofVaultStore()
     if not store.delete_proof(tenant.id, proof_id):
         raise HTTPException(status_code=404, detail="Prova social não encontrada.")
@@ -183,10 +190,11 @@ def calculate_true_fans(
 @router.post("/dm-kit")
 def generate_dm_conversion_kit(
     payload: DmKitRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     return build_conversion_kit(
         brand_name=tenant.name or "Sua Marca",
         offer_name=payload.offer_name,
@@ -203,10 +211,11 @@ def generate_dm_conversion_kit(
 @router.post("/outcomes")
 def log_piece_outcome(
     payload: OutcomeRecordRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     rec = record_piece_outcome(
         db=db,
         tenant_id=tenant.id,
@@ -225,10 +234,11 @@ def log_piece_outcome(
 
 @router.get("/leaderboard")
 def get_swipe_leaderboard(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     return compute_swipe_leaderboard(db, tenant.id)
 
 
@@ -238,8 +248,9 @@ def get_swipe_leaderboard(
 @router.get("/weekly-report")
 def get_weekly_signature_report(
     days: int = Query(7, ge=1, le=90),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    tenant = _tenant_for_user(db, current_user)
+    tenant = _tenant_for_user(db, current_user, tenant_id=tenant_id)
     return build_weekly_signature_report(db=db, tenant=tenant, days=days)

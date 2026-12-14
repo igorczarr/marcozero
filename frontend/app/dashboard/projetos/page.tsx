@@ -18,6 +18,8 @@ import {
   Layers,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "@/components/dashboard/marco-zero/api";
 
 export type CanonicalStatus =
   | "inbox"
@@ -59,10 +61,12 @@ const COLUMNS: { id: CanonicalStatus; roman: string; label: string; desc: string
 ];
 
 export default function ProjetosPage() {
+  const { activeTenantId } = useActiveClient();
   const [viewMode, setViewMode] = useState<"kanban" | "list" | "calendar">("kanban");
   const [searchQuery, setSearchQuery] = useState("");
   const [tasks, setTasks] = useState<ProjectTask[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [showNewModal, setShowNewModal] = useState(false);
   const [selectedTask, setSelectedTask] = useState<ProjectTask | null>(null);
 
@@ -94,21 +98,20 @@ export default function ProjetosPage() {
 
   const fetchTasks = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
+    const tenantAmp = activeTenantId ? `&tenant_id=${activeTenantId}` : "";
     try {
-      const res = await fetch(`${API_URL}/api/projects/tasks?view=list`, {
-        headers: getHeaders(),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const list = Array.isArray(data?.tasks) ? data.tasks : [];
-        setTasks(list);
-      }
-    } catch {
-      // Falha graciosa
+      const data = await apiFetch<{ tasks?: ProjectTask[] }>(
+        `/api/projects/tasks?view=list${tenantAmp}`
+      );
+      const list = Array.isArray(data?.tasks) ? data.tasks : [];
+      setTasks(list);
+    } catch (err: any) {
+      setLoadError(err?.message || "Não foi possível carregar as tarefas.");
     } finally {
       setLoading(false);
     }
-  }, [API_URL]);
+  }, [activeTenantId]);
 
   useEffect(() => {
     fetchTasks();
@@ -123,10 +126,10 @@ export default function ProjetosPage() {
       setSelectedTask((prev) => (prev ? { ...prev, status: nextStatus } : null));
     }
 
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     try {
-      await fetch(`${API_URL}/api/projects/tasks/${taskId}`, {
+      await apiFetch(`/api/projects/tasks/${taskId}${tenantQuery}`, {
         method: "PATCH",
-        headers: getHeaders(),
         body: JSON.stringify({ status: nextStatus }),
       });
       fetchTasks();
@@ -152,10 +155,10 @@ export default function ProjetosPage() {
       setSelectedTask((prev) => (prev ? { ...prev, checklist_state: updated } : null));
     }
 
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     try {
-      await fetch(`${API_URL}/api/projects/tasks/${taskId}`, {
+      await apiFetch(`/api/projects/tasks/${taskId}${tenantQuery}`, {
         method: "PATCH",
-        headers: getHeaders(),
         body: JSON.stringify({ checklist_state: updated }),
       });
     } catch {
@@ -165,19 +168,17 @@ export default function ProjetosPage() {
 
   const handleCompleteTask = async (taskId: number) => {
     setSubmittingComplete(true);
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     try {
-      const res = await fetch(`${API_URL}/api/projects/tasks/${taskId}/complete`, {
+      await apiFetch(`/api/projects/tasks/${taskId}/complete${tenantQuery}`, {
         method: "POST",
-        headers: getHeaders(),
         body: JSON.stringify({
           completion_note: completionNote.trim() || "Missão concluída com verificação no Kanban.",
         }),
       });
-      if (res.ok) {
-        setCompletionNote("");
-        setSelectedTask(null);
-        fetchTasks();
-      }
+      setCompletionNote("");
+      setSelectedTask(null);
+      fetchTasks();
     } catch {
       // fallback
     } finally {
@@ -195,10 +196,10 @@ export default function ProjetosPage() {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
     try {
-      const res = await fetch(`${API_URL}/api/projects/tasks`, {
+      await apiFetch(`/api/projects/tasks${tenantQuery}`, {
         method: "POST",
-        headers: getHeaders(),
         body: JSON.stringify({
           title: newTitle.trim(),
           why_it_matters: newWhy.trim(),
@@ -210,13 +211,11 @@ export default function ProjetosPage() {
         }),
       });
 
-      if (res.ok) {
-        setNewTitle("");
-        setNewWhy("");
-        setNewInstructions("");
-        setShowNewModal(false);
-        fetchTasks();
-      }
+      setNewTitle("");
+      setNewWhy("");
+      setNewInstructions("");
+      setShowNewModal(false);
+      fetchTasks();
     } catch {
       // fallback
     } finally {
@@ -237,6 +236,18 @@ export default function ProjetosPage() {
 
   return (
     <div className="space-y-7 animate-fade-in-up">
+      {loadError && (
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200 flex items-center justify-between gap-3">
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={fetchTasks}
+            className="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/30 font-semibold cursor-pointer"
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
       {/* PALCO SUPERIOR: Título + Alternador + Segmented View + Nova Tarefa */}
       <div className="mz-stage p-6 sm:p-8 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
         <div className="space-y-1.5">

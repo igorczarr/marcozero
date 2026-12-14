@@ -1,0 +1,32 @@
+[
+  {
+    "id": 8,
+    "share_token": "rx_vLwH2-Zx13Kec1vY",
+    "created_at": "2026-12-03T20:06:28.113810+00:00",
+    "lead_name": "Igor",
+    "email": "igorsantos979.is@gmail.com",
+    "whatsapp": "75991186878",
+    "business_name": "Igor",
+    "segment": "Agências de Tráfego Pago, Performance, Google/Meta Ads & Growth",
+    "resolved_macro_slug": "b2b_gestao_marketing",
+    "resolved_subniche_slug": "agencia_trafego_performance_growth",
+    "city_or_scope": "Feira de Santana",
+    "handle_or_url": "igorvrtice",
+    "referral_code": null
+  },
+  {
+    "id": 6,
+    "share_token": "rx_J3GuqXJ9kFxeszxf",
+    "created_at": "2026-12-03T19:59:49.006528+00:00",
+    "lead_name": "Dr. Rafael Mendes",
+    "email": "rafael.teste.xray@marcozero.test",
+    "whatsapp": "(11) 98888-7777",
+    "business_name": "Clínica Lumina Biomimética",
+    "segment": "Odontologia Estética & Lentes",
+    "resolved_macro_slug": "odontologia",
+    "resolved_subniche_slug": "custom_reabilitacao_estetica_sem_desgaste_dental_lentes_ceramicas_ultrafinas_com_planejament",
+    "city_or_scope": "São Paulo",
+    "handle_or_url": "@clinicalumina",
+    "referral_code": null
+  }
+]

@@ -4,7 +4,7 @@ MARCO ZERO - Rotas da API de Integracoes e Conexoes Externas (Briefing §4.1, §
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -12,6 +12,7 @@ from api.dependencies import get_current_user, get_db
 from database.marco_zero_models import IntegrationStatus
 from database.models import User, Tenant
 from modules.billing.access import require_active_access
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 
 router = APIRouter(
     prefix="/api/integrations",
@@ -28,6 +29,15 @@ ALLOWED_PROVIDERS = frozenset({
 })
 
 
+def _resolve_tenant(db: Session, current_user: User, tenant_id: Optional[int] = None) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, current_user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+
+
 class ConnectRequest(BaseModel):
     account_identifier: str
     scopes: List[str] = []
@@ -36,13 +46,12 @@ class ConnectRequest(BaseModel):
 
 @router.get("")
 def list_integrations(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Lista o estado de conexao, saude e escopos de todas as integracoes do tenant."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     providers_catalog = [
         {
@@ -122,6 +131,7 @@ def list_integrations(
 def connect_integration(
     provider: str,
     payload: ConnectRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -133,9 +143,7 @@ def connect_integration(
     if not account_identifier:
         raise HTTPException(status_code=422, detail="Identificador da conta é obrigatório.")
 
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     record = db.query(IntegrationStatus).filter(
         IntegrationStatus.tenant_id == tenant.id,
@@ -171,6 +179,7 @@ def connect_integration(
 @router.delete("/{provider}/disconnect")
 def disconnect_integration(
     provider: str,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -178,9 +187,7 @@ def disconnect_integration(
     if provider not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=400, detail=f"Provedor de integração inválido: {provider}")
 
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     record = db.query(IntegrationStatus).filter(
         IntegrationStatus.tenant_id == tenant.id,

@@ -13,6 +13,8 @@ import {
   Radar,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "./api";
 
 export interface ScoutItem {
   id: string;
@@ -73,6 +75,7 @@ export function ContentScout({
   onSave?: (item: ScoutItem) => void;
   layout?: "stack" | "grid";
 }) {
+  const { activeTenantId } = useActiveClient();
   const [data, setData] = useState<ScoutResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,15 +87,11 @@ export function ContentScout({
     setLoading(true);
     setError(null);
     try {
-      const token =
-        localStorage.getItem("orion_token") ||
-        sessionStorage.getItem("orion_token");
-      const res = await fetch(
-        `${API_URL}/api/radar/scout${refresh ? "?refresh=true" : ""}`,
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json: ScoutResponse = await res.json();
+      const params = new URLSearchParams();
+      if (refresh) params.set("refresh", "true");
+      if (activeTenantId) params.set("tenant_id", String(activeTenantId));
+      const qs = params.toString() ? `?${params.toString()}` : "";
+      const json = await apiFetch<ScoutResponse>(`/api/radar/scout${qs}`);
       setData(json);
       // abre automaticamente o primeiro objetivo que tenha material
       setActive((cur) =>
@@ -105,7 +104,7 @@ export function ContentScout({
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [activeTenantId]);
 
   useEffect(() => {
     load();
@@ -120,9 +119,6 @@ export function ContentScout({
   const generate = async (item: ScoutItem, regenerate = false) => {
     setGenState((p) => ({ ...p, [item.id]: "loading" }));
     try {
-      const token =
-        localStorage.getItem("orion_token") ||
-        sessionStorage.getItem("orion_token");
       let hint: any = undefined;
       try {
         hint = JSON.parse(
@@ -131,19 +127,11 @@ export function ContentScout({
       } catch {
         /* briefing local é opcional */
       }
-      const res = await fetch(`${API_URL}/api/radar/scout/script`, {
+      const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+      const json = await apiFetch<AiScript>(`/api/radar/scout/script${tenantQuery}`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
         body: JSON.stringify({ item, client_hint: hint, regenerate }),
       });
-      if (!res.ok) {
-        const e = await res.json().catch(() => ({}));
-        throw new Error(e.detail || `HTTP ${res.status}`);
-      }
-      const json: AiScript = await res.json();
       setScripts((p) => ({ ...p, [item.id]: json }));
       setGenState((p) => ({ ...p, [item.id]: undefined }));
     } catch (e: any) {

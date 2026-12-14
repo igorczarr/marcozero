@@ -37,7 +37,7 @@ PLANS_CATALOG: List[Dict[str, Any]] = [
         "payment_methods": ["PIX_RECORRENTE", "CREDIT_CARD"],
         "subscription_limitations": [
             "Não inclui reunião individual com estrategista (contratável à parte na Consultoria Avulsa)",
-            "Não inclui os 4 Dossiês curados manualmente em PDF",
+            "Não inclui os 4 Estudos curados manualmente em PDF",
             "Limite de 1 workspace e 1 diagnóstico essencial por mês com 20 estruturas essenciais",
         ],
         "highlights": [
@@ -120,7 +120,7 @@ PLANS_CATALOG: List[Dict[str, Any]] = [
         "annual_only": True,
         "featured": True,
         "badge": "Serviço High-Ticket · Pagamento Único",
-        "tagline": "Entrega estratégica completa conduzida por especialista: 4 Dossiês em PDF, apresentação em slides e reunião individual de alinhamento.",
+        "tagline": "Entrega estratégica completa conduzida por especialista: 4 Estudos em PDF, apresentação em slides e reunião individual de alinhamento.",
         "one_time_brl": 1000.0,
         "monthly_brl": 1000.0,
         "annual_monthly_brl": 1000.0,
@@ -133,14 +133,14 @@ PLANS_CATALOG: List[Dict[str, Any]] = [
         "consulting_deliverables": [
             "Reunião individual de Alinhamento Estratégico com consultor sênior (escopo fechado)",
             "Apresentação executiva dos estudos em formato de Slides Interativos",
-            "Dossiê em PDF 1: Estudo de Público com Evidências Reais (Dores, Objeções e Linguagem)",
-            "Dossiê em PDF 2: Posicionamento & Marca (Diferenciação, Category POV e Governança)",
-            "Dossiê em PDF 3: Linha Editorial & Plano de Execução Comercial",
-            "Dossiê em PDF 4: Arquitetura de Mensagem e Roteiros Estruturados (" + SWIPE_VERIFIED_FLOOR_LABEL + " referências)",
+            "Estudo em PDF 1: Estudo de Público com Evidências Reais (Dores, Objeções e Linguagem)",
+            "Estudo em PDF 2: Posicionamento & Marca (Diferenciação, Category POV e Governança)",
+            "Estudo em PDF 3: Linha Editorial & Plano de Execução Comercial",
+            "Estudo em PDF 4: Arquitetura de Mensagem e Roteiros Estruturados (" + SWIPE_VERIFIED_FLOOR_LABEL + " referências)",
         ],
         "highlights": [
             "Pagamento único de R$ 1.000 — desacoplado da assinatura recorrente de software",
-            "Curadoria humana e validação estratégica dos 4 dossiês em PDF",
+            "Curadoria humana e validação estratégica dos 4 estudos em PDF",
             "Apresentação executiva em Slides + reunião individual agendada",
             "Ideal para estruturar o posicionamento da marca antes de escalar no software",
         ],

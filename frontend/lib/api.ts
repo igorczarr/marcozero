@@ -11,8 +11,15 @@ const getAuthToken = () => {
   return null;
 };
 
-async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 3) {
+async function fetchAPI(
+  endpoint: string,
+  options: RequestInit & { timeoutMs?: number } = {},
+  retries?: number
+) {
   const token = getAuthToken();
+  const method = (options.method || "GET").toUpperCase();
+  const maxRetries = retries ?? (method === "GET" ? 1 : 0);
+  const timeoutMs = options.timeoutMs ?? 15_000;
 
   const defaultHeaders: Record<string, string> = {
     "Content-Type": "application/json",
@@ -22,17 +29,23 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 3
     defaultHeaders["Authorization"] = `Bearer ${token}`;
   }
 
-  const config: RequestInit = {
-    ...options,
-    headers: {
-      ...defaultHeaders,
-      ...options.headers,
-    },
-  };
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, timeoutMs);
 
-  for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        signal: controller.signal,
+        headers: {
+          ...defaultHeaders,
+          ...options.headers,
+        },
+      });
 
       if (response.status === 401) {
         if (typeof window !== "undefined") {
@@ -40,10 +53,20 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 3
           sessionStorage.removeItem("orion_token");
           window.location.href = "/";
         }
-        throw new Error("Sessão expirada ou acesso negado.");
+        const authErr: any = new Error("Sessão expirada ou acesso negado.");
+        authErr.status = 401;
+        throw authErr;
       }
 
-      const data = await response.json();
+      let data: any = null;
+      try {
+        const rawText = await response.text();
+        if (rawText && rawText.trim().length > 0) {
+          data = JSON.parse(rawText);
+        }
+      } catch {
+        data = null;
+      }
 
       if (response.status === 402) {
         if (typeof window !== "undefined") {
@@ -57,20 +80,38 @@ async function fetchAPI(endpoint: string, options: RequestInit = {}, retries = 3
             })
           );
         }
-        throw new Error(data.detail || "Assinatura suspensa. Regularize para continuar.");
+        const billingErr: any = new Error(
+          typeof data?.detail === "string"
+            ? data.detail
+            : "Assinatura suspensa. Regularize para continuar."
+        );
+        billingErr.status = 402;
+        throw billingErr;
       }
 
       if (!response.ok) {
-        throw new Error(data.detail || data.message || "Erro nos satélites do servidor.");
+        const msg =
+          typeof data?.detail === "string"
+            ? data.detail
+            : data?.message || `Falha na requisição (${response.status}).`;
+        const httpErr: any = new Error(msg);
+        httpErr.status = response.status;
+        throw httpErr;
       }
 
       return data;
     } catch (error: any) {
-      if (attempt === retries || error?.message?.includes("Sessão expirada")) {
-        console.warn(`[Orion API] Falha na rota ${endpoint}: ${error?.message || String(error)}`);
-        throw error;
+      const isHttpError = typeof error?.status === "number" && error.status >= 400 && error.status < 600;
+      const errToThrow = timedOut
+        ? Object.assign(new Error("Tempo limite excedido ao comunicar com o servidor."), { status: 408 })
+        : error;
+      if (attempt >= maxRetries || isHttpError || timedOut) {
+        console.warn(`[Marco Zero API] Falha na rota ${endpoint}: ${errToThrow?.message || String(errToThrow)}`);
+        throw errToThrow;
       }
       await new Promise((res) => setTimeout(res, 500 * (attempt + 1)));
+    } finally {
+      clearTimeout(timer);
     }
   }
 }

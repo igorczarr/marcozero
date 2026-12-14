@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { apiFetch } from "./api";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
 import { EmptyState, shortDate } from "./ui";
 import { StudyFormModal } from "./StudyFormModal";
 import { LinkPageBriefingModal } from "./LinkPageBriefingModal";
@@ -346,6 +347,7 @@ function getRelativeWeek(missionWeek: number): number {
 
 export function MeuNegocioTabs() {
   const searchParams = useSearchParams();
+  const { activeTenantId } = useActiveClient();
 
   // Seção ativa na barra horizontal
   const [activeSection, setActiveSection] = useState<ActiveSection>("missoes");
@@ -401,47 +403,41 @@ export function MeuNegocioTabs() {
 
   const fetchAllData = useCallback(async () => {
     setLoading(true);
-    const token =
-      typeof window !== "undefined"
-        ? localStorage.getItem("orion_token") ||
-          sessionStorage.getItem("orion_token")
-        : null;
-    const headers: Record<string, string> = token
-      ? { Authorization: `Bearer ${token}` }
-      : {};
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+    const tenantAmp = activeTenantId ? `&tenant_id=${activeTenantId}` : "";
 
     try {
       const [journeyRes, statusRes, bpRes, igRes, postsRes, lpRes] =
         await Promise.allSettled([
-          fetch(`${API_URL}/api/central/journey`, { headers }),
-          fetch(`${API_URL}/api/client-portal/status`, { headers }),
-          fetch(`${API_URL}/api/business-memory/business-profile`, { headers }),
-          fetch(`${API_URL}/api/instagram/metrics`, { headers }),
-          fetch(`${API_URL}/api/instagram/posts?limit=6`, { headers }),
-          fetch(`${API_URL}/api/client-portal/linkpage/stats`, { headers }),
+          apiFetch<JourneyResponse>(`/api/central/journey${tenantQuery}`),
+          apiFetch<any>(`/api/client-portal/status${tenantQuery}`),
+          apiFetch<any>(`/api/business-memory/business-profile${tenantQuery}`),
+          apiFetch<any>(`/api/instagram/metrics${tenantQuery}`),
+          apiFetch<any>(`/api/instagram/posts?limit=6${tenantAmp}`),
+          apiFetch<any>(`/api/client-portal/linkpage/stats${tenantQuery}`),
         ]);
 
-      if (journeyRes.status === "fulfilled" && journeyRes.value.ok) {
-        setJourneyData(await journeyRes.value.json());
+      if (journeyRes.status === "fulfilled") {
+        setJourneyData(journeyRes.value);
       }
-      if (statusRes.status === "fulfilled" && statusRes.value.ok) {
-        setPortalStatus(await statusRes.value.json());
+      if (statusRes.status === "fulfilled") {
+        setPortalStatus(statusRes.value);
       }
-      if (bpRes.status === "fulfilled" && bpRes.value.ok) {
-        setBusinessProfile(await bpRes.value.json());
+      if (bpRes.status === "fulfilled") {
+        setBusinessProfile(bpRes.value);
       }
-      if (igRes.status === "fulfilled" && igRes.value.ok) {
-        setIgMetrics(await igRes.value.json());
+      if (igRes.status === "fulfilled") {
+        setIgMetrics(igRes.value);
       }
-      if (postsRes.status === "fulfilled" && postsRes.value.ok) {
-        const pData = await postsRes.value.json();
+      if (postsRes.status === "fulfilled") {
+        const pData = postsRes.value;
         const list = Array.isArray(pData)
           ? pData
           : pData?.posts || pData?.items || [];
         setIgPosts(list);
       }
-      if (lpRes.status === "fulfilled" && lpRes.value.ok) {
-        const rawLp = await lpRes.value.json();
+      if (lpRes.status === "fulfilled") {
+        const rawLp = lpRes.value;
         const st = rawLp?.stats || {};
         setLpData({
           ...rawLp,
@@ -454,7 +450,7 @@ export function MeuNegocioTabs() {
     } finally {
       setLoading(false);
     }
-  }, [API_URL]);
+  }, [activeTenantId]);
 
   useEffect(() => {
     fetchAllData();

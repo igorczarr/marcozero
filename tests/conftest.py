@@ -31,6 +31,7 @@ def _create_test_schema():
         return "JSON"
 
     import database.marco_zero_models  # noqa: F401
+    import database.marco_zero_2_models  # noqa: F401
     import database.studio_v3_models  # noqa: F401
     from database.connection import engine
     from database.models import Base

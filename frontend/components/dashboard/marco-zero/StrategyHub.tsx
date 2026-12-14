@@ -28,6 +28,8 @@ import { Panel, SectionHead, Badge, Skeleton } from "./ui";
 import { StudyFormModal } from "./StudyFormModal";
 import { LinkPageBriefingModal } from "./LinkPageBriefingModal";
 import { useBilling } from "@/components/dashboard/BillingGate";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
+import { apiFetch } from "./api";
 
 type EvalFilter = "instagram" | "linkpage" | "funil";
 
@@ -50,6 +52,7 @@ interface StudyVolume {
 export function StrategyHub() {
   const searchParams = useSearchParams();
   const { canAccessLinkpage } = useBilling();
+  const { activeTenantId } = useActiveClient();
   const [loading, setLoading] = useState(true);
 
   const [studyModalOpen, setStudyModalOpen] = useState(false);
@@ -91,44 +94,37 @@ export function StrategyHub() {
       }
     }
 
-    const token =
-      typeof window !== "undefined"
-        ? localStorage.getItem("orion_token") ||
-          sessionStorage.getItem("orion_token")
-        : null;
-    const headers: Record<string, string> = token
-      ? { Authorization: `Bearer ${token}` }
-      : {};
+    const tenantQuery = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+    const tenantAmp = activeTenantId ? `&tenant_id=${activeTenantId}` : "";
 
     try {
-      const [statusRes, bpRes, igRes, postsRes, lpRes, funnelRes] =
+      const [statusRes, bpRes, igRes, postsRes, lpRes] =
         await Promise.allSettled([
-          fetch(`${API_URL}/api/client-portal/status`, { headers }),
-          fetch(`${API_URL}/api/business-memory/business-profile`, { headers }),
-          fetch(`${API_URL}/api/instagram/metrics`, { headers }),
-          fetch(`${API_URL}/api/instagram/posts?limit=8`, { headers }),
-          fetch(`${API_URL}/api/client-portal/linkpage/stats`, { headers }),
-          fetch(`${API_URL}/api/funnel/Blueprint`, { headers }),
+          apiFetch<any>(`/api/client-portal/status${tenantQuery}`),
+          apiFetch<any>(`/api/business-memory/business-profile${tenantQuery}`),
+          apiFetch<any>(`/api/instagram/metrics${tenantQuery}`),
+          apiFetch<any>(`/api/instagram/posts?limit=8${tenantAmp}`),
+          apiFetch<any>(`/api/client-portal/linkpage/stats${tenantQuery}`),
         ]);
 
-      if (statusRes.status === "fulfilled" && statusRes.value.ok) {
-        setPortalStatus(await statusRes.value.json());
+      if (statusRes.status === "fulfilled") {
+        setPortalStatus(statusRes.value);
       }
-      if (bpRes.status === "fulfilled" && bpRes.value.ok) {
-        setBusinessProfile(await bpRes.value.json());
+      if (bpRes.status === "fulfilled") {
+        setBusinessProfile(bpRes.value);
       }
-      if (igRes.status === "fulfilled" && igRes.value.ok) {
-        setIgMetrics(await igRes.value.json());
+      if (igRes.status === "fulfilled") {
+        setIgMetrics(igRes.value);
       }
-      if (postsRes.status === "fulfilled" && postsRes.value.ok) {
-        const pData = await postsRes.value.json();
+      if (postsRes.status === "fulfilled") {
+        const pData = postsRes.value;
         const list = Array.isArray(pData)
           ? pData
           : pData?.posts || pData?.items || [];
         setIgPosts(list);
       }
-      if (lpRes.status === "fulfilled" && lpRes.value.ok) {
-        const rawLp = await lpRes.value.json();
+      if (lpRes.status === "fulfilled") {
+        const rawLp = lpRes.value;
         const st = rawLp?.stats || {};
         setLpData({
           ...rawLp,
@@ -136,15 +132,13 @@ export function StrategyHub() {
           clicks: (st.click_whatsapp ?? 0) + (st.click_website ?? 0) + (st.click_instagram ?? 0),
         });
       }
-      if (funnelRes.status === "fulfilled" && funnelRes.value.ok) {
-        setFunnelData(await funnelRes.value.json());
-      }
+      setFunnelData(null);
     } catch {
       // fallback gracioso
     } finally {
       setLoading(false);
     }
-  }, [API_URL]);
+  }, [activeTenantId]);
 
   useEffect(() => {
     fetchAllBusinessData();
@@ -581,15 +575,13 @@ export function StrategyHub() {
                   </p>
                 </div>
 
-                <a
-                  href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20o%20upgrade%20para%20o%20Plano%20Anual%20do%20Marco%20Zero%20para%20liberar%20minha%20Linkpage"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href="/dashboard/partner"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mz-gold-text)] hover:underline transition-colors w-fit cursor-pointer"
                 >
                   <span>Fazer upgrade para o Plano Anual</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                </Link>
               </>
             )}
           </div>

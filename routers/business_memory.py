@@ -138,13 +138,12 @@ def _add_business_days(start_dt: datetime, business_days: int = 5) -> datetime:
 
 @router.get("")
 def get_business_memory(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Retorna o estado consolidado da Memoria Estrategica do negocio."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     b_data = (briefing.raw_data or {}) if briefing else {}
@@ -281,13 +280,12 @@ def get_business_memory(
 @router.put("")
 def update_business_memory(
     payload: BusinessMemoryUpdate,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Atualiza a Memoria Estrategica e regenera automaticamente os 5 volumes do Estudo Estrategico."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     if payload.name is not None and payload.name.strip():
         tenant.name = payload.name.strip()
@@ -421,13 +419,12 @@ def update_business_memory(
 @router.post("/choose-positioning")
 def choose_positioning(
     payload: ChoosePositioningPayload,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Permite ao cliente escolher ativamente sua tese de posicionamento entre as opções do Dossiê."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     if not briefing:
@@ -458,14 +455,13 @@ def choose_positioning(
 @router.post("/linkpage-briefing")
 def save_linkpage_briefing(
     payload: LinkPageBriefingPayload,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     _access = Depends(require_feature("linkpage"))
 ):
     """Salva o briefing oficial da Link Page manufaturada pelo VRTICE e inicia a contagem de 5 dias úteis."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     now = datetime.now(timezone.utc)
     delivery = _add_business_days(now, 5)
@@ -504,6 +500,7 @@ def save_linkpage_briefing(
 def get_unified_business_analytics(
     days: int = Query(30, ge=1, le=365),
     handle_override: Optional[str] = Query(None, description="Permite inspecionar um @handle específico auditado no banco"),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -513,9 +510,7 @@ def get_unified_business_analytics(
     - Filtro 2: Sua Página (dados reais de LinkpageEvent e BrandAsset)
     - Filtro 3: Funil Consolidado (combinando tráfego, cliques e vendas reais registradas)
     """
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     now = datetime.now(timezone.utc)
     start_date = now - timedelta(days=days)
@@ -960,24 +955,25 @@ def run_live_apify_sync(
 @router.post("/sync-instagram")
 def sync_instagram_profile(
     payload: SyncInstagramPayload,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """
     Vincula o @handle do Instagram ao negócio do cliente e executa sincronização real via Apify.
     """
-    return run_live_apify_sync(payload.handle, current_user, db, payload.run_apify_live)
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
+    return run_live_apify_sync(payload.handle, current_user, db, payload.run_apify_live, target_tenant=tenant)
 
 
 @router.get("/business-profile")
 def get_business_profile(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Retorna o cadastro empresarial e operacional completo do negócio."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     raw = (briefing.raw_data or {}) if briefing else {}
@@ -1045,13 +1041,12 @@ def get_business_profile(
 @router.put("/business-profile")
 def update_business_profile(
     payload: BusinessProfileSchema,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Persiste o cadastro empresarial e operacional completo no banco relacional."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     if not briefing:
@@ -1215,6 +1210,7 @@ class PrismaSuggestionDecisionPayload(BaseModel):
 @router.get("/prisma-suggestions")
 def get_prisma_suggestions_endpoint(
     status: Optional[str] = Query(None, description="pending | accepted | edited | rejected"),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -1227,9 +1223,7 @@ def get_prisma_suggestions_endpoint(
         list_prisma_suggestions,
     )
 
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
 
     all_existing = list_prisma_suggestions(db, tenant.id)
     if not all_existing:
@@ -1257,12 +1251,11 @@ def _handle_suggestion_decision(
     edited_value: Optional[str],
     current_user: User,
     db: Session,
+    tenant_id: Optional[int] = None,
 ) -> Dict[str, Any]:
     from modules.prisma_engine.suggestions import decide_prisma_suggestion
 
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado.")
+    tenant = _resolve_draft_tenant(db, current_user, tenant_id=tenant_id)
     try:
         return decide_prisma_suggestion(
             db,
@@ -1280,35 +1273,39 @@ def _handle_suggestion_decision(
 @router.post("/prisma-suggestions/{suggestion_id}/accept")
 def accept_prisma_suggestion_endpoint(
     suggestion_id: int,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return _handle_suggestion_decision(suggestion_id, "accept", None, current_user, db)
+    return _handle_suggestion_decision(suggestion_id, "accept", None, current_user, db, tenant_id=tenant_id)
 
 
 @router.post("/prisma-suggestions/{suggestion_id}/edit")
 def edit_prisma_suggestion_endpoint(
     suggestion_id: int,
     payload: PrismaSuggestionDecisionPayload,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return _handle_suggestion_decision(suggestion_id, "edit", payload.edited_value, current_user, db)
+    return _handle_suggestion_decision(suggestion_id, "edit", payload.edited_value, current_user, db, tenant_id=tenant_id)
 
 
 @router.post("/prisma-suggestions/{suggestion_id}/reject")
 def reject_prisma_suggestion_endpoint(
     suggestion_id: int,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return _handle_suggestion_decision(suggestion_id, "reject", None, current_user, db)
+    return _handle_suggestion_decision(suggestion_id, "reject", None, current_user, db, tenant_id=tenant_id)
 
 
 @router.post("/prisma-suggestions/{suggestion_id}/decide")
 def decide_prisma_suggestion_endpoint(
     suggestion_id: int,
     payload: PrismaSuggestionDecisionPayload,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -1318,6 +1315,7 @@ def decide_prisma_suggestion_endpoint(
         payload.edited_value,
         current_user,
         db,
+        tenant_id=tenant_id,
     )
 
 

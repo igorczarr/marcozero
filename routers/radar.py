@@ -12,6 +12,7 @@ from api.dependencies import get_current_user, get_db
 from database.marco_zero_models import Opportunity
 from database.models import User, Tenant
 from modules.billing.access import require_active_access, require_feature, resolve_access
+from modules.studio.instagram_analytics import resolve_authorized_tenant
 from modules.radar.engine import (
     SCORING_VERSION_VERIFIED,
     accept_opportunity_idempotent,
@@ -30,6 +31,15 @@ router = APIRouter(
     tags=["Radar de Mercado"],
     dependencies=[Depends(require_active_access)],
 )
+
+
+def _resolve_tenant(db: Session, current_user: User, tenant_id: Optional[int] = None) -> Tenant:
+    try:
+        return resolve_authorized_tenant(db, current_user, tenant_id=tenant_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
 
 
 class ManualSourceCreate(BaseModel):
@@ -58,13 +68,12 @@ class UpdateStatusRequest(BaseModel):
 @router.get("/opportunities")
 def list_opportunities(
     status_filter: Optional[str] = Query(None, alias="status"),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Lista as oportunidades do Radar de Mercado para o tenant do usuario logado."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     # Tolerância zero a dados sintéticos: purga sementes hardcoded antigas
     purge_legacy_fake_opportunities(db, tenant.id)
@@ -127,13 +136,12 @@ def list_opportunities(
 
 @router.post("/opportunities/sync", dependencies=[Depends(require_feature("radar_scout"))])
 def sync_verified_opportunities(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """Sincroniza oportunidades verificadas a partir de sinais reais do Scout Vivo (zero dados fabricados)."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     opportunities = sync_real_opportunities_for_tenant(db, tenant.id, allow_live_fetch=True)
     return {
@@ -148,13 +156,12 @@ def sync_verified_opportunities(
 @router.post("/opportunities/{opportunity_id}/accept")
 def accept_opportunity(
     opportunity_id: int,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Aceita uma oportunidade de forma idempotente, gerando ou referenciando a missao correspondente."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     try:
         result = accept_opportunity_idempotent(db, tenant.id, opportunity_id)
@@ -171,13 +178,12 @@ def accept_opportunity(
 def update_opportunity_status(
     opportunity_id: int,
     payload: UpdateStatusRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Atualiza o status de uma oportunidade (saved, dismissed, new)."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     opp = db.query(Opportunity).filter(
         Opportunity.id == opportunity_id,
@@ -199,13 +205,12 @@ def update_opportunity_status(
 @router.post("/sources/manual")
 def add_manual_source(
     payload: ManualSourceCreate,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Permite curadoria manual pelo usuario para registrar uma fonte e criar uma oportunidade rastreavel."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     score = calculate_relevance_score(
         payload.audience_relevance,
@@ -256,6 +261,7 @@ def add_manual_source(
 @router.get("/feeds", dependencies=[Depends(require_feature("radar_scout"))])
 def radar_feeds(
     refresh: bool = Query(False, description="Ignora o cache de 30 min e recoleta as fontes."),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -263,9 +269,7 @@ def radar_feeds(
     Coleta sinais públicos rastreáveis (Tendências, SEO, Notícias) e deriva propostas do Creator Studio.
     Cada sinal traz fonte, data, link, grau de confiança e um cartão de 8 campos (Briefing §7.3).
     """
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     profile = build_profile(tenant.niche, getattr(tenant, "keywords", None), tenant.name)
     return collect_feeds(profile, force=refresh)
@@ -274,6 +278,7 @@ def radar_feeds(
 @router.get("/scout", dependencies=[Depends(require_feature("radar_scout"))])
 def radar_scout(
     refresh: bool = Query(False, description="Força nova coleta externa hoje."),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -282,9 +287,7 @@ def radar_scout(
     Faz apenas 1 pesquisa diária e salva tudo no banco. Em recarregamentos no mesmo dia,
     utiliza o banco de dados sem gastar cotas.
     """
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     return get_active_scout_data(db, tenant, force_refresh=refresh)
 
@@ -294,15 +297,14 @@ def radar_scout_history(
     q: Optional[str] = Query(None, description="Termo de pesquisa"),
     pillar: Optional[str] = Query(None, description="Filtrar por pilar"),
     limit: int = Query(60, ge=1, le=200),
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """
     Busca em todo o acervo histórico permanente do tenant (dados salvos para sempre).
     """
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     return search_historical_scout(db, tenant.id, query=q, pillar=pillar, limit=limit)
 
@@ -317,13 +319,12 @@ class ScriptRequest(BaseModel):
 @router.post("/scout/script", dependencies=[Depends(require_feature("radar_scout"))])
 def radar_scout_script(
     payload: ScriptRequest,
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Gera com Gemini o roteiro de um item do scout, cruzando dados do cliente e Swipe File."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não configurado para o usuário.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
     item = payload.item
     if not item.get("title"):
         raise HTTPException(status_code=422, detail="Item sem título.")
@@ -341,13 +342,12 @@ def radar_scout_script(
 
 @router.get("/summary")
 def radar_summary(
+    tenant_id: Optional[int] = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Resumo estatistico do Radar de Mercado."""
-    tenant = db.query(Tenant).filter(Tenant.owner_id == current_user.id).first()
-    if not tenant:
-        raise HTTPException(status_code=404, detail="Tenant não encontrado.")
+    tenant = _resolve_tenant(db, current_user, tenant_id=tenant_id)
 
     total_opps = db.query(Opportunity).filter(Opportunity.tenant_id == tenant.id).count()
     new_opps = db.query(Opportunity).filter(Opportunity.tenant_id == tenant.id, Opportunity.status == "new").count()

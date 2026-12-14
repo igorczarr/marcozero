@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { apiFetch } from "@/components/dashboard/marco-zero/api";
 import { Badge } from "@/components/dashboard/marco-zero/ui";
+import { useActiveClient } from "@/contexts/ActiveClientContext";
 
 interface IntegrationItem {
   provider: string;
@@ -41,6 +42,7 @@ function formatSyncDate(iso: string | null): string | null {
 }
 
 export default function IntegracoesPage() {
+  const { activeTenantId } = useActiveClient();
   const [integrations, setIntegrations] = useState<IntegrationItem[]>([]);
   const [instagramHandle, setInstagramHandle] = useState("");
   const [loading, setLoading] = useState(true);
@@ -50,11 +52,15 @@ export default function IntegracoesPage() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
+  const tenantQs = activeTenantId ? `?tenant_id=${activeTenantId}` : "";
+
   const loadIntegrations = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
+    setFeedback(null);
+    setActionError(null);
     try {
-      const data = await apiFetch<IntegrationsResponse>("/api/integrations");
+      const data = await apiFetch<IntegrationsResponse>(`/api/integrations${tenantQs}`);
       const list = Array.isArray(data?.integrations) ? data.integrations : [];
       setIntegrations(list);
       const ig = list.find((item) => item.provider === "meta_instagram");
@@ -65,7 +71,7 @@ export default function IntegracoesPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [tenantQs]);
 
   useEffect(() => {
     try {
@@ -90,7 +96,7 @@ export default function IntegracoesPage() {
 
     setSaving(true);
     try {
-      await apiFetch("/api/integrations/meta_instagram/connect", {
+      await apiFetch(`/api/integrations/meta_instagram/connect${tenantQs}`, {
         method: "POST",
         body: JSON.stringify({
           account_identifier: normalizedHandle,
@@ -112,7 +118,7 @@ export default function IntegracoesPage() {
     setActionError(null);
     setDisconnecting(true);
     try {
-      await apiFetch("/api/integrations/meta_instagram/disconnect", {
+      await apiFetch(`/api/integrations/meta_instagram/disconnect${tenantQs}`, {
         method: "DELETE",
       });
       await loadIntegrations();

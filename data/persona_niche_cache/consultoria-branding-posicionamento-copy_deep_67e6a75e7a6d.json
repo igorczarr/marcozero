@@ -1,0 +1,706 @@
+{
+  "cache_key": "consultoria-branding-posicionamento-copy_deep_67e6a75e7a6d",
+  "niche": "consultoria_branding_posicionamento_copy",
+  "keywords": [
+    "como acompanhar o trabalho dos funcionarios",
+    "como acompanhar orcamento enviado",
+    "como acompanhar projetos de clientes",
+    "como acompanhar servicos prestados",
+    "como administrar uma consultoria",
+    "como administrar uma pequena empresa",
+    "como controlar contas a receber de clientes",
+    "como controlar demandas de clientes",
+    "como controlar despesas da empresa",
+    "como controlar propostas comerciais",
+    "como controlar servicos em andamento",
+    "como controlar tarefas e prazos de uma equipe",
+    "como controlar varios clientes ao mesmo tempo",
+    "como controlar vendas pelo whatsapp",
+    "como delegar tarefas na empresa",
+    "como fazer follow up de clientes",
+    "como nao perder clientes no whatsapp",
+    "como organizar a rotina de uma empresa",
+    "como organizar clientes de uma empresa",
+    "como organizar clientes no whatsapp business",
+    "como organizar o atendimento pelo whatsapp",
+    "como organizar pagamentos parcelados",
+    "como organizar prazos e entregas",
+    "como organizar processos empresariais",
+    "como organizar um estudio de design",
+    "como organizar um funil de vendas",
+    "como organizar uma agencia de marketing",
+    "como organizar uma agencia de publicidade",
+    "como organizar uma empresa de prestacao de servi",
+    "como organizar uma empresa de servicos",
+    "como organizar uma empresa que esta crescendo",
+    "como organizar uma equipe pequena",
+    "como organizar uma pequena empresa",
+    "como parar de centralizar tudo na empresa",
+    "como profissionalizar uma pequena empresa",
+    "como saber quais clientes precisam de retorno",
+    "como separar f",
+    "crm integrado com gestao financeira",
+    "crm para agencias de marketing",
+    "crm para pequenas empresas",
+    "crm para prestadores de servicos",
+    "plataforma de gestao para agencia",
+    "sistema de gestao para prestadores de servicos",
+    "sistema de gestao simples para microempresa",
+    "sistema para controlar clientes pagamentos e tar",
+    "sistema para controlar servicos e recebimentos",
+    "sistema para organizar clientes e projetos",
+    "sistema para pequenas empresas de servicos",
+    "software de gestao empresarial para pequenas emp",
+    "software para organizar demandas de clientes"
+  ],
+  "mode": "deep",
+  "ttl_hours": 168,
+  "cached_at": "2026-12-12T10:17:20.861898+00:00",
+  "lgpd_anonymized": true,
+  "payload": {
+    "silver_parquet": "C:\\Users\\igorc\\OneDrive\\Desktop\\orion-social-suite\\storage\\lake\\silver\\niche=consultoria-branding-posicionamento-copy\\signals.parquet",
+    "signals_count": 81,
+    "sample_signals": [
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma pequena empresa passo a passo\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar financeiramente uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar o caixa de uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar o rh de uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar a contabilidade de uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"organizar uma empresa por onde começar\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"organizar uma empresa passo a passo\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma empresa prestadora de serviços\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma empresa de serviço\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma empresa de prestação de serviços\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar serviços\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma empresa por setores\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma empresa passo a passo\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar é fazer uma empresa crescer\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar empresas\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar uma empresa pequena\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"o que é organizar em uma empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como organizar empresa pequena\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"empresa cresce e organiza\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como fazer uma empresa crescer e ter sucesso\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como administrar uma pequena empresa financeiramente\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como administrar uma pequena empresa sebrae\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como administrar uma pequena empresa passo a passo\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como administrar uma pequena empresa de marcenaria\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como começar a administrar uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"cursos de como administrar uma pequena empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como profissionalizar uma empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como profissionalizar minha empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como profissionalizar sua empresa\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como profissionalizar seu negócio\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como criar uma empresa de pequeno porte\"",
+        "engagement": 25
+      },
+      {
+        "platform": "google_autocomplete",
+        "territory": "demanda",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Como as pessoas buscam ativamente: \"como montar uma empresa de pequeno porte\"",
+        "engagement": 25
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Me encantó la frase final: \"Necesitas crear un negocio dependiente de los sistemas, no un negocio dependiente de las personas\". Como siempre, gracias por tu contenido.",
+        "engagement": 3794
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Yo solo quería dejar mi trabajo ahora tendré que competir con McDonalds.",
+        "engagement": 1271
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "es",
+        "text": "Jaja la intro me identificó mucho, yo salí de mi trabajo porque no me valoraban y conocía el trabajo más que el gerente. Así que decidí crear mi propia empresa, a penas tengo 3 meses de empezar y es más difícil de lo que pensaba 🥹 Sin embargo, daré todo de mí para que funcione",
+        "engagement": 1289
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "es",
+        "text": "Les doy un consejo , busquen una pequeña empresa donde trabajar , y no en un lugar donde tenga que hacer una sola cosa, gracias a hacer varias cosas dentro de un trabajo normal van a aprender como funciona entonces cuando ustedes habrán su negocio ya tienen aseguradas varias cosas , saquense la idea de que va a ser facil y tener algo seguro , recuerden que los que más triunfaron perdieron mucho y se arriesgaron mucho por eso ven oportunidades don",
+        "engagement": 677
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "es",
+        "text": "LO BUENO DE TODO ESTO ES QUE ME DI CUENTA QUE TENGO 58 AÑOS PERO SIGO SIENDO UN ADOLECENTE JAJAJA, COMO NO LEI ESTO HACE 30 AÑOS! GRACIAS AMIGO.",
+        "engagement": 301
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Comencé el sabado 15/11/24 a montar una panaderia y estoy viendo muchos videos para tratar que tenga más posibilidades de éxito",
+        "engagement": 276
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "De 6 mil reais para um rico e ele transformara em 60 mil..... de 6 mil reais a um pobre e ele vai comprar um iphone.",
+        "engagement": 1344
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "sou lojista a 10 anos comecei com 30 blusas penduradas em uma arara uma longe da outra, sem manequim nem nome em placa, eu mesma pintei as paredes com cal( tinta em pó) nunca pedi dinheiro em banco. fui muitas vezes nas feiras no ceará e comprava só blusa 4 por 10 ....rsrsr luta demais. Hoje é uma das melhores da cidades, mas estou com uma forte concorrência, só cliente da umas 8 abriram no mesmo seguimento duas vizinhas tmbm. vendas diminuiram",
+        "engagement": 1655
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Primo, escolhe alguém entre teus seguidores que empreendem e estão com problemas na empresa. Orienta essa pessoa, grava tudo e publica. Pode crer que vai ajudar muuitos outros primos. 👊👊",
+        "engagement": 911
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Resumo das dicas: - Precificar corretamente o seu produto, considerando corretamento todas as premissas de custo e com o preço compatível com o mercado. Avaliar o preço que você quer, deve e o preço do mercado. - Planejar receitas e despesas, gastar dentro do orçamento - Controlar os gastos quem não mensura, não melhora. - Ter metas de receitas superiores aos nossos gastos - Controlar tudo que entra e tudo o que sai, gerenciamento do fluxo de cai",
+        "engagement": 393
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Sou empreendedora há uns 5 anos e posso dizer com toda ctz que misturar os valores pessoais e da empresa é o que mais quebra as pessoas. Eu só resolvi isso quando comecei DE VERDADE a viver uma vida que meu salário( só o salário e não o lucro da empresa) comportava. É completamente essencial estar gerindo o dinheiro pessoal. Se vc ainda é descontrolado com o seu próprio dinheiro, gasta mais do que devia, não anota gastos, não te metas de gastos",
+        "engagement": 577
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Estou estudando para cuidar melhor da empresa do meu vô, 17 anos, 20/07/2025 volto daqui 1 ano!",
+        "engagement": 111
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Quer começar a vender pelos Stories? Entre no SPE e tenha acesso aos modelos validados de Stories que eu uso no dia a dia: https://www.luanacarolinas.com.br/spe-t002/ved-vagasabertas-a7?utm_source=youtube&utm_medium=comentarios&utm_term=spe",
+        "engagement": 35
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Gente eu não sou de comentar em vídeos, mas eu vou ter que falar. Essa mulher entregou conteúdo que eu paguei, aqui de graça é melhor ainda de forma objetiva e clara. Tô chocada, eu amo gente assim. Inteligente, objetiva, e generosa❤",
+        "engagement": 286
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Não gosto da ideia de expor minha intimidade familiar a todos meus clientes e afins. Não farei isso. Vou apenas colocar coisas superfíciais que gerem um pouco de afinidade, mas sem me expor e expor minha intimidade do dia a dia.",
+        "engagement": 200
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Não é pq funcionou assim pra vc que vai funcionar com todo mundo. Essa é a realidade. Vc bota sua cara pois é isso que vc vende. Se eu vendo roupa eu tenho que mostrar a roupa que eu ti vendendo, tenho um perfil de venda de chalé com 300k tudo orgânico, conseguir isso apenas mostrando o que eu queria vender, simples assim, vc tem que algo que resolva algo, nada mais.",
+        "engagement": 265
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Esse negócio de separar não se aplica a tudo. Eu sigo perfis de lojas físicas que amo, pq justamente só postam produtos e novidades da loja. Agora prestador de serviço é diferente, né. Nem todo mundo gosta de ser meio “blogueiro” talvez seja esse o problema. Se inspire em alguém que vc gosta e acompanha e que faz o seu perfil. Tem lugar pra todo mundo.",
+        "engagement": 54
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "\"A rua mais movimentada do mundo é a internet.\" Putz, topada. Sou fã.",
+        "engagement": 91
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "A fotografia do cirurgião representado neste vídeo é do Dr. Alex Boso Fioravanti — Médico — CRM/SP 150.063 — Cirurgia Plástica — ROE 66.120. O Dr. Alex Boso Fioravanti não participou da produção deste conteúdo, não mantém vínculo com este canal e não endossa os produtos e serviços aqui oferecidos. As opiniões e comparações apresentadas no vídeo não se referem à sua pessoa nem à sua atuação profissional.",
+        "engagement": 3
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Breno, talvez esse vídeo não seja um dos que mais vai te render visualizações, mas acredite: foi um dos mais valiosos que você já fez — e extremamente coerente com o nome do seu canal. Afinal, é Jovens de Negócios. ❤",
+        "engagement": 667
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "desejo",
+        "lang": "pt",
+        "text": "Algoritmo: é esse tipo de conteúdo que vc precisa me recomendar!",
+        "engagement": 235
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Tenho que admitir esse VÍDEO É UM CURSO completo, vou até botar pra ver novamente. Parte 2 necessário.",
+        "engagement": 243
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Fiz 4 anos de faculdade de administração e uma especialização de 2 anos em gestão empresarial...mas esse vídeo valeu por todo esse tempo...obrigada!",
+        "engagement": 80
+      },
+      {
+        "platform": "youtube",
+        "territory": "voz_consumidor",
+        "evidence_type": "linguagem",
+        "lang": "pt",
+        "text": "Brabo demais! É estranho ter a sensação de saber de tudo isso, mas não ter a clareza de como aplicar. O caminho é longo ainda para viver tudo isso",
+        "engagement": 153
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Jun 1, 2023 · Saiba se a empresa Crescendo Na Fe é confiável, segundo os consumidores. Se tiver problemas, reclame, resolva, avalie. Reclame Aqui.",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "O usuário do Reclame AQUI que acessa a sua página da empresa está construindo uma relação de confiança com a sua marca. Por isso, aproveite esse espaço para tirar possíveis dúvidas, resolver problemas comuns e construir um relacionamento direto com o consumidor.",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Basicamente, é um ou vários atributos que tornam a sua marcaúnica. Aliás, essas características podem ser usadas como argumentos de vendas, uma vez que a empresa em questão oferece facilidades que nenhuma outra oferece. Por exemplo: imagine uma loja física de roupas que, lá atrás, inovou ao implantar um sistema de deliverypara garantir maior comodi... See full list on blog.reclameaqui.com.br Em primeiro lugar, essa é uma questão estratégica de br",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Apr 7, 2026 · Tenho enfrentado dificuldades e transtornos no processo, o que tem gerado indignação diante da falta de clareza, agilidade e, principalmente, de organização nas análises realizadas.",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Jan 22, 2024 · Portanto, sempre que identificar uma reclamação que não pertence ao perfil da sua empresa, solicite a moderação quanto antes. Dessa forma, você ajuda o consumidor a ser atendido imediatamente, assim como possibilita que o novo perfil tenha o direito de resposta da reclamação.",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Sabemos como é desafiador tentar equilibrar as contas e sentir que a dívida está crescendo, e por isso queremos esclarecer como o nosso sistema de renegociação funciona para te ajudar a retomar o controle.",
+        "engagement": 35
+      },
+      {
+        "platform": "reclame_aqui",
+        "territory": "experiencias",
+        "evidence_type": "objecao",
+        "lang": "pt",
+        "text": "Mar 14, 2026 · Pesquise reputação de empresas antes de comprar. Se tiver problema, reclame e resolva rápido. Toda empresa tem problema, boa é aquela que resolve.",
+        "engagement": 35
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "dor",
+        "lang": "pt",
+        "text": "Como Organizar uma Pequena Empresa em 7 Passos | Ferus: Aprenda como organizar uma pequena empresa em 7 passos, controlar finanças, estoque, vendas e reduzir erros para melhorar seus resultados.",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "COMO ORGANIZAR UMA EMPRESA PEQUENA (em 11 ...: Agora, se você já entende sobre gestão de negócios, vamos para as 11 Dicas bem práticas que apontam como organizar uma pequena empresa.",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como Organizar uma Pequena Empresa Sem Depender ...: Como organizar uma pequena empresa de forma mais eficiente. Organizar um negócio não significa apenas manter documentos em ordem. Significa ...",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como organizar sua empresa no Notion: guia em 6 passos: Como organizar uma pequena empresa no Notion: guia passo a passo. INÍCIO · BLOG. Organizar uma empresa no Notion começa por três blocos ...",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Como organizar uma pequena empresa para crescer: Como organizar uma pequena empresa para crescer sem depender do dono. Quando tudo passa pelo dono, a empresa cresce até o limite da agenda ...",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Blog: Como organizar uma pequena empresa do jeito certo. Organizar uma empresa parece, à primeira vista, algo simples. Você pensa em colocar tarefas em ordem ...",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Organize com a Mel - Personal Organizer' (Organizador profissional) avaliado com nota 5/5 em 104 avaliações públicas (R. Dr. Sebastião Otranto, 52 - Jardim Nossa Sra. Auxiliadora, Campinas - SP, 13075-620).",
+        "engagement": 20
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Dani Lobato Organiza - Personal Organizer Campinas' (Organizador profissional) avaliado com nota 5/5 em 22 avaliações públicas (Conceicao, Campinas - SP, 13013-082).",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Faxina e Organização' (Limpeza) avaliado com nota 5/5 em 8 avaliações públicas ().",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Li Lizardi Organizer Campinas e região' (Organizador profissional) avaliado com nota 5/5 em 15 avaliações públicas ().",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Priscila Organiza' (Organizador profissional) avaliado com nota 5/5 em 8 avaliações públicas ().",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Ação Serviços Empresariais' (Consultoria empresarial) avaliado com nota 5/5 em 26 avaliações públicas (Av. Martin Afonso, 235 - Taquaral, Campinas - SP, 13087-250).",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Aline Cunha Organiza' (Organizador profissional) avaliado com nota 5/5 em 28 avaliações públicas ().",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Studio Organiza' (Organizador profissional) avaliado com nota 5/5 em 7 avaliações públicas ().",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Valdete Octavio_Organizer' (Organizador profissional) avaliado com nota 5/5 em 2 avaliações públicas (R. Otávio Machado, 72 - apto 12 - Taquaral, Campinas - SP, 13076-160).",
+        "engagement": 10
+      },
+      {
+        "platform": "google_business",
+        "territory": "experiencias",
+        "evidence_type": "criterio",
+        "lang": "pt",
+        "text": "Estabelecimento 'Elizete Personal Organizer | Solução para uma vida mais organizada' (Organizador profissional) avaliado com nota 5/5 em 15 avaliações públicas (Av. Antônio Carvalho de Miranda, 720 - Jardim Miranda, Campinas - SP, 13034-673).",
+        "engagement": 10
+      }
+    ]
+  }
+}
