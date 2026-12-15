@@ -1,7 +1,7 @@
 """Fase 16 — PRISMA v3 Sprint S7: Red Team, Anexo H, Curadoria Humana e Estudo Delta.
 
 Revision ID: fase16_prisma_s7_validation
-Revises: fase15_prisma_s6_brand_ltr
+Revises: fase15_prisma_s6_brand_ltr_and_swipe_perf
 Create Date: 2026-12-02 00:03:00
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 from sqlalchemy import inspect
 
 revision = "fase16_prisma_s7_validation"
-down_revision = "fase15_prisma_s6_brand_ltr"
+down_revision = "fase15_prisma_s6_brand_ltr_and_swipe_perf"
 branch_labels = None
 depends_on = None
 

@@ -39,7 +39,12 @@ from routers import (
     content_forge, # <- Motor de Criação de Conteúdo Social
     persona_engine, # <- Motor de Extração Massiva & Psicografia de Persona
     funnel,        # <- Motor de Funil de Vendas, Auditoria & Diagnóstico Orion (Desativado)
-    checkup        # <- Motor de Check-up Honesto de Presença Digital (D1)
+    checkup,       # <- Motor de Check-up Honesto de Presença Digital (D1)
+    brand_memory_v2,  # <- Marco Zero 2.0: Brand Memory Governada (v2)
+    decisions,        # <- Marco Zero 2.0: Decisões Estratégicas (v2)
+    brand_health,     # <- Marco Zero 2.0: Brand Health 2 Camadas (v2)
+    overview_v2,      # <- Marco Zero 2.0: Cockpit Overview & NBA (v2)
+    copilot_v2,       # <- Marco Zero 2.0: Copilot Contextual (v2)
 )
 
 
@@ -352,12 +357,11 @@ app.include_router(studio_extras.public_router)     # Estudio v3 - Link publico 
 app.include_router(studio_extras.exports_router)    # Estudio v3 - PDFs do plano e de avaliacao (Fase 6)
 app.include_router(studio_extras.agency_router)     # Estudio v3 - Modo Agencia (Fase 7)
 app.include_router(business_memory.router)# Marco Zero: Memoria Estrategica (Meu Negocio)
-from routers import brand_memory_v2
 app.include_router(brand_memory_v2.router)  # Marco Zero 2.0: Brand Memory Governada (v2)
-from routers import decisions, brand_health, overview_v2
 app.include_router(decisions.router)        # Marco Zero 2.0: Decisoes Estrategicas (v2)
 app.include_router(brand_health.router)     # Marco Zero 2.0: Brand Health 2 Camadas (v2)
 app.include_router(overview_v2.router)      # Marco Zero 2.0: Cockpit Overview & NBA (v2)
+app.include_router(copilot_v2.router)       # Marco Zero 2.0: Copilot Contextual (v2)
 app.include_router(integrations.router)   # Marco Zero: Auditoria de Conexoes & Integracoes
 app.include_router(instagram.router)      # Marco Zero: Metricas & Sincronizacao Direta Apify
 app.include_router(community.router)      # Marco Zero: Comunidade Exclusiva & Market de Networking

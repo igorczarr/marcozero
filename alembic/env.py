@@ -47,6 +47,23 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+def _ensure_postgres_version_num_width(connection) -> None:
+    """Alarga alembic_version.version_num para suportar revisões > 32 chars no PostgreSQL."""
+    if connection.dialect.name != "postgresql":
+        return
+    from sqlalchemy import inspect, text
+
+    insp = inspect(connection)
+    if "alembic_version" not in insp.get_table_names():
+        return
+    cols = {c["name"]: c for c in insp.get_columns("alembic_version")}
+    vcol = cols.get("version_num")
+    length = getattr(vcol["type"], "length", None) if vcol else None
+    if length is not None and length < 128:
+        connection.execute(text("ALTER TABLE alembic_version ALTER COLUMN version_num TYPE VARCHAR(128)"))
+        connection.commit()
+
+
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode.
 
@@ -57,6 +74,7 @@ def run_migrations_online() -> None:
     from database.connection import engine as connectable
 
     with connectable.connect() as connection:
+        _ensure_postgres_version_num_width(connection)
         context.configure(
             connection=connection, target_metadata=target_metadata
         )
