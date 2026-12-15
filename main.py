@@ -352,6 +352,12 @@ app.include_router(studio_extras.public_router)     # Estudio v3 - Link publico 
 app.include_router(studio_extras.exports_router)    # Estudio v3 - PDFs do plano e de avaliacao (Fase 6)
 app.include_router(studio_extras.agency_router)     # Estudio v3 - Modo Agencia (Fase 7)
 app.include_router(business_memory.router)# Marco Zero: Memoria Estrategica (Meu Negocio)
+from routers import brand_memory_v2
+app.include_router(brand_memory_v2.router)  # Marco Zero 2.0: Brand Memory Governada (v2)
+from routers import decisions, brand_health, overview_v2
+app.include_router(decisions.router)        # Marco Zero 2.0: Decisoes Estrategicas (v2)
+app.include_router(brand_health.router)     # Marco Zero 2.0: Brand Health 2 Camadas (v2)
+app.include_router(overview_v2.router)      # Marco Zero 2.0: Cockpit Overview & NBA (v2)
 app.include_router(integrations.router)   # Marco Zero: Auditoria de Conexoes & Integracoes
 app.include_router(instagram.router)      # Marco Zero: Metricas & Sincronizacao Direta Apify
 app.include_router(community.router)      # Marco Zero: Comunidade Exclusiva & Market de Networking

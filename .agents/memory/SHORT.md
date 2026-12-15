@@ -2,20 +2,20 @@
 <!-- Teto rigoroso: 40 linhas | Sobrescreva a cada handoff -->
 
 ## Foco Atual
-- **Sprint T1 — Fundação Técnica (Fase 03)** implementada no working tree (sem `git commit` nem `git push`; `LONG.md` intacto; nenhuma tela nova do 2.0 criada antes do `[GATE-ETAPA-03]`).
+- **Sprints T2 e T3 Backend** concluídas no working tree (`16/16` pytest, `ruff exit 0`, `LONG.md` intacto, zero UI 2.0, **`[GATE-ETAPA-03]` travado**); `HEAD` local em `1f7b13c` (4 commits locais sem push).
 
-## Feito Nesta Sessao (Sprint T1)
-- **Cliente HTTP & WCAG 2.2 AA:** `apiFetch` e `fetchAPI` com `AbortController` timeout (`15s`), parsing seguro e preservação de `401`/`402`/`408`/`409`/`422`; `--mz-gold-text` / `--theme-gold-deep` e `raio-x/page.tsx` atualizados para `#6E5020`.
-- **Multi-Tenant Backend (`resolve_authorized_tenant` + `?tenant_id=`):** isolamento `403`/`404` aplicado em `business_memory.py`, `central.py`, `projects.py`, `radar.py`, `conversion.py` e `integrations.py`.
-- **Frontend Context & Erros Reais:** `useActiveClient()` + `apiFetch` conectados em `configuracoes`, `plano`, `mapa`, `integracoes`, `projetos`, `StrategyHub`, `MeuNegocioTabs`, `ContentScout`, `ConversionLoopHub` e `PrismaStudyPanel`; removidos falsos sucessos locais, telas `null` silenciosas, `404 /api/funnel/Blueprint` e WhatsApp placeholder `5511999999999`.
-- **Higiene ADR-04:** strings de cliente `"dossiê"`/`"Orion"` removidas em `comunicacao/page.tsx`, `PartnerScaleHub.tsx`, `PrismaStudyPanel.tsx` e `modules/billing/plans.py`.
-- **Modelos Canônicos 2.0 & Alembic:** criados `database/marco_zero_2_models.py` (5 tabelas aditivas, `CopilotActionLog.idempotency_key` UNIQUE), `alembic/versions/fase10_marco_zero_2_canonical.py` (após `fase9_prisma_s0_collector_runs`) e `tests/test_sprint_t1_foundation.py`.
+## Feito Nesta Sessao
+- **Sprint T1 (`1f7b13c`):** `apiFetch` `AbortController` `15s`, WCAG `#6E5020`, `resolve_authorized_tenant` em 6 routers, `ActiveClientContext` em 10 telas sem falsos sucessos/telas vazias, limpeza ADR-04, `marco_zero_2_models.py` e Alembic `fase10`.
+- **Kit Etapa 03 (`brain\f5770ccf-...`):** `ETAPA_03_KIT_VALIDACAO_EMPIRICA.md`, `etapa03_prototipo_navegavel_ab.html` (`node --check exit 0`), CSV vazio e `etapa03_analisar_resultados.py` (`SELF_TEST_OK`, `HOLD_NO_DATA`).
+- **Sprint T2 Backend:** `modules/brand_memory/*`, `routers/brand_memory_v2.py`, `scripts/backfill_brand_memory.py` e `tests/test_sprint_t2_brand_memory_backend.py`.
+- **Sprint T3 Backend:** `modules/strategy_v2/*`, `routers/decisions.py`, `routers/brand_health.py`, `routers/overview_v2.py` e `tests/test_sprint_t3_strategy_health_overview.py`.
+
+## Arquivos em Jogo
+- Working tree T2/T3: `main.py`, `modules/brand_memory/` (4), `modules/strategy_v2/` (4), `routers/{brand_memory_v2,decisions,brand_health,overview_v2}.py`, `scripts/backfill_brand_memory.py`, `tests/test_sprint_t{2,3}_*.py`.
+- Kit Etapa 03: `C:\Users\igorc\.gemini\antigravity\brain\f5770ccf-98fc-436d-88b7-a9d04da94771\{ETAPA_03_KIT_VALIDACAO_EMPIRICA.md,scratch\etapa03_*}`.
 
 ## Status de Verificacao
-- `pytest` (T1 + Trilha 0 + Auth + Kanban + Governança P0): `20 passed` (`0` falhas).
-- `ruff check` nos arquivos novos (`marco_zero_2_models.py`, `fase10_marco_zero_2_canonical.py`, `test_sprint_t1_foundation.py`) e `plans.py`: `0` erros (routers legados mantêm apenas 28 alertas pré-existentes).
-- Frontend: `npx tsc --noEmit` (`exit 0`) e `npm run build` (`39/39` rotas, `exit 0`).
-- `HEAD` preservado em `182aae6` (commits `0cf52e8`, `9ec6038`, `182aae6` + Sprint T1 no working tree aguardando revisão e `@release-audit`).
+- `pytest` (T0+T1+T2+T3): `16 passed` (`86.18s`); `ruff check` (T2+T3): `0` erros (`RUFF_EXIT=0`); `import main`: `10` rotas v2 montadas; `SECRET_SCAN=PASS`.
 
 ## Proximo Passo Atomico
-- Revisar diff da Sprint T1 e rodar conferência manual em `localhost` + `@release-audit` antes de commitar/subir commits locais; executar **Etapa 03 (Validação Empírica)** para destravar `[GATE-ETAPA-03]` antes das telas 2.0 (**Sprint T2**).
+- Rodar `@release-audit` e commitar T2+T3 Backend localmente (staging explícito), depois executar **Copilot v2 (`copilot_v2.py`)** ou consolidar sessões reais da **Etapa 03** para destravar `[GATE-ETAPA-03]`.
