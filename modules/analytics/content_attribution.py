@@ -67,7 +67,7 @@ def match_post_to_pieces(
     3. Shortcode / URL oficial
     """
     caption = post.get("caption") or ""
-    post_url = post.get("url") or ""
+    post.get("url") or ""
     post_shortcode = post.get("shortcode") or post.get("id") or ""
     first_line = extract_first_line(caption)
     norm_first_line = normalize_text(first_line)

@@ -9,7 +9,7 @@ MARCO ZERO - Router da Comunidade Soberana & Market de Networking.
    - Conexao direta e propostas registradas no banco de dados.
 """
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Dict, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel

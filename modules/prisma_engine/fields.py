@@ -157,7 +157,7 @@ FIELDS: Tuple[BriefingField, ...] = (
     # ---------------------------------------------------------------- 2. Modelo de Negócio, Oferta & Mecanismo Único
     BriefingField(
         "business_type", 2, True, "Tipo de Negócio", kind="select",
-        options=tuple((v, l) for v, l, _, _ in BUSINESS_TYPES),
+        options=tuple((v, lbl) for v, lbl, _, _ in BUSINESS_TYPES),
         hint="Escolha o modelo principal para calibrar os indicadores de conversão e atrito de compra.",
         raw_keys=("business_type",),
         original_v3="Tipo de Negócio"
@@ -342,7 +342,7 @@ FIELDS: Tuple[BriefingField, ...] = (
     ),
     BriefingField(
         "research_depth", 6, False, "Profundidade da Pesquisa PRISMA", kind="select",
-        options=tuple((v, l) for v, l, _ in DEPTH_LEVELS),
+        options=tuple((v, lbl) for v, lbl, _ in DEPTH_LEVELS),
         hint="Nível de abrangência da coleta empírica e dos desdobramentos de posicionamento.",
         raw_keys=("research_depth",)
     ),
@@ -387,7 +387,7 @@ def build_schema() -> Dict[str, Any]:
                     "hint": f.hint,
                     "placeholder": f.placeholder,
                     "rows": f.rows,
-                    "options": [{"value": v, "label": l} for v, l in f.options],
+                    "options": [{"value": v, "label": lbl} for v, lbl in f.options],
                     "depends_on_type_prompt": f.key == "type_specific_notes",
                 }
                 for f in FIELDS
@@ -399,10 +399,10 @@ def build_schema() -> Dict[str, Any]:
         "version": "1.0",
         "steps": steps,
         "business_types": [
-            {"value": v, "label": l, "type_specific_prompt": prompt, "type_specific_placeholder": ph}
-            for v, l, prompt, ph in BUSINESS_TYPES
+            {"value": v, "label": lbl, "type_specific_prompt": prompt, "type_specific_placeholder": ph}
+            for v, lbl, prompt, ph in BUSINESS_TYPES
         ],
-        "depth_levels": [{"value": v, "label": l, "description": d} for v, l, d in DEPTH_LEVELS],
+        "depth_levels": [{"value": v, "label": lbl, "description": d} for v, lbl, d in DEPTH_LEVELS],
     }
 
 

@@ -3,7 +3,7 @@ import pyotp
 from fastapi.testclient import TestClient
 from main import app
 from database.connection import SessionLocal
-from database.models import User, Tenant
+from database.models import User
 from api.utils import get_password_hash
 
 client = TestClient(app)

@@ -1,6 +1,5 @@
 import requests
 import json
-import urllib.parse
 from typing import List, Dict, Any
 
 class GoogleAutocompleteExtractor:

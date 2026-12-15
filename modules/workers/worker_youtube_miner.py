@@ -1,8 +1,6 @@
 import sys
 import os
 import time
-import json
-from datetime import datetime, timezone
 from dotenv import load_dotenv
 import yt_dlp
 
@@ -12,7 +10,6 @@ if sys.stdout.encoding.lower() != 'utf-8':
 # Ensure we can import modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 
-from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
 from database.models import Tenant, SwipeSource, SwipeAsset, SocialInsight
 from modules.workers.worker_transcripts import TranscriptExtractorWorker
@@ -85,7 +82,7 @@ class YouTubeDeepMiner:
             # Verificar se já processamos
             existing = self.db.query(SwipeAsset).filter_by(source_id=source.id, original_url=video_url).first()
             if existing:
-                print(f"      ⏭️ Vídeo já processado. Pulando...")
+                print("      ⏭️ Vídeo já processado. Pulando...")
                 continue
                 
             # 2. Puxar a Transcrição (Script)

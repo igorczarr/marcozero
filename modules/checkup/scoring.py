@@ -1,5 +1,5 @@
 from decimal import Decimal, ROUND_HALF_UP
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any
 
 
 def round_half_up(val: float | Decimal) -> int:
@@ -149,7 +149,7 @@ def validate_questionnaire_for_publishing(
         errors.append(f"A soma dos pesos das dimensões deve ser 1.0000 (atual: {total_weight})")
 
     # Mapear dimensões por ID ou código
-    dim_codes = {d["code"] for d in dimensions}
+    {d["code"] for d in dimensions}
 
     # Regra 2 & 3:
     # - Toda pergunta scored tem >= 2 opções, todas com value, e cobre pelo menos 0 e 3

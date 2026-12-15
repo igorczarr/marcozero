@@ -1,6 +1,4 @@
 # modules/workers/worker_churn.py
-import sys
-import os
 from datetime import datetime, timezone
 from apify_client import ApifyClient
 
@@ -26,7 +24,7 @@ class ChurnAuditorWorker:
         tenant = self.db.query(Tenant).filter(Tenant.id == tenant_id).first()
         
         competitors = self.db.query(TrackedProfile).filter(
-            TrackedProfile.tenant_id == tenant_id, TrackedProfile.is_client_account == False
+            TrackedProfile.tenant_id == tenant_id, TrackedProfile.is_client_account.is_(False)
         ).all()
 
         client = self._get_client()

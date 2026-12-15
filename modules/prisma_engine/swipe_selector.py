@@ -311,7 +311,7 @@ def select_swipe(
     mechanism = str(dna.get("unique_mechanism") or "")
 
     lex_entries = dna.get("lexicon") if isinstance(dna.get("lexicon"), list) else []
-    lex_terms = [str(l.get("term") or l) for l in lex_entries[:15] if l]
+    lex_terms = [str(lex.get("term") or lex) for lex in lex_entries[:15] if lex]
     lex_joined = " ".join(lex_terms)
 
     emo_block = dna.get("emotions") if isinstance(dna.get("emotions"), dict) else {}

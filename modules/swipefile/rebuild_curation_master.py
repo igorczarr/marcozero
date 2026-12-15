@@ -13,19 +13,16 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 import re
 import json
-import hashlib
 import glob
 from datetime import datetime, timezone
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Tuple
 
-import fitz  # PyMuPDF
 from sqlalchemy.orm import Session
-from sqlalchemy import text
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(BASE_DIR)
 
-from database.connection import SessionLocal, engine
+from database.connection import SessionLocal
 from database.marco_zero_models import LibraryItem, LibraryAsset
 from modules.swipefile.curator_helpers import (
     clean_category_name,

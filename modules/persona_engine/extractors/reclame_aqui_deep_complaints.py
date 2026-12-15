@@ -45,7 +45,7 @@ class ReclameAquiDeepExtractor:
                                 "url": href
                             })
                     time.sleep(0.5)
-                except Exception as e:
+                except Exception:
                     print(f"  -> Dork '{d[:30]}' finalizado ou sem mais resultados.")
 
         print(f"[ReclameAqui Deep] ✅ Total de {len(all_complaints)} reclamações viscerais mineradas!")

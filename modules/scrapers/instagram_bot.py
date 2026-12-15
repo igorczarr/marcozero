@@ -31,7 +31,7 @@ class OrionBot:
         try:
             self.loader.login(username, password)
             self.is_logged_in = True
-            print(f"✅ Login realizado com sucesso!")
+            print("✅ Login realizado com sucesso!")
         except Exception as e:
             print(f"❌ Erro ao logar: {e}")
             print("⚠️ O Bot continuará em modo anônimo (dados limitados).")

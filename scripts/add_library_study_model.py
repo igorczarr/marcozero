@@ -1,5 +1,4 @@
 import os
-import sys
 
 def main():
     path = os.path.join(os.getcwd(), 'database', 'marco_zero_models.py')

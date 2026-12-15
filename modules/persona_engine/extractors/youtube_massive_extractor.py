@@ -154,7 +154,8 @@ class YoutubeMassiveExtractorV3:
         def process_video_list(vid_list: List[str], label: str) -> List[Dict[str, Any]]:
             processed_list = []
             for count, vid in enumerate(vid_list, 1):
-                if vid not in videos_details: continue
+                if vid not in videos_details:
+                    continue
                 
                 print(f"[YouTube V3] 🔄 ({label}) Processando comentários para vídeo {count}/{len(vid_list)}: {vid}")
                 video_data = videos_details[vid].copy()
@@ -179,10 +180,10 @@ class YoutubeMassiveExtractorV3:
                     
             return processed_list
 
-        print(f"[YouTube V3] 🔍 Processando lista de mais vistos...")
+        print("[YouTube V3] 🔍 Processando lista de mais vistos...")
         most_viewed_processed = process_video_list(view_ids, "Vistos")
         
-        print(f"[YouTube V3] 🔍 Processando lista de mais relevantes...")
+        print("[YouTube V3] 🔍 Processando lista de mais relevantes...")
         most_relevant_processed = process_video_list(relevance_ids, "Relevantes")
         
         # Calculate top tags
@@ -228,7 +229,8 @@ class YoutubeMassiveExtractorV3:
         
         for kw in keywords:
             res = self.extract(kw, language, market)
-            if "error" in res: continue
+            if "error" in res:
+                continue
             
             combined_result["most_viewed"].extend(res["most_viewed"])
             combined_result["most_relevant"].extend(res["most_relevant"])
@@ -248,5 +250,5 @@ class YoutubeMassiveExtractorV3:
         sorted_headlines = sorted(all_headlines_dict.items(), key=lambda x: x[1], reverse=True)
         combined_result["top_headlines"] = [title for title, _ in sorted_headlines]
         
-        print(f"[YouTube V3] ✅ Extração múltipla concluída!")
+        print("[YouTube V3] ✅ Extração múltipla concluída!")
         return combined_result

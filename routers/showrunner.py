@@ -6,8 +6,6 @@ from sqlalchemy import desc
 # Importações Fundacionais
 from api.dependencies import get_db, get_current_user
 from database.models import User, Tenant, TrackedProfile, Post, MediaSyndicate
-from pydantic import BaseModel
-from typing import List, Optional
 
 router = APIRouter(prefix="/api/showrunner", tags=["Media Engineering & Showrunner"])
 
@@ -28,7 +26,7 @@ def get_showrunner_cortex(tenant_id: int, db: Session = Depends(get_db), current
     # Num ambiente real, verificaríamos uma tabela `StorySequence`. Aqui, usamos a existência de perfil rastreado.
     profile = db.query(TrackedProfile).filter(
         TrackedProfile.tenant_id == tenant.id, 
-        TrackedProfile.is_client_account == True
+        TrackedProfile.is_client_account.is_(True)
     ).first()
 
     # 3. Disparo do Empty State (404)
@@ -38,7 +36,7 @@ def get_showrunner_cortex(tenant_id: int, db: Session = Depends(get_db), current
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Árvore narrativa não inicializada para este Lead.")
 
     # Busca a tração recente para o Self-Healing Log
-    recent_posts = db.query(Post).filter(Post.username == profile.username).order_by(desc(Post.published_at)).limit(5).all()
+    db.query(Post).filter(Post.username == profile.username).order_by(desc(Post.published_at)).limit(5).all()
     
     niche_upper = tenant.niche.upper() if tenant.niche else "O SEU MERCADO"
 
@@ -65,9 +63,12 @@ def get_showrunner_cortex(tenant_id: int, db: Session = Depends(get_db), current
             "status": ep.status,
             "duration": "60s"
         })
-        if ep.neuro_type.lower() == "dopamina": dopamina += 1
-        elif ep.neuro_type.lower() == "ocitocina": ocitocina += 1
-        else: serotonina += 1
+        if ep.neuro_type.lower() == "dopamina":
+            dopamina += 1
+        elif ep.neuro_type.lower() == "ocitocina":
+            ocitocina += 1
+        else:
+            serotonina += 1
 
     total_eps = len(episodes)
     

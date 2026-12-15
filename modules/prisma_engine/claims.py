@@ -164,7 +164,13 @@ def generate_claims_for_study(
         else db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
     )
 
-    # Limpa claims anteriores deste mesmo estudo para reexecução idempotente
+    # Limpa claims anteriores deste mesmo estudo para reexecução idempotente (inclusive filhas em SQLite)
+    old_claim_ids = [c.id for c in db.query(PrismaClaim.id).filter(PrismaClaim.study_id == study.id).all()]
+    if old_claim_ids:
+        from database.marco_zero_models import PrismaClaimFeedback
+
+        db.query(PrismaClaimFeedback).filter(PrismaClaimFeedback.claim_id.in_(old_claim_ids)).delete(synchronize_session=False)
+        db.query(PrismaClaimEvidence).filter(PrismaClaimEvidence.claim_id.in_(old_claim_ids)).delete(synchronize_session=False)
     db.query(PrismaClaim).filter(PrismaClaim.study_id == study.id).delete(synchronize_session=False)
     db.flush()
 
@@ -300,7 +306,11 @@ def generate_claims_for_study(
         db.add(claim)
         db.flush()
 
+        seen_ev_ids: set[int] = set()
         for ev, weight in matched_pairs:
+            if ev.id in seen_ev_ids:
+                continue
+            seen_ev_ids.add(ev.id)
             cur_cids = list(ev.claim_ids or []) if isinstance(getattr(ev, "claim_ids", None), list) else []
             if claim.code not in cur_cids:
                 ev.claim_ids = cur_cids + [claim.code]

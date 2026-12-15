@@ -1,16 +1,12 @@
 # modules/brand_lock/blue_ocean.py
-import sys
-import os
 import json
 from typing import Dict, Any
 
 from sqlalchemy.orm import Session
-from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
 
 from database.models import Tenant, CompetitorAd
-from config.settings import settings
 from modules.analytics.ai_engine import AIEngine
 
 class BlueOceanStrategist:

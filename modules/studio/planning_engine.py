@@ -23,10 +23,9 @@ from collections import Counter
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
-from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
-from database.models import ClientBriefing, PersonaStudy, Tenant, User
+from database.models import ClientBriefing, Tenant, User
 from database.studio_v3_models import (
     StudioCampaign,
     StudioPlan,
@@ -37,7 +36,6 @@ from modules.billing.access import resolve_access
 from modules.studio.calendar_engine import (
     add_months,
     build_commercial_calendar_window,
-    infer_niche_tags,
 )
 from modules.studio.domain_vocabulary import (
     FORMAT_PLATFORM_SPECS,
@@ -61,7 +59,6 @@ from modules.studio.domain_vocabulary import (
 from modules.studio.editorial_blueprint import (
     _adapt_text_to_persona_world,
     extract_study_dna_and_gate,
-    get_swipe_highlights,
 )
 from modules.studio.sales_cycles import (
     instantiate_sales_cycle_schedule,
@@ -207,7 +204,7 @@ def extract_ceps_from_prisma(study_result: Dict[str, Any], dna: Dict[str, Any]) 
         (f"Depois de se frustrar com {enemy}", bottleneck, "Alternativa estruturada e comprovada"),
         (f"No momento de planejar como alcançar {desire}", desire, f"Método {dna.get('unique_mechanism', 'autoral')}"),
         (f"Quando compara opções em {niche} sem saber qual critério usar", bottleneck, "Critérios claros de decisão segura"),
-        (f"Ao enfrentar urgência de resultado sem tempo para tentativa e erro", pain, "Caminho validado passo a passo"),
+        ("Ao enfrentar urgência de resultado sem tempo para tentativa e erro", pain, "Caminho validado passo a passo"),
         (f"Quando precisa justificar o investimento na solução certa em {niche}", dna.get("persona_objection") or bottleneck, "Segurança e retorno demonstrável"),
     ]
     for c_label, c_trig, c_goal in contextual_fallbacks:
@@ -871,17 +868,25 @@ def _generate_plan_items_for_period(
                         a_cursor = start_ptr + offset + 1
                     break
 
-            # Fallback caso todas as pautas já tenham sido usadas em planos muito longos: combina com o CEP específico
+            # Fallback caso todas as pautas já tenham sido usadas em planos muito longos: combina com o CEP evitando carta consecutiva
             if chosen_cand is None:
+                has_multi_letters = len({c["swipe_db_id"] for c in source_pool if c["swipe_db_id"] is not None}) > 1
                 base_cand = source_pool[start_ptr % len(source_pool)]
+                selected_offset = 0
+                for offset in range(len(source_pool)):
+                    cand = source_pool[(start_ptr + offset) % len(source_pool)]
+                    if not (has_multi_letters and last_swipe_db_id is not None and cand["swipe_db_id"] == last_swipe_db_id):
+                        base_cand = cand
+                        selected_offset = offset
+                        break
                 chosen_cand = {
                     **base_cand,
                     "title": f"{base_cand['title']} — {cep_text}",
                 }
                 if role_family == ContentRoleFamily.BRAND:
-                    b_cursor += 1
+                    b_cursor = start_ptr + selected_offset + 1
                 else:
-                    a_cursor += 1
+                    a_cursor = start_ptr + selected_offset + 1
 
         if chosen_cand:
             raw_title = chosen_cand["title"]
@@ -909,6 +914,8 @@ def _generate_plan_items_for_period(
         final_title = raw_title[:285].strip()
         if final_title.lower() in used_norm_titles:
             final_title = f"{final_title[:220]} · {cep_obj['code']}"
+        if final_title.lower() in used_norm_titles:
+            final_title = f"{final_title[:210]} (#{idx + 1})"
         used_norm_titles.add(final_title.lower())
         last_swipe_db_id = swipe_db_id
 

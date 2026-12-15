@@ -1,12 +1,9 @@
 # modules/swipefile/worker_clickbank.py
-import sys
-import os
 import time
 import json
 import re
 import requests
 from urllib.parse import urlparse
-from datetime import datetime, timezone
 from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
@@ -85,10 +82,10 @@ class ClickbankGravityHunter:
                     # Se não for o próprio ClickBank, chegámos à VSL do produtor
                     if "clickbank.net" not in urlparse(final_url).netloc:
                         real_vsl_urls.append(final_url)
-                except:
+                except Exception:
                     continue
                     
-        except Exception as e:
+        except Exception:
             pass
             
         return list(set(real_vsl_urls))
@@ -110,7 +107,7 @@ class ClickbankGravityHunter:
             response = requests.post(api_url, headers=headers, json=payload, timeout=50)
             if response.status_code == 200:
                 return response.json().get("data", {}).get("markdown", "")
-        except:
+        except Exception:
             pass
         return ""
 
@@ -165,8 +162,10 @@ class ClickbankGravityHunter:
 
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = ClickbankGravityHunter()
     worker.run_clickbank_heist()

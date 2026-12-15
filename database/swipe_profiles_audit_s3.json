@@ -2,44 +2,32 @@
   "total_profiled": 311,
   "chroma_vector_sources_profiled": 240,
   "by_awareness": {
-    "problem_aware": 115,
-    "most_aware": 56,
+    "problem_aware": 123,
+    "most_aware": 39,
     "solution_aware": 31,
-    "unaware": 69,
-    "product_aware": 40
+    "product_aware": 48,
+    "unaware": 70
   },
   "by_mechanism": {
-    "ganancia": 74,
-    "oferta": 35,
-    "medo": 71,
+    "ganancia": 73,
+    "oferta": 33,
+    "medo": 72,
     "prova": 12,
-    "historia": 61,
-    "segredo": 43,
-    "promessa": 14,
-    "contraste": 1
+    "historia": 63,
+    "segredo": 44,
+    "promessa": 14
   },
   "by_sophistication": {
-    "2": 57,
-    "3": 156,
+    "2": 55,
+    "3": 155,
     "4": 20,
-    "5": 78
+    "5": 81
   },
   "sample_audit": {
     "sample_size": 25,
     "coherent_count": 25,
     "coherence_rate": 1.0,
     "reviewed_samples": [
-      {
-        "source_key": "db:3532",
-        "title": "Carta 21 — Empiricus: Consultoria Personalizada — Restam Apenas 11 Inscrições (Walter Poladian)",
-        "category": "Promessa",
-        "awareness_target": "problem_aware",
-        "sophistication_stage": 3,
-        "emotion_primary": "inveja_comparativa",
-        "mechanism": "contraste",
-        "hook_type": "declaracao_direta",
-        "coherent": true
-      },
       {
         "source_key": "chroma:1. A estratégia de renda automática(1).pdf",
         "title": "1. A estratégia de renda automática(1)",
@@ -53,7 +41,7 @@
       },
       {
         "source_key": "chroma:1. Pode este Whisky restaurar a sua próstata(1).pdf",
-        "title": "Pode este Whisky restaurar a sua próstata(1)",
+        "title": "1. Pode este Whisky restaurar a sua próstata(1)",
         "category": "Saúde",
         "awareness_target": "problem_aware",
         "sophistication_stage": 5,
@@ -160,8 +148,19 @@
         "mechanism": "oferta",
         "hook_type": "declaracao_direta",
         "coherent": true
+      },
+      {
+        "source_key": "chroma:10. Jogue fora o seu Ômega 3(2).pdf",
+        "title": "10. Jogue fora o seu Ômega 3(2)",
+        "category": "Saúde",
+        "awareness_target": "problem_aware",
+        "sophistication_stage": 3,
+        "emotion_primary": "esperanca",
+        "mechanism": "promessa",
+        "hook_type": "declaracao_direta",
+        "coherent": true
       }
     ]
   },
-  "generated_at": "2026-11-27T18:50:53.515426+00:00"
+  "generated_at": "2026-12-15T20:45:09.852838+00:00"
 }

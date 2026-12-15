@@ -1,11 +1,10 @@
 # modules/persona_engine/extractors/youtube_extractor.py
 import os
-import sys
+import re
 import time
-import json
 import logging
 from typing import List, Dict, Any, Optional
-from datetime import datetime, timezone
+from datetime import datetime
 from sqlalchemy.orm import Session
 import requests
 

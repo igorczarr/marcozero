@@ -138,7 +138,9 @@ class AccessContext:
         return max(0, math.ceil((_aware(self.trial_ends_at) - _now()).total_seconds() / 86400))
 
     def to_dict(self) -> dict:
-        iso = lambda d: _aware(d).isoformat() if d else None
+        def _iso(d: Optional[datetime]) -> Optional[str]:
+            return _aware(d).isoformat() if d else None
+
         return {
             "tier": self.tier,
             "status": self.status,
@@ -150,11 +152,11 @@ class AccessContext:
             "features": sorted(self.features),
             "locked_features": sorted(ALL_FEATURES - self.features),
             "invoice_url": self.invoice_url,
-            "trial_ends_at": iso(self.trial_ends_at),
+            "trial_ends_at": _iso(self.trial_ends_at),
             "trial_days_left": self.trial_days_left(),
-            "paid_until": iso(self.paid_until),
-            "overdue_since": iso(self.overdue_since),
-            "grace_ends_at": iso(self.grace_ends_at),
+            "paid_until": _iso(self.paid_until),
+            "overdue_since": _iso(self.overdue_since),
+            "grace_ends_at": _iso(self.grace_ends_at),
         }
 
 

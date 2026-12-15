@@ -19,7 +19,7 @@ from database.models import (
     Tenant, Campaign, CampaignBriefing, CampaignBlueprint,
     BrandDossier, AudienceIntel, ContentScript
 )
-from modules.taxonomy import get_taxonomy_prompt, get_all_tag_keys
+from modules.taxonomy import get_taxonomy_prompt
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
@@ -76,7 +76,7 @@ class CampaignArchitectWorker:
                 raise ValueError(f"CampaignBriefing não encontrado para a Campanha ID {campaign_id}. Complete o Passo 1 primeiro.")
 
             tenant_id = campaign.tenant_id
-            tenant = db.query(Tenant).filter(Tenant.id == tenant_id).first()
+            db.query(Tenant).filter(Tenant.id == tenant_id).first()
 
             # 2. Carregar Contexto Auxiliar (Brand Dossier, Audience Intel, Vault Scripts)
             dossier = db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
@@ -86,7 +86,7 @@ class CampaignArchitectWorker:
             }
 
             intel_records = db.query(AudienceIntel).filter(AudienceIntel.tenant_id == tenant_id).order_by(AudienceIntel.relevance_score.desc()).limit(15).all()
-            intel_data = [
+            [
                 {"type": i.intel_type, "topic": i.topic, "description": i.description, "score": i.relevance_score}
                 for i in intel_records
             ]

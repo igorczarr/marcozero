@@ -1,6 +1,5 @@
 import sys
 import time
-import json
 import requests
 from typing import List, Dict, Any
 
@@ -63,7 +62,6 @@ class AudienceIntelligenceExtractor:
         return []
 
     def _youtube_suggest(self, query: str, lang: str) -> List[str]:
-        url = f"https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&q={query}&hl={lang}"
         try:
             time.sleep(0.3)
             # The YouTube endpoint might return JSONP format if client=youtube is used without modifications.

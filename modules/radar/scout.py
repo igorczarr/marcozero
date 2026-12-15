@@ -38,7 +38,6 @@ from modules.radar.feeds import (
     HTTP_TIMEOUT,
     USER_AGENT,
     _cached,
-    _fetch_news,
     _fetch_suggest,
     _fetch_trends,
     _fit_from_matches,
@@ -47,7 +46,6 @@ from modules.radar.feeds import (
     _norm,
     _now,
     _sid,
-    tokens_of,
 )
 
 SCOUT_VERSION = "scout-v1"
@@ -566,7 +564,7 @@ def collect_scout(profile: Dict[str, Any], force: bool = False, per_pillar: int 
             source=f'Artigo · {s["journal"]}', url=s["url"], published=pub, now=now, analytics=an,
             fit=fit, matched=matched, niche=niche,
             proof=f'Apresente o dado comprovado na {s["journal"]} ({s.get("year") or 2026}) e conecte ao seu método proprietário.',
-            why=f"Lastro empírico incontestável. Diferencia sua opinião de amadores que só postam frases prontas."
+            why="Lastro empírico incontestável. Diferencia sua opinião de amadores que só postam frases prontas."
         ))
 
     # =========================================================================
@@ -583,7 +581,7 @@ def collect_scout(profile: Dict[str, Any], force: bool = False, per_pillar: int 
             analytics=[{"label": "Veículo", "value": n["source"]}],
             fit=fit, matched=matched, niche=niche,
             proof=f'Cite a matéria de {n["source"]} e mostre o impacto real que ela traz para o cliente de {niche}.',
-            why=f"Fato recente da imprensa que valida a sua tese e coloca seu perfil na vanguarda do setor."
+            why="Fato recente da imprensa que valida a sua tese e coloca seu perfil na vanguarda do setor."
         ))
 
     # =========================================================================
@@ -671,7 +669,7 @@ def collect_scout(profile: Dict[str, Any], force: bool = False, per_pillar: int 
             source="Google Ads · Keyword Intelligence", url=ad.get("url"), published=None, now=now, analytics=an,
             fit=fit, matched=matched, niche=niche,
             proof=f'Crie uma peca que responde diretamente a quem pesquisa "{ad["title"]}" pronto para contratar em {niche}.',
-            why=f"Termo de fundo de funil com alta intencao comercial no Google Ads. Atrai clientes qualificados."
+            why="Termo de fundo de funil com alta intencao comercial no Google Ads. Atrai clientes qualificados."
         )
         buckets["engajamento"].append(item_ad)
 

@@ -9,7 +9,7 @@ from database.models import Campaign, CampaignGoal, CampaignBriefing, CampaignBl
 from api.schemas import (
     CampaignBriefingCreate, CampaignBriefingResponse,
     CampaignBlueprintResponse,
-    CampaignAssetCreate, CampaignAssetUpdate, CampaignAssetResponse
+    CampaignAssetUpdate, CampaignAssetResponse
 )
 from modules.campaign_engine.worker_campaign_architect import CampaignArchitectWorker
 from modules.campaign_engine.forge_orchestrator import CampaignForgeOrchestrator

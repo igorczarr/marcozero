@@ -2,9 +2,9 @@
 MARCO ZERO - Rotas da API de Radar de Mercado (Briefing §7, §11.3, AC-09, AC-10).
 """
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -21,7 +21,6 @@ from modules.radar.engine import (
     sync_real_opportunities_for_tenant,
 )
 from modules.radar.feeds import build_profile, collect as collect_feeds
-from modules.radar.scout import collect_scout
 from modules.radar.scout_service import get_active_scout_data, search_historical_scout
 from modules.radar.studio import build_client_context, select_swipe_references, generate_script
 from modules.radar.feeds import _cached

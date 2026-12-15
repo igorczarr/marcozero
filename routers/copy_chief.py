@@ -3,7 +3,6 @@ import json
 import uuid
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.orm import Session
-from sqlalchemy import text
 
 # Importações Fundacionais
 from api.dependencies import get_db, get_current_user
@@ -126,7 +125,7 @@ def check_generation_status(task_id: str, db: Session = Depends(get_db), current
         if isinstance(data, str):
             try:
                 data = json.loads(data)
-            except:
+            except Exception:
                 data = {"error": "JSONDecodeError"}
         return {"status": task.status, "data": data}
     elif task.status == "failed":

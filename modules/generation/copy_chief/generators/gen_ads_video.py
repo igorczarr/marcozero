@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_ads_video.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class VideoAdsGenerator(BaseGenerator):
     """
@@ -108,7 +105,7 @@ class VideoAdsGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Dispara a geração dos roteiros. Executado pelo chief_orchestrator."""
-        print(f"    📱 [GERADOR: VIDEO ADS] Dirigindo câmeras... Calculando ganchos de dopamina com Persona Mestre...")
+        print("    📱 [GERADOR: VIDEO ADS] Dirigindo câmeras... Calculando ganchos de dopamina com Persona Mestre...")
         
         prompt = self._build_video_prompt(brand_identity, memory_context, brief, parameters)
         
@@ -137,18 +134,18 @@ class VideoAdsGenerator(BaseGenerator):
                 
                 for i, concept in enumerate(video_json.get("video_concepts", [])):
                     presentation_body += f"\n🎬 VÍDEO {i+1}: {concept.get('concept_name').upper()}\n"
-                    presentation_body += f"--- OS PRIMEIROS 3 SEGUNDOS (O HOOK) ---\n"
+                    presentation_body += "--- OS PRIMEIROS 3 SEGUNDOS (O HOOK) ---\n"
                     
                     hook = concept.get('the_3_second_hook', {})
                     presentation_body += f"👁️ Ação do Ator: {hook.get('visual_action', '')}\n"
                     presentation_body += f"🗣️ Áudio (Falar): \"{hook.get('spoken_audio', '')}\"\n"
                     presentation_body += f"🔠 Texto na Tela: [ {hook.get('on_screen_text', '')} ]\n"
                     
-                    presentation_body += f"\n--- O CORPO DO VÍDEO (15-30s) ---\n"
+                    presentation_body += "\n--- O CORPO DO VÍDEO (15-30s) ---\n"
                     presentation_body += f"🗣️ Áudio: \"{concept.get('the_retention_body', '')}\"\n"
                     presentation_body += f"✂️ Direção de Edição: {concept.get('editing_directives', '')}\n"
                     
-                    presentation_body += f"\n--- O FECHAMENTO (CALL TO ACTION) ---\n"
+                    presentation_body += "\n--- O FECHAMENTO (CALL TO ACTION) ---\n"
                     cta = concept.get('the_call_to_action', {})
                     presentation_body += f"🗣️ Áudio Final: \"{cta.get('spoken', '')}\"\n"
                     presentation_body += f"🖐️ Gesto: {cta.get('visual_gesture', '')}\n"

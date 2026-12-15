@@ -1,8 +1,6 @@
-import os
 import json
 from sqlalchemy.orm import Session
 from modules.analytics.ai_engine import AIEngine
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class BaseGenerator:
     """

@@ -1,9 +1,5 @@
 # modules/persona_engine/extractors/tiktok_extractor.py
-import os
-import sys
 import time
-import json
-import re
 import random
 import logging
 from typing import List, Dict, Any, Optional
@@ -86,7 +82,7 @@ class TikTokExtractor(BaseExtractor):
                                                 original_created_at=created_at,
                                             ))
                                             seen_ids.add(cid)
-                except Exception as e:
+                except Exception:
                     pass
 
             page.on("response", handle_response)

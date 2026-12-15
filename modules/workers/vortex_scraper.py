@@ -1,5 +1,4 @@
 # modules/workers/vortex_scraper.py
-import sys
 import os
 import unicodedata
 from datetime import datetime, timezone
@@ -13,7 +12,8 @@ from database.models import Tenant, TrackedProfile, VortexTarget
 
 class VortexInfiltrator:
     def __init__(self, apify_token: str):
-        if not apify_token: raise ValueError("APIFY_TOKEN ausente.")
+        if not apify_token:
+            raise ValueError("APIFY_TOKEN ausente.")
         self.apify_client = ApifyClient(apify_token)
         self.db = SessionLocal()
         # O mesmo actor confiável
@@ -21,7 +21,8 @@ class VortexInfiltrator:
 
     def _normalize_text(self, text: str) -> str:
         """Limpa acentos e maiúsculas para o motor de busca não falhar."""
-        if not text: return ""
+        if not text:
+            return ""
         text = unicodedata.normalize('NFKD', text).encode('ASCII', 'ignore').decode('utf-8')
         return text.lower()
 
@@ -83,7 +84,8 @@ class VortexInfiltrator:
 
     def get_profiles_dossier(self, usernames: list):
         """FASE 2: Pega a Biografia e Nome Real dos alvos extraídos em lote."""
-        if not usernames: return []
+        if not usernames:
+            return []
             
         print(f"  🔍 [Fase 2] Executando Raio-X em massa de {len(usernames)} perfis...")
         direct_urls = [f"https://www.instagram.com/{u}/" for u in usernames]
@@ -154,7 +156,8 @@ class VortexInfiltrator:
                     score += 20 # 1 termo = 65 pontos (Aprovado)
                     termos_encontrados.append(termo)
 
-            if score > 99: score = 99
+            if score > 99:
+                score = 99
 
             if score >= 60:
                 analise = f"Lead Qualificado por Heurística. Curtiu o concorrente e possui os termos '{', '.join(termos_encontrados)}' na bio."
@@ -182,7 +185,7 @@ class VortexInfiltrator:
             self.db.commit()
             print(f"      💾 @{target_data['username']} engatilhado! (Score: {score})")
             return "SAVED"
-        except Exception as e:
+        except Exception:
             self.db.rollback()
             return "SKIPPED"
 
@@ -210,7 +213,7 @@ class VortexInfiltrator:
             
             competitors = self.db.query(TrackedProfile).filter(
                 TrackedProfile.tenant_id == tenant.id, 
-                TrackedProfile.is_client_account == False
+                TrackedProfile.is_client_account.is_(False)
             ).all()
             
             if not competitors:
@@ -249,7 +252,7 @@ if __name__ == "__main__":
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
 
     APIFY_TOKEN = os.getenv("APIFY_TOKEN")

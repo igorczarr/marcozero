@@ -12,12 +12,11 @@ quanto em Dossiês estruturados para visualização e impressão em PDF individu
 """
 from __future__ import annotations
 
-import json
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 from sqlalchemy.orm import Session
 
-from database.models import Tenant, User, BrandIdentity, ClientBriefing
+from database.models import Tenant, BrandIdentity, ClientBriefing
 from modules.prisma_engine.dossier_store import (
     get_dossier_view,
     get_latest_dossier,
@@ -47,7 +46,7 @@ class ConsultingDossierEngine:
         raw_b = getattr(briefing, "raw_data", None) or {} if briefing else {}
 
         brand_ident = self.db.query(BrandIdentity).filter(BrandIdentity.tenant_id == tenant.id).first()
-        dna = getattr(brand_ident, "dna_payload", None) or {} if brand_ident else {}
+        getattr(brand_ident, "dna_payload", None) or {} if brand_ident else {}
 
         persona_study = (
             get_latest_dossier(self.db, tenant.id, only_completed=True)
@@ -252,7 +251,7 @@ class ConsultingDossierEngine:
             "sections": [
                 {
                     "title": "1. A Big Idea Central da Marca",
-                    "big_idea": f"“A Autoridade que Converte Não se Constrói com Volume, Mas com Evidência e Posicionamento Soberano.”",
+                    "big_idea": "“A Autoridade que Converte Não se Constrói com Volume, Mas com Evidência e Posicionamento Soberano.”",
                     "unique_mechanism": "Mecanismo Único: **Triangulação Marco Zero (Persona VoC × Radar Vivo × Moldagem Clássica)**.",
                     "explanation": (
                         f"Enquanto seus concorrentes em {niche} imploram por atenção com truques passageiros, "
@@ -268,7 +267,7 @@ class ConsultingDossierEngine:
                         },
                         {
                             "thesis": "Argumento de Custo de Oportunidade (O Preço do Amadorismo)",
-                            "proof": f"Cada mês sem um posicionamento maduro representa dezenas de milhares de reais perdidos em contratos não fechados.",
+                            "proof": "Cada mês sem um posicionamento maduro representa dezenas de milhares de reais perdidos em contratos não fechados.",
                         },
                         {
                             "thesis": "Argumento de Simplicidade e Alívio (O Método Seguro)",

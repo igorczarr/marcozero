@@ -1,10 +1,7 @@
 # modules/workers/worker_osint.py
 import os
-import json
-from datetime import datetime, timezone
 from apify_client import ApifyClient
 from sqlalchemy.orm import Session
-from sqlalchemy import desc
 
 # Imports do nosso ecossistema
 from database.connection import SessionLocal
@@ -73,7 +70,7 @@ class OrionOSINT:
 
         competitors = db.query(TrackedProfile).filter(
             TrackedProfile.tenant_id == tenant.id, 
-            TrackedProfile.is_client_account == False
+            TrackedProfile.is_client_account.is_(False)
         ).all()
 
         # --- A. RASPAGEM DE COMENTÁRIOS DO INSTAGRAM ---
@@ -153,7 +150,7 @@ class OrionOSINT:
         
         competitors = db.query(TrackedProfile).filter(
             TrackedProfile.tenant_id == tenant.id, 
-            TrackedProfile.is_client_account == False
+            TrackedProfile.is_client_account.is_(False)
         ).all()
 
         if not competitors:
@@ -183,7 +180,8 @@ class OrionOSINT:
 
                 for post in dataset:
                     caption = post.get("caption", "")
-                    if not caption: continue
+                    if not caption:
+                        continue
 
                     format_type = "Vídeo/Reels" if post.get("isVideo") else "Imagem/Carrossel"
                     

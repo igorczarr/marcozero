@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Sequence
 from urllib.parse import urlparse
 
@@ -188,7 +187,7 @@ def discover_and_teardown_competitors(
         clean_name = re.sub(r"\s+", " ", str(name or "").strip())[:110]
         if not clean_name:
             return
-        norm_k = (handle_or_handle_key := (handle_or_domain or clean_name).lower().strip())
+        norm_k = (handle_or_domain or clean_name).lower().strip()
         if norm_k in seen_keys:
             return
         seen_keys.add(norm_k)

@@ -229,10 +229,9 @@ def compute_predictive_seasonality_and_bursts(
     # Série temporal para Mann-Kendall: se houver >= 5 meses distintos observados usa-os; senão avalia trajetória dos últimos 8 meses da curva + tendência de crescimento digital do subnicho
     if len(chronological_weights) >= 5:
         sorted_ym = sorted(chronological_weights.keys())
-        trend_labels = sorted_ym
         trend_series = [chronological_weights[k] for k in sorted_ym]
     else:
-        trend_labels = [MONTH_NAMES_PT[m] for m in range(1, 13)]
+        [MONTH_NAMES_PT[m] for m in range(1, 13)]
         trend_series = norm_curve
 
     mk_result = mann_kendall_trend_test(trend_series)

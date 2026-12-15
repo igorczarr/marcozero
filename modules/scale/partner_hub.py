@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
-from database.marco_zero_models import ContentAsset, PrismaEvidence, ScoutItemHistory
+from database.marco_zero_models import ContentAsset, ScoutItemHistory
 from database.models import Tenant, User
 from modules.billing.plans import get_workspace_limit
 from modules.conversion.attribution_loop import compute_swipe_leaderboard

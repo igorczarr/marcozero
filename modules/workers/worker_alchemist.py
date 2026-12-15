@@ -17,10 +17,10 @@ class AlchemistWorker:
             os.environ["OPENAI_API_KEY"] = openai_api_key
 
     def build_funnel_blueprint(self, tenant_id: int, product_brief: str = ""):
-        print(f"\n🧪 ========================================================")
+        print("\n🧪 ========================================================")
         print(f"🧪 INICIANDO THE ALCHEMIST CLOSER (Pilar 6 - Tenant {tenant_id})")
-        print(f"🧪 Forjando o Funnel Blueprint Final...")
-        print(f"🧪 ========================================================\n")
+        print("🧪 Forjando o Funnel Blueprint Final...")
+        print("🧪 ========================================================\n")
 
         # 1. Carregar Dados de Contexto
         dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

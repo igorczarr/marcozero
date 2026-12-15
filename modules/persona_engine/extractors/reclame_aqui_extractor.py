@@ -3,7 +3,6 @@ try:
 except ImportError:
     from duckduckgo_search import DDGS
 from typing import List, Dict
-import time
 
 class ReclameAquiExtractor:
     """

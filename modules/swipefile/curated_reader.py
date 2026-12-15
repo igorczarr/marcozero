@@ -934,7 +934,7 @@ def _parse_topic_bank_24(
                     "number": len(topics) + 1,
                     "title": t_title[:180],
                     "category": cat,
-                    "objective": t_obj[:220] or f"Pauta extraída do calendário editorial da carta.",
+                    "objective": t_obj[:220] or "Pauta extraída do calendário editorial da carta.",
                     "suggested_format": _normalize_format_label(raw_fmt, def_fmt),
                 })
             return topics[:24]

@@ -79,9 +79,9 @@ class DigitalStrategistWorker:
             return f.read()
 
     def build_and_deploy_strategy(self, tenant_id: int):
-        print(f"\n[ESTRATEGISTA] ========================================================")
+        print("\n[ESTRATEGISTA] ========================================================")
         print(f"[ESTRATEGISTA] INICIANDO O ESTRATEGISTA DE SOCIAL MEDIA (Tenant {tenant_id})")
-        print(f"[ESTRATEGISTA] ========================================================\n")
+        print("[ESTRATEGISTA] ========================================================\n")
 
         # 1. Load Context
         dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()

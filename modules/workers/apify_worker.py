@@ -16,7 +16,6 @@ def safe_log(msg):
 
 import sys
 import os
-import time
 from datetime import datetime, timezone
 from apify_client import ApifyClient
 from dotenv import load_dotenv
@@ -38,7 +37,8 @@ class OrionWorker:
         [SÊNIOR] Normalização de Dados:
         Remove arrobas, links e espaços para garantir o match perfeito no Dashboard.
         """
-        if not name: return ""
+        if not name:
+            return ""
         return name.replace('https://www.instagram.com/', '') \
                    .replace('https://instagram.com/', '') \
                    .replace('@', '') \
@@ -50,7 +50,7 @@ class OrionWorker:
         safe_log("\n⚙️ --- INICIANDO WORKER AUTÔNOMO ORION (MODO SÊNIOR) ---")
         
         # Filtragem Tática: Define se varre a base toda (Madrugada) ou apenas um cliente (Botão do Dashboard)
-        query = self.db.query(TrackedProfile).filter(TrackedProfile.is_active == True)
+        query = self.db.query(TrackedProfile).filter(TrackedProfile.is_active.is_(True))
         if target_tenant_id:
             query = query.filter(TrackedProfile.tenant_id == target_tenant_id)
             safe_log(f"🎯 [FOCO] Rastreador direcionado exclusivamente para o Tenant ID: {target_tenant_id}")
@@ -138,7 +138,7 @@ class OrionWorker:
                     media_type = 'Video/Reels' if item_type == 'Video' else 'Carrossel' if item_type == 'Sidecar' else 'Foto'
                     
                     # Recupera a Mídia Real para a UI da Arena
-                    display_url = item.get('displayUrl') or item.get('videoUrl') or ''
+                    item.get('displayUrl') or item.get('videoUrl') or ''
                     raw_caption = item.get('caption') or ''
                     
                     # Limpa a legenda para guardar apenas a "Copy" real (remove enxame de hashtags)
@@ -174,7 +174,7 @@ class OrionWorker:
             # Comita tudo em uma única transação limpa
             self.db.commit()
             safe_log("\n============================================================")
-            safe_log(f"🏆 SUCESSO DE INTELIGÊNCIA:")
+            safe_log("🏆 SUCESSO DE INTELIGÊNCIA:")
             safe_log(f"   • {alvos_atualizados} Perfis Monitorados")
             safe_log(f"   • {novos_posts} Novos Conteúdos Estratégicos")
             safe_log(f"   • {novos_snapshots} Atualizações de Tração")

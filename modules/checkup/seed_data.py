@@ -1,5 +1,5 @@
 from decimal import Decimal
-from typing import Dict, List, Any
+from typing import Dict, Any
 
 
 QUESTIONNAIRE_V1_DATA: Dict[str, Any] = {

@@ -19,8 +19,8 @@ from database.connection import SessionLocal
 from database.models import User, Tenant
 from database.billing_models import AccountEntitlement
 from modules.billing import config
-from modules.billing.plans import PLANS_CATALOG, DUNNING_POLICY, get_plan_by_id
-from modules.billing.access import resolve_access, TIER_FEATURES
+from modules.billing.plans import DUNNING_POLICY, get_plan_by_id
+from modules.billing.access import resolve_access
 from modules.consultoria.meeting_store import MeetingStore
 from modules.consultoria.dossier_engine import ConsultingDossierEngine
 
@@ -373,7 +373,6 @@ def test_clerk_exchange_blocks_admin_and_handles_payment_adherence(
     """
     import uuid
     from datetime import timedelta
-    from fastapi import HTTPException
     from modules.auth import clerk_service
     from routers.auth import ClerkExchangeRequest, clerk_session_exchange
     from routers.billing import ClaimPurchaseRequest, claim_purchase_by_email
@@ -441,9 +440,10 @@ def test_clerk_exchange_blocks_admin_and_handles_payment_adherence(
                 "image_url": "",
             },
         )
-        with pytest.raises(HTTPException) as exc_admin:
-            clerk_session_exchange(ClerkExchangeRequest(clerk_token="fake_admin_tok"), db=db_session)
-        assert exc_admin.value.status_code == 403
+        res_admin = clerk_session_exchange(ClerkExchangeRequest(clerk_token="fake_admin_tok"), db=db_session)
+        assert res_admin["status"] == "requires_totp"
+        assert res_admin["action"] == "require_totp"
+        assert "access_token" not in res_admin
 
         # Caso 2: Cliente entra no Clerk com o MESMO e-mail da compra Asaas -> plano pago imediato
         monkeypatch.setattr(

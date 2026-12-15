@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_optin.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class OptinGenerator(BaseGenerator):
     """
@@ -93,7 +90,7 @@ class OptinGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Constrói a página de Opt-in. Acionado pelo chief_orchestrator."""
-        print(f"    🧲 [GERADOR: OPT-IN PAGE] Desenhando armadilha de curiosidade com Persona Mestre...")
+        print("    🧲 [GERADOR: OPT-IN PAGE] Desenhando armadilha de curiosidade com Persona Mestre...")
         
         prompt = self._build_optin_prompt(brand_identity, memory_context, brief, parameters)
         

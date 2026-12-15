@@ -1,10 +1,9 @@
 import sys
 import os
-import json
 import time
 import logging
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import List
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -18,7 +17,7 @@ from openai import OpenAI
 from sqlalchemy.orm import Session
 from database.connection import SessionLocal
 from database.models import (
-    Tenant, Campaign, CampaignBriefing, CampaignBlueprint, CampaignAsset,
+    Campaign, CampaignBriefing, CampaignBlueprint, CampaignAsset,
     BrandDossier, ContentScript
 )
 from modules.taxonomy import get_taxonomy_prompt
@@ -58,7 +57,7 @@ class CampaignForgeOrchestrator:
             if not asset:
                 raise ValueError(f"CampaignAsset ID {asset_id} não encontrado.")
 
-            campaign = db.query(Campaign).filter(Campaign.id == asset.campaign_id).first()
+            db.query(Campaign).filter(Campaign.id == asset.campaign_id).first()
             briefing = db.query(CampaignBriefing).filter(CampaignBriefing.campaign_id == asset.campaign_id).first()
             blueprint = db.query(CampaignBlueprint).filter(CampaignBlueprint.campaign_id == asset.campaign_id).first()
             dossier = db.query(BrandDossier).filter(BrandDossier.tenant_id == asset.tenant_id).first()

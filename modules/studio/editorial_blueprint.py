@@ -19,7 +19,7 @@ from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from database.marco_zero_models import ContentAsset, Opportunity
-from database.models import ClientBriefing, Tenant, User
+from database.models import ClientBriefing, PersonaStudy, Tenant, User
 from modules.prisma_engine.dossier_store import (
     get_dossier_view,
     get_latest_dossier,
@@ -1139,7 +1139,7 @@ def render_content_template_blocks(
             ("Big Idea", f"A tese central da {brand}: {thesis}"),
             ("Mecanismo Único", f"É aqui que entra o {mechanism}: método claro em vez de tentativa e erro."),
             ("Detalhe Técnico", f"[MOLDAGEM COM SUA IDENTIDADE: explique em 2 linhas o detalhe técnico que diferencia a {brand}]."),
-            ("Prova / Bastidor", f"[MOLDAGEM COM SUA IDENTIDADE: conte 1 caso real ou número concreto observado recentemente]."),
+            ("Prova / Bastidor", "[MOLDAGEM COM SUA IDENTIDADE: conte 1 caso real ou número concreto observado recentemente]."),
             ("Implicação Prática", f"Quando você elimina {enemy}, ganha clareza, margem e previsibilidade para {desire}."),
             ("Resumo Salvável", f"Salve este checklist: 1) Corte {enemy[:45]} · 2) Aplique {mechanism[:45]} · 3) Meça resultado real."),
             ("CTA & Direct", f"Comente {kw} aqui embaixo que eu te envio no Direct o mapa prático da {brand}."),
@@ -1702,7 +1702,7 @@ def transpose_swipe_to_prisma_dna(
         or ""
     )
     letter_fw = letter.get("framework") or "Arquitetura Persuasiva"
-    letter_mech = letter.get("unique_mechanism") or letter_fw
+    letter.get("unique_mechanism") or letter_fw
 
     # 1. Ponte Estratégica dos 4 Pilares PRISMA
     prisma_bridge = {

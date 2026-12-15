@@ -9,7 +9,7 @@ Bateria Científica e de Integração Ponta a Ponta do Sprint S7 —
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date
 import os
 import shutil
 import uuid
@@ -32,7 +32,6 @@ from database.marco_zero_models import (
     PrismaEvidence,
     PrismaModelRegistry,
     PrismaSuggestion,
-    SwipePerformance,
 )
 from database.models import (
     BrandEquity,

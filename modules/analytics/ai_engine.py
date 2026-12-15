@@ -238,7 +238,7 @@ class AIEngine:
         return self._call_json_agent(user_prompt, sys_prompt, role="sociologo", temperature=0.3)
 
     def run_pillar2_brand_architect(self, niche: str, anthropologist_data: dict, weak_spots: dict) -> dict:
-        sys_prompt = f"""Você é o Arquiteto de Brand Equity de um Fundo de Wall Street.
+        sys_prompt = """Você é o Arquiteto de Brand Equity de um Fundo de Wall Street.
         Sua ciência: Category Design (Play Bigger), Arquétipos de Jung e Primal Branding (Patrick Hanlon).
         Seu objetivo: Destruir a concorrência tornando o cliente o único líder de uma nova categoria."""
         
@@ -597,6 +597,7 @@ class AIEngine:
             }}
         }}
         """
+        return self._call_json_agent(user_prompt, sys_prompt, role="architect", temperature=0.4)
     def run_social_content_strategist(self, campaign_text: str, brand_dossier: dict) -> dict:
         sys_prompt = """Você é o Estrategista Mestre de Social Media.
         Sua mente combina Philip Kotler (Marketing 4.0, cocriação de valor), Eugene Schwartz (5 Níveis de Consciência) e Gary Vaynerchuk (Jab, Jab, Jab, Right Hook).

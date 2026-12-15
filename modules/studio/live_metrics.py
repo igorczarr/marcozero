@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import urllib.request
 from collections import defaultdict
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from sqlalchemy import desc
@@ -36,13 +36,11 @@ from database.models import (
 from database.studio_v3_models import (
     StudioMetricSnapshot,
     StudioPlan,
-    StudioPlanGoal,
     StudioPlanItem,
 )
 from modules.analytics.content_attribution import (
     audit_and_reconcile_studio,
     calculate_similarity,
-    extract_first_line,
     normalize_text,
 )
 from modules.studio.domain_vocabulary import (
@@ -491,7 +489,7 @@ def generate_recalibration_suggestions(
                 f"(atualmente {plan.brand_mix_pct}% Marca / {plan.activation_mix_pct}% Ativação)."
             ),
             "proposed_change": (
-                f"Converter o próximo slot pendente de topo de funil em Reels de descoberta ampla (Byron Sharp)."
+                "Converter o próximo slot pendente de topo de funil em Reels de descoberta ampla (Byron Sharp)."
             ),
             "apply_action": {
                 "action_type": "prioritize_format",

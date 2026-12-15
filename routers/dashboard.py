@@ -36,7 +36,6 @@ def get_global_trackrecord(
     # 1. Global Metrics
     total_posts = 0
     total_views = 0
-    total_ad_spend = 0 # Placeholder para integração Meta Ads
     
     # 2. Organic Data (Distribuição)
     format_counts = {"Vídeos Curtos (Reels/TikTok)": 0, "Carrossel & Imagens": 0, "Artigos & Textos": 0}
@@ -61,7 +60,7 @@ def get_global_trackrecord(
         # Encontra o perfil principal monitorizado atrelado ao cliente
         profile = db.query(TrackedProfile).filter(
             TrackedProfile.tenant_id == tenant.id, 
-            TrackedProfile.is_client_account == True
+            TrackedProfile.is_client_account.is_(True)
         ).first()
 
         if profile:
@@ -79,9 +78,12 @@ def get_global_trackrecord(
             # Calcula visualizações e formatos
             for p in posts:
                 # Classificação de Formato
-                if "Video" in p.media_type: format_counts["Vídeos Curtos (Reels/TikTok)"] += 1
-                elif "Sidecar" in p.media_type: format_counts["Carrossel & Imagens"] += 1
-                else: format_counts["Artigos & Textos"] += 1
+                if "Video" in p.media_type:
+                    format_counts["Vídeos Curtos (Reels/TikTok)"] += 1
+                elif "Sidecar" in p.media_type:
+                    format_counts["Carrossel & Imagens"] += 1
+                else:
+                    format_counts["Artigos & Textos"] += 1
 
                 # Soma das visualizações (Busca o último snapshot do post)
                 snap = db.query(PostSnapshot).filter(PostSnapshot.post_shortcode == p.shortcode).order_by(desc(PostSnapshot.date)).first()
@@ -172,7 +174,7 @@ def get_dashboard_overview(tenant_id: int, db: Session = Depends(get_db), curren
     delta_followers = (followers - historico[1].followers) if len(historico) > 1 else 0
 
     # 2. POSTS E MÉTRICAS
-    tracked_profile = db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account == True).first()
+    tracked_profile = db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account.is_(True)).first()
     if tracked_profile:
         username_limpo = clean_db_username(tracked_profile.username)
         
@@ -210,7 +212,7 @@ def get_dashboard_overview(tenant_id: int, db: Session = Depends(get_db), curren
     avg_engagement = round(total_eng_rate / len(posts_data), 1) if posts_data else 0
 
     # 3. A ARENA (Concorrentes e Ad Intel)
-    competitors = db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account == False).all()
+    competitors = db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account.is_(False)).all()
     arena_data = []
     arsenal_hooks = []
     

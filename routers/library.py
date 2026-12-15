@@ -15,7 +15,7 @@ from api.dependencies import get_current_user, get_db
 from database.marco_zero_models import LibraryItem, LibraryAsset, LibraryUsageRecord, ContentAsset, LibraryItemStudy
 from sqlalchemy.orm import joinedload
 from database.models import User, Tenant
-from modules.billing.access import resolve_access, require_feature
+from modules.billing.access import resolve_access
 from modules.swipefile.curated_reader import serialize_curated_item
 
 router = APIRouter(prefix="/api/library", tags=["Biblioteca Permanente"])

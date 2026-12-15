@@ -30,8 +30,8 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import normalize
 
-from .emotions import POSITIVE_EMOTIONS, score_signal_emotions
-from .lexicon import STOPWORDS_PT_EXTENDED, tokenize_clean
+from .emotions import score_signal_emotions
+from .lexicon import tokenize_clean
 
 
 # =========================================================================
@@ -186,7 +186,6 @@ def cluster_subpersonas(
     else:
         # Fallback estatístico: AgglomerativeClustering escolhendo k in [2..min(4, n_docs-1)] por maior Silhouette
         method_used = "hdbscan_agglomerative_fallback+c_tfidf"
-        best_k = 2
         best_sil = -1.0
         best_labels = np.zeros(n_docs, dtype=int)
         max_k = min(4, n_docs - 1)
@@ -202,7 +201,6 @@ def cluster_subpersonas(
                     sil = 0.0
                 if sil > best_sil:
                     best_sil = sil
-                    best_k = k_cand
                     best_labels = cand_lbls
         labels = best_labels
 
@@ -546,7 +544,7 @@ def build_voice_bank_and_awareness(
     1. `voice_bank`: frases reais higienizadas ordenadas por riqueza lexical, intensidade emocional e engajamento.
     2. `awareness_profile`: distribuição empírica dos 5 estágios de consciência de Eugene Schwartz para guiar o Estúdio (B9).
     """
-    top_lex_terms = [str(l.get("term") or "").lower() for l in lexicon[:18] if l.get("term")]
+    top_lex_terms = [str(lex.get("term") or "").lower() for lex in lexicon[:18] if lex.get("term")]
     aw_counter: Counter[str] = Counter()
     voice_candidates: List[Dict[str, Any]] = []
 
@@ -724,7 +722,7 @@ def compute_persona_validation_metrics(
 
     # --- 2. Specificity Discriminability (Avaliador Cego Cross-Niche) ---
     study_doc = " ".join(" ".join(tokenize_clean(t)) for t in texts)
-    lex_terms = [str(l.get("term") or "") for l in lexicon[:20] if l.get("term")]
+    lex_terms = [str(lex.get("term") or "") for lex in lexicon[:20] if lex.get("term")]
     persona_signature = " ".join(lex_terms * 2) + " " + study_doc[:2000]
 
     foils: List[str] = list(_CONTRAST_ARCHETYPE_CORPORA.values())

@@ -10,13 +10,12 @@ from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, Header, Request, status, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, func
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr
 
 from database.connection import get_db
 from database.models import User
 from database.checkup_models import (
     CheckupQuestionnaire,
-    CheckupDimension,
     CheckupQuestion,
     CheckupOption,
     CheckupBand,
@@ -317,7 +316,7 @@ def complete_checkup(
     # 1. Validar se todas as perguntas obrigatórias foram respondidas
     required_questions = db.query(CheckupQuestion).filter(
         CheckupQuestion.questionnaire_id == q.id,
-        CheckupQuestion.required == True,
+        CheckupQuestion.required.is_(True),
     ).all()
     required_ids = {rq.id for rq in required_questions}
 

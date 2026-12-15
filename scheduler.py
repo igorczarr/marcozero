@@ -1,8 +1,6 @@
 # scheduler.py
-import sys
 import os
 import time
-import asyncio
 from datetime import datetime
 from apscheduler.schedulers.blocking import BlockingScheduler
 from dotenv import load_dotenv
@@ -53,7 +51,8 @@ def run_organic_scraper():
     """Worker 1: Puxa os dados brutos e KPIs do Instagram."""
     print(f"\n[{datetime.now().strftime('%H:%M:%S')}] 🟢 WORKER 1: Rastreador Orgânico")
     try:
-        if not TOKEN_APIFY: raise ValueError("APIFY_TOKEN ausente.")
+        if not TOKEN_APIFY:
+            raise ValueError("APIFY_TOKEN ausente.")
         worker = OrganicWorker(TOKEN_APIFY)
         worker.run()
     except Exception as e:
@@ -84,7 +83,8 @@ def run_vortex_scraper():
     """Worker 4: Infiltração em concorrentes e qualificação de leads."""
     print(f"\n[{datetime.now().strftime('%H:%M:%S')}] 🌀 WORKER 4: Infiltrador Vórtex")
     try:
-        if not TOKEN_APIFY: raise ValueError("Tokens ausentes para o Vórtex.")
+        if not TOKEN_APIFY:
+            raise ValueError("Tokens ausentes para o Vórtex.")
         worker = VortexInfiltrator(TOKEN_APIFY) # Só recebe APIFY_TOKEN
         worker.run_infiltration_cycle()
     except Exception as e:
@@ -182,7 +182,7 @@ def start_orchestrator():
     # O Vortex (Sniper) roda de madrugada para não competir com a API principal
     scheduler.add_job(run_vortex_scraper, 'cron', hour=4, minute=0)
 
-    print(f"\n✅ Agendador pronto. Sistema em repouso aguardando cronograma ou gatilho manual.")
+    print("\n✅ Agendador pronto. Sistema em repouso aguardando cronograma ou gatilho manual.")
     
     try:
         scheduler.start()

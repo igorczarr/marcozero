@@ -2,8 +2,6 @@
 import sys
 import os
 import fitz  # PyMuPDF
-from fpdf import FPDF
-from dotenv import load_dotenv
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from modules.workers.worker_copy_refiner import CopyRefiner

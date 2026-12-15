@@ -1,7 +1,4 @@
 # modules/ingestion/worker_social.py
-import sys
-import os
-import time
 import re
 import json
 from datetime import datetime, timezone
@@ -32,7 +29,8 @@ class SocialSurfaceTracker:
 
     def clean_username(self, name: str) -> str:
         """Sanitização militar de identificadores."""
-        if not name: return ""
+        if not name:
+            return ""
         cleaned = name.replace('https://www.instagram.com/', '') \
                       .replace('https://instagram.com/', '') \
                       .replace('@', '').replace('/', '').strip().lower()
@@ -43,14 +41,16 @@ class SocialSurfaceTracker:
         [SÊNIOR] Antes de limpar a legenda, o espião extrai a inteligência bruta:
         Quem o concorrente mencionou (Parcerias) e quais Hashtags usou (SEO).
         """
-        if not caption: return {"hashtags": [], "mentions": []}
+        if not caption:
+            return {"hashtags": [], "mentions": []}
         hashtags = re.findall(r'#\w+', caption)
         mentions = re.findall(r'@\w+', caption)
         return {"hashtags": hashtags, "mentions": mentions}
 
     def clean_caption(self, caption: str) -> str:
         """Purifica o texto para o nosso LLM ler apenas a arte do Copywriting."""
-        if not caption: return ""
+        if not caption:
+            return ""
         # Removemos os blocos massivos de hashtags no final
         if '#' in caption and caption.index('#') > len(caption) / 2:
             return caption.split('#')[0].strip()
@@ -59,7 +59,7 @@ class SocialSurfaceTracker:
     def sync_network(self, platform: str = "instagram", tenant_id: int = None):
         print(f"\n🛰️ [ESPIONAGEM GLOBAL] Iniciando satélite sobre a rede: {platform.upper()}...")
         
-        query = self.db.query(TrackedProfile).filter(TrackedProfile.is_active == True)
+        query = self.db.query(TrackedProfile).filter(TrackedProfile.is_active.is_(True))
         if tenant_id:
             query = query.filter(TrackedProfile.tenant_id == tenant_id)
             
@@ -105,7 +105,8 @@ class SocialSurfaceTracker:
 
         for data in items:
             raw_username = data.get('username')
-            if not raw_username: continue
+            if not raw_username:
+                continue
             
             username = self.clean_username(raw_username)
             followers = data.get('followersCount', 0) or 0
@@ -113,9 +114,9 @@ class SocialSurfaceTracker:
             posts_count = data.get('postsCount', 0) or 0
             
             # --- INTELIGÊNCIA DO ALVO ---
-            bio = data.get('biography', '')
+            data.get('biography', '')
             bio_link = data.get('externalUrl', '')
-            is_business = data.get('isBusinessAccount', False)
+            data.get('isBusinessAccount', False)
             biz_category = data.get('businessCategoryName', 'N/A')
             
             print(f"  👤 Alvo: @{username} | Categoria: {biz_category} | Seguidores: {followers:,} | Link Ativo: {bio_link or 'Nenhum'}")
@@ -136,7 +137,8 @@ class SocialSurfaceTracker:
             
             for item in latest_posts:
                 shortcode = item.get('shortCode')
-                if not shortcode: continue
+                if not shortcode:
+                    continue
 
                 # Classificação de Mídia e Extração de URL para o Dashboard (Hotlinking)
                 item_type = item.get('type', 'Image')
@@ -209,8 +211,10 @@ class SocialSurfaceTracker:
 
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = SocialSurfaceTracker()
     worker.sync_network()

@@ -1,6 +1,6 @@
 from typing import List, Dict, Any, Optional
 from sqlalchemy.orm import Session
-from database.models import SwipeAsset, SwipeSource, TacticalIntel
+from database.models import SwipeAsset
 
 class SwipeFileEngine:
     """

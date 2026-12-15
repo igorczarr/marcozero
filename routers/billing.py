@@ -7,7 +7,6 @@ import os
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, EmailStr
-from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from api.dependencies import create_access_token, get_current_user, get_db
@@ -242,8 +241,8 @@ def sync_current_user_billing(
         return {"status": "skipped", "message": "Usuário não possui conta vinculada ao Asaas."}
 
     try:
-        cust = asaas_client.get_customer(ent.asaas_customer_id)
-        payments_data = asaas_client.list_payments(customer=ent.asaas_customer_id, limit=5)
+        asaas_client.get_customer(ent.asaas_customer_id)
+        asaas_client.list_payments(customer=ent.asaas_customer_id, limit=5)
         ent.last_synced_at = _now()
         db.commit()
         invalidate(current_user.id)

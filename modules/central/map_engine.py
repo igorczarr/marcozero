@@ -8,14 +8,14 @@ Princípio fundamental:
 - Vinculação direta de cada pilar com missões do catálogo Orion.
 """
 from datetime import datetime, timezone, timedelta
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 from sqlalchemy.orm import Session
 
 from database.models import (
-    Tenant, User, ClientBriefing, PersonaArchetype,
-    StrategicMap, TrackedProfile, BrandEquity
+    Tenant, ClientBriefing, PersonaArchetype,
+    StrategicMap
 )
-from database.mission_models import Asset, ClientMission
+from database.mission_models import Asset
 from modules.prisma_engine.dossier_store import (
     get_dossier_view,
     get_latest_dossier,
@@ -79,7 +79,7 @@ def get_or_create_strategic_map(db: Session, tenant: Tenant, force_refresh: bool
     prisma_res = get_dossier_view(latest_prisma, version="v1")
     b_sum = prisma_res.get("briefing_summary") or {}
     fp = prisma_res.get("fase_p") or {}
-    fr = prisma_res.get("fase_r") or {}
+    prisma_res.get("fase_r") or {}
     fi = prisma_res.get("fase_i") or {}
     fs = prisma_res.get("fase_s") or {}
     fm = prisma_res.get("fase_m") or {}
@@ -88,7 +88,7 @@ def get_or_create_strategic_map(db: Session, tenant: Tenant, force_refresh: bool
     ident = answers.get("identificacao", {})
     project_name = b_sum.get("study_name") or raw_data.get("name") or raw_data.get("project_name") or ident.get("project_name") or tenant.name or "Meu Negócio"
     niche = b_sum.get("business_type") or raw_data.get("niche") or ident.get("niche") or tenant.niche or "Serviços Especializados"
-    expert_name = b_sum.get("owner_name") or raw_data.get("name") or ident.get("expert_name") or "Especialista"
+    b_sum.get("owner_name") or raw_data.get("name") or ident.get("expert_name") or "Especialista"
 
     # Dados de oferta e comprador
     negocio = answers.get("modelo_negocio", {})
@@ -151,7 +151,7 @@ def get_or_create_strategic_map(db: Session, tenant: Tenant, force_refresh: bool
                 },
                 {
                     "name": "O Comparador Cuidadoso",
-                    "summary": f"Pessoa que já teve experiências frustrantes no mercado e pesquisa referências antes de dar o primeiro passo.",
+                    "summary": "Pessoa que já teve experiências frustrantes no mercado e pesquisa referências antes de dar o primeiro passo.",
                     "weight": 35.0,
                     "awareness_level": "Comparando Soluções",
                     "core_pain": "Falta de confiança em profissionais que prometem demais e não mostram como fazem.",
@@ -358,7 +358,7 @@ def get_or_create_strategic_map(db: Session, tenant: Tenant, force_refresh: bool
                 "objection_matrix": [
                     {
                         "objection": voice_objections,
-                        "script": f"Entendemos perfeitamente essa preocupação. É justamente por isso que nosso método organiza cada etapa antes de qualquer cobrança adicional."
+                        "script": "Entendemos perfeitamente essa preocupação. É justamente por isso que nosso método organiza cada etapa antes de qualquer cobrança adicional."
                     },
                     {
                         "objection": "Qual a garantia de que funciona?",
@@ -571,7 +571,7 @@ def build_map_view(db: Session, tenant: Tenant) -> Dict[str, Any]:
         "reviewed_count": len(reviewed),
         "pillars": pillars_output,
         "sources_meta": smap.sources_meta or {},
-        "pdf_download_url": f"/api/central/map/export-pdf",
+        "pdf_download_url": "/api/central/map/export-pdf",
     }
 
 

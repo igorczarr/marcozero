@@ -6,7 +6,6 @@ Paleta: Gold #d4af37, Dark Matter #0A0A0A, Abhaya Libre + Montserrat
 """
 import os
 import sys
-import json
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -125,7 +124,7 @@ class VrticeReportGenerator:
             print(f"  Tenant {tenant_id} nao encontrado.")
             return None
 
-        dossier = self.db.query(BrandDossier).filter_by(tenant_id=tenant_id).first()
+        self.db.query(BrandDossier).filter_by(tenant_id=tenant_id).first()
         
         # Buscar planos por periodo
         month_plan = self.db.query(ContentPlan).filter_by(

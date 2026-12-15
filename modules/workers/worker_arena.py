@@ -1,5 +1,4 @@
 # modules/workers/worker_arena.py
-import sys
 import os
 import re
 import time
@@ -9,7 +8,7 @@ from dotenv import load_dotenv
 # Ajuste de PATH para garantir importações corretas
 
 from database.connection import SessionLocal, init_db
-from database.models import Tenant, TrackedProfile, Post, PostSnapshot, CompetitorAd
+from database.models import Tenant, TrackedProfile, Post, CompetitorAd
 from sqlalchemy import desc
 from modules.analytics.ai_engine import AIEngine
 
@@ -20,7 +19,8 @@ class ArenaAnalyzer:
 
     def clean_db_username(self, name: str) -> str:
         """Limpeza universal Sênior para garantir que o Match com o banco ocorra."""
-        if not name: return ""
+        if not name:
+            return ""
         cleaned = name.replace('https://www.instagram.com/', '').replace('https://instagram.com/', '').replace('@', '').replace('/', '').strip().lower()
         return re.sub(r'[^a-zA-Z0-9_.-]', '', cleaned)
 
@@ -49,7 +49,8 @@ class ArenaAnalyzer:
             post_date = post_date.replace(tzinfo=timezone.utc)
             
         dias_ativo = (now_utc - post_date).days
-        if dias_ativo < 1: dias_ativo = 1
+        if dias_ativo < 1:
+            dias_ativo = 1
 
         prompt = f"""
         Aja como um Estrategista Sênior de Tráfego Pago e Copywriting.
@@ -76,9 +77,12 @@ class ArenaAnalyzer:
                     hook_extraido = hook_extraido[:177] + "..."
                 
                 # Lógica de Classificação Tática
-                if dias_ativo > 30: status = "Vencedor"
-                elif dias_ativo > 7: status = "Escalando"
-                else: status = "Teste"
+                if dias_ativo > 30:
+                    status = "Vencedor"
+                elif dias_ativo > 7:
+                    status = "Escalando"
+                else:
+                    status = "Teste"
                     
                 return {
                     "format": post.media_type,
@@ -93,7 +97,7 @@ class ArenaAnalyzer:
                 if "429" in error_msg or "Quota exceeded" in error_msg:
                     # Se esgotou a cota DIÁRIA, não adianta tentar de novo. Aborta a operação.
                     if "PerDay" in error_msg:
-                        print(f"   🚨 ALERTA VERMELHO: Cota DIÁRIA do Gemini esgotada (Max 20/dia no Free Tier).")
+                        print("   🚨 ALERTA VERMELHO: Cota DIÁRIA do Gemini esgotada (Max 20/dia no Free Tier).")
                         return "QUOTA_EXHAUSTED"
                     
                     # Se esgotou a cota por MINUTO, o sistema dorme e tenta de novo.
@@ -103,7 +107,7 @@ class ArenaAnalyzer:
                             time.sleep(30)
                             continue
                         else:
-                            print(f"   ❌ Limite de tentativas atingido para este post.")
+                            print("   ❌ Limite de tentativas atingido para este post.")
                             return None
                 else:
                     print(f"   ❌ Erro genérico na IA: {e}")
@@ -132,7 +136,7 @@ class ArenaAnalyzer:
             
             competitors = self.db.query(TrackedProfile).filter(
                 TrackedProfile.tenant_id == tenant.id, 
-                TrackedProfile.is_client_account == False
+                TrackedProfile.is_client_account.is_(False)
             ).all()
             
             if not competitors:
@@ -192,7 +196,7 @@ if __name__ == "__main__":
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")

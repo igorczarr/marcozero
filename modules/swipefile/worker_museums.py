@@ -1,10 +1,7 @@
 # modules/swipefile/worker_museums.py
-import sys
-import os
 import time
 import requests
 from bs4 import BeautifulSoup
-from datetime import datetime, timezone
 from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH para importações a partir da raiz
@@ -120,7 +117,7 @@ class MuseumCuratorWorker:
         try:
             slug = url.strip('/').split('/')[-1]
             return slug.replace('-', ' ').title()
-        except:
+        except Exception:
             return "Copywriting Masterpiece"
 
     def run_curation(self):
@@ -163,7 +160,7 @@ class MuseumCuratorWorker:
                 
         try:
             self.db.commit()
-            print(f"\n🏁 [OPERAÇÃO MUSEU] Curadoria Finalizada.")
+            print("\n🏁 [OPERAÇÃO MUSEU] Curadoria Finalizada.")
             print(f" 🏆 {ativos_salvos} Peças de Ouro Históricas injetadas no Grafo de Conhecimento.")
         except SQLAlchemyError as e:
             self.db.rollback()
@@ -176,8 +173,10 @@ class MuseumCuratorWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = MuseumCuratorWorker()
     worker.run_curation()

@@ -462,7 +462,7 @@ def build_weekly_signature_report(
         + f"• Mix Marca × Ativação (30d): {mix['brand_pct']}% / {mix['activation_pct']}%\n"
         + f"• Estrutura líder do Swipe File: {top_swipe}\n"
         + f"• Provas sociais autorizadas (LGPD): {proof_cov['publishable_proofs']} | Style Memory: {style_prof['learned_edits_count']} edições\n"
-        + f"────────────────────\n"
+        + "────────────────────\n"
         + f"Próximo foco: {mix['recommendation']}"
     )
 

@@ -1,10 +1,7 @@
 # modules/swipefile/worker_cro_science.py
-import sys
-import os
 import time
 import feedparser
 import requests
-from datetime import datetime, timezone
 from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
@@ -145,7 +142,7 @@ class CroScienceWorker:
                 
         try:
             self.db.commit()
-            print(f"\n🏁 [OPERAÇÃO CRO] Laboratório fechado com sucesso.")
+            print("\n🏁 [OPERAÇÃO CRO] Laboratório fechado com sucesso.")
             print(f" 🧠 {ativos_salvos} Novos Estudos Científicos injetados no Grafo de Conhecimento.")
         except SQLAlchemyError as e:
             self.db.rollback()
@@ -158,8 +155,10 @@ class CroScienceWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = CroScienceWorker()
     worker.run_research()

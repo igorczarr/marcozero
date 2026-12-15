@@ -662,7 +662,7 @@ Arraste para cima ou toque no botão para começar.""",
                 f"Objetivo de campanha: {model['objective']}",
                 f"CTA recomendada no botão: '{model['button_text']}'"
             ],
-            "why_it_worked": f"Elimina a sensação de 'vendedor chato' ao entregar uma promessa clara de diagnóstico ou conteúdo gratuito de alto valor.",
+            "why_it_worked": "Elimina a sensação de 'vendedor chato' ao entregar uma promessa clara de diagnóstico ou conteúdo gratuito de alto valor.",
             "source_letter_title": letter_title,
             "source_letter_author": author,
             "archetype": model["name"],

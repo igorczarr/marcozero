@@ -18,7 +18,7 @@ import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import or_, and_, desc
+from sqlalchemy import or_, desc
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 

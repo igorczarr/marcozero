@@ -373,7 +373,7 @@ Minimo para aprovacao: 45/50.
         # Validacao
         pdf.add_page()
         pdf.section_title("5. Auditoria do Checklist 8 Digitos (50 Itens)")
-        pdf.highlight_box(f"Minimo para aprovacao: 45/50")
+        pdf.highlight_box("Minimo para aprovacao: 45/50")
         pdf.body_text(validacao)
 
         # Checklist completo

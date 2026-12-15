@@ -9,19 +9,22 @@ Cobertura:
 6. Ativação de conta com nova senha, transição de lifecycle_stage ('paid' -> 'onboarding_started') e login automático.
 7. Atribuição de conversão do check-up.
 """
-import uuid
 import secrets
 import pytest
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from main import app
 from database.connection import SessionLocal
 from database.models import User, Tenant, Subscription, AccountActivationToken, OutboundEmail
-from database.checkup_models import CheckupSession, CheckupConversion, Contact
-from routers.asaas import ASAAS_WEBHOOK_TOKEN
+from modules.billing import config as billing_config
 from modules.auth.activation import generate_activation_token, hash_token
+
+
+@pytest.fixture(autouse=True)
+def _set_asaas_webhook_token(monkeypatch):
+    monkeypatch.setenv("ASAAS_WEBHOOK_TOKEN", "test_asaas_webhook_secret_fase1")
 
 
 @pytest.fixture
@@ -74,13 +77,14 @@ def test_webhook_creates_user_tenant_subscription_and_activation(client, db_sess
     res = client.post(
         "/api/asaas-webhook",
         json=payload,
-        headers={"asaas-access-token": ASAAS_WEBHOOK_TOKEN}
+        headers={"asaas-access-token": billing_config.asaas_webhook_token()}
     )
 
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "success"
-    assert data["lifecycle_stage"] == "paid"
+    assert data["outcome"] == "payment_confirmed"
+    assert data["tier"] is not None
 
     # 1. Verificar User
     user = db_session.query(User).filter(User.email == customer_email).first()
@@ -108,7 +112,12 @@ def test_webhook_creates_user_tenant_subscription_and_activation(client, db_sess
     assert len(tokens) >= 1
     activation_record = tokens[-1]
     assert activation_record.used_at is None
-    assert activation_record.expires_at > datetime.now(timezone.utc)
+    exp_at = (
+        activation_record.expires_at
+        if activation_record.expires_at.tzinfo
+        else activation_record.expires_at.replace(tzinfo=timezone.utc)
+    )
+    assert exp_at > datetime.now(timezone.utc)
 
     # 5. Verificar E-mail gravado na Outbox
     email_entry = db_session.query(OutboundEmail).filter(OutboundEmail.recipient == customer_email).first()
@@ -138,7 +147,7 @@ def test_webhook_strict_idempotency(client, db_session: Session):
     res1 = client.post(
         "/api/asaas-webhook",
         json=payload,
-        headers={"asaas-access-token": ASAAS_WEBHOOK_TOKEN}
+        headers={"asaas-access-token": billing_config.asaas_webhook_token()}
     )
     assert res1.status_code == 200
     assert res1.json()["status"] == "success"
@@ -150,12 +159,12 @@ def test_webhook_strict_idempotency(client, db_session: Session):
     res2 = client.post(
         "/api/asaas-webhook",
         json=payload,
-        headers={"asaas-access-token": ASAAS_WEBHOOK_TOKEN}
+        headers={"asaas-access-token": billing_config.asaas_webhook_token()}
     )
     assert res2.status_code == 200
     data2 = res2.json()
     assert data2["status"] == "ignored"
-    assert data2["reason"] == "payment already processed"
+    assert data2["reason"] == "already_processed"
 
     # Quantidade de assinaturas deve continuar exatamente 1
     subs_count_after = db_session.query(Subscription).filter(Subscription.asaas_payment_id == payment_id).count()

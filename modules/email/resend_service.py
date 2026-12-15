@@ -10,7 +10,6 @@ Decisões de Engenharia (D2 & Fase 1):
 import os
 import uuid
 from datetime import datetime, timezone
-from typing import Optional
 from sqlalchemy.orm import Session
 
 from database.models import User, OutboundEmail

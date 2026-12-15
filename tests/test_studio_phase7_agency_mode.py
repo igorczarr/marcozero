@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from database.billing_models import AccountEntitlement
 from database.connection import SessionLocal, engine
 from database.models import ClientBriefing, PersonaStudy, Tenant, User
-from database.studio_v3_models import StudioPlanItem, ensure_studio_v3_schema
+from database.studio_v3_models import ensure_studio_v3_schema
 from modules.billing.access import invalidate as invalidate_access_cache
 from modules.studio import PlanItemStatus
 from routers.studio_extras import (

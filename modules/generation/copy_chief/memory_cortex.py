@@ -1,9 +1,7 @@
 # modules/generation/copy_chief/memory_cortex.py
-import sys
 import os
 from datetime import datetime, timezone
 from sqlalchemy.orm import Session
-from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError
 import chromadb
 from chromadb.utils import embedding_functions
@@ -191,7 +189,8 @@ class MemoryCortex:
         """
         try:
             log = self.db.query(CopyGenerationLog).filter(CopyGenerationLog.id == log_id).first()
-            if not log: return False
+            if not log:
+                return False
             
             log.apify_days_active = max(log.apify_days_active or 0, days_active)
             log.apify_engagement = engagement

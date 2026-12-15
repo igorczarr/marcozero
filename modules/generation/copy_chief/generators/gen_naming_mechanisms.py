@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_naming_mechanisms.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class NamingMechanismGenerator(BaseGenerator):
     """
@@ -87,7 +84,7 @@ class NamingMechanismGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Gera a Propriedade Intelectual. Acionado pelo chief_orchestrator."""
-        print(f"    🔬 [GERADOR: NAMING & IP] Sintetizando Propriedade Intelectual com Persona Mestre...")
+        print("    🔬 [GERADOR: NAMING & IP] Sintetizando Propriedade Intelectual com Persona Mestre...")
         
         prompt = self._build_naming_prompt(brand_identity, memory_context, brief, parameters)
         

@@ -268,7 +268,7 @@ def get_practical_resources(
     if db.query(PracticalResource).count() == 0:
         seed_practical_resources(db)
 
-    query = db.query(PracticalResource).filter(PracticalResource.is_active == True)
+    query = db.query(PracticalResource).filter(PracticalResource.is_active.is_(True))
     if pillar:
         query = query.filter(PracticalResource.pillar == pillar.lower().strip())
     if resource_type:

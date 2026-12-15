@@ -10,7 +10,6 @@ Valida:
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -111,7 +110,7 @@ def test_proof_vault_lgpd_blocks_pending_and_injects_authorized_into_triangulati
         format_type="reels",
         objective="quebrar_objecao",
         topic="Por que já tentei agência antes e não funcionou",
-        reference_id="elite-wsj-two-men",
+        reference_id="db-3408",
         use_llm=False,
     )
 
@@ -182,7 +181,7 @@ def test_outcome_attribution_swipe_leaderboard_mix_and_weekly_signature_report(
         format_type="carrossel",
         objective="gerar_conversas",
         topic="Oferta e diagnóstico comercial",
-        reference_id="elite-wsj-two-men",
+        reference_id="db-3408",
         use_llm=False,
     )
     piece_act = ContentAsset(
@@ -233,7 +232,7 @@ def test_outcome_attribution_swipe_leaderboard_mix_and_weekly_signature_report(
     assert lb["total_outcomes_recorded"] == 1
     assert len(lb["leaderboard"]) >= 1
     top = lb["leaderboard"][0]
-    assert top["swipe_id"] == "elite-wsj-two-men"
+    assert top["swipe_id"] == "db-3408"
     assert top["sales"] == 1
     assert top["leads"] == 2
     assert top["dm_conversations"] == 5

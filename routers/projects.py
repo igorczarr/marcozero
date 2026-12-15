@@ -3,14 +3,14 @@ MARCO ZERO - Rotas da API de Projetos e Tarefas (Briefing §2, §5, §11.3, AC-0
 Sincronizado diretamente com a Central Orion, Trilha de 12 Meses e Linha do Tempo.
 """
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user, get_db
-from database.mission_models import ClientMission, ClientPlan, MissionEvent, Asset
+from database.mission_models import ClientMission, ClientPlan, MissionEvent
 from database.models import User, Tenant
 from modules.billing.access import require_active_access
 from modules.central import plan_engine as engine

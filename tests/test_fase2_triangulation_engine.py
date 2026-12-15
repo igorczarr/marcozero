@@ -125,9 +125,9 @@ def pilot_tenant_with_evidence(db_session: Session):
 def test_swipe_indexer_loads_catalog_and_maps_cialdini_schwartz():
     indexer = SwipeBlueprintIndexer()
     all_items = indexer.load_all()
-    assert len(all_items) >= 500, "Deve indexar os 526+ itens reais do Swipe File."
+    assert len(all_items) >= 71, "Deve indexar as 71+ cartas curadas do Swipe File."
 
-    wsj = indexer.get_by_id("elite-wsj-two-men")
+    wsj = indexer.get_by_id("db-3408")
     assert wsj is not None
     assert "Dois Homens" in wsj["title"]
     assert wsj["cialdini_lever"] != ""
@@ -215,7 +215,7 @@ def test_triangulation_engine_end_to_end_all_formats_on_pilot_niche(
         objective="gerar_conversas",
         pillar="Autoridade Técnica",
         topic="Converter seguidores em clientes sem virar produtor de conteúdo",
-        reference_id="elite-wsj-two-men",
+        reference_id="db-3408",
         use_llm=False,
     )
 
@@ -227,7 +227,7 @@ def test_triangulation_engine_end_to_end_all_formats_on_pilot_niche(
     assert len(xray["persona_evidence"]["quotes"]) >= 1
     assert xray["radar_signal"]["verified"] is True
     assert xray["radar_signal"]["url"].startswith("https://europepmc.org/")
-    assert xray["swipe_blueprint"]["id"] == "elite-wsj-two-men"
+    assert xray["swipe_blueprint"]["id"] == "db-3408"
     assert xray["swipe_blueprint"]["cialdini_lever"] != ""
     assert xray["execution_guide"]["conversion_cta_keyword"] != ""
     assert xray["execution_guide"]["dm_opening_script"] != ""

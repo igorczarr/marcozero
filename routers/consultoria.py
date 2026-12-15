@@ -621,7 +621,7 @@ def enroll_pilot_client_admin(
         f"🔐 *Acesso:* /login\n"
         f"📧 *E-mail:* {email}\n"
         + (f"🔑 *Senha inicial:* {temp_password}\n" if created_new_user else "🔑 *Senha:* (sua senha já cadastrada)\n")
-        + f"📊 *Aba da Consultoria (Slides + 4 PDFs):* /dashboard/consultoria\n"
+        + "📊 *Aba da Consultoria (Slides + 4 PDFs):* /dashboard/consultoria\n"
         + (f"📅 *Reunião agendada:* {meeting.get('scheduled_date_formatted')}\n" if meeting.get("scheduled_at") else "")
         + (f"🎥 *Sala Google Meet:* {meeting.get('meet_url')}\n" if meeting.get("meet_url") else "")
         + "\nNos vemos na reunião para percorrer seus 4 Dossiês (Persona, Branding, Linha Editorial e Copywriting)!"

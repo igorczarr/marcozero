@@ -1,14 +1,12 @@
 # modules/workers/worker_scout.py
-import sys
 import os
-import time
 from datetime import datetime, timezone
 from googleapiclient.discovery import build
 from dotenv import load_dotenv
 
 # Ajuste de PATH para garantir importações corretas
 from database.connection import SessionLocal, init_db
-from database.models import TrackedProfile, SocialInsight, Tenant
+from database.models import SocialInsight, Tenant
 
 class YouTubeScoutRadar:
     def __init__(self, youtube_api_key: str):
@@ -16,7 +14,7 @@ class YouTubeScoutRadar:
         self.db = SessionLocal()
 
     def get_target_tenants(self, target_tenant_id=None):
-        query = self.db.query(Tenant).filter(Tenant.keywords != None)
+        query = self.db.query(Tenant).filter(Tenant.keywords.is_not(None))
         if target_tenant_id:
             query = query.filter(Tenant.id == target_tenant_id)
         return query.all()
@@ -71,7 +69,7 @@ class YouTubeScoutRadar:
                 request = self.youtube.commentThreads().list_next(request, response)
                     
             return comments[:max_comments]
-        except Exception as e:
+        except Exception:
             return comments
 
     def run_radar_cycle(self, target_tenant_id=None):
@@ -159,7 +157,7 @@ if __name__ == "__main__":
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
 
     YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")

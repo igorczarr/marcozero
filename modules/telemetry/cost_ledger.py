@@ -14,7 +14,6 @@ import os
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from database.cost_models import WorkerHeartbeat, WorkspaceUsageLedger

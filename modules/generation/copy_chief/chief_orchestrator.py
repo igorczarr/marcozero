@@ -1,13 +1,11 @@
 # modules/generation/copy_chief/chief_orchestrator.py
-import sys
-import os
 from typing import Dict, Any, Optional
 from sqlalchemy.orm import Session
 
 # Ajuste de PATH
 
 from database.connection import SessionLocal
-from database.models import Tenant, BrandDossier
+from database.models import BrandDossier
 
 # Importação da Memória (Lóbulo Ativado)
 from modules.generation.copy_chief.memory_cortex import MemoryCortex

@@ -1,12 +1,8 @@
 # modules/swipefile/worker_titans.py
-import sys
-import os
 import time
 import json
 import requests
 import feedparser
-from datetime import datetime, timezone
-from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
 
@@ -123,7 +119,7 @@ class TitansHarvesterWorker:
             response = requests.post(api_url, headers=headers, json=payload, timeout=45)
             if response.status_code == 200:
                 return response.json().get("data", {}).get("markdown", "")
-        except:
+        except Exception:
             pass
         return ""
 
@@ -205,8 +201,10 @@ class TitansHarvesterWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = TitansHarvesterWorker()
     worker.run_infiltration()

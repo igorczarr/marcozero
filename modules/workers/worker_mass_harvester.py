@@ -1,12 +1,10 @@
 import sys
-import os
 import time
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 from urllib.parse import urlparse, parse_qs
 
 from database.connection import SessionLocal, init_db
@@ -48,9 +46,9 @@ class MassHarvesterWorker:
 
     def harvest_youtube_batch(self, urls: list, market_niche: str, tenant_id: int = None):
         """Processa um lote de URLs do YouTube, extrai transcrições e joga na esteira."""
-        print(f"\n[HARVESTER] ========================================================")
+        print("\n[HARVESTER] ========================================================")
         print(f"[HARVESTER] INICIANDO COLHEITA MASSIVA (YOUTUBE) - Lote: {len(urls)} vídeos")
-        print(f"[HARVESTER] ========================================================\n")
+        print("[HARVESTER] ========================================================\n")
 
         source_id = self._get_or_create_source(f"YouTube - {market_niche}", "Video", market_niche)
         sucessos = 0
@@ -88,7 +86,7 @@ class MassHarvesterWorker:
         Aqui a infraestrutura chamará ferramentas de download de mídia para baixar vídeos e usar Whisper AI,
         ou raspará a legenda diretamente dependendo da disponibilidade.
         """
-        print(f"\n[HARVESTER] [WEBSCRAPER MODULE] Iniciando extração de TikTok/IG...")
+        print("\n[HARVESTER] [WEBSCRAPER MODULE] Iniciando extração de TikTok/IG...")
         print(f"    ⚠️ Módulo Webscraper em desenvolvimento. A infraestrutura para {len(urls)} URLs está pronta para receber os downloads de vídeo.")
         # Em breve, a lógica vai injetar os vídeos na tabela SwipeAsset igual ao YouTube.
         
@@ -99,7 +97,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     harvester = MassHarvesterWorker()

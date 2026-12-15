@@ -6,25 +6,16 @@ formatando editorialmente, classificando estrategicamente e persistindo no Neon 
 import os
 import sys
 import re
-import json
 import hashlib
-import glob
 import zipfile
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
-from typing import Dict, Any, List, Optional, Tuple
 
 import fitz  # PyMuPDF
-from sqlalchemy.orm import Session
-from sqlalchemy import text
 
 # Configurações de Path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(BASE_DIR)
 
-from database.connection import SessionLocal, engine
-from database.marco_zero_models import LibraryItem, LibraryAsset
-from database.models import Tenant
 
 SWIPEFILE_DIR = os.path.join(BASE_DIR, "database", "swipefile")
 CATALOG_PATH = os.path.join(BASE_DIR, "output", "swipefile_catalog.json")

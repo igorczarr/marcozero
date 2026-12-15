@@ -1,6 +1,4 @@
 from datetime import datetime
-import sys
-import os
 
 # Ajuste de PATH
 
@@ -50,7 +48,8 @@ class OrionRepository:
                 if not existing_post:
                     # Determina o tipo de mídia
                     media_type = item.get('type', 'Image')
-                    if item.get('videoUrl'): media_type = 'Reels/Video'
+                    if item.get('videoUrl'):
+                        media_type = 'Reels/Video'
                     
                     # Tenta converter a data do Instagram para formato datetime
                     try:

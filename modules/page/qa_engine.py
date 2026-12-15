@@ -10,7 +10,7 @@ Valida a página antes de permitir a publicação:
 6. Metatags e OpenGraph (SEO e compartilhamento em redes/WhatsApp)
 """
 import re
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, Tuple
 
 
 def _hex_to_rgb(hex_color: str) -> Tuple[int, int, int]:
@@ -191,9 +191,9 @@ def run_page_qa(data: Dict[str, Any], model_template: str = "classic") -> Dict[s
 
     # Verificação de URLs dos links adicionais
     broken_links = []
-    for idx, l in enumerate(links):
-        url = str(l.get("url") or "").strip()
-        title = str(l.get("title") or "").strip()
+    for idx, lnk in enumerate(links):
+        url = str(lnk.get("url") or "").strip()
+        title = str(lnk.get("title") or "").strip()
         if not title:
             broken_links.append(f"Link #{idx + 1} sem título de exibição.")
         if not url or not (url.startswith("http://") or url.startswith("https://") or url.startswith("wa.me/")):
@@ -254,7 +254,7 @@ def run_page_qa(data: Dict[str, Any], model_template: str = "classic") -> Dict[s
         "id": "seo_metadata",
         "name": "Metadados de Compartilhamento (OpenGraph)",
         "status": "pass",
-        "message": f"Título e descrição de compartilhamento configurados para prévia no WhatsApp e Google.",
+        "message": "Título e descrição de compartilhamento configurados para prévia no WhatsApp e Google.",
         "meta_title": meta_title,
         "meta_desc": meta_desc[:80] + ("…" if len(meta_desc) > 80 else ""),
     })

@@ -4,7 +4,7 @@ MARCO ZERO - Rotas da API de Integracoes e Conexoes Externas (Briefing §4.1, §
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 

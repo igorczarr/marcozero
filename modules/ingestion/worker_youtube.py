@@ -1,6 +1,4 @@
 # modules/ingestion/worker_youtube.py
-import sys
-import os
 import time
 import json
 from datetime import datetime, timezone, timedelta
@@ -82,7 +80,7 @@ class YoutubeInterrogatorWorker:
             formatter = TextFormatter()
             text_transcript = formatter.format_transcript(transcript)
             return text_transcript
-        except Exception as e:
+        except Exception:
             # Muitos vídeos têm transcrição bloqueada ou são instrumentais
             return ""
 
@@ -112,7 +110,7 @@ class YoutubeInterrogatorWorker:
                     comments.append({"text": text, "likes": likes})
                     
             return comments
-        except HttpError as e:
+        except HttpError:
             # Comentários desativados pelo canal
             return []
 
@@ -234,7 +232,7 @@ class YoutubeInterrogatorWorker:
                 time.sleep(1.5)
 
         self.db.close()
-        print(f"\n🏁 [O INTERROGADOR] Operação Finalizada.")
+        print("\n🏁 [O INTERROGADOR] Operação Finalizada.")
         print(f" 🏆 Roteiros Modelados no Swipe File: {scripts_salvos}")
         print(f" 🧠 Dores Sociais Extraídas para o Córtex: {insights_salvos}")
 
@@ -243,8 +241,10 @@ class YoutubeInterrogatorWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     # Executa a auditoria no tenant 1 para validação
     worker = YoutubeInterrogatorWorker()

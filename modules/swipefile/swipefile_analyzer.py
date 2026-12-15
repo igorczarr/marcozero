@@ -196,7 +196,7 @@ Retorne este JSON EXATO:
                 print(f"           Nicho: {analysis.get('niche', 'N/A')}")
                 print(f"           Tags: {analysis.get('tags', [])}")
             else:
-                print(f"           [FALHA] Nao foi possivel analisar esta copy.")
+                print("           [FALHA] Nao foi possivel analisar esta copy.")
 
             # Rate limiting gentil
             if (idx + 1) % 5 == 0:
@@ -327,15 +327,15 @@ REGRAS:
             e = c.get("primary_emotion", "Desconhecida")
             emotions[e] = emotions.get(e, 0) + 1
 
-        print(f"\n  Distribuicao por NICHO:")
+        print("\n  Distribuicao por NICHO:")
         for k, v in sorted(niches.items(), key=lambda x: x[1], reverse=True):
             print(f"    {k}: {v} copys")
 
-        print(f"\n  Distribuicao por FRAMEWORK:")
+        print("\n  Distribuicao por FRAMEWORK:")
         for k, v in sorted(frameworks.items(), key=lambda x: x[1], reverse=True):
             print(f"    {k}: {v} copys")
 
-        print(f"\n  Distribuicao por EMOCAO PRIMARIA:")
+        print("\n  Distribuicao por EMOCAO PRIMARIA:")
         for k, v in sorted(emotions.items(), key=lambda x: x[1], reverse=True):
             print(f"    {k}: {v} copys")
 
@@ -353,7 +353,7 @@ REGRAS:
         print("\n" + "#"*70)
         print("  ANALISE COMPLETA!")
         print(f"  Copys analisadas: {len(self.catalog)}")
-        print(f"  Checklist: 50 itens (minimo 45/50 para aprovacao)")
+        print("  Checklist: 50 itens (minimo 45/50 para aprovacao)")
         print(f"  Artefatos em: {OUTPUT_DIR}")
         print("#"*70 + "\n")
 

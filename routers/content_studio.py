@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user, get_db
-from database.marco_zero_models import ContentAsset, LibraryItem, Opportunity
+from database.marco_zero_models import ContentAsset, LibraryItem
 from database.models import User, Tenant
 from modules.triangulation import (
     TriangulationEngine,
@@ -560,7 +560,6 @@ def get_studio_workspace(
         CONTENT_TEMPLATES_META,
         build_prebuilt_editorial_line,
         extract_study_dna_and_gate,
-        get_swipe_highlights,
     )
     from routers.studio_calendar import resolve_authorized_tenant
 
@@ -668,7 +667,6 @@ def apply_studio_template(
     """
     from modules.studio import (
         extract_study_dna_and_gate,
-        get_swipe_highlights,
         render_caption_template,
         render_content_template_blocks,
         transpose_swipe_to_prisma_dna,

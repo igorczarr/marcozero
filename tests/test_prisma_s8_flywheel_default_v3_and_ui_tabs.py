@@ -16,7 +16,6 @@ from typing import Any, Dict, List, Optional, Tuple
 import uuid
 
 from fastapi import Response
-import pytest
 
 from database.billing_models import AccountEntitlement
 from database.connection import SessionLocal, engine
@@ -61,7 +60,6 @@ from modules.prisma_engine.suggestions import decide_prisma_suggestion, list_pri
 from modules.prisma_engine.vector_store import PrismaVectorStore
 from modules.prisma_ml.flywheel import (
     retrain_ltr_and_promote_champion,
-    run_flywheel_retraining_cycle,
 )
 from routers.persona_engine import _attach_sunset_headers, get_study_archetypes, router as legacy_persona_router
 from routers.prisma_study import (

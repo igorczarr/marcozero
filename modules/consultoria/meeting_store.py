@@ -5,7 +5,6 @@ Armazena data/hora, link de videoconferência, consultor responsável e status d
 from __future__ import annotations
 
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional

@@ -7,17 +7,14 @@ Cobertura:
 4. Validação da camada essencial: bloqueia avanço prematuro e libera com sucesso quando completa.
 5. Upload de ativos de marca com armazenamento físico, autorização de direitos e preview servido.
 """
-import io
-import uuid
 import secrets
 import pytest
-from datetime import datetime, timezone
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from main import app
 from database.connection import SessionLocal
-from database.models import User, Tenant, ClientBriefing, BrandAsset
+from database.models import User, Tenant, ClientBriefing
 from api.dependencies import create_access_token
 
 

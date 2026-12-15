@@ -122,11 +122,11 @@ def generate_proportional_assets_for_letter(let, index):
     raw_mech = remove_emojis(let.get("unique_mechanism") or f"Mecanismo único comprovado de {clean_title}.")
     framework = let.get("framework") or "Story-Lesson-Pitch"
     emotion = let.get("primary_emotion") or "Curiosidade & Confiança"
-    lessons = [remove_emojis(l) for l in let.get("key_lessons", []) if l]
+    lessons = [remove_emojis(les) for les in let.get("key_lessons", []) if les]
     if len(lessons) < 2:
         lessons = [
             f"A importância de focar na transformação real em {niche}",
-            f"Como usar a alavanca certa para prender a atenção",
+            "Como usar a alavanca certa para prender a atenção",
             "A eficácia de uma chamada clara de baixo risco"
         ]
 

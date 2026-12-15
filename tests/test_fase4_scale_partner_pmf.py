@@ -68,20 +68,23 @@ def partner_user(db_session: Session):
 
 def test_commercial_plans_catalog_and_tier_workspace_limits():
     ids = [p["id"] for p in PLANS_CATALOG]
-    assert ids == ["pro", "studio", "partner"]
+    assert ids == ["pro", "growth", "partner", "consultoria_avulsa"]
 
     by_id = {p["id"]: p for p in PLANS_CATALOG}
-    assert by_id["pro"]["monthly_brl"] == 29.0
-    assert by_id["pro"]["annual_total_brl"] == 247.0
-    assert by_id["studio"]["annual_total_brl"] == 597.0
-    assert by_id["studio"]["annual_only"] is True
-    assert by_id["partner"]["annual_total_brl"] == 1497.0
-    assert by_id["partner"]["annual_only"] is True
+    assert by_id["pro"]["monthly_brl"] == 49.0
+    assert by_id["pro"]["annual_total_brl"] == 490.0
+    assert by_id["growth"]["monthly_brl"] == 147.0
+    assert by_id["growth"]["annual_total_brl"] == 1470.0
+    assert by_id["consultoria_avulsa"]["annual_total_brl"] == 1000.0
+    assert by_id["consultoria_avulsa"]["annual_only"] is True
+    assert by_id["partner"]["monthly_brl"] == 297.0
+    assert by_id["partner"]["annual_total_brl"] == 2970.0
     assert by_id["partner"]["white_label"] is True
     assert "PIX_RECORRENTE" in by_id["pro"]["payment_methods"]
     assert DUNNING_POLICY["pix_recorrente_enabled"] is True
 
     assert get_workspace_limit("pro") == 1
+    assert get_workspace_limit("growth") == 2
     assert get_workspace_limit("studio") == 3
     assert get_workspace_limit("partner") == 15
     assert "white_label_export" in TIER_FEATURES["partner"]
@@ -240,11 +243,12 @@ def test_asaas_checkout_resolution_and_tier_detection(monkeypatch):
 
     # 1. Sem URL configurada -> fallback elegante para /trial preservando plano e ciclo
     monkeypatch.delenv("ASAAS_CHECKOUT_STUDIO_ANNUAL", raising=False)
+    monkeypatch.delenv("ASAAS_CHECKOUT_CONSULTORIA_AVULSA", raising=False)
     fallback = resolve_plan_checkout_url("studio", "annual")
     assert fallback["is_asaas_direct"] is False
     assert fallback["checkout_url"] == "/trial?plan=studio&cycle=annual"
-    assert fallback["external_reference"] == "mz_studio_annual"
-    assert fallback["charge_brl"] == 597.0
+    assert fallback["external_reference"] == "mz_studio_monthly"
+    assert fallback["charge_brl"] == 1000.0
 
     # 2. Com URL Asaas configurada -> checkout direto Asaas
     monkeypatch.setenv("ASAAS_CHECKOUT_STUDIO_ANNUAL", "https://www.asaas.com/c/mz-studio-anual")
@@ -253,8 +257,8 @@ def test_asaas_checkout_resolution_and_tier_detection(monkeypatch):
     assert direct["checkout_url"] == "https://www.asaas.com/c/mz-studio-anual"
 
     catalog = {p["id"]: p for p in get_plans_catalog_with_checkout()}
-    assert catalog["studio"]["checkout_configured"] is True
-    assert catalog["studio"]["checkout_urls"]["annual"] == "https://www.asaas.com/c/mz-studio-anual"
+    assert catalog["consultoria_avulsa"]["checkout_configured"] is True
+    assert catalog["consultoria_avulsa"]["checkout_urls"]["annual"] == "https://www.asaas.com/c/mz-studio-anual"
 
     # 3. Webhook Asaas identifica corretamente pro / studio / partner + ciclo anual vs mensal
     assert determine_tier({"externalReference": "mz_partner_annual", "value": 14364.0}) == "partner"

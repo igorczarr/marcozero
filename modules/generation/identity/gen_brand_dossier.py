@@ -1,13 +1,9 @@
 # modules/generation/identity/gen_brand_dossier.py
-import sys
-import os
-import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
 
 # Ajuste de PATH Sênior
-from config.settings import settings
-from database.models import Tenant, BrandDossier
+from database.models import BrandDossier
 from modules.analytics.ai_engine import AIEngine
 
 class BrandDossierGenerator:

@@ -53,7 +53,7 @@ class InternalScraper:
                     print(f"🛑 ACESSO NEGADO para {target_username}. Cookie expirado ou bloqueado.")
                     return None
                 elif "403" in msg or "Expecting value" in msg:
-                    print(f"🛑 ERRO 403/REDIRECT: Falta CSRF Token ou IP Bloqueado.")
+                    print("🛑 ERRO 403/REDIRECT: Falta CSRF Token ou IP Bloqueado.")
                     print("   Verifique se o 'csrftoken' está correto no profiles.json")
                     return None
                 raise e
@@ -73,11 +73,14 @@ class InternalScraper:
             # Iteração protegida contra erros de query
             try:
                 for post in profile.get_posts():
-                    if count >= limit: break
+                    if count >= limit:
+                        break
                     
                     media_type = "Imagem"
-                    if post.typename == 'GraphVideo': media_type = "Reels/Video"
-                    elif post.typename == 'GraphSidecar': media_type = "Carrossel"
+                    if post.typename == 'GraphVideo':
+                        media_type = "Reels/Video"
+                    elif post.typename == 'GraphSidecar':
+                        media_type = "Carrossel"
 
                     post_info = {
                         "id": post.shortcode,

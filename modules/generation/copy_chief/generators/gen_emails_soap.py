@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_emails_soap.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class SoapOperaGenerator(BaseGenerator):
     """
@@ -98,7 +95,7 @@ class SoapOperaGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Injeta a sequência no Autoresponder. Chamado pelo Orquestrador Central."""
-        print(f"    📧 [GERADOR: SOAP OPERA] Desenhando a armadilha narrativa de 5 dias com Persona Mestre...")
+        print("    📧 [GERADOR: SOAP OPERA] Desenhando a armadilha narrativa de 5 dias com Persona Mestre...")
         
         prompt = self._build_soap_prompt(brand_identity, memory_context, brief, parameters)
         
@@ -129,7 +126,7 @@ class SoapOperaGenerator(BaseGenerator):
                     presentation_body += f"\n📧 DIA {email.get('day')} | Objetivo: {email.get('psychological_goal')}\n"
                     presentation_body += f"✉️ Assunto: {email.get('subject_line')}\n"
                     presentation_body += f"👁️ Preview: {email.get('preview_text')}\n"
-                    presentation_body += f"--- Corpo do E-mail ---\n"
+                    presentation_body += "--- Corpo do E-mail ---\n"
                     # Remove tags HTML básicas para leitura rápida no terminal/log, 
                     # mas o FrontEnd vai renderizar o HTML usando o JSON original estruturado.
                     clean_body = email.get('body_html', '').replace('<p>', '').replace('</p>', '\n').replace('<br>', '\n')

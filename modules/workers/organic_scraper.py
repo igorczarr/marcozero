@@ -1,5 +1,4 @@
 # modules/workers/organic_scraper.py
-import sys
 import os
 import re
 from datetime import datetime, timezone
@@ -18,13 +17,14 @@ class OrganicScraper:
 
     def clean_db_username(self, name: str) -> str:
         """[SÊNIOR] Limpeza Universal para match perfeito no Banco de Dados."""
-        if not name: return ""
+        if not name:
+            return ""
         cleaned = name.replace('https://www.instagram.com/', '').replace('https://instagram.com/', '').replace('@', '').replace('/', '').strip().lower()
         return re.sub(r'[^a-zA-Z0-9_.-]', '', cleaned)
 
     def get_active_profiles(self):
         """Busca no Banco de Dados a lista de TODOS os perfis ativos."""
-        return self.db.query(TrackedProfile).filter(TrackedProfile.is_active == True).all()
+        return self.db.query(TrackedProfile).filter(TrackedProfile.is_active.is_(True)).all()
 
     def run(self):
         """Orquestra a coleta massiva usando a Nuvem."""
@@ -114,7 +114,7 @@ class OrganicScraper:
                     try:
                         pub_date_str = item.get('timestamp', '')[:19]
                         pub_date = datetime.strptime(pub_date_str, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
-                    except:
+                    except Exception:
                         pub_date = datetime.now(timezone.utc)
 
                     # CORREÇÃO: Limpa a legenda de hashtags poluidoras

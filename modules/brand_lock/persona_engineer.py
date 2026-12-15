@@ -1,9 +1,8 @@
 # modules/brand_lock/persona_engineer.py
-import sys
 import os
 import json
 import re
-from typing import Dict, Any, List
+from typing import Dict, Any
 from openai import OpenAI
 from sqlalchemy.orm import Session
 
@@ -22,7 +21,8 @@ class PersonaEngineer:
 
     def _extract_numeric_intensity(self, intensity_str: str) -> int:
         """Limpa strings como '1.5k', '100 likes' para ordenação matemática real."""
-        if not intensity_str: return 0
+        if not intensity_str:
+            return 0
         try:
             clean_str = str(intensity_str).lower().replace(',', '.')
             if 'k' in clean_str:
@@ -32,7 +32,7 @@ class PersonaEngineer:
                 num = float(re.sub(r'[^0-9.]', '', clean_str))
                 return int(num * 1000000)
             return int(re.sub(r'[^0-9]', '', clean_str))
-        except:
+        except Exception:
             return 0
 
     def _prepare_social_data(self, tenant_id: int) -> str:

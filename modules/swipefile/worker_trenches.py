@@ -1,9 +1,6 @@
 # modules/swipefile/worker_trenches.py
-import sys
-import os
 import time
 import requests
-from datetime import datetime, timezone
 from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
@@ -85,7 +82,7 @@ class TrenchSpyWorker:
     def intercept_hacker_news(self) -> list:
         """Infiltração rápida no Hacker News via Firebase API pública."""
         intel_bruta = []
-        print(f" 📡 Intercetando frequências do Hacker News (B2B/SaaS)...")
+        print(" 📡 Intercetando frequências do Hacker News (B2B/SaaS)...")
         
         try:
             # Puxa os IDs das Top Stories
@@ -161,7 +158,7 @@ class TrenchSpyWorker:
 
         try:
             self.db.commit()
-            print(f"\n🏁 [OPERAÇÃO TRINCHEIRAS] Escuta Finalizada.")
+            print("\n🏁 [OPERAÇÃO TRINCHEIRAS] Escuta Finalizada.")
             print(f" 🗂️ {ativos_salvos} Táticas de Campo arquivadas no Grafo de Conhecimento.")
         except SQLAlchemyError as e:
             self.db.rollback()
@@ -174,8 +171,10 @@ class TrenchSpyWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = TrenchSpyWorker()
     worker.run_infiltration()

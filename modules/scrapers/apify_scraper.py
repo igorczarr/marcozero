@@ -91,7 +91,7 @@ if __name__ == "__main__":
         print(f"\n📊 Resumo: {len(valid_results)} itens VÁLIDOS capturados.")
         if valid_results:
             first = valid_results[0]
-            print(f"--- Post Recente ---")
+            print("--- Post Recente ---")
             print(f"Link: {first.get('url')}")
             print(f"Tipo: {first.get('type')}")
             print(f"Likes: {first.get('likesCount')}")

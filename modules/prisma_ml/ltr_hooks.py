@@ -164,7 +164,7 @@ def build_copy_conditioning_matrix(
     stage_int = max(1, min(5, stage_int))
 
     soph_rule = SOPHISTICATION_RULES[stage_int]
-    aw_rule = AWARENESS_RULES[dominant_aw]
+    AWARENESS_RULES[dominant_aw]
 
     matrix_for_current_stage: Dict[str, Dict[str, Any]] = {}
     for aw_key in AWARENESS_LEVELS:

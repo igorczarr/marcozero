@@ -1,6 +1,4 @@
 # modules/workers/trend_scraper.py
-import sys
-import os
 import urllib.parse
 import asyncio
 import aiohttp
@@ -41,7 +39,8 @@ class HighPerformanceRadar:
         """FRENTE 2: Trending Topics X/Twitter (Assíncrono)"""
         print(" 🐦 [Thread 2] Acelerando busca de Cultura Pop (X)...")
         html = await self._fetch_url(session, "https://trends24.in/brazil/")
-        if not html: return []
+        if not html:
+            return []
 
         x_trends = []
         soup = BeautifulSoup(html, 'html.parser')
@@ -60,7 +59,8 @@ class HighPerformanceRadar:
         """FRENTE 1: Notícias Globais (Assíncrono)"""
         print(" 🌍 [Thread 1] Acelerando busca de Notícias Globais...")
         xml_data = await self._fetch_url(session, self.google_news_base)
-        if not xml_data: return []
+        if not xml_data:
+            return []
 
         news_trends = []
         # O feedparser lida com strings nativamente
@@ -86,7 +86,8 @@ class HighPerformanceRadar:
         rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
 
         xml_data = await self._fetch_url(session, rss_url)
-        if not xml_data: return []
+        if not xml_data:
+            return []
 
         proofs = []
         feed = feedparser.parse(xml_data)
@@ -146,8 +147,10 @@ class HighPerformanceRadar:
                 ]
 
                 # Inserção massiva
-                if trend_objects: self.db.add_all(trend_objects)
-                if proof_objects: self.db.add_all(proof_objects)
+                if trend_objects:
+                    self.db.add_all(trend_objects)
+                if proof_objects:
+                    self.db.add_all(proof_objects)
                 self.db.commit()
                 print(f"  ✅ Cliente {tenant.name}: {len(trend_objects)} Trends e {len(proof_objects)} Provas salvas.")
 

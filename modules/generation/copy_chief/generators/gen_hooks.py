@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_hooks.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from sqlalchemy.orm import Session
 
 # A Importação da Alma da Máquina
 from modules.generation.copy_chief.base_generator import BaseGenerator
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class HooksGenerator(BaseGenerator):
     """
@@ -101,7 +98,7 @@ class HooksGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Calcula as fendas de atenção. Acionado pelo chief_orchestrator."""
-        print(f"    🪝 [GERADOR: HOOKS] Engenharia de Atenção iniciada... Sintetizando quebras de padrão com Persona Mestre...")
+        print("    🪝 [GERADOR: HOOKS] Engenharia de Atenção iniciada... Sintetizando quebras de padrão com Persona Mestre...")
         
         prompt = self._build_hook_prompt(brand_identity, memory_context, brief, parameters)
         

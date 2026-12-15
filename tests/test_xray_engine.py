@@ -1,8 +1,7 @@
 """Testes automatizados do Motor Raio-X Real (PRISMA + Scraping Ético + Editor Auditado + Estúdio 50/50)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from database.connection import SessionLocal, init_db
 from modules.prisma_engine.collectors.base import CollectorResult, RawSignal

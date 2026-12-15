@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy.orm import Session
 
-from database.copywriter_models import CopywriterFeedback, CopywriterMessage
+from database.copywriter_models import CopywriterFeedback
 from database.marco_zero_models import PrismaEvidence
 from database.models import BrandEquity, ClientBriefing, PersonaStudy, Tenant, User
 from database.studio_v3_models import StudioPlan

@@ -9,12 +9,12 @@ from __future__ import annotations
 import re
 import secrets
 import urllib.parse
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import desc, distinct, func
+from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user, get_db
@@ -145,7 +145,7 @@ def redirect_tracked_whatsapp(short_code: str, request: Request, db: Session = D
         db.query(TrackedWhatsAppLink)
         .filter(
             TrackedWhatsAppLink.short_code == short_code.strip(),
-            TrackedWhatsAppLink.is_active == True,
+            TrackedWhatsAppLink.is_active.is_(True),
         )
         .first()
     )

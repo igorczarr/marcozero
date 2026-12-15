@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.orm import Session
-from typing import List, Optional
+from typing import List
 
 from database.connection import get_db
-from database.models import ContentScript, AudienceIntel, ContentPlan, ContentPiece, Tenant
+from database.models import ContentScript, AudienceIntel, ContentPlan, ContentPiece
 
 # Schemas a importar (criaremos logo em seguida)
 from api.schemas import (

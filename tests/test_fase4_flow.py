@@ -14,13 +14,12 @@ Cobertura:
 """
 import secrets
 import pytest
-from datetime import datetime, timezone
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from main import app
 from database.connection import SessionLocal
-from database.models import User, Tenant, PageVersion, PageRevision
+from database.models import User, Tenant
 from database.mission_models import Asset, SupportRequest
 from api.dependencies import create_access_token
 

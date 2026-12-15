@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_emails.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina (A Integração Profunda)
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class PromoEmailGenerator(BaseGenerator):
     """
@@ -89,7 +86,7 @@ class PromoEmailGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Dispara a campanha de vendas no Autoresponder."""
-        print(f"    💸 [GERADOR: PROMO EMAILS] Estruturando campanha de injeção de caixa com Persona Mestre...")
+        print("    💸 [GERADOR: PROMO EMAILS] Estruturando campanha de injeção de caixa com Persona Mestre...")
         
         prompt = self._build_promo_prompt(brand_identity, memory_context, brief, parameters)
         
@@ -121,7 +118,7 @@ class PromoEmailGenerator(BaseGenerator):
                     presentation_body += f"✉️ Assunto: {email.get('subject_line')}\n"
                     presentation_body += f"👁️ Preview: {email.get('preview_text')}\n"
                     presentation_body += f"⏳ Escassez Injetada: {email.get('urgency_trigger')}\n"
-                    presentation_body += f"--- Corpo do E-mail ---\n"
+                    presentation_body += "--- Corpo do E-mail ---\n"
                     
                     clean_body = email.get('body_html', '').replace('<p>', '').replace('</p>', '\n').replace('<br>', '\n')
                     presentation_body += clean_body

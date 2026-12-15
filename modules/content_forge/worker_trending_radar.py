@@ -1,14 +1,12 @@
 import sys
 import os
 import json
-import time
 from datetime import datetime, timezone, timedelta
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
 from database.models import Tenant, AudienceIntel, TrendInsight
 from modules.analytics.ai_engine import AIEngine
@@ -25,9 +23,9 @@ class ContentTrendingRadar:
 
     def scan_all_fronts(self, tenant_id: int) -> bool:
         """Pega as trends recentes de TrendInsight e as consolida/filtra como AudienceIntel."""
-        print(f"\n[TREND RADAR] ========================================================")
+        print("\n[TREND RADAR] ========================================================")
         print(f"[TREND RADAR] INICIANDO MAPEAMENTO DE CULTURA - Tenant {tenant_id}")
-        print(f"[TREND RADAR] ========================================================\n")
+        print("[TREND RADAR] ========================================================\n")
         
         tenant = self.db.query(Tenant).filter(Tenant.id == tenant_id).first()
         if not tenant:
@@ -112,9 +110,9 @@ class ContentTrendingRadar:
                 
         self.db.commit()
         print(f"    ✅ {sucessos} trends letais armadas e prontas para uso.")
-        print(f"\n[TREND RADAR] ========================================================")
-        print(f"[TREND RADAR] VARREDURA CONCLUÍDA")
-        print(f"[TREND RADAR] ========================================================\n")
+        print("\n[TREND RADAR] ========================================================")
+        print("[TREND RADAR] VARREDURA CONCLUÍDA")
+        print("[TREND RADAR] ========================================================\n")
         return True
 
     def fechar_conexao(self):
@@ -124,7 +122,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

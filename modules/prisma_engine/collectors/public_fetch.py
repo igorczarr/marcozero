@@ -16,7 +16,7 @@ import re
 import time
 from dataclasses import dataclass
 from html import unescape
-from typing import Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 from urllib import robotparser
 from urllib.parse import urlparse
 

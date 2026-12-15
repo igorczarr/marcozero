@@ -5,7 +5,8 @@ import os
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.params import Param
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, func
@@ -147,7 +148,6 @@ def get_business_memory(
 
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
     b_data = (briefing.raw_data or {}) if briefing else {}
-    answers = (briefing.answers or {}) if briefing else {}
 
     # Busca o ultimo diagnostico do check-up do proprio usuario se existir (isolado por e-mail/contato)
     diagnostic_summary = None
@@ -297,7 +297,7 @@ def update_business_memory(
         if clean_ig:
             tp = db.query(TrackedProfile).filter(
                 TrackedProfile.tenant_id == tenant.id,
-                TrackedProfile.is_client_account == True
+                TrackedProfile.is_client_account.is_(True)
             ).first()
             if tp:
                 tp.username = clean_ig
@@ -518,7 +518,7 @@ def get_unified_business_analytics(
     # 1. Determinar o @handle do Instagram do cliente
     tracked = db.query(TrackedProfile).filter(
         TrackedProfile.tenant_id == tenant.id,
-        TrackedProfile.is_client_account == True
+        TrackedProfile.is_client_account.is_(True)
     ).first()
 
     raw_handle = handle_override or (tracked.username if tracked else None) or tenant.social_handle or ""
@@ -652,8 +652,8 @@ def get_unified_business_analytics(
     # 2. Métricas Reais da Sua Página (LinkpageEvent)
     base_events_q = db.query(LinkpageEvent).filter(
         LinkpageEvent.tenant_id == tenant.id,
-        LinkpageEvent.is_bot == False,
-        LinkpageEvent.is_test == False,
+        LinkpageEvent.is_bot.is_(False),
+        LinkpageEvent.is_test.is_(False),
         LinkpageEvent.created_at >= start_date
     )
 
@@ -761,7 +761,7 @@ def run_live_apify_sync(
 
     tp = db.query(TrackedProfile).filter(
         TrackedProfile.tenant_id == tenant.id,
-        TrackedProfile.is_client_account == True
+        TrackedProfile.is_client_account.is_(True)
     ).first()
     if tp:
         tp.username = clean_handle
@@ -894,7 +894,8 @@ def run_live_apify_sync(
                 img_path = os.path.join(posts_dir, f"{shortcode}.jpg")
                 if not os.path.exists(img_path):
                     try:
-                        import urllib.request, ssl
+                        import urllib.request
+                        import ssl
                         ssl_ctx = ssl._create_unverified_context()
                         req = urllib.request.Request(
                             disp_url,
@@ -1127,7 +1128,7 @@ def update_business_profile(
         if clean_ig:
             tp = db.query(TrackedProfile).filter(
                 TrackedProfile.tenant_id == tenant.id,
-                TrackedProfile.is_client_account == True
+                TrackedProfile.is_client_account.is_(True)
             ).first()
             if tp:
                 tp.username = clean_ig
@@ -1392,8 +1393,9 @@ def _study_progress(values: Dict[str, str]) -> Dict[str, Any]:
 
 
 def _resolve_draft_tenant(db: Session, current_user: User, tenant_id: Optional[int]) -> Tenant:
+    resolved_tid = None if isinstance(tenant_id, Param) else tenant_id
     try:
-        return resolve_authorized_tenant(db, current_user, tenant_id=tenant_id)
+        return resolve_authorized_tenant(db, current_user, tenant_id=resolved_tid)
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc))
     except LookupError:

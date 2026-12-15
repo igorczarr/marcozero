@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_offer_stack.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class OfferStackGenerator(BaseGenerator):
     """
@@ -102,7 +99,7 @@ class OfferStackGenerator(BaseGenerator):
         Executa a síntese da Oferta. 
         Este método é chamado pelo 'chief_orchestrator.py'.
         """
-        print(f"    🎯 [GERADOR: OFFER STACK] Desenhando a armadilha psicológica com Persona Mestre...")
+        print("    🎯 [GERADOR: OFFER STACK] Desenhando a armadilha psicológica com Persona Mestre...")
         
         prompt = self._build_offer_prompt(brand_identity, memory_context, brief, parameters)
         

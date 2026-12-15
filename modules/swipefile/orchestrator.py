@@ -1,8 +1,6 @@
 # modules/swipefile/orchestrator.py
 import sys
-import os
 import time
-import traceback
 from datetime import datetime, timezone
 
 # Ajuste de PATH

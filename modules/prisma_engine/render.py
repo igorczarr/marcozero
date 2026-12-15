@@ -29,7 +29,7 @@ def render_markdown(res: Dict[str, Any]) -> str:
     lines: List[str] = []
 
     # Cabeçalho Soberano
-    lines.append(f"# Dossiê de Inteligência Estratégica & Posicionamento · PRISMA")
+    lines.append("# Dossiê de Inteligência Estratégica & Posicionamento · PRISMA")
     lines.append(f"**Estudo**: {study_name}  ")
     lines.append(f"**Liderança / Especialista**: {owner_name}  ")
     lines.append(f"**Modelo de Negócio**: {business_type.title()} · Ticket: {price_range}  ")

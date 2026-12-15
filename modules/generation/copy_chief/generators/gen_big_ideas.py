@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_big_ideas.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class BigIdeaGenerator(BaseGenerator):
     """
@@ -70,7 +67,7 @@ class BigIdeaGenerator(BaseGenerator):
         """O Córtex de Brainstorming Direcionado."""
         
         persona = brand_identity.get("persona", {})
-        cult = brand_identity.get("cult", {})
+        brand_identity.get("cult", {})
         ocean = brand_identity.get("blue_ocean", {})
         
         core_fear = persona.get("pain_and_friction", {}).get("3am_nightmare", "Fracasso.")
@@ -104,7 +101,7 @@ class BigIdeaGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """A execução laboratorial. Acionado pelo chief_orchestrator."""
-        print(f"    💡 [GERADOR: BIG IDEAS] Entrando no Laboratório... Destilando premissas de alta conversão...")
+        print("    💡 [GERADOR: BIG IDEAS] Entrando no Laboratório... Destilando premissas de alta conversão...")
         
         prompt = self._build_big_idea_prompt(brand_identity, memory_context, brief, parameters)
         

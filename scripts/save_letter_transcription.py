@@ -81,7 +81,7 @@ def update_letter(
         item.metadata_json = meta
 
         db.commit()
-        print(f"[SUCESSO] Banco de Dados atualizado (library_items & library_item_studies)!")
+        print("[SUCESSO] Banco de Dados atualizado (library_items & library_item_studies)!")
 
         # 3. Sincroniza nos arquivos de catálogo do Swipe File
         for path in [CATALOG_OUTPUT_PATH, CATALOG_FRONTEND_PATH]:

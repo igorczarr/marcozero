@@ -1,8 +1,5 @@
 # modules/workers/worker_strategy.py
-import sys
 import os
-import time
-from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 # Ajuste de PATH
@@ -20,9 +17,9 @@ class StrategyWorker:
             os.environ["OPENAI_API_KEY"] = openai_api_key
 
     def define_acquisition_strategy(self, tenant_id: int, product_brief: str = ""):
-        print(f"\n🧠 ========================================================")
+        print("\n🧠 ========================================================")
         print(f"🧠 INICIANDO WORKER DE ESTRATÉGIA (Tenant {tenant_id})")
-        print(f"🧠 ========================================================\n")
+        print("🧠 ========================================================\n")
 
         # 1. Carrega o Dossiê de Marca (Persona, Culto e Oceano Azul)
         dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
@@ -31,7 +28,7 @@ class StrategyWorker:
             return
 
         # 2. Carrega a Inteligência Competitiva (War Room)
-        tracked_profiles = self.db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant_id, TrackedProfile.is_client_account == False).all()
+        tracked_profiles = self.db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant_id, TrackedProfile.is_client_account.is_(False)).all()
         tracked_ids = [p.id for p in tracked_profiles]
         
         competitors = []
@@ -107,7 +104,7 @@ if __name__ == "__main__":
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

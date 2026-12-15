@@ -11,8 +11,7 @@ from fastapi.testclient import TestClient
 from main import app
 from database.connection import get_db
 from database.models import (
-    Tenant, User, PageVersion, LinkpageEvent, DirectMessage,
-    Hypothesis, SelfReportedMetric, PracticalResource
+    Tenant, User, PageVersion, LinkpageEvent
 )
 from database.mission_models import SupportRequest
 from api.dependencies import create_access_token
@@ -301,7 +300,7 @@ def test_direct_messages_and_support_requests_with_context(auth_tenant_fase6):
         headers=headers
     )
     assert msg_res.status_code == 200
-    assert "nossa equipe e nossos agentes" in msg_res.json()["acknowledgement"]
+    assert "Equipe Vrtice" in msg_res.json()["acknowledgement"]
 
     # 2. Listar mensagens
     list_msgs = client.get("/api/central/messages", headers=headers)

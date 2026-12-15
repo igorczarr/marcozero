@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_whatsapp_sniper.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class WhatsAppSniperGenerator(BaseGenerator):
     """
@@ -93,7 +90,7 @@ class WhatsAppSniperGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Dispara a sequência de abordagem no WhatsApp."""
-        print(f"    📱 [GERADOR: WA SNIPER] Armando o roteiro de fechamento 1x1 com Persona Mestre...")
+        print("    📱 [GERADOR: WA SNIPER] Armando o roteiro de fechamento 1x1 com Persona Mestre...")
         
         prompt = self._build_sniper_prompt(brand_identity, memory_context, brief, parameters)
         
@@ -120,20 +117,20 @@ class WhatsAppSniperGenerator(BaseGenerator):
                 presentation_body += f"🧠 ESTRATÉGIA: {sniper_json.get('sniper_strategy', '')}\n"
                 presentation_body += "-"*50 + "\n\n"
                 
-                presentation_body += f"💬 MENSAGEM 1 (O Quebra-Gelo / Enviar como Texto):\n"
+                presentation_body += "💬 MENSAGEM 1 (O Quebra-Gelo / Enviar como Texto):\n"
                 presentation_body += f"{sniper_json.get('the_ping', '')}\n\n"
                 
-                presentation_body += f"🎙️ MENSAGEM 2 (O Áudio Espontâneo):\n"
+                presentation_body += "🎙️ MENSAGEM 2 (O Áudio Espontâneo):\n"
                 audio = sniper_json.get('the_audio_script', {})
                 presentation_body += f"[Direção de Voz: {audio.get('vocal_cues', '')}]\n"
                 presentation_body += f"Texto: \"{audio.get('script', '')}\"\n\n"
                 
-                presentation_body += f"📸 MENSAGEM 3 (O Gatilho Visual / Enviar Imagem + Legenda):\n"
+                presentation_body += "📸 MENSAGEM 3 (O Gatilho Visual / Enviar Imagem + Legenda):\n"
                 proof = sniper_json.get('social_proof_drop', {})
                 presentation_body += f"[Imagem a Enviar: {proof.get('visual_instruction', '')}]\n"
                 presentation_body += f"Legenda: \"{proof.get('caption', '')}\"\n\n"
                 
-                presentation_body += f"⏳ MENSAGEM 4 (O Ultimato / Enviar como Texto + Link):\n"
+                presentation_body += "⏳ MENSAGEM 4 (O Ultimato / Enviar como Texto + Link):\n"
                 presentation_body += f"{sniper_json.get('the_ultimatum', '')}\n"
 
                 return {

@@ -22,7 +22,6 @@ from database.mission_models import ClientMission, ClientPlan
 from database.marco_zero_models import (
     LibraryItem,
     LibraryAsset,
-    LibraryUsageRecord,
     Opportunity,
     ScoutItemHistory,
     ContentAsset,

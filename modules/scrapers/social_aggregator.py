@@ -1,13 +1,10 @@
 # modules/scrapers/social_aggregator.py
 import requests
-import json
-import time
 import os
 from sqlalchemy.orm import Session
 from database.models import SocialInsight, Tenant
 from modules.scrapers.base_scraper import BaseScraper
 import urllib.parse
-from bs4 import BeautifulSoup
 from config.settings import settings
 from apify_client import ApifyClient
 

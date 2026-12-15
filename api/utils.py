@@ -4,7 +4,8 @@ import bcrypt
 
 def clean_db_username(name: str) -> str:
     """Limpeza universal Sênior para casar os dados do Apify com o Banco."""
-    if not name: return ""
+    if not name:
+        return ""
     cleaned = name.replace('https://www.instagram.com/', '').replace('https://instagram.com/', '').replace('@', '').replace('/', '').strip().lower()
     return re.sub(r'[^a-zA-Z0-9_.-]', '', cleaned)
 

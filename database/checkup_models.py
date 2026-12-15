@@ -1,7 +1,5 @@
 import uuid
 from datetime import datetime, timezone
-from decimal import Decimal
-from typing import Optional
 
 from sqlalchemy import (
     Column,
@@ -21,7 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 
-from database.models import Base, User
+from database.models import Base
 
 
 # =====================================================================

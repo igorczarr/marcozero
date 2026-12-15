@@ -124,8 +124,8 @@ def record_public_event(
         query = db.query(LinkpageEvent).filter(
             LinkpageEvent.tenant_id == tenant_id,
             LinkpageEvent.event_type == "page_view",
-            LinkpageEvent.is_bot == False,
-            LinkpageEvent.is_test == False,
+            LinkpageEvent.is_bot.is_(False),
+            LinkpageEvent.is_test.is_(False),
             LinkpageEvent.created_at >= recent_threshold
         )
         if session_id:

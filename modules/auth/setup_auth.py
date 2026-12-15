@@ -1,7 +1,5 @@
 import instaloader
 import browser_cookie3
-import os
-import sys
 
 # Configuração do Usuário Alvo
 TARGET_USERNAME = "sofs.valentini"  # <--- CONFIRME SE O USUÁRIO ESTÁ CERTO
@@ -28,12 +26,12 @@ def setup_session_from_browser():
         print("🦊 Tentando Firefox...")
         cookies = browser_cookie3.firefox(domain_name='.instagram.com')
         browser_name = "Firefox"
-    except:
+    except Exception:
         try:
             print("⚪ Tentando Chrome (Pode falhar se estiver aberto)...")
             cookies = browser_cookie3.chrome(domain_name='.instagram.com')
             browser_name = "Chrome"
-        except:
+        except Exception:
             try:
                 print("🔵 Tentando Edge...")
                 cookies = browser_cookie3.edge(domain_name='.instagram.com')

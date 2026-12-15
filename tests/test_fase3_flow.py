@@ -18,7 +18,6 @@ Cobertura:
 """
 import secrets
 import pytest
-from datetime import datetime, timezone
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -26,7 +25,7 @@ from main import app
 from database.connection import SessionLocal
 from database.models import User, Tenant, ClientBriefing
 from database.mission_models import (
-    Asset, ClientMission, ClientPlan, MissionEvent, SupportRequest
+    ClientMission, MissionEvent, SupportRequest
 )
 from api.dependencies import create_access_token
 
@@ -214,7 +213,7 @@ def test_action_not_applicable_recalculates_plan(client, db_session):
 
     today_res = client.get("/api/central/today", headers=headers)
     first_mission_id = today_res.json()["current"]["id"]
-    first_mission_code = today_res.json()["current"]["code"]
+    today_res.json()["current"]["code"]
 
     # Rejeita justificativa vazia ou com menos de 5 caracteres
     bad_res = client.post(

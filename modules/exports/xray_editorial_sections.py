@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import html
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 from modules.exports.xray_editorial_charts import (
     encode_image_data_uri,
@@ -422,7 +422,7 @@ def render_cap5b_whatsapp(d: Dict[str, Any], biz: str, seg: str, city: str) -> s
         + "</div>"
         + '<div class="island-dark">'
         + '<div class="card-kicker">DO RAIO-X PARA A OPERAÇÃO CONTÍNUA</div>'
-        + f'<h3 class="card-title">O que muda quando você ativa o Marco Zero completo</h3>'
+        + '<h3 class="card-title">O que muda quando você ativa o Marco Zero completo</h3>'
         + f'<p style="margin:0 0 6px 0;font-size:8.4pt;color:rgba(250,248,244,0.86)">{_e(transp.get("note"))}</p>'
         + '<p style="margin:0;font-size:8.4pt;color:rgba(250,248,244,0.86)">Na plataforma completa (7 dias gratuitos sem cartão), '
         + 'você desbloqueia o estudo completo, 24 pautas mensais e 6 formatos simultâneos no Estúdio 50/50 (Carrossel 12 slides, Reels, Anúncio, Carta de Vendas, Stories e Post), '

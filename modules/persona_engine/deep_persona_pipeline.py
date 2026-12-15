@@ -326,7 +326,7 @@ class DeepPersonaPipeline:
         with open(insights_path, 'w', encoding='utf-8') as f:
             json.dump(aggregated_insights, f, ensure_ascii=False, indent=2)
 
-        print(f"\n[Estágio 1] ✅ ANÁLISE DE LOTES CONCLUÍDA!")
+        print("\n[Estágio 1] ✅ ANÁLISE DE LOTES CONCLUÍDA!")
         print(f"   -> Dores: {len(aggregated_insights['pain_points'])} | Desejos: {len(aggregated_insights['desires'])} | Objeções: {len(aggregated_insights['objections'])}")
         print(f"   -> Golden Quotes: {len(aggregated_insights['golden_quotes'])} | Vocabulário: {len(aggregated_insights['vocabulary_terms'])}")
         print(f"   -> Salvo em: {insights_path}")
@@ -402,7 +402,7 @@ class DeepPersonaPipeline:
             f.write(dossier_md)
 
         word_count = len(dossier_md.split())
-        print(f"\n[Estágio 3] ✅ ESTUDO EXECUTIVO FINAL GERADO!")
+        print("\n[Estágio 3] ✅ ESTUDO EXECUTIVO FINAL GERADO!")
         print(f"   -> {word_count} palavras | {len(dossier_md)} caracteres")
         print(f"   -> Salvo em: {estudo_path}")
 

@@ -2,7 +2,6 @@ import os
 import sys
 import json
 import time
-from datetime import datetime
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
@@ -198,7 +197,7 @@ def process_tenant(tenant_id):
             print(f"  Created ContentPiece based on script {script.id}")
             time.sleep(2)
         else:
-            print(f"  Failed to generate content for slot.")
+            print("  Failed to generate content for slot.")
 
 def process_all_tenants():
     db = next(get_db())

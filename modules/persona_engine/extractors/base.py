@@ -1,14 +1,11 @@
 # modules/persona_engine/extractors/base.py
 import re
 import sys
-import time
 import random
 import unicodedata
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Optional
 from datetime import datetime, timezone
-import requests
-import httpx
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 

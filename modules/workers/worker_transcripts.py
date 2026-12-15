@@ -1,5 +1,4 @@
 import sys
-import os
 from datetime import datetime, timezone
 
 if sys.stdout.encoding.lower() != 'utf-8':
@@ -9,7 +8,7 @@ from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api.formatters import TextFormatter
 
 from database.connection import SessionLocal
-from database.models import Tenant, SocialInsight
+from database.models import SocialInsight
 
 class TranscriptExtractorWorker:
     """
@@ -38,7 +37,7 @@ class TranscriptExtractorWorker:
             # Tenta pegar em Português primeiro, se não, pega a autogerada ou traduzida
             try:
                 transcript = transcript_list.find_transcript(['pt', 'pt-BR'])
-            except:
+            except Exception:
                 transcript = transcript_list.find_generated_transcript(['pt'])
                 
             raw_text = self.formatter.format_transcript(transcript.fetch())

@@ -10,10 +10,9 @@ Entidades centrais:
 - IntegrationStatus: Auditoria e estado de saude das conexoes externas.
 """
 from datetime import datetime, timezone
-from typing import Optional, List, Dict, Any
 
 from sqlalchemy import (
-    Boolean, Column, Date, DateTime, ForeignKey, Integer, JSON, String, Text, Float, UniqueConstraint, func
+    Boolean, Column, Date, DateTime, ForeignKey, Integer, JSON, String, Text, Float, UniqueConstraint
 )
 from sqlalchemy.orm import relationship
 

@@ -2,13 +2,11 @@ import sys
 import os
 import json
 import time
-from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
 from database.models import BrandDossier, BrandIdentity, AudienceIntel, ContentScript, ContentPlan, ContentPiece
 from modules.analytics.ai_engine import AIEngine
@@ -28,7 +26,7 @@ class ContentPieceCraftsman:
     def craft_piece(self, tenant_id: int, plan_id: int, slot: dict) -> ContentPiece:
         """Gera uma peça individual baseada no slot do calendário editorial."""
         
-        dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
+        self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
         identity = self.db.query(BrandIdentity).filter(BrandIdentity.tenant_id == tenant_id).first()
         
         # Inteligência Fresca (Trending/Cultura)
@@ -130,9 +128,9 @@ class ContentPieceCraftsman:
 
     def craft_full_month(self, tenant_id: int, plan_id: int) -> bool:
         """Gera todas as peças de um plano mensal com base no calendário editorial."""
-        print(f"\n[CRAFTSMAN] ========================================================")
+        print("\n[CRAFTSMAN] ========================================================")
         print(f"[CRAFTSMAN] INICIANDO PRODUÇÃO EM MASSA - Plano {plan_id}")
-        print(f"[CRAFTSMAN] ========================================================\n")
+        print("[CRAFTSMAN] ========================================================\n")
         
         plan = self.db.query(ContentPlan).filter(ContentPlan.id == plan_id).first()
         if not plan or not plan.editorial_calendar:
@@ -161,9 +159,9 @@ class ContentPieceCraftsman:
                 
             time.sleep(2) # Rate limit da IA
             
-        print(f"\n[CRAFTSMAN] ========================================================")
+        print("\n[CRAFTSMAN] ========================================================")
         print(f"[CRAFTSMAN] PRODUÇÃO CONCLUÍDA. {sucessos}/{len(calendar)} peças forjadas.")
-        print(f"[CRAFTSMAN] ========================================================\n")
+        print("[CRAFTSMAN] ========================================================\n")
         return True
 
     def fechar_conexao(self):
@@ -173,7 +171,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

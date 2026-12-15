@@ -1,10 +1,8 @@
 # modules/swipefile/worker_newsletters.py
-import sys
 import os
 import imaplib
 import email
 from email.header import decode_header
-from datetime import datetime, timezone
 from bs4 import BeautifulSoup
 import markdownify
 from sqlalchemy.exc import SQLAlchemyError
@@ -13,7 +11,6 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from database.connection import SessionLocal
 from database.models import SwipeSource, SwipeAsset
-from config.settings import settings
 
 class InboxGhostWorker:
     """
@@ -34,7 +31,6 @@ class InboxGhostWorker:
             "thehustle.co": {"name": "The Hustle", "market": "US", "category": "Newsletter"},
             "bensettle.com": {"name": "Ben Settle", "market": "US", "category": "Email Marketing (Aggressive)"},
             "thenewscc.com.br": {"name": "The News", "market": "BR", "category": "Newsletter"},
-            "blog.pablomarcal.com.br": {"name": "Marçal", "market": "BR", "category": "Newsletter"},
             "blog.pablomarcal.com.br": {"name": "Marçal", "market": "BR", "category": "Newsletter"},
         }
 
@@ -84,14 +80,15 @@ class InboxGhostWorker:
 
     def _decode_string(self, s):
         """Decodifica os cabeçalhos bizarros do protocolo de e-mail."""
-        if not s: return ""
+        if not s:
+            return ""
         decoded_list = decode_header(s)
         text_parts = []
         for content, charset in decoded_list:
             if isinstance(content, bytes):
                 try:
                     text_parts.append(content.decode(charset or 'utf-8'))
-                except:
+                except Exception:
                     text_parts.append(content.decode('latin-1', errors='ignore'))
             else:
                 text_parts.append(content)
@@ -192,8 +189,10 @@ class InboxGhostWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = InboxGhostWorker()
     worker.extract_emails()

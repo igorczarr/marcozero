@@ -8,11 +8,9 @@ Imagens em página inteira com textura de grain (analógico) e tipografia sobrep
 """
 import os
 import sys
-import json
-from typing import Optional, Dict, Any, List
-from datetime import datetime
+from typing import Optional
 from fpdf import FPDF
-from PIL import Image, ImageChops, ImageEnhance
+from PIL import Image
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')

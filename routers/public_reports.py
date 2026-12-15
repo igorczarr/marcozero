@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import secrets
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -128,7 +128,7 @@ def get_public_shared_report(share_token: str, db: Session = Depends(get_db)):
         db.query(PublicSharedReport)
         .filter(
             PublicSharedReport.share_token == share_token.strip(),
-            PublicSharedReport.is_active == True,
+            PublicSharedReport.is_active.is_(True),
         )
         .first()
     )

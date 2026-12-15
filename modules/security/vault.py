@@ -18,13 +18,15 @@ class OrionVault:
 
     def encrypt(self, plain_text: str) -> str:
         """Tranca o dado."""
-        if not plain_text: return None
+        if not plain_text:
+            return None
         encrypted_bytes = self._fernet.encrypt(plain_text.encode('utf-8'))
         return encrypted_bytes.decode('utf-8')
 
     def decrypt(self, encrypted_text: str) -> str:
         """Destranca o dado."""
-        if not encrypted_text: return None
+        if not encrypted_text:
+            return None
         try:
             decrypted_bytes = self._fernet.decrypt(encrypted_text.encode('utf-8'))
             return decrypted_bytes.decode('utf-8')

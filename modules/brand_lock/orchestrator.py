@@ -1,8 +1,5 @@
 # modules/brand_lock/orchestrator.py
-import sys
-import os
 import time
-from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH

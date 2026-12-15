@@ -4,8 +4,7 @@ Sofisticação de Mercado (Schwartz 1..5) e SWOT/ERRC Quantificados (`gap_field.
 """
 from __future__ import annotations
 
-import math
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Sequence
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer

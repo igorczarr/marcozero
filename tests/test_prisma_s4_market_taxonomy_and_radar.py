@@ -51,7 +51,7 @@ from modules.prisma_engine.collectors.base import Collector, RawSignal
 from modules.prisma_engine.lake import PrismaDataLake
 from modules.prisma_engine.pipeline import PrismaPipeline
 from modules.prisma_engine.schema_init import ensure_prisma_v3_s1_schema
-from modules.prisma_engine.subniche_memory import build_cached_system_prompt_prefix, load_subniche_pre_study
+from modules.prisma_engine.subniche_memory import build_cached_system_prompt_prefix
 from modules.prisma_engine.swipe_selector import select_swipe
 from modules.prisma_engine.taxonomy import get_public_taxonomy_tree, resolve_or_register_subniche
 from modules.prisma_engine.vector_store import PrismaVectorStore

@@ -1,6 +1,5 @@
 import instaloader
 import urllib.parse
-import os
 
 # Configuração
 TARGET_USERNAME = "sofs.valentini"
@@ -16,7 +15,7 @@ def manual_session_injection():
     # CORREÇÃO 1: Decodificação da URL (Transforma %3A em :)
     session_id = urllib.parse.unquote(raw_session_id)
     
-    print(f"\n⚙️  Processando Cookie...")
+    print("\n⚙️  Processando Cookie...")
     
     # CORREÇÃO 2: User-Agent de Desktop (Windows/Chrome)
     # Isso alinha a "identidade" do robô com a origem do cookie

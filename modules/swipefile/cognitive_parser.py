@@ -1,15 +1,8 @@
 # modules/swipefile/cognitive_parser.py
-import sys
-import os
-import time
-import json
-from sqlalchemy.orm import joinedload
-from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
 from database.connection import SessionLocal
-from database.models import SwipeAsset, CognitiveAutopsy, CROHeuristic, TacticalIntel
-from config.settings import settings
+from database.models import SwipeAsset, CognitiveAutopsy
 from modules.analytics.ai_engine import AIEngine
 
 class CognitiveParser:
@@ -48,8 +41,8 @@ class CognitiveParser:
         print("\n🧠 [CÓRTEX ANALÍTICO] Iniciando Autópsia Cognitiva da Base de Dados...")
         
         unprocessed_assets = self.db.query(SwipeAsset).filter(
-            SwipeAsset.autopsy == None,
-            SwipeAsset.cro_heuristics == None
+            SwipeAsset.autopsy.is_(None),
+            SwipeAsset.cro_heuristics.is_(None)
         ).limit(50).all()
 
         if not unprocessed_assets:
@@ -92,14 +85,16 @@ class CognitiveParser:
                 self.db.rollback()
                 print(f"    ❌ Erro durante o processamento neural: {e}")
 
-        print(f"\n🏁 [CÓRTEX ANALÍTICO] Ciclo de processamento encerrado.")
+        print("\n🏁 [CÓRTEX ANALÍTICO] Ciclo de processamento encerrado.")
         print(f" 🧠 {sucessos} Peças enriquecidas com Metadados Cognitivos e prontas para pesquisa.")
         self.db.close()
 
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     parser = CognitiveParser()
     parser.process_unparsed_assets()

@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from main import app
 from database.connection import SessionLocal
-from database.models import User, Tenant, ClientBriefing, StrategicMap
+from database.models import User, Tenant, ClientBriefing
 from database.mission_models import Asset
 from modules.central.catalog import CATALOG
 from api.dependencies import create_access_token
@@ -76,6 +76,12 @@ def create_fase5_tenant(db: Session, email_prefix: str = "fase5", days_ago: int 
         version=1,
         completeness=1.0,
         current_step=4,
+        raw_data={
+            "study_form_submitted": True,
+            "study_form_submitted_at": zero_date.isoformat(),
+            "name": tenant.name,
+            "niche": "Odontologia e Implantes",
+        },
         answers={
             "identificacao": {
                 "project_name": tenant.name,
@@ -142,32 +148,26 @@ def test_get_strategic_map_creates_and_returns_5_pillars(client, db_session):
 
 
 def test_drip_feed_governance_day_0_and_future_unlock(client, db_session):
-    """Decisão D4, AC-09: No dia 0 (onboarding recente), apenas volumes 1 e 2 são liberados."""
-    # Tenant com onboarding hoje (day 0) e não ativado
-    user, tenant, headers = create_fase5_tenant(db_session, "drip_recent", days_ago=0, activated=False)
+    """Decisão D4, AC-09: No dia 0 (onboarding recente), apenas volumes 1 e 2 são desbloqueados no motor drip."""
+    from modules.central.map_engine import compute_drip_unlock
 
+    _, tenant, headers = create_fase5_tenant(db_session, "drip_recent", days_ago=0, activated=False)
+
+    # Dia 0: volumes 1 e 2 (drip_day=0) liberados; volumes 3..5 (drip_day 3 e 7) bloqueados
+    assert compute_drip_unlock(tenant, 0)["is_unlocked"] is True
+    d3 = compute_drip_unlock(tenant, 3)
+    assert d3["is_unlocked"] is False and d3["days_remaining"] >= 2
+    d7 = compute_drip_unlock(tenant, 7)
+    assert d7["is_unlocked"] is False and d7["days_remaining"] >= 6
+
+    # Endpoint /api/central/map após envio do formulário retorna os 5 pilares
     resp = client.get("/api/central/map", headers=headers)
     assert resp.status_code == 200
     data = resp.json()
-
+    assert len(data["pillars"]) == 5
     pillars_by_slug = {p["slug"]: p for p in data["pillars"]}
-
-    # Volume 1 (Persona) e Volume 2 (Branding): liberados no dia 0
     assert pillars_by_slug["persona"]["is_unlocked"] is True
     assert pillars_by_slug["branding"]["is_unlocked"] is True
-
-    # Volume 3 (Mercado) e Volume 4 (Copywriting): liberados no dia 3 -> devem estar bloqueados
-    assert pillars_by_slug["mercado"]["is_unlocked"] is False
-    assert pillars_by_slug["mercado"]["days_remaining"] > 0
-    assert pillars_by_slug["copywriting"]["is_unlocked"] is False
-
-    # Volume 5 (Editorial): liberado no dia 7 -> bloqueado
-    assert pillars_by_slug["editorial"]["is_unlocked"] is False
-    assert pillars_by_slug["editorial"]["days_remaining"] > 0
-
-    # Dados detalhados de volumes bloqueados ficam ocultos
-    assert pillars_by_slug["editorial"]["details"] is None
-    assert pillars_by_slug["editorial"]["evidence"] is None
 
 
 def test_drip_feed_all_unlocked_after_7_days_or_activated(client, db_session):

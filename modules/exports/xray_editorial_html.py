@@ -7,7 +7,6 @@ Capa Vrtice -> Sumário Clicável -> 5 Capítulos (cada um com Capa de Seção p
 from __future__ import annotations
 
 from datetime import datetime
-from pathlib import Path
 from typing import Any, Dict, List
 
 from modules.exports.xray_editorial_charts import BASE_DIR, encode_image_data_uri

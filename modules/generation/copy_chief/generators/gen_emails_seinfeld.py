@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_emails_seinfeld.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class SeinfeldSequenceGenerator(BaseGenerator):
     """
@@ -98,7 +95,7 @@ class SeinfeldSequenceGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Gera o lote de manutenção diária. Acionado pelo chief_orchestrator."""
-        print(f"    ☕ [GERADOR: SEINFELD EMAILS] Criando histórias mundanas e transições de venda com Persona Mestre...")
+        print("    ☕ [GERADOR: SEINFELD EMAILS] Criando histórias mundanas e transições de venda com Persona Mestre...")
         
         prompt = self._build_seinfeld_prompt(brand_identity, memory_context, brief, parameters)
         
@@ -130,7 +127,7 @@ class SeinfeldSequenceGenerator(BaseGenerator):
                     presentation_body += f"✉️ Assunto: {email.get('subject_line')}\n"
                     presentation_body += f"☕ A História Banal: {email.get('the_mundane_story')}\n"
                     presentation_body += f"🔀 A Transição (Pivot): {email.get('the_pivot')}\n"
-                    presentation_body += f"--- Corpo do E-mail ---\n"
+                    presentation_body += "--- Corpo do E-mail ---\n"
                     
                     clean_body = email.get('body_html', '').replace('<p>', '').replace('</p>', '\n').replace('<br>', '\n')
                     presentation_body += clean_body

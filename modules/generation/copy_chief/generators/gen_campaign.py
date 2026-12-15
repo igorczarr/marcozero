@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_campaign.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class CampaignGenerator(BaseGenerator):
     """
@@ -98,7 +95,7 @@ class CampaignGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Orquestra o Master Blueprint. Acionado pelo chief_orchestrator."""
-        print(f"    🗺️ [GERADOR: CAMPAIGN GENERAL] Desenhando a Planta do Ecossistema Omnicanal...")
+        print("    🗺️ [GERADOR: CAMPAIGN GENERAL] Desenhando a Planta do Ecossistema Omnicanal...")
         
         prompt = self._build_campaign_prompt(brand_identity, memory_context, brief, parameters)
         

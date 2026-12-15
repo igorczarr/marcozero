@@ -1,13 +1,11 @@
 import sys
 import os
 import json
-from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
 from database.models import BrandDossier, BrandIdentity, AudienceIntel, ContentScript, ContentPlan, ContentPiece
 from modules.analytics.ai_engine import AIEngine
@@ -23,10 +21,10 @@ class ContentStrategist:
 
     def build_content_plan(self, tenant_id: int, period_type: str, period_label: str) -> bool:
         """Gera um plano de conteúdo estruturado para o período."""
-        print(f"\n[STRATEGIST] ========================================================")
+        print("\n[STRATEGIST] ========================================================")
         print(f"[STRATEGIST] INICIANDO PLANEJAMENTO ESTRATÉGICO - Tenant {tenant_id}")
         print(f"[STRATEGIST] Período: {period_label} ({period_type})")
-        print(f"[STRATEGIST] ========================================================\n")
+        print("[STRATEGIST] ========================================================\n")
         
         dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
         identity = self.db.query(BrandIdentity).filter(BrandIdentity.tenant_id == tenant_id).first()
@@ -170,9 +168,9 @@ class ContentStrategist:
                 print(f"    ✅ {len(assigned_script_ids)} scripts do Vault foram atribuídos ao calendário.")
                 
         print(f"    ✅ Plano {period_label} (v{current_version}) criado com sucesso!")
-        print(f"\n[STRATEGIST] ========================================================")
-        print(f"[STRATEGIST] PLANEJAMENTO CONCLUÍDO")
-        print(f"[STRATEGIST] ========================================================\n")
+        print("\n[STRATEGIST] ========================================================")
+        print("[STRATEGIST] PLANEJAMENTO CONCLUÍDO")
+        print("[STRATEGIST] ========================================================\n")
         return True
 
     def review_period_performance(self, tenant_id: int, period_label: str) -> bool:
@@ -207,7 +205,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

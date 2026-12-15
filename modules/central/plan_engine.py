@@ -27,7 +27,7 @@ from database.mission_models import (
 )
 from modules.central.catalog import CATALOG, CATALOG_VERSION
 from modules.central.journey_catalog import (
-    JOURNEY_MISSIONS, JOURNEY_VERSION, MONTH_01_META, MONTH_02_META, MONTH_03_META, MONTH_04_META, MONTH_05_META, MONTH_06_META, MONTH_07_META, MONTH_08_META, MONTH_09_META, MONTH_10_META, MONTH_11_META, MONTH_12_META, PHASES
+    JOURNEY_MISSIONS, MONTH_01_META, MONTH_02_META, MONTH_03_META, MONTH_04_META, MONTH_05_META, MONTH_06_META, MONTH_07_META, MONTH_08_META, MONTH_09_META, MONTH_10_META, MONTH_11_META, MONTH_12_META, PHASES
 )
 from modules.central.signals import compute_signals, evaluate_trigger, matched_signals
 
@@ -1003,7 +1003,6 @@ def mission_dict(m: ClientMission, full: bool = False) -> Dict[str, Any]:
         "month": (m.week - 1) // 4 + 1,
         "mission_role": (c.get("help") or {}).get("mission_role") if isinstance(c.get("help"), dict) else None,
         "intensity_tier": (c.get("help") or {}).get("intensity_tier") if isinstance(c.get("help"), dict) else None,
-        "month": (m.week - 1) // 4 + 1,
     }
     if full:
         indicator = c.get("indicator")

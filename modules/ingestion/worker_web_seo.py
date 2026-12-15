@@ -1,6 +1,4 @@
 # modules/ingestion/worker_web_seo.py
-import sys
-import os
 import json
 import time
 import requests
@@ -44,12 +42,13 @@ class WebSEOPhantomWorker:
             parsed = urlparse(url)
             domain = parsed.netloc.replace("www.", "")
             return domain
-        except:
+        except Exception:
             return url
 
     def _search_serper(self, query: str, gl: str, hl: str) -> list:
         """FASE 1: Radar Serper. Encontra quem domina a palavra-chave no mercado alvo."""
-        if not self.serper_key: return []
+        if not self.serper_key:
+            return []
         
         url = "https://google.serper.dev/search"
         payload = json.dumps({"q": query, "gl": gl, "hl": hl, "num": 3})
@@ -73,7 +72,8 @@ class WebSEOPhantomWorker:
 
     def _extract_vsl_firecrawl(self, url: str) -> str:
         """FASE 2: Infiltração Firecrawl. Transforma a Landing Page em Markdown puro."""
-        if not self.firecrawl_key: return "Firecrawl API Key ausente."
+        if not self.firecrawl_key:
+            return "Firecrawl API Key ausente."
         
         # Firecrawl SDK (Modo Scrape simples)
         api_url = "https://api.firecrawl.dev/v1/scrape"
@@ -103,7 +103,7 @@ class WebSEOPhantomWorker:
             # builtwith roda 100% localmente e é gratuito
             tech_stack = builtwith.parse(url)
             return tech_stack
-        except Exception as e:
+        except Exception:
             return {"error": "Blindagem Anti-Bot detetada ou timeout."}
 
     def run_global_recon(self, tenant_id: int):
@@ -117,7 +117,8 @@ class WebSEOPhantomWorker:
             return
 
         keywords = [k.strip() for k in tenant.keywords.split(',')]
-        if not keywords: return
+        if not keywords:
+            return
 
         # Para poupar créditos MVP, pegamos apenas a Keyword principal do cliente
         core_keyword = keywords[0]
@@ -168,7 +169,7 @@ class WebSEOPhantomWorker:
                     self.db.add(intel)
                     self.db.commit()
                     intel_salvos += 1
-                    print(f"    ✅ Dossiê de Copy e Tech Stack arquivado com sucesso.")
+                    print("    ✅ Dossiê de Copy e Tech Stack arquivado com sucesso.")
                 except SQLAlchemyError as e:
                     self.db.rollback()
                     print(f"    ❌ Erro ao salvar inteligência de {domain}: {e}")
@@ -184,8 +185,10 @@ class WebSEOPhantomWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = WebSEOPhantomWorker()
     # Teste: Assumindo que o Tenant ID 1 existe e tem a keyword "Mentoria Financeira"

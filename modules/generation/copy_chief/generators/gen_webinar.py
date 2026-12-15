@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_webinar.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class WebinarGenerator(BaseGenerator):
     """
@@ -112,7 +109,7 @@ class WebinarGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Gera o roteiro de webinar. Acionado pelo chief_orchestrator."""
-        print(f"    🎤 [GERADOR: WEBINAR] Orquestrando o evento ao vivo com Persona Mestre...")
+        print("    🎤 [GERADOR: WEBINAR] Orquestrando o evento ao vivo com Persona Mestre...")
         
         prompt = self._build_webinar_prompt(brand_identity, memory_context, brief, parameters)
         

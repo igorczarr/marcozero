@@ -1,4 +1,4 @@
-from typing import Dict, Any, List
+from typing import Dict, Any
 from modules.scrapers.base_scraper import BaseScraper
 from modules.processing.data_cleaner import DataCleaner
 

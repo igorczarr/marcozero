@@ -1,6 +1,4 @@
 # modules/generation/copy_chief/generators/gen_funnel_oto.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
@@ -10,7 +8,6 @@ from modules.generation.copy_chief.base_generator import BaseGenerator
 
 
 # A Importação da Alma da Máquina
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class OTOFunnelGenerator(BaseGenerator):
     """
@@ -93,7 +90,7 @@ class OTOFunnelGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Gera o funil de pós-venda. Acionado pelo chief_orchestrator."""
-        print(f"    📈 [GERADOR: OTO FUNNEL] Calculando maximização de LTV com Persona Mestre...")
+        print("    📈 [GERADOR: OTO FUNNEL] Calculando maximização de LTV com Persona Mestre...")
         
         prompt = self._build_oto_prompt(brand_identity, memory_context, brief, parameters)
         

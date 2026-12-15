@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
-from database.models import Tenant, BrandDossier, AudienceIntel, ContentScript, ContentPlan, ContentPiece, Post
+from database.models import Tenant, BrandDossier, AudienceIntel, ContentScript, ContentPlan
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
@@ -55,10 +55,6 @@ def generate_plans_for_tenant(db: Session, tenant: Tenant):
     posts = []
     
     # Format data for prompt
-    dossier_data = {
-        "persona_profile": dossier.persona_profile if dossier else {},
-        "cult_branding": dossier.cult_branding if dossier else {}
-    }
     
     intel_data = [
         {"type": i.intel_type, "topic": i.topic, "description": i.description, "score": i.relevance_score or 0} for i in intel_records

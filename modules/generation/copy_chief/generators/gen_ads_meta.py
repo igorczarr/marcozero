@@ -1,13 +1,10 @@
 # modules/generation/copy_chief/generators/gen_ads_meta.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
 
 # A Importação da Alma da Máquina e da Base
 from modules.generation.copy_chief.base_generator import BaseGenerator
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class MetaAdsGenerator(BaseGenerator):
     """
@@ -86,7 +83,7 @@ class MetaAdsGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Ataque aos Leilões. Executado pelo chief_orchestrator."""
-        print(f"    🎯 [GERADOR: META ADS] Extraindo ângulos visuais e copy oblíqua com Persona Mestre...")
+        print("    🎯 [GERADOR: META ADS] Extraindo ângulos visuais e copy oblíqua com Persona Mestre...")
         
         prompt = self._build_ads_prompt(brand_identity, memory_context, brief, parameters)
         sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."

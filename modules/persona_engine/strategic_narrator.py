@@ -14,14 +14,13 @@ Frameworks Integrados:
 import os
 import sys
 import json
-from datetime import datetime
 from typing import Dict, Any, Optional
 from openai import OpenAI
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-NARRATOR_SYSTEM_PROMPT = f"""Você é o Diretor Global de Inteligência Científica e Estratégia Comportamental de uma operação de 8 dígitos.
+NARRATOR_SYSTEM_PROMPT = """Você é o Diretor Global de Inteligência Científica e Estratégia Comportamental de uma operação de 8 dígitos.
 Sua missão é construir um MASTER MARKETING INTELLIGENCE que seja o documento comercial mais profundo, sério e academicamente denso que um time de marketing já viu. Não queremos palavras soltas; queremos uma TESE DE MERCADO inquebrável.
 
 [O NOVO OBJETO DE ESTUDO E PROFUNDIDADE ACADÊMICA]
@@ -195,7 +194,7 @@ Sua tarefa: Escrever um documento Markdown GIGANTESCO E DENSO, seguindo exatamen
             
             usage = response.usage
             
-            print(f"[StrategicNarrator] ✅ Dossiê gerado com sucesso!")
+            print("[StrategicNarrator] ✅ Dossiê gerado com sucesso!")
             print(f"   -> Tokens: {usage.total_tokens if usage else 'N/A'}")
             print(f"   -> Tamanho: {len(dossier_md)} caracteres (~{len(dossier_md.split())} palavras)")
             

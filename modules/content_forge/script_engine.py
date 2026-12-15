@@ -7,7 +7,6 @@ from dotenv import load_dotenv
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
 from database.models import SwipeAsset, CognitiveAutopsy, BrandDossier, ContentScript
 from modules.analytics.ai_engine import AIEngine
@@ -107,14 +106,14 @@ class ScriptForgeEngine:
 
     def process_all_pending(self, tenant_id: int, limit: int = 20):
         """Processa autópsias que ainda não têm scripts derivados para um tenant."""
-        print(f"\n[FORGE] ========================================================")
+        print("\n[FORGE] ========================================================")
         print(f"[FORGE] INICIANDO SCRIPT ENGINE (Lote de {limit}) - Tenant {tenant_id}")
-        print(f"[FORGE] ========================================================\n")
+        print("[FORGE] ========================================================\n")
         
         # Buscar autópsias que não estão referenciadas em ContentScript
         pending_autopsies = self.db.query(CognitiveAutopsy).outerjoin(
             ContentScript, CognitiveAutopsy.id == ContentScript.autopsy_id
-        ).filter(ContentScript.id == None).limit(limit).all()
+        ).filter(ContentScript.id.is_(None)).limit(limit).all()
         
         if not pending_autopsies:
             print("    ✅ Nenhuma nova autópsia pendente para forjar scripts.")
@@ -147,7 +146,7 @@ class ScriptForgeEngine:
                         self.db.add(new_script)
                     self.db.commit()
                     sucessos += 1
-                    print(f"      ✅ Scripts guardados no Vault (Reel, Carousel, Static).")
+                    print("      ✅ Scripts guardados no Vault (Reel, Carousel, Static).")
                 except Exception as e:
                     print(f"      ❌ Erro ao persistir scripts: {e}")
                     self.db.rollback()
@@ -156,9 +155,9 @@ class ScriptForgeEngine:
                 
             time.sleep(1.5) # Rate limit
             
-        print(f"\n[FORGE] ========================================================")
+        print("\n[FORGE] ========================================================")
         print(f"[FORGE] FORJA ENCERRADA. {sucessos} cartas processadas com sucesso.")
-        print(f"[FORGE] ========================================================\n")
+        print("[FORGE] ========================================================\n")
         
     def fechar_conexao(self):
         self.db.close()
@@ -167,7 +166,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

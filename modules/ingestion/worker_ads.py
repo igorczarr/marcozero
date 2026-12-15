@@ -1,9 +1,6 @@
 # modules/ingestion/worker_ads.py
-import sys
-import os
 import time
 import re
-import json
 from datetime import datetime, timezone
 from sqlalchemy.exc import SQLAlchemyError
 from apify_client import ApifyClient
@@ -39,7 +36,8 @@ class CapitalAlchemistWorker:
         Remove UTMs de rastreamento, links poluídos e HTML injetado, 
         deixando apenas a psicologia de vendas pura para a nossa IA ler.
         """
-        if not raw_text: return ""
+        if not raw_text:
+            return ""
         # Remove URLs (especialmente com fbclid e utm_source)
         clean_text = re.sub(r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+', '', raw_text)
         # Limpa quebras de linha duplas excessivas
@@ -65,8 +63,8 @@ class CapitalAlchemistWorker:
         # 1. Alvos Locais (Concorrentes Diretos do Cliente)
         tracked_profiles = self.db.query(TrackedProfile).filter(
             TrackedProfile.tenant_id == tenant_id, 
-            TrackedProfile.is_active == True,
-            TrackedProfile.is_client_account == False
+            TrackedProfile.is_active.is_(True),
+            TrackedProfile.is_client_account.is_(False)
         ).all()
         
         target_pages = [p.username for p in tracked_profiles if p.username]
@@ -111,7 +109,7 @@ class CapitalAlchemistWorker:
             time.sleep(3)
 
         self.db.close()
-        print(f"\n🏁 [O ALQUIMISTA] Extração Financeira Finalizada.")
+        print("\n🏁 [O ALQUIMISTA] Extração Financeira Finalizada.")
 
     def _process_and_filter_ads(self, items: list, tenant_id: int, market: str):
         """
@@ -124,7 +122,8 @@ class CapitalAlchemistWorker:
 
         for ad in items:
             start_date_str = ad.get('startDate')
-            if not start_date_str: continue
+            if not start_date_str:
+                continue
 
             # Normalização de Data do Meta Ads
             try:
@@ -228,8 +227,10 @@ class CapitalAlchemistWorker:
 # =====================================================================
 if __name__ == "__main__":
     from database.connection import init_db
-    try: init_db()
-    except: pass
+    try:
+        init_db()
+    except Exception:
+        pass
     
     worker = CapitalAlchemistWorker()
     worker.run_financial_recon(tenant_id=1)

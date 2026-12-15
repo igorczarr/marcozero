@@ -6,7 +6,7 @@ from sqlalchemy.exc import OperationalError, ProgrammingError, IntegrityError
 
 # Importações Fundacionais
 from api.dependencies import get_db, get_current_user
-from api.schemas import TenantCreate, TenantResponse, ExternalBriefingSubmit
+from api.schemas import ExternalBriefingSubmit, TenantCreate, TenantUpdate
 from api.utils import clean_db_username, generate_initials
 from database.models import User, Tenant, TrackedProfile, Persona, ClientBriefing
 
@@ -221,7 +221,7 @@ def add_new_client(
 # =====================================================================
 # ROTA 4: FRONTEND INTERNO - Edição de Cliente (Update)
 # =====================================================================
-from api.schemas import TenantUpdate
+
 
 @router.put("/tenants/{tenant_id}")
 def update_tenant(
@@ -240,20 +240,27 @@ def update_tenant(
         update_data = data.model_dump(exclude_unset=True)
         
         # Atualização dos campos simples
-        if 'name' in update_data: tenant.name = update_data['name']
-        if 'social_handle' in update_data: tenant.social_handle = clean_db_username(update_data['social_handle'])
-        if 'niche' in update_data: tenant.niche = update_data['niche']
-        if 'keywords' in update_data: tenant.keywords = update_data['keywords']
-        if 'falsa_crenca' in update_data: tenant.falsa_crenca = update_data['falsa_crenca']
-        if 'maior_medo' in update_data: tenant.maior_medo = update_data['maior_medo']
-        if 'transformacao_desejada' in update_data: tenant.transformacao_desejada = update_data['transformacao_desejada']
+        if 'name' in update_data:
+            tenant.name = update_data['name']
+        if 'social_handle' in update_data:
+            tenant.social_handle = clean_db_username(update_data['social_handle'])
+        if 'niche' in update_data:
+            tenant.niche = update_data['niche']
+        if 'keywords' in update_data:
+            tenant.keywords = update_data['keywords']
+        if 'falsa_crenca' in update_data:
+            tenant.falsa_crenca = update_data['falsa_crenca']
+        if 'maior_medo' in update_data:
+            tenant.maior_medo = update_data['maior_medo']
+        if 'transformacao_desejada' in update_data:
+            tenant.transformacao_desejada = update_data['transformacao_desejada']
         
         # Para atualizações mais complexas como Personas e Competitors,
         # poderíamos recriar as relações, mas para este MVP de edição,
         # vamos atualizar apenas se passados.
         if 'competitors' in update_data and update_data['competitors']:
             # Limpa e recria concorrentes deste tenant
-            db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account == False).delete()
+            db.query(TrackedProfile).filter(TrackedProfile.tenant_id == tenant.id, TrackedProfile.is_client_account.is_(False)).delete()
             for comp in update_data['competitors'].split(","):
                 comp_clean = clean_db_username(comp)
                 if comp_clean:

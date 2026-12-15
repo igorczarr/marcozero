@@ -52,3 +52,45 @@ norecursedirs = [
     "data",
     "Galeria",
 ]
+
+[tool.ruff]
+extend-exclude = [
+    "archive",
+    "scratch",
+    "backup",
+    "storage",
+    "data",
+    "Galeria",
+    "frontend",
+    "node_modules",
+    ".agent",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_fase8_journey.py" = ["F811"]
+"tests/test_fase9_kanban_sync.py" = ["F811"]
+"tests/test_fase10_studio_attribution.py" = ["F811"]
+"alembic/env.py" = ["E402"]
+"main.py" = ["E402"]
+"queue_worker.py" = ["E402"]
+"modules/campaign_engine/forge_orchestrator.py" = ["E402"]
+"modules/campaign_engine/worker_campaign_architect.py" = ["E402"]
+"modules/content_forge/worker_content_fusion.py" = ["E402"]
+"modules/exports/persona_pdf_engine.py" = ["E402"]
+"modules/exports/vrtice_pdf_generator.py" = ["E402"]
+"modules/orchestrator_marketing_plan.py" = ["E402"]
+"modules/persona_engine/deep_persona_pipeline.py" = ["E402"]
+"modules/persona_engine/enrich_dataset_and_rerun.py" = ["E402"]
+"modules/persona_engine/orchestrator.py" = ["E402"]
+"modules/swipefile/build_curated_library.py" = ["E402"]
+"modules/swipefile/rebuild_curation_master.py" = ["E402"]
+"modules/workers/apify_worker.py" = ["E402"]
+"modules/workers/worker_audience_intel.py" = ["E402"]
+"modules/workers/worker_content_strategist.py" = ["E402"]
+"modules/workers/worker_engagement_scraper.py" = ["E402"]
+"scripts/create_library_item_studies_table.py" = ["E402"]
+"scripts/provision_asaas_links.py" = ["E402"]
+"scripts/save_letter_transcription.py" = ["E402"]
+"scripts/setup_central.py" = ["E402"]
+"scripts/sync_asaas_pricing.py" = ["E402"]
+"scripts/verify_central.py" = ["E402"]

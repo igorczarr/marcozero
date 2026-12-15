@@ -58,7 +58,6 @@ from modules.prisma_intel.international_arbitrage import (
     generate_international_opportunity_briefs,
 )
 from modules.prisma_intel.seasonality_trends import (
-    compute_predictive_seasonality_and_bursts,
     mann_kendall_trend_test,
 )
 from modules.studio.calendar_engine import build_commercial_calendar_window

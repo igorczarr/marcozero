@@ -1,11 +1,10 @@
 import uuid
 import pyotp
-from datetime import datetime, timezone, timedelta
 from fastapi.testclient import TestClient
 from main import app
 from database.connection import SessionLocal
 from database.models import User
-from api.utils import get_password_hash, verify_password
+from api.utils import get_password_hash
 
 client = TestClient(app)
 

@@ -25,7 +25,7 @@ def get_oracle_predictions(tenant_id: int, db: Session = Depends(get_db), curren
 
     profile = db.query(TrackedProfile).filter(
         TrackedProfile.tenant_id == tenant.id, 
-        TrackedProfile.is_client_account == True
+        TrackedProfile.is_client_account.is_(True)
     ).first()
     
     username_limpo = clean_db_username(profile.username if profile else tenant.social_handle)
@@ -57,9 +57,12 @@ def get_oracle_predictions(tenant_id: int, db: Session = Depends(get_db), curren
         predicted_growth = int((beta_1 * 30) * 0.8)
         
         # Classificação baseada na taxa de ganho diário
-        if beta_1 > 10: audience_quality = "Em Escala"
-        elif beta_1 > 0: audience_quality = "Aquecida"
-        else: audience_quality = "Fria/Estagnada"
+        if beta_1 > 10:
+            audience_quality = "Em Escala"
+        elif beta_1 > 0:
+            audience_quality = "Aquecida"
+        else:
+            audience_quality = "Fria/Estagnada"
         
     # =====================================================================
     # 2. ANÁLISE DE FADIGA DE FORMATO (Regressão de Engajamento)
@@ -107,14 +110,14 @@ def get_oracle_predictions(tenant_id: int, db: Session = Depends(get_db), curren
                 highest_growth = growth
                 best_format = fmt
             
-            status = "Em Ascensão" if growth > 5 else "Estagnado" if growth > -5 else "Fadiga Alta"
+            fmt_status = "Em Ascensão" if growth > 5 else "Estagnado" if growth > -5 else "Fadiga Alta"
             forecast = f"+{int(growth)}% Tração" if growth > 0 else f"{int(growth)}% Tração"
             rec = "Dobrar frequência" if growth > 5 else "Manter monitoramento" if growth > -5 else "Pausar formato"
             
             fatigue_data.append({
                 "id": fmt.lower(),
                 "format": fmt,
-                "status": status,
+                "status": fmt_status,
                 "forecast": forecast,
                 "recommendation": rec,
                 "growth": round(growth, 1)

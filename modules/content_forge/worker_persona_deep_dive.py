@@ -1,14 +1,11 @@
 import sys
 import os
 import json
-import time
-from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 from database.connection import SessionLocal, init_db
 from database.models import BrandDossier, PersonaDossier, SocialInsight, AudienceIntel
 from modules.analytics.ai_engine import AIEngine
@@ -25,9 +22,9 @@ class PersonaDeepDiveWorker:
 
     def deep_dive(self, tenant_id: int) -> bool:
         """Executa a imersão profunda na persona e salva os insights."""
-        print(f"\n[DEEP DIVE] ========================================================")
+        print("\n[DEEP DIVE] ========================================================")
         print(f"[DEEP DIVE] INICIANDO ANTROPÓLOGO CULTURAL - Tenant {tenant_id}")
-        print(f"[DEEP DIVE] ========================================================\n")
+        print("[DEEP DIVE] ========================================================\n")
         
         brand_dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
         persona_dossiers = self.db.query(PersonaDossier).filter(PersonaDossier.tenant_id == tenant_id).all()
@@ -122,9 +119,9 @@ class PersonaDeepDiveWorker:
                 
         self.db.commit()
         print(f"    ✅ {sucessos} insights atômicos persistidos com sucesso.")
-        print(f"\n[DEEP DIVE] ========================================================")
-        print(f"[DEEP DIVE] ANTROPOLOGIA CONCLUÍDA")
-        print(f"[DEEP DIVE] ========================================================\n")
+        print("\n[DEEP DIVE] ========================================================")
+        print("[DEEP DIVE] ANTROPOLOGIA CONCLUÍDA")
+        print("[DEEP DIVE] ========================================================\n")
         return True
 
     def fechar_conexao(self):
@@ -134,7 +131,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

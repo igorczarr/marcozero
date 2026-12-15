@@ -1,8 +1,6 @@
 # modules/persona_engine/extractors/reddit_extractor.py
 import os
-import sys
 import time
-import json
 import re
 import logging
 from typing import List, Dict, Any, Optional

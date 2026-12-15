@@ -12,9 +12,8 @@ from sqlalchemy import desc
 
 from api.dependencies import get_current_user, get_db
 from api.utils import clean_db_username
-from database.connection import SessionLocal
 from database.models import (
-    ClientBriefing, DirectMessage, Tenant, User, BrandAsset,
+    ClientBriefing, Tenant, User, BrandAsset,
     PageVersion, PageRevision, ProfileHistory, LinkpageEvent
 )
 from database.mission_models import Asset, SupportRequest
@@ -546,7 +545,7 @@ def get_portal_status(db: Session = Depends(get_db), current_user: User = Depend
     following = ig_real.get("following", ph.following if ph else 0)
     posts_count = ig_real.get("posts_count", ph.posts_count if ph else 0)
     eng_rate = ig_real.get("engagement_rate", 0.0)
-    page_clicks = db.query(LinkpageEvent).filter(LinkpageEvent.tenant_id == tenant.id, LinkpageEvent.is_bot == False).count()
+    page_clicks = db.query(LinkpageEvent).filter(LinkpageEvent.tenant_id == tenant.id, LinkpageEvent.is_bot.is_(False)).count()
 
     resolved_avatar = build_tenant_avatar_url(tenant, has_real_sync=bool(clean_ig or followers))
     if resolved_avatar:

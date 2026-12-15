@@ -1,19 +1,16 @@
 import sys
-import os
 import time
-import json
 import re
 import urllib.parse
-import traceback
 import requests
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Tuple
 try:
     from ddgs import DDGS
 except ImportError:
     from duckduckgo_search import DDGS
 
 try:
-    from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+    from playwright.sync_api import sync_playwright
     PLAYWRIGHT_AVAILABLE = True
 except ImportError:
     PLAYWRIGHT_AVAILABLE = False
@@ -174,7 +171,7 @@ class GoogleBusinessExtractor:
                     
                     # Scroll container to load reviews
                     # Maps review container usually has class `DxyBCb` or similar, but aria-label is safer
-                    review_elements_locator = page.locator(".jJc8Def") # generic class for review blocks, might change
+                    page.locator(".jJc8Def") # generic class for review blocks, might change
                     
                     # Try to find reviews generically by class or text
                     elements = page.locator("div[data-review-id]")

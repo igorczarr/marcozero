@@ -5,7 +5,6 @@ import json
 import time
 import logging
 from typing import List, Dict, Any, Optional
-from datetime import datetime, timezone
 from openai import OpenAI
 from sqlalchemy.orm import Session
 
@@ -284,7 +283,7 @@ Extraia todas as dores, desejos, objeções, falsas crenças, vocabulário e gol
         study.phase = "batch_analysis:completed"
         db.commit()
 
-        print(f"[BatchCommentAnalyzer] ✅ Análise de lotes concluída.")
+        print("[BatchCommentAnalyzer] ✅ Análise de lotes concluída.")
         print(f"   -> Dores extraídas: {len(aggregated_insights['pain_points'])}")
         print(f"   -> Desejos extraídos: {len(aggregated_insights['desires'])}")
         print(f"   -> Objeções extraídas: {len(aggregated_insights['objections'])}")

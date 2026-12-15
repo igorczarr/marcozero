@@ -17,7 +17,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 # Stopwords funcionais e ruído estrutural de coleta (PT/ES/EN + artefatos de busca)
 STOPWORDS_PT_EXTENDED: set[str] = {

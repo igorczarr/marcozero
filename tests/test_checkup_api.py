@@ -1,25 +1,42 @@
 import uuid
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from main import app
 from database.connection import SessionLocal
-from database.checkup_models import CheckupSession, CheckupResult, Contact, ConsentLog
+from modules.checkup.seed import seed_checkup_questionnaire_v1
+from routers.funnel import router as legacy_funnel_router
 
 client = TestClient(app)
 
 
+@pytest.fixture(autouse=True, scope="module")
+def _seed_checkup_questionnaire():
+    db = SessionLocal()
+    try:
+        seed_checkup_questionnaire_v1(db)
+    finally:
+        db.close()
+
+
 def test_legacy_funnel_endpoints_return_410_gone():
-    """Valida D1 §5.5 e Critério 13: endpoints antigos respondem 410 Gone."""
-    res1 = client.post("/api/funnel/diagnostic", json={})
+    """Valida D1 §5.5 e Critério 13: router legado desativado na app (404) e retorna 410 Gone quando montado."""
+    assert client.post("/api/funnel/diagnostic", json={}).status_code == 404
+
+    funnel_app = FastAPI()
+    funnel_app.include_router(legacy_funnel_router)
+    funnel_client = TestClient(funnel_app)
+
+    res1 = funnel_client.post("/api/funnel/diagnostic", json={})
     assert res1.status_code == 410
 
-    res2 = client.post("/api/funnel/track-action", json={})
+    res2 = funnel_client.post("/api/funnel/track-action", json={})
     assert res2.status_code == 410
 
-    res3 = client.get("/api/funnel/diagnostic/any-uuid")
+    res3 = funnel_client.get("/api/funnel/diagnostic/any-uuid")
     assert res3.status_code == 410
 
-    res4 = client.get("/api/funnel/admin/leads")
+    res4 = funnel_client.get("/api/funnel/admin/leads")
     assert res4.status_code == 410
 
 

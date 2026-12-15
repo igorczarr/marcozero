@@ -1,8 +1,6 @@
 # modules/workers/worker_showrunner.py
-import sys
 import os
 import json
-from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 # Ajuste de PATH
@@ -20,10 +18,10 @@ class ShowrunnerWorker:
             os.environ["OPENAI_API_KEY"] = openai_api_key
 
     def generate_master_narrative(self, tenant_id: int, product_brief: str = ""):
-        print(f"\n🎬 ========================================================")
+        print("\n🎬 ========================================================")
         print(f"🎬 INICIANDO THE SHOWRUNNER (Tenant {tenant_id})")
-        print(f"🎬 Orquestrando a Narrativa Final de Vendas...")
-        print(f"🎬 ========================================================\n")
+        print("🎬 Orquestrando a Narrativa Final de Vendas...")
+        print("🎬 ========================================================\n")
 
         # 1. Carregar a Base de Inteligência
         dossier = self.db.query(BrandDossier).filter(BrandDossier.tenant_id == tenant_id).first()
@@ -123,7 +121,7 @@ if __name__ == "__main__":
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

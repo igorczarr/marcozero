@@ -115,9 +115,9 @@ class ContentPlanPDFExporter:
 
     def export_monthly_plan(self, tenant_id: int, plan_id: int) -> str:
         """Gera o PDF com a estratégia e as peças forjadas."""
-        print(f"\n[EXPORTER] ========================================================")
+        print("\n[EXPORTER] ========================================================")
         print(f"[EXPORTER] COMPILANDO PDF VRTICE - Plano {plan_id}")
-        print(f"[EXPORTER] ========================================================\n")
+        print("[EXPORTER] ========================================================\n")
         
         tenant = self.db.query(Tenant).filter(Tenant.id == tenant_id).first()
         plan = self.db.query(ContentPlan).filter(ContentPlan.id == plan_id).first()
@@ -240,9 +240,9 @@ class ContentPlanPDFExporter:
         
         pdf.output(pdf_path)
         print(f"    ✅ PDF exportado com sucesso em: {pdf_path}")
-        print(f"\n[EXPORTER] ========================================================")
-        print(f"[EXPORTER] EXPORTAÇÃO CONCLUÍDA")
-        print(f"[EXPORTER] ========================================================\n")
+        print("\n[EXPORTER] ========================================================")
+        print("[EXPORTER] EXPORTAÇÃO CONCLUÍDA")
+        print("[EXPORTER] ========================================================\n")
         
         return pdf_path
 
@@ -395,7 +395,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     exporter = ContentPlanPDFExporter()

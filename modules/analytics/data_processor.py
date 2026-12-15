@@ -1,8 +1,6 @@
 import json
 import pandas as pd
 import os
-import sys
-from datetime import datetime
 
 # Ajuste de PATH para garantir que o Python encontre a pasta 'database'
 

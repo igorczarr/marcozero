@@ -9,7 +9,7 @@ from api.dependencies import get_db, get_current_user
 from api.utils import clean_db_username
 from database.models import (
     User, Tenant, TrackedProfile, ProfileHistory, 
-    Post, PostSnapshot, CompetitorAd, SocialInsight, TrendInsight, AuthorityProof
+    Post, PostSnapshot, CompetitorAd, SocialInsight, AuthorityProof
 )
 
 # =========================================================================
@@ -44,7 +44,7 @@ def get_arena_data(tenant_id: int, db: Session = Depends(get_db), current_user: 
     # 2. Varredura de Concorrentes Mapeados
     competitors = db.query(TrackedProfile).filter(
         TrackedProfile.tenant_id == tenant.id, 
-        TrackedProfile.is_client_account == False
+        TrackedProfile.is_client_account.is_(False)
     ).all()
     
     arena_payload = []
@@ -100,7 +100,7 @@ def get_competitive_intelligence(client_username: str, db: Session = Depends(get
     # Localiza o perfil raiz do cliente
     client_profile = db.query(TrackedProfile).join(Tenant).filter(
         TrackedProfile.username == clean_username,
-        TrackedProfile.is_client_account == True,
+        TrackedProfile.is_client_account.is_(True),
         Tenant.owner_id == current_user.id
     ).first()
     
@@ -110,7 +110,7 @@ def get_competitive_intelligence(client_username: str, db: Session = Depends(get
     # Localiza o esquadrão inimigo
     competitors = db.query(TrackedProfile).filter(
         TrackedProfile.tenant_id == client_profile.tenant_id,
-        TrackedProfile.is_client_account == False
+        TrackedProfile.is_client_account.is_(False)
     ).all()
 
     if not competitors:
@@ -233,9 +233,12 @@ def get_profile_insights(username: str, db: Session = Depends(get_db), current_u
 
     if len(history) == 2:
         followers_delta = history[0].followers - history[1].followers
-        if followers_delta > 0: growth_msg = f"Ganho operado de {followers_delta} seguidores."
-        elif followers_delta < 0: growth_msg = f"Perda crítica de {abs(followers_delta)} seguidores."
-        else: growth_msg = "Estagnação de audiência detectada."
+        if followers_delta > 0:
+            growth_msg = f"Ganho operado de {followers_delta} seguidores."
+        elif followers_delta < 0:
+            growth_msg = f"Perda crítica de {abs(followers_delta)} seguidores."
+        else:
+            growth_msg = "Estagnação de audiência detectada."
 
     top_posts_query = db.query(Post, PostSnapshot)\
         .join(PostSnapshot, Post.shortcode == PostSnapshot.post_shortcode)\

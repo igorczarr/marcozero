@@ -28,9 +28,6 @@ from modules.central.map_engine import get_or_create_strategic_map
 from modules.central.plan_engine import build_continuity_panel
 from modules.library.manifest import get_verified_swipe_counts
 from modules.prisma_engine.dossier_store import (
-    build_prisma_plan_summary,
-    get_dossier_view,
-    get_latest_dossier,
     project_to_v1,
 )
 from modules.prisma_engine.pipeline import PrismaPipeline

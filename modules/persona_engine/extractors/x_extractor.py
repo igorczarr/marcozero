@@ -1,13 +1,10 @@
 # modules/persona_engine/extractors/x_extractor.py
 import os
-import sys
 import time
-import json
-import re
 import random
 import logging
 from typing import List, Dict, Any, Optional
-from datetime import datetime, timezone
+from datetime import datetime
 from sqlalchemy.orm import Session
 
 from .base import BaseExtractor
@@ -112,7 +109,7 @@ class XExtractor(BaseExtractor):
                                         find_tweets(item)
 
                             find_tweets(data)
-                except Exception as e:
+                except Exception:
                     pass
 
             page.on("response", handle_response)

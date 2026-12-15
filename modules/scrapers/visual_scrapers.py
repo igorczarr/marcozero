@@ -79,7 +79,7 @@ class VisualScraper:
                     stats = page.locator("ul li").all_inner_texts()
                     # Geralmente vem: ["5 posts", "100 seguidores", "50 seguindo"]
                     print(f"📊 Stats do Perfil: {stats}")
-                except:
+                except Exception:
                     print("⚠️ Não foi possível ler os stats do topo.")
 
                 # 4. Entrar no Grid (Primeiro Post)
@@ -134,7 +134,7 @@ class VisualScraper:
                         comments_area = page.locator("article ul").first
                         if comments_area.is_visible():
                              post_data['comments'] = comments_area.inner_text().split('\n')
-                    except:
+                    except Exception:
                         pass
 
                     # C. CAPTURAR CURTIDAS (Lista de quem curtiu)
@@ -177,7 +177,7 @@ class VisualScraper:
                         else:
                             print("🏁 Fim do feed alcançado (sem seta 'Próximo').")
                             break
-                    except:
+                    except Exception:
                         print("🏁 Não foi possível encontrar botão Próximo.")
                         break
 

@@ -4,7 +4,7 @@ import time
 from dotenv import load_dotenv
 
 from database.connection import SessionLocal, init_db
-from database.models import Tenant, CopyGenerationLog
+from database.models import Tenant
 from modules.generation.copy_chief.chief_orchestrator import CopyChiefOrchestrator
 
 class MassCopyGeneratorWorker:
@@ -23,10 +23,10 @@ class MassCopyGeneratorWorker:
         """
         Dispara todos os 16 geradores usando o briefing do produto informado.
         """
-        print(f"\n🚀 ========================================================")
+        print("\n🚀 ========================================================")
         print(f"🚀 INICIANDO COPY CHIEF MASS GENERATOR (Tenant {tenant_id})")
         print(f"🚀 Disparando o arsenal bélico para o briefing: '{product_brief[:50]}...'")
-        print(f"🚀 ========================================================\n")
+        print("🚀 ========================================================\n")
         
         # O arsenal completo do ChiefOrchestrator
         target_generators = list(self.chief.generators.keys())
@@ -35,7 +35,7 @@ class MassCopyGeneratorWorker:
         failure_count = 0
         
         for generator_key in target_generators:
-            print(f"\n========================================================")
+            print("\n========================================================")
             print(f"📡 Acionando Especialista: [{generator_key.upper()}]")
             try:
                 # O Orchestrator já faz o logging no banco internamente em caso de sucesso.
@@ -57,17 +57,17 @@ class MassCopyGeneratorWorker:
             # Rate limiting soft para não estourar os limites da API muito rápido (TPM)
             time.sleep(1.5)
             
-        print(f"\n✅ ========================================================")
+        print("\n✅ ========================================================")
         print(f"✅ MASS GENERATOR CONCLUÍDO (Tenant {tenant_id})")
         print(f"✅ Sucessos: {success_count} | Falhas: {failure_count}")
-        print(f"✅ ========================================================\n")
+        print("✅ ========================================================\n")
 
 if __name__ == "__main__":
     load_dotenv()
     
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

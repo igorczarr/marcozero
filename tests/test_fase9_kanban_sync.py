@@ -1,7 +1,6 @@
 """
 Fase C: Sincronização total Missões <-> Kanban (Briefing §2.1, §5.2, §5.3, AC-03, AC-04).
 """
-import pytest
 from database.mission_models import ClientMission, Asset
 from test_fase3_flow import client, create_fase3_tenant, db_session  # noqa: F401
 

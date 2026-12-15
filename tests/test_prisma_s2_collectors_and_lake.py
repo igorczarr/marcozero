@@ -34,11 +34,9 @@ from modules.prisma_engine.collectors.base import (
     Collector,
     RawSignal,
     hash_author,
-    sanitize_public_text,
 )
 from modules.prisma_engine.collectors.sources import (
     InstagramPublicCollector,
-    TikTokPublicCollector,
 )
 from modules.prisma_engine.lake import HAS_DUCKDB, PrismaDataLake
 from modules.prisma_engine.pipeline import PrismaPipeline

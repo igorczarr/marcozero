@@ -1,8 +1,5 @@
 import sys
 import os
-import requests
-from bs4 import BeautifulSoup
-from datetime import datetime, timezone
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -61,9 +58,9 @@ class MicroSniper:
             print("❌ Erro: Tenant não encontrado.")
             return
 
-        print(f"\n=================================================================")
+        print("\n=================================================================")
         print(f"🎯 INICIANDO MICRO-ESPIONAGEM (SNIPER) PARA: {tenant.name}")
-        print(f"=================================================================\n")
+        print("=================================================================\n")
 
         targets = self.db.query(WebTrafficIntel).filter_by(tenant_id=self.tenant_id).all()
         if not targets:

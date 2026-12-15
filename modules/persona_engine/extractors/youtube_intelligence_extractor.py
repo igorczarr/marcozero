@@ -1,6 +1,5 @@
 import os
 from googleapiclient.discovery import build
-from datetime import datetime
 
 class YoutubeIntelligenceExtractor:
     def __init__(self, api_key: str = None):

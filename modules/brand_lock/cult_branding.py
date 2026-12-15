@@ -1,16 +1,12 @@
 # modules/brand_lock/cult_branding.py
-import sys
-import os
 import json
 from typing import Dict, Any
 
 from sqlalchemy.orm import Session
-from sqlalchemy.exc import SQLAlchemyError
 
 # Ajuste de PATH
 
 from database.models import Tenant
-from config.settings import settings
 from modules.analytics.ai_engine import AIEngine
 
 class CultBrandingEngineer:

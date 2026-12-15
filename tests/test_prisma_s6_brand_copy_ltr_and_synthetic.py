@@ -14,7 +14,6 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import pytest
 
 from database.billing_models import AccountEntitlement
 from database.connection import SessionLocal, engine

@@ -608,7 +608,7 @@ class TikTokPublicCollector(Collector):
         ctx = context or {}
         is_competitor = bool(ctx.get("is_competitor") or query.startswith("@") or "tiktok.com/" in query)
         run_live_apify = bool(ctx.get("allow_live_apify", False))
-        study_id = ctx.get("study_id")
+        ctx.get("study_id")
 
         deg_reason: Optional[str] = None
         signals: List[RawSignal] = []

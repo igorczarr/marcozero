@@ -322,6 +322,7 @@ class PrismaPipeline:
             briefing_row = self.db.query(ClientBriefing).filter(ClientBriefing.tenant_id == study.tenant_id).first()
             raw_b_flags = briefing_row.raw_data if (briefing_row and isinstance(briefing_row.raw_data, dict)) else {}
             from modules.prisma_engine.flags import is_prisma_flag_enabled
+            study_id = study.id
             if is_prisma_flag_enabled("PRISMA_V3_SHADOW", raw_data=raw_b_flags):
                 try:
                     from modules.prisma_engine.claims import (
@@ -388,7 +389,8 @@ class PrismaPipeline:
                     study.depth_tier = depth
                     study.confidence_report = conf_report
                 except Exception as shadow_exc:
-                    logger.warning("[PRISMA Shadow v3] Aviso ao gerar Claim Ledger no estudo %s: %s", study.id, shadow_exc)
+                    self.db.rollback()
+                    logger.warning("[PRISMA Shadow v3] Aviso ao gerar Claim Ledger no estudo %s: %s", study_id, shadow_exc)
 
             if hasattr(study, "total_tokens_used"):
                 study.total_tokens_used = int(self._prompt_tokens_used + self._completion_tokens_used)
@@ -572,7 +574,7 @@ class PrismaPipeline:
     # =========================================================================
     def _run_phase_p(self, b: Dict[str, Any]) -> Dict[str, Any]:
         b_type = (b.get("business_type") or "").lower()
-        ticket = (b.get("price_range") or "").lower()
+        (b.get("price_range") or "").lower()
         goals = b.get("goals_short_term") or ""
 
         # Diagnóstico de Alavancas
@@ -1482,7 +1484,7 @@ Gere a análise em formato JSON estrito:
         study: Optional[PersonaStudy] = None,
         phase_i: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
-        opt_a = s["positioning_options"][0]
+        s["positioning_options"][0]
         codes = [e.code for e in evidences]
         c0 = codes[0] if codes else "E001"
 
@@ -1492,8 +1494,8 @@ Gere a análise em formato JSON estrito:
                 "elevator_pitch_30s": f"Você já notou como o mercado de {b.get('study_name')} está saturado de fórmulas repetidas que não funcionam no mundo real? Ajudamos empresários e profissionais experientes a construir uma vantagem competitiva inegociável, trocando improvisos por um método auditável que gera clientes qualificados de forma contínua.",
                 "manifesto": [
                     f"O mercado não precisa de mais um especialista repetindo conselhos de manual sobre {b.get('study_name')}. O ruído é ensurdecedor, os custos de aquisição subiram e os compradores mais sofisticados aprenderam a ignorar o teatro do marketing tradicional.",
-                    f"Acreditamos que quem tem um trabalho legítimo não precisa recorrer a escassez artificial ou promessas exageradas. A verdadeira autoridade não se impõe pelo grito, mas pela precisão do diagnóstico e pela solidez da entrega.",
-                    f"Construímos posições de mercado que duram. Operamos com dados, evidências empíricas e respeito absoluto à inteligência do comprador. É assim que negócios sérios vencem."
+                    "Acreditamos que quem tem um trabalho legítimo não precisa recorrer a escassez artificial ou promessas exageradas. A verdadeira autoridade não se impõe pelo grito, mas pela precisão do diagnóstico e pela solidez da entrega.",
+                    "Construímos posições de mercado que duram. Operamos com dados, evidências empíricas e respeito absoluto à inteligência do comprador. É assim que negócios sérios vencem."
                 ],
                 "tone_of_voice": {
                     "adjectives": ["Soberano", "Empírico", "Pragmático"],
@@ -1755,7 +1757,7 @@ Gere a análise em formato JSON estrito:
         ]
 
         # Quality Gate Audit
-        traceability_score = min(100, int((evidence_count / 15) * 100))
+        min(100, int((evidence_count / 15) * 100))
         passed_empirical = evidence_count >= 10
         passed_citations = len(codes) >= 5
         passed_relevance = bool(b.get("unique_mechanism"))

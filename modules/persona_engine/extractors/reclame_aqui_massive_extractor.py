@@ -1,4 +1,3 @@
-import time
 try:
     from ddgs import DDGS
 except ImportError:

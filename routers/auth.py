@@ -582,11 +582,17 @@ def reset_password(req: ResetPasswordRequest, db: Session = Depends(get_db)):
             detail="Código de recuperação inválido. Verifique os 6 dígitos digitados."
         )
 
-    if user.two_factor_expires_at and user.two_factor_expires_at < datetime.now(timezone.utc):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Código de recuperação expirado. Solicite um novo código."
+    if user.two_factor_expires_at:
+        exp = (
+            user.two_factor_expires_at
+            if user.two_factor_expires_at.tzinfo
+            else user.two_factor_expires_at.replace(tzinfo=timezone.utc)
         )
+        if exp < datetime.now(timezone.utc):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Código de recuperação expirado. Solicite um novo código."
+            )
 
     if len(req.new_password) < 6:
         raise HTTPException(

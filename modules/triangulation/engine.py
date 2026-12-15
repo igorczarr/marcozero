@@ -12,7 +12,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
@@ -20,7 +19,7 @@ from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from database.marco_zero_models import Opportunity, PrismaEvidence, ScoutItemHistory
-from database.models import BrandDossier, BrandEquity, ClientBriefing, RawComment, Tenant
+from database.models import BrandEquity, ClientBriefing, RawComment, Tenant
 from modules.conversion.proof_vault import ProofVaultStore
 from modules.prisma_engine.dossier_store import get_latest_dossier, get_latest_study_attempt
 from modules.triangulation.stepps_evaluator import evaluate_stepps_and_slop

@@ -1,9 +1,6 @@
 # modules/persona_engine/extractors/instagram_extractor.py
 import os
-import sys
 import time
-import json
-import re
 import random
 import logging
 from typing import List, Dict, Any, Optional
@@ -118,7 +115,7 @@ class InstagramExtractor(BaseExtractor):
                                             original_created_at=created_at,
                                         ))
                                         seen_ids.add(cid)
-                except Exception as e:
+                except Exception:
                     pass
 
             page.on("response", handle_response)

@@ -1,6 +1,5 @@
 import re
 import urllib.parse
-from typing import Optional
 
 def clean_social_handle(handle_or_url: str) -> str:
     """Normaliza URLs ou menções de redes sociais para o nome de usuário puro."""

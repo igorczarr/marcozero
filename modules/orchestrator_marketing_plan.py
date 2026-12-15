@@ -26,9 +26,9 @@ class MarketingPlanOrchestrator:
             return
 
         niche = tenant.niche
-        print(f"\n=================================================================")
+        print("\n=================================================================")
         print(f"🚀 INICIANDO ORQUESTRAÇÃO DE PLANO DE MARKETING (NICHO: {niche})")
-        print(f"=================================================================\n")
+        print("=================================================================\n")
         
         # 1. Obter dados reais do banco (Social Insights e Swipe Assets)
         print("🔍 Coletando Dados da Base de Conhecimento...")
@@ -95,9 +95,9 @@ class MarketingPlanOrchestrator:
         strategy_plan = self.ai.run_digital_strategist(briefing.business_goal, brand_book, metrics_history, "Sem dados históricos", viral_formulas)
         print("✅ Estrategista concluiu o Kanban.")
         
-        print(f"\n=================================================================")
-        print(f"🏁 FASE BASE (V1) CONCLUÍDA. INICIANDO O PADRÃO DE 8-DÍGITOS...")
-        print(f"=================================================================\n")
+        print("\n=================================================================")
+        print("🏁 FASE BASE (V1) CONCLUÍDA. INICIANDO O PADRÃO DE 8-DÍGITOS...")
+        print("=================================================================\n")
         
         # Consolida V1
         draft_plan = {
@@ -142,12 +142,12 @@ class MarketingPlanOrchestrator:
         with open(final_path, "w", encoding="utf-8") as f:
             json.dump(final_plan, f, indent=4, ensure_ascii=False)
             
-        print(f"\n=================================================================")
-        print(f"🏆 PIPELINE DE 8-DÍGITOS COMPLETADO COM SUCESSO!")
+        print("\n=================================================================")
+        print("🏆 PIPELINE DE 8-DÍGITOS COMPLETADO COM SUCESSO!")
         print(f"V1 salva em: {v1_path}")
         print(f"Laudo do Auditor salvo em: {audit_path}")
         print(f"Dossiê Definitivo (V3) salvo em: {final_path}")
-        print(f"=================================================================\n")
+        print("=================================================================\n")
         return final_plan
 
 if __name__ == "__main__":

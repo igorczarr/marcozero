@@ -15,10 +15,9 @@ load_dotenv()
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from sqlalchemy import text 
 from contextlib import asynccontextmanager
-from dotenv import load_dotenv
-import threading
 
 # Imports Fundacionais do Banco de Dados
 from database.connection import init_db, engine
@@ -45,6 +44,32 @@ from routers import (
     brand_health,     # <- Marco Zero 2.0: Brand Health 2 Camadas (v2)
     overview_v2,      # <- Marco Zero 2.0: Cockpit Overview & NBA (v2)
     copilot_v2,       # <- Marco Zero 2.0: Copilot Contextual (v2)
+    asaas,
+    client_portal,
+    central,
+    billing,
+    radar,
+    library,
+    projects,
+    content_studio,
+    studio_calendar,
+    studio_plans,
+    studio_production,
+    studio_extras,
+    business_memory,
+    integrations,
+    instagram,
+    community,
+    prisma_study,
+    copywriter_agent,
+    conversion,
+    scale,
+    consultoria,
+    public_simulator,
+    market_xray,
+    public_reports,
+    whatsapp_attribution,
+    public_research,
 )
 
 
@@ -337,12 +362,10 @@ if os.getenv("ENABLE_LEGACY_ROUTERS", "false").strip().lower() in {"1", "true", 
     app.include_router(tessera.router)
     app.include_router(content_forge.router)
     app.include_router(funnel.router)
-from routers import asaas, client_portal, central, billing
 app.include_router(asaas.router)          # Asaas Webhook (Criação automática de usuários)
 app.include_router(billing.router)        # Financeiro, Entitlements & Trial de 7 Dias
 app.include_router(central.router)         # Central Orion (missoes e plano de 30 dias)
 app.include_router(client_portal.router)  # Rotas do SaaS Orion para o Cliente Final
-from routers import radar, library, projects, content_studio, studio_calendar, studio_plans, studio_production, business_memory, integrations, instagram, community, prisma_study, conversion, scale, consultoria, public_simulator
 app.include_router(radar.router)          # Marco Zero: Radar de Mercado & Priorizacao
 app.include_router(library.router)        # Marco Zero: Biblioteca Permanente & Swipe Files
 app.include_router(projects.router)       # Marco Zero: Projetos, Kanban & Central de Execucao
@@ -350,7 +373,6 @@ app.include_router(content_studio.router) # Marco Zero: Estudio de Conteudo Estr
 app.include_router(studio_calendar.router)# Marco Zero: Estudio v3 - Motor de Calendario Comercial & Ciclos de Venda
 app.include_router(studio_plans.router)   # Marco Zero: Estudio v3 - Motor de Planejamento em 4 Horizontes
 app.include_router(studio_production.router) # Marco Zero: Estudio v3 - Esteira de Producao em Lote Semanal
-from routers import studio_extras
 app.include_router(studio_extras.metrics_router)    # Estudio v3 - Metricas vivas / Plano vivo (Fase 5)
 app.include_router(studio_extras.approvals_router)  # Estudio v3 - Aprovacao (Fase 6)
 app.include_router(studio_extras.public_router)     # Estudio v3 - Link publico de aprovacao sem login (Fase 6)
@@ -366,19 +388,16 @@ app.include_router(integrations.router)   # Marco Zero: Auditoria de Conexoes & 
 app.include_router(instagram.router)      # Marco Zero: Metricas & Sincronizacao Direta Apify
 app.include_router(community.router)      # Marco Zero: Comunidade Exclusiva & Market de Networking
 app.include_router(prisma_study.router)   # Marco Zero: Motor PRISMA (Inteligencia de Mercado e Diferenciacao)
-from routers import copywriter_agent
 app.include_router(copywriter_agent.router) # Marco Zero Fase 3: Copywriter Dedicado por Cliente
 app.include_router(conversion.router)     # Marco Zero: Conversao Pragmatica, Cofre de Provas & Relatorio Assinatura
 app.include_router(scale.router)          # Marco Zero: Modo Partner White-Label, PMF Sean Ellis & Benchmarks LGPD
 app.include_router(consultoria.router)    # Marco Zero: Consultoria Estratégica, Deck de Slides & 4 Dossiês em PDF
 app.include_router(public_simulator.router) # Marco Zero: Simulador Público de Views em Tempo Real & Captura de Leads
-from routers import market_xray, public_reports, whatsapp_attribution, public_research
 app.include_router(market_xray.router)          # Marco Zero P1.1: Raio-X de Mercado Gratuito (Aquisição PLG)
 app.include_router(public_reports.router)       # Marco Zero P1.2: Relatórios Compartilháveis (/r/[token])
 app.include_router(whatsapp_attribution.router) # Marco Zero P1.4: Links WhatsApp (/w/[code]) & Métrica Norteadora (NSM)
 app.include_router(public_research.router)      # Marco Zero P2.2: Marco Zero Research (/mercado/[slug])
 
-from fastapi.responses import RedirectResponse
 @app.get("/api/growth/radar", include_in_schema=False)
 def compat_growth_radar():
     return RedirectResponse(url="/api/radar/opportunities", status_code=307)

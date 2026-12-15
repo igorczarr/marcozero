@@ -10,7 +10,6 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-from sqlalchemy import func
 
 from api.dependencies import get_current_user, get_db
 from database.mission_models import Asset, ClientMission, SupportRequest
@@ -513,8 +512,8 @@ def get_metrics_dashboard(
     # Consulta base para eventos reais
     base_events_q = db.query(LinkpageEvent).filter(
         LinkpageEvent.tenant_id == tenant.id,
-        LinkpageEvent.is_bot == False,
-        LinkpageEvent.is_test == False,
+        LinkpageEvent.is_bot.is_(False),
+        LinkpageEvent.is_test.is_(False),
         LinkpageEvent.created_at >= start_date
     )
 
@@ -543,7 +542,7 @@ def get_metrics_dashboard(
     if debug:
         test_q = db.query(LinkpageEvent).filter(
             LinkpageEvent.tenant_id == tenant.id,
-            LinkpageEvent.is_test == True,
+            LinkpageEvent.is_test.is_(True),
             LinkpageEvent.created_at >= start_date
         ).order_by(LinkpageEvent.id.desc())
         test_events_count = test_q.count()
@@ -667,8 +666,8 @@ def create_hypothesis(
     start_7d = now - timedelta(days=7)
     base_q = db.query(LinkpageEvent).filter(
         LinkpageEvent.tenant_id == tenant.id,
-        LinkpageEvent.is_bot == False,
-        LinkpageEvent.is_test == False,
+        LinkpageEvent.is_bot.is_(False),
+        LinkpageEvent.is_test.is_(False),
         LinkpageEvent.created_at >= start_7d
     )
     v7 = base_q.filter(LinkpageEvent.event_type == "page_view").count()
@@ -867,7 +866,7 @@ def send_message(
 
 
 @router.get("/support-requests")
-def list_support_requests(
+def list_contextual_support_requests(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user)
 ):

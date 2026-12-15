@@ -1,13 +1,11 @@
 import sys
 import os
-import json
 import time
 from dotenv import load_dotenv
 
 if sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
-from sqlalchemy.orm import Session
 
 from database.connection import SessionLocal, init_db
 from database.models import SwipeAsset, CognitiveAutopsy
@@ -28,14 +26,14 @@ class CognitiveAutopsyWorker:
 
     def process_pending_assets(self, limit: int = 10):
         """Busca os assets sem autópsia e executa a engenharia reversa."""
-        print(f"\n[AUTOPSY] ========================================================")
+        print("\n[AUTOPSY] ========================================================")
         print(f"[AUTOPSY] INICIANDO ENGENHARIA REVERSA DE CONTEÚDO (Lote de {limit})")
-        print(f"[AUTOPSY] ========================================================\n")
+        print("[AUTOPSY] ========================================================\n")
         
         # Busca SwipeAssets que não possuem um CognitiveAutopsy correspondente
         pending_assets = self.db.query(SwipeAsset).outerjoin(
             CognitiveAutopsy, SwipeAsset.id == CognitiveAutopsy.asset_id
-        ).filter(CognitiveAutopsy.id == None).limit(limit).all()
+        ).filter(CognitiveAutopsy.id.is_(None)).limit(limit).all()
         
         if not pending_assets:
             print("    ✅ Nenhum conteúdo novo para debriefing. O laboratório está vazio.")
@@ -76,9 +74,9 @@ class CognitiveAutopsyWorker:
                 
             time.sleep(1.5) # Pausa entre chamadas da API
             
-        print(f"\n[AUTOPSY] ========================================================")
+        print("\n[AUTOPSY] ========================================================")
         print(f"[AUTOPSY] LABORATÓRIO ENCERRADO. {sucessos} fórmulas extraídas com sucesso.")
-        print(f"[AUTOPSY] ========================================================\n")
+        print("[AUTOPSY] ========================================================\n")
         
     def fechar_conexao(self):
         self.db.close()
@@ -87,7 +85,7 @@ if __name__ == "__main__":
     load_dotenv()
     try:
         init_db()
-    except Exception as e:
+    except Exception:
         pass
     
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

@@ -1,13 +1,10 @@
 # modules/generation/copy_chief/generators/gen_vsl.py
-import sys
-import os
 import json
 from typing import Dict, Any
 from sqlalchemy.orm import Session
 
 # A Importação da Alma da Máquina e da Base
 from modules.generation.copy_chief.base_generator import BaseGenerator
-from modules.generation.copy_chief.master_persona import EightFigureCopywriterPersona
 
 class VSLGenerator(BaseGenerator):
     """
@@ -79,7 +76,7 @@ class VSLGenerator(BaseGenerator):
 
     def generate(self, brand_identity: Dict[str, Any], memory_context: str, brief: str, parameters: Dict[str, Any] = {}) -> Dict[str, Any]:
         """A execução da arma de conversão em massa. Acionado pelo chief_orchestrator."""
-        print(f"    🎬 [GERADOR: VSL] Rodando as câmeras... Forjando roteiro de alta retenção com Persona Mestre...")
+        print("    🎬 [GERADOR: VSL] Rodando as câmeras... Forjando roteiro de alta retenção com Persona Mestre...")
         
         prompt = self._build_vsl_prompt(brand_identity, memory_context, brief, parameters)
         sys_prompt = self.master_persona + "\nREGRA CRÍTICA ANTI-ALUCINAÇÃO: Respeite ESTRITAMENTE o produto descrito no Briefing e na Estratégia. Não invente ofertas, bônus gratuitos (mentorias, e-books, consultorias) ou preços falsos que não constem na estrutura original do produto. Seu texto deve vender exatamente o que foi repassado."
@@ -115,7 +112,7 @@ class VSLGenerator(BaseGenerator):
                     "asset_type": "vsl",
                     "copy_body": presentation_body,
                     "structured_data": vsl_json, 
-                    "ai_reasoning": f"Estrutura linear baseada na destruição do Inimigo Institucional e ancoragem do Mecanismo Único."
+                    "ai_reasoning": "Estrutura linear baseada na destruição do Inimigo Institucional e ancoragem do Mecanismo Único."
                 }
                 
             except Exception as e:
