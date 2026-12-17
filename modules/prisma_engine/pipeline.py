@@ -34,8 +34,12 @@ from modules.prisma_engine.collectors import (
     RawSignal,
     build_default_collectors,
 )
+from modules.prisma_engine.collectors.query_planner import build_harvest_plan
+from modules.prisma_engine.evidence_graph import build_study_evidence_graph
 from modules.prisma_engine.lake import PrismaDataLake
+from modules.prisma_engine.quality_gate import evaluate_multidimensional_quality_gate
 from modules.prisma_engine.queue_manager import touch_study_heartbeat
+from modules.prisma_engine.research_charter import build_research_charter
 from modules.prisma_engine.subniche_memory import (
     accrue_public_market_learnings_to_subniche,
     build_cached_system_prompt_prefix,
@@ -44,6 +48,7 @@ from modules.prisma_engine.subniche_memory import (
 )
 from modules.prisma_engine.vector_store import PrismaVectorStore
 from modules.prisma_intel.engine import MarketIntelEngine
+from modules.prisma_intel.gap_field import concise_phrase
 from modules.prisma_intel.international_engine import InternationalRadarEngine
 from modules.prisma_ml.engine import PersonaMLEngine
 
@@ -107,6 +112,8 @@ class PrismaPipeline:
         self._last_international: Dict[str, Any] = {}
         self._last_pre_study: Dict[str, Any] = {}
         self._last_subniche_resolved: Dict[str, Any] = {}
+        self._last_harvest_plan: Dict[str, Any] = {}
+        self._last_research_charter: Dict[str, Any] = {}
         self._prompt_tokens_used: int = 0
         self._completion_tokens_used: int = 0
         self._lake_reused_signals: int = 0
@@ -190,6 +197,7 @@ class PrismaPipeline:
             briefing["subniche_slug"] = self._last_subniche_resolved.get("subniche_slug") or ""
             briefing["subniche_name"] = self._last_subniche_resolved.get("subniche_name") or briefing.get("study_name")
             briefing["geo_scope"] = str(cfg.get("geo_scope") or "").strip()
+            briefing["city"] = str(cfg.get("city") or cfg.get("geo_scope") or "").strip()
 
             # 2. Fase P: Diagnóstico Interno & Alavancas
             phase_p = self._run_phase_p(briefing)
@@ -228,12 +236,20 @@ class PrismaPipeline:
             self.db.commit()
             phase_m = self._run_phase_m(briefing, phase_p, phase_s, evidences, study=study, phase_i=phase_i)
 
-            # 7. Fase A: Plano de 90 Dias & Quality Gate Audit
+            # 7. Fase A: Plano de 90 Dias, Research Charter & Quality Gate Multidimensional (G0-G3)
             touch_study_heartbeat(
                 study,
-                phase="Fase A · Plano de 90 Dias & Portão de Qualidade",
+                phase="Fase A · Plano de 90 Dias, Research Charter & Portão G0-G3",
             )
             self.db.commit()
+            self._last_research_charter = build_research_charter(
+                briefing=briefing,
+                resolved_taxonomy=self._last_subniche_resolved or {},
+                evidences=evidences,
+                collector_runs=getattr(self, "_last_collector_runs_summary", []),
+                lake_summary=getattr(self, "_last_lake_summary", {}),
+                harvest_plan_dict=getattr(self, "_last_harvest_plan", None),
+            )
             phase_a, quality_gate = self._run_phase_a(briefing, phase_p, phase_s, evidences)
 
             token_economy = estimate_token_economy(
@@ -245,10 +261,12 @@ class PrismaPipeline:
 
             # 8. Montagem do Resultado Consolidado
             synthesis_result = {
-                "version": "PRISMA-1.0",
-                "methodology": "MIMD / PRISMA (Pesquisa, Rastreamento, Interpretação, Síntese, Mensagem e Ação)",
+                "version": "PRISMA-2.0",
+                "methodology": "PRISMA Strategic Market Intelligence (Research Charter, Evidence Graph, 15 Dimensões & Decision Loop)",
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "taxonomy": self._last_subniche_resolved,
+                "research_charter": self._last_research_charter,
+                "aapor_disclosure": self._last_research_charter.get("aapor_disclosure") or {},
                 "briefing_summary": {
                     "study_name": briefing.get("study_name"),
                     "owner_name": briefing.get("owner_name"),
@@ -385,12 +403,45 @@ class PrismaPipeline:
                     synthesis_result["schema_version"] = 2
                     synthesis_result["claims"] = serialize_claims_for_study(self.db, study.id)
                     synthesis_result["confidence_report"] = conf_report
+                    eg_summary = build_study_evidence_graph(
+                        self.db,
+                        study=study,
+                        evidences=evidences,
+                        claims=created_claims,
+                        synthesis_result=synthesis_result,
+                    )
+                    synthesis_result["evidence_graph"] = eg_summary
+                    upgraded_gate = evaluate_multidimensional_quality_gate(
+                        briefing=briefing,
+                        evidences=evidences,
+                        research_charter=self._last_research_charter or {},
+                        lake_summary=getattr(self, "_last_lake_summary", {}),
+                        claims=created_claims,
+                        evidence_graph=eg_summary,
+                        experiments=phase_a.get("experiments") or [],
+                        has_red_team="red_team_survival_rate" in conf_report,
+                        red_team_survival_rate=conf_report.get("red_team_survival_rate"),
+                        krippendorff_alpha=conf_report.get("krippendorff_alpha"),
+                    )
+                    synthesis_result["audit"]["quality_gate"] = upgraded_gate
                     study.schema_version = 2
                     study.depth_tier = depth
                     study.confidence_report = conf_report
                 except Exception as shadow_exc:
                     self.db.rollback()
                     logger.warning("[PRISMA Shadow v3] Aviso ao gerar Claim Ledger no estudo %s: %s", study_id, shadow_exc)
+
+            if "evidence_graph" not in synthesis_result:
+                try:
+                    synthesis_result["evidence_graph"] = build_study_evidence_graph(
+                        self.db,
+                        study=study,
+                        evidences=evidences,
+                        claims=[],
+                        synthesis_result=synthesis_result,
+                    )
+                except Exception as eg_exc:
+                    logger.warning("[PRISMA 2.0] Aviso ao montar Evidence Graph fallback: %s", eg_exc)
 
             if hasattr(study, "total_tokens_used"):
                 study.total_tokens_used = int(self._prompt_tokens_used + self._completion_tokens_used)
@@ -420,6 +471,43 @@ class PrismaPipeline:
             enrichment_v2 = self._collect_enrichment_v2(briefing, tenant_row)
             if enrichment_v2:
                 synthesis_result["enrichment_v2"] = enrichment_v2
+            try:
+                from modules.prisma_engine.specialists.orchestrator import run_domains_i_to_iii_pipeline
+
+                synthesis_result["domains_i_iii"] = run_domains_i_to_iii_pipeline(
+                    briefing=briefing,
+                    evidences=evidences,
+                    persona_v2=(self._last_persona_ml or {}).get("persona") or synthesis_result.get("persona") or {},
+                    market_v2=(self._last_market_intel or {}).get("market") or synthesis_result.get("market") or {},
+                    brand_system=getattr(self, "_last_brand_system", None) or synthesis_result.get("brand_system") or {},
+                    enrichment_v2=enrichment_v2 or {},
+                    research_charter=self._last_research_charter or {},
+                )
+            except Exception as dom_exc:
+                logger.warning("[PRISMA 2.0] Aviso ao executar especialistas Domínios I–III no estudo %s: %s", study.id, dom_exc)
+            try:
+                from modules.prisma_engine.prospective_radar import build_prospective_radar
+                from modules.prisma_engine.specialists.orchestrator import run_domains_iv_to_v_pipeline
+
+                d13_bundle = synthesis_result.get("domains_i_iii") or {}
+                d45_bundle = run_domains_iv_to_v_pipeline(
+                    briefing=briefing,
+                    evidences=evidences,
+                    domains_i_iii=d13_bundle,
+                    market_v2=(self._last_market_intel or {}).get("market") or synthesis_result.get("market") or {},
+                    brand_system=getattr(self, "_last_brand_system", None) or synthesis_result.get("brand_system") or {},
+                    research_charter=self._last_research_charter or {},
+                )
+                synthesis_result["domains_iv_v"] = d45_bundle
+                synthesis_result["prospective_radar"] = build_prospective_radar(
+                    briefing=briefing,
+                    evidences=evidences,
+                    domains_i_iii=d13_bundle,
+                    domains_iv_v=d45_bundle,
+                    lake_summary=getattr(self, "_last_lake_summary", None),
+                )
+            except Exception as dom45_exc:
+                logger.warning("[PRISMA 2.0] Aviso ao executar Domínios IV–V / Radar no estudo %s: %s", study.id, dom45_exc)
             try:
                 from modules.prisma_engine.xray_validators import find_regulatory_violations, is_regulated_niche
 
@@ -522,20 +610,31 @@ class PrismaPipeline:
             except Exception as exc:
                 logger.warning("[PRISMA] Falha nao bloqueante no Instagram Apify: %s", exc)
 
-        base_term = str(briefing.get("subniche_name") or briefing.get("business_type") or (tenant.niche if tenant else "") or "").strip()
-        if base_term:
+        city = str(briefing.get("city") or briefing.get("geo_scope") or "Brasil").strip()
+        plan = build_harvest_plan(
+            briefing,
+            tenant_niche=(tenant.niche if tenant else ""),
+            city=city,
+        )
+        out["harvest_plan"] = plan.to_dict()
+
+        if plan.meta_ads_queries:
             try:
                 from modules.prisma_engine.collectors.meta_ads_apify import capture_meta_ad_library
 
-                meta_res = capture_meta_ad_library([base_term], count=20, use_cache=True)
+                meta_res = capture_meta_ad_library(plan.meta_ads_queries, count=20, use_cache=True)
                 out["meta_ads"] = meta_res[0] if isinstance(meta_res, tuple) else meta_res
             except Exception as exc:
                 logger.warning("[PRISMA] Falha nao bloqueante em Meta Ads: %s", exc)
+        if plan.seo_base_term:
             try:
                 from modules.prisma_engine.collectors.seo_serp_collector import collect_seo_and_serp
 
-                city = str(briefing.get("city") or "Brasil").strip()
-                seo_res = collect_seo_and_serp(base=base_term, aliases=[base_term], city=city)
+                seo_res = collect_seo_and_serp(
+                    base=plan.seo_base_term,
+                    aliases=plan.seo_aliases or [plan.seo_base_term],
+                    city=city or "Brasil",
+                )
                 out["seo_dossier"] = seo_res[0] if isinstance(seo_res, tuple) else seo_res
             except Exception as exc:
                 logger.warning("[PRISMA] Falha nao bloqueante em SEO/SERP: %s", exc)
@@ -733,14 +832,17 @@ class PrismaPipeline:
         default_order = [
             "google_autocomplete",
             "youtube",
+            "google_play",
             "reclame_aqui",
             "reddit",
             "amazon",
             "google_business",
-            "x",
+            "secondary_research",
             "instagram",
             "tiktok",
         ]
+        if self._custom_collectors is not None or bool(cfg.get("enable_x_collector")):
+            default_order.append("x")
         if explicit_sources is not None:
             active_sources = [s for s in explicit_sources if s in collectors]
         elif legacy_mocked:
@@ -752,11 +854,18 @@ class PrismaPipeline:
         else:
             active_sources = [s for s in default_order if s in collectors]
 
+        harvest_plan = build_harvest_plan(
+            b,
+            city=str(b.get("city") or b.get("geo_scope") or ""),
+        )
+        self._last_harvest_plan = harvest_plan.to_dict()
+        pain_pool = list(dict.fromkeys(harvest_plan.pain_queries + keywords)) or keywords
         competitor_targets = self._extract_competitor_targets(study, b)
+        comp_pool = list(dict.fromkeys(competitor_targets + harvest_plan.competitor_queries))
         prioritized_social = self.quota_controller.prioritize_targets(
-            competitor_targets=competitor_targets,
-            keyword_targets=keywords[:3],
-            max_total=3 if depth != "essencial" else 2,
+            competitor_targets=comp_pool[:4],
+            keyword_targets=pain_pool[:3],
+            max_total=4 if depth != "essencial" else 2,
         )
 
         use_cache = bool(cfg.get("use_collector_cache", not legacy_mocked))
@@ -816,20 +925,27 @@ class PrismaPipeline:
                 active_sources = [s for s in ("google_autocomplete", "youtube", "reddit") if s in active_sources] or active_sources[:2]
 
         subniche_partition_key = str(
-            (self._last_subniche_resolved or {}).get("subniche_slug")
-            or b.get("study_name")
-            or "geral"
+            harvest_plan.vertical_id
+            if harvest_plan.intent_detected != "generic_briefing"
+            else (
+                (self._last_subniche_resolved or {}).get("subniche_slug")
+                or b.get("study_name")
+                or "geral"
+            )
         ).strip()
 
-        delta_mode_allowed = bool(cfg.get("delta_only")) or (
+        use_subniche_mem = (
             self._custom_collectors is None
             and explicit_sources is None
             and not legacy_mocked
+            and not bool(cfg.get("fresh_only", False))
             and bool(cfg.get("use_subniche_memory", True))
         )
+        slim_delta_allowed = bool(cfg.get("delta_only")) or (depth == "essencial")
         is_delta_reuse = False
-        if delta_mode_allowed:
-            warm_signals = self.lake.read_niche_silver(subniche_partition_key, limit=45)
+        if use_subniche_mem or bool(cfg.get("delta_only")):
+            warm_limit = 45 if slim_delta_allowed else 30
+            warm_signals = self.lake.read_niche_silver(subniche_partition_key, limit=warm_limit, lang="pt")
             if len(warm_signals) >= 12:
                 is_delta_reuse = True
                 self._lake_reused_signals = len(warm_signals)
@@ -844,22 +960,28 @@ class PrismaPipeline:
                         queries_succeeded=1,
                         latency_ms=2,
                         cache_hit=True,
-                        meta={"subniche_slug": subniche_partition_key, "mode": "delta_reuse"},
+                        meta={
+                            "subniche_slug": subniche_partition_key,
+                            "mode": "delta_reuse" if slim_delta_allowed else "complementary_enrichment",
+                        },
                     )
                 )
-                delta_sources = ["google_autocomplete"]
-                if str(b.get("google_business_name") or "").strip() or b.get("geo_scope"):
-                    delta_sources.append("google_business")
-                if competitor_targets:
-                    delta_sources.extend(["reclame_aqui", "instagram"])
-                active_sources = [s for s in delta_sources if s in active_sources]
-                keywords = keywords[:1]
-                prioritized_social = [(t, True) for t in competitor_targets[:2]]
+                # Só reduz coletores ativos em modo delta explícito ou profundidade `essencial`;
+                # em `avancado` e `profundo`, todos os coletores permanecem ativos!
+                if slim_delta_allowed:
+                    delta_sources = ["google_autocomplete"]
+                    if str(b.get("google_business_name") or "").strip() or b.get("geo_scope"):
+                        delta_sources.append("google_business")
+                    if comp_pool:
+                        delta_sources.extend(["reclame_aqui", "instagram"])
+                    active_sources = [s for s in delta_sources if s in active_sources]
+                    pain_pool = pain_pool[:1]
+                    prioritized_social = [(t, True) for t in comp_pool[:2]]
 
         for src_name in active_sources:
             col = collectors[src_name]
             if src_name == "google_autocomplete":
-                q_list = keywords[:5]
+                q_list = pain_pool[:5] if not legacy_mocked else keywords[:5]
                 ctx: Dict[str, Any] = {"study_id": study.id}
                 res = col.collect(q_list, limit_per_query=max(10, limit_per_q), use_cache=use_cache, context=ctx)
             elif src_name in ("instagram", "tiktok"):
@@ -917,15 +1039,52 @@ class PrismaPipeline:
                 )
             elif src_name == "google_business":
                 gb_name = str(b.get("google_business_name") or "").strip()
-                q_list = ([gb_name] + keywords[:1]) if gb_name else keywords[:2]
+                q_list = (
+                    ([gb_name] + harvest_plan.local_queries[:2])
+                    if gb_name
+                    else (harvest_plan.local_queries[:3] or pain_pool[:2])
+                )
                 res = col.collect(
                     q_list,
                     limit_per_query=limit_per_q,
                     use_cache=use_cache,
                     context={"study_id": study.id, "google_business_name": gb_name},
                 )
+            elif src_name == "google_play":
+                q_list = (
+                    (comp_pool[:4] + pain_pool[:1])
+                    if (not legacy_mocked and comp_pool)
+                    else keywords[:2]
+                )
+                res = col.collect(
+                    q_list,
+                    limit_per_query=max(25, limit_per_q * 2),
+                    use_cache=use_cache,
+                    context={"study_id": study.id},
+                )
+            elif src_name == "secondary_research":
+                q_list = pain_pool[:2] if not legacy_mocked else keywords[:1]
+                res = col.collect(
+                    q_list,
+                    limit_per_query=max(8, limit_per_q),
+                    use_cache=use_cache,
+                    context={"study_id": study.id},
+                )
+            elif src_name == "reclame_aqui":
+                q_list = (
+                    (comp_pool[:4] + pain_pool[:1])
+                    if (not legacy_mocked and comp_pool)
+                    else keywords[:3]
+                )
+                res = col.collect(
+                    q_list,
+                    limit_per_query=limit_per_q,
+                    use_cache=use_cache,
+                    context={"study_id": study.id},
+                )
             else:
-                q_list = keywords[:3] if depth != "essencial" else keywords[:2]
+                src_pool = keywords if legacy_mocked else pain_pool
+                q_list = src_pool[:4] if depth != "essencial" else src_pool[:2]
                 res = col.collect(
                     q_list,
                     limit_per_query=limit_per_q,
@@ -986,15 +1145,24 @@ class PrismaPipeline:
 
         # Camada Medalhão (Bronze -> Silver Parquet + DuckDB + partição anonimizada de subnicho)
         niche_label = subniche_partition_key
+        allowed_langs = (
+            None
+            if (legacy_mocked or self._custom_collectors is not None or bool(cfg.get("allow_multilingual")))
+            else ("pt",)
+        )
+        for sig in collected_signals:
+            if not sig.vertical_id:
+                sig.vertical_id = harvest_plan.vertical_id
         silver_signals, lake_summary = self.lake.write_study_medallion(
             tenant_id=study.tenant_id,
             study_id=study.id,
             niche_name=niche_label,
             raw_signals=collected_signals,
             update_niche_partition=not legacy_mocked,
+            allowed_langs=allowed_langs,
         )
         lake_summary["reused_from_subniche_lake"] = int(self._lake_reused_signals)
-        lake_summary["delta_collection_active"] = bool(is_delta_reuse)
+        lake_summary["delta_collection_active"] = bool(is_delta_reuse and slim_delta_allowed)
         study.lake_path = lake_summary.get("silver_parquet")
         self._last_lake_path = study.lake_path
         self._last_lake_summary = lake_summary
@@ -1418,15 +1586,17 @@ Gere a análise em formato JSON estrito:
                 {
                     "title": f"Ocupação do Vácuo de Rigor Técnico em {b.get('study_name')}",
                     "description": "A maioria dos concorrentes foca em copy apelativa. Posicionar a marca com dados e método proprietário atrai clientes de maior poder aquisitivo.",
-                    "score": 94,
-                    "action": "Lançar Dossiê Aberto e conteúdos de desconstrução de mitos com evidências reais.",
+                    "score": 82,
+                    "epistemic_level": "E4_hypothesis",
+                    "action": "Lançar Caderno Diagnóstico Aberto e conteúdos de desconstrução de mitos com evidências reais.",
                     "cited_evidences": codes[:2],
                 },
                 {
                     "title": f"Desarmamento da Objeção '{b.get('main_objection_from_clients')}'",
-                    "description": "Criar um formato de entrega modular que se encaixe na rotina diária sem exigir dedicação integral.",
-                    "score": 90,
-                    "action": "Ajustar o onboarding e a embalagem da oferta destacando os blocos de 15 minutos.",
+                    "description": "Criar um formato de entrega modular que se encaixe na rotina diária sem exigir dedicação integral (requer teste de carga operacional).",
+                    "score": 78,
+                    "epistemic_level": "E4_hypothesis",
+                    "action": "Ajustar o onboarding e a embalagem da oferta com escopo modular testado junto a compradores.",
                     "cited_evidences": codes[1:3] if len(codes) >= 3 else codes[:1],
                 }
             ]
@@ -1487,10 +1657,12 @@ Gere a análise em formato JSON estrito:
         s["positioning_options"][0]
         codes = [e.code for e in evidences]
         c0 = codes[0] if codes else "E001"
+        short_mech = concise_phrase(b.get("unique_mechanism"), 70, "Mecanismo Proprietário")
+        short_obj = concise_phrase(b.get("main_objection_from_clients"), 75, "objeção de implantação")
 
         base_m: Dict[str, Any] = {
             "verbal_system": {
-                "value_proposition": f"Transformamos a tese de {b.get('study_name')} em um sistema comercial previsível através de {b.get('unique_mechanism')}, sem promessas vazias.",
+                "value_proposition": f"Transformamos a tese de {b.get('study_name')} em um sistema comercial previsível através de {short_mech}, sem promessas vazias.",
                 "elevator_pitch_30s": f"Você já notou como o mercado de {b.get('study_name')} está saturado de fórmulas repetidas que não funcionam no mundo real? Ajudamos empresários e profissionais experientes a construir uma vantagem competitiva inegociável, trocando improvisos por um método auditável que gera clientes qualificados de forma contínua.",
                 "manifesto": [
                     f"O mercado não precisa de mais um especialista repetindo conselhos de manual sobre {b.get('study_name')}. O ruído é ensurdecedor, os custos de aquisição subiram e os compradores mais sofisticados aprenderam a ignorar o teatro do marketing tradicional.",
@@ -1512,16 +1684,16 @@ Gere a análise em formato JSON estrito:
                 },
                 "problem_aware": {
                     "stage": "2. Consciente do Problema",
-                    "focus": f"Validar a dor real e desconstruir a objeção '{b.get('main_objection_from_clients')}'.",
-                    "headline": f"A razão real pela qual você sente que '{b.get('main_objection_from_clients')}' (e o que ninguém te explicou).",
+                    "focus": f"Validar a dor real e desconstruir a objeção '{short_obj}'.",
+                    "headline": f"A razão real pela qual você sente que '{short_obj}' (e o que ninguém te explicou).",
                     "core_argument": "O problema não é o seu tempo disponível, é o método disperso que exige esforço triplo para gerar um resultado medíocre.",
                     "cited_evidence": c0,
                 },
                 "solution_aware": {
                     "stage": "3. Consciente da Solução",
-                    "focus": f"Apresentar os critérios objetivos e o mecanismo '{b.get('unique_mechanism')}'.",
+                    "focus": f"Apresentar os critérios objetivos e o mecanismo '{short_mech}'.",
                     "headline": "O que separa uma estratégia de posicionamento duradoura de uma campanha passageira.",
-                    "core_argument": f"Não basta ter visibilidade; é indispensável ter um mecanismo exclusivo ({b.get('unique_mechanism')}) que o concorrente não consegue copiar.",
+                    "core_argument": f"Não basta ter visibilidade; é indispensável ter um mecanismo exclusivo ({short_mech}) que o concorrente não consegue copiar.",
                     "cited_evidence": c0,
                 },
                 "product_aware": {
@@ -1557,7 +1729,7 @@ Gere a análise em formato JSON estrito:
                 },
                 {
                     "name": "Território 4 · Mecanismo Único em Ação",
-                    "hook": f"Por que criamos o método '{b.get('unique_mechanism')}' e o que muda na sua rotina a partir de agora.",
+                    "hook": f"Por que criamos o método '{short_mech}' e o que muda na sua rotina a partir de agora.",
                     "angle": "Autoridade e tangibilização do processo de entrega.",
                 },
                 {
@@ -1567,7 +1739,7 @@ Gere a análise em formato JSON estrito:
                 }
             ],
             "distinctive_brand_assets": {
-                "signature_concepts": [b.get("unique_mechanism", "Mecanismo Proprietário"), "Dossiê Estratégico Soberano", "Vantagem Defensável"],
+                "signature_concepts": [short_mech, "Estudo Estratégico Soberano", "Vantagem Defensável"],
                 "tribal_vocabulary": ["Show-up qualificado", "Vácuo competitivo", "Custo da inação", "Margem soberana"],
             }
         }
@@ -1687,6 +1859,14 @@ Gere a análise em formato JSON estrito:
                     tenant_id=tenant_id_opt,
                 )
 
+                if isinstance(syn_eval, dict):
+                    syn_eval = {
+                        **syn_eval,
+                        "is_simulation": True,
+                        "epistemic_level": "E4_hypothesis",
+                        "human_substitute_prohibited": True,
+                        "simulation_notice": "Simulação exploratória (Goyanes, 2026); nunca substitui compradores reais (Classe A).",
+                    }
                 self._last_brand_system = {
                     k: v for k, v in full_brand_sys.items() if not str(k).startswith("_")
                 }
@@ -1703,88 +1883,112 @@ Gere a análise em formato JSON estrito:
     # FASE A: PLANO DE 90 DIAS & QUALITY GATE AUDIT
     # =========================================================================
     def _run_phase_a(self, b: Dict[str, Any], p: Dict[str, Any], s: Dict[str, Any], evidences: List[PrismaEvidence]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-        codes = [e.code for e in evidences]
-        evidence_count = len(evidences)
-
         # 90-Day Implementation Roadmap
         plan_90_days = {
             "mes_1": {
-                "focus": "Mês 1 · Fundação Estratégica, Alinhamento de Posicionamento e Ajuste da Oferta",
+                "focus": "Mês 1 · Fundação Estratégica, Validação Primária (Classe A) & Ajuste de Escopo",
                 "milestones": [
-                    "Semana 1: Revisão cirúrgica da proposta de valor e eliminação de jargões genéricos nas páginas oficiais.",
-                    "Semana 2: Embalagem do mecanismo único com apresentação clara do processo passo a passo.",
-                    "Semana 3: Estruturação dos ativos distintivos de marca e roteirização do manifesto oficial.",
-                    "Semana 4: Validação de mensagem com base de clientes ativos e gravação do vídeo institucional de ancoragem.",
+                    "Semana 1: Revisão da proposta de valor eliminando promessas não comprovadas e definindo linha de base.",
+                    "Semana 2: Estruturação do mecanismo com evidências observadas e testes de compreensão com compradores.",
+                    "Semana 3: Consolidação dos ativos distintivos de marca e matriz de posicionamento (CEPs).",
+                    "Semana 4: Condução de entrevistas de profundidade / survey de validação com clientes e não-clientes.",
                 ],
-                "expected_kpi": "Taxa de clareza da proposta > 85% e primeiras 20 entrevistas de validação concluídas.",
+                "expected_kpi": "Linha de base (baseline) documentada + >= 10 entrevistas/respostas Classe A para validar hipótese central.",
+                "requires_baseline": True,
+                "epistemic_level": "E4_hypothesis",
             },
             "mes_2": {
-                "focus": "Mês 2 · Ativação de Canais, Testes de Ângulos de Mensagem e Geração de Demanda",
+                "focus": "Mês 2 · Ativação Controlada de Canais & Experimentos de Oferta",
                 "milestones": [
-                    "Semana 5: Ativação dos 5 territórios editoriais nos canais prioritários com frequência regular.",
-                    "Semana 6: Início das campanhas de tráfego direto para o mecanismo único (Schwartz Níveis 2 e 3).",
-                    "Semana 7: Implementação do Dossiê Diagnóstico como isca de qualificação de decisores.",
-                    "Semana 8: Auditoria do funil de conversão e eliminação das principais fricções detectadas.",
+                    "Semana 5: Ativação dos territórios editoriais com alocação experimental inicial de marca vs. ativação.",
+                    "Semana 6: Campanhas controladas de aquisição medindo custo por conversa qualificada contra baseline.",
+                    "Semana 7: Publicação do Estudo Diagnóstico como ativo de qualificação de decisores.",
+                    "Semana 8: Auditoria do funil com registro de motivos reais de avanço e recusa.",
                 ],
-                "expected_kpi": "Redução do Custo por Lead Qualificado em 25% e aumento na taxa de resposta de contato.",
+                "expected_kpi": "Comparação controlada contra o baseline do Mês 1 (sem meta arbitrária pré-amostra).",
+                "requires_baseline": True,
+                "epistemic_level": "E4_hypothesis",
             },
             "mes_3": {
-                "focus": "Mês 3 · Conversão em Lote, Escala de Aquisição e Consolidação dos Ativos de Marca",
+                "focus": "Mês 3 · Escala Orientada a Evidência & Atualização do Evidence Graph",
                 "milestones": [
-                    "Semana 9: Lançamento do evento/ciclo oficial de conversão com discurso ancorado nas evidências de campo.",
-                    "Semana 10: Aplicação da biblioteca de quebra de objeções nos fechamentos 1-a-1 e páginas de venda.",
-                    "Semana 11: Coleta massiva de novos depoimentos e estruturação dos estudos de caso comprobatórios.",
-                    "Semana 12: Revisão do ciclo PRISMA com os aprendizados empíricos e calibração das metas para o próximo trimestre.",
+                    "Semana 9: Escala apenas dos ângulos vencedores nos experimentos comparativos.",
+                    "Semana 10: Atualização do inventário de objeções com gravações e respostas reais de vendas.",
+                    "Semana 11: Documentação de casos reais observados (tempo de implantação, margem e retenção).",
+                    "Semana 12: Fechamento do ciclo no Evidence Graph para recalibrar posicionamento e próximo trimestre.",
                 ],
-                "expected_kpi": f"Atingimento da meta comercial informada: '{b.get('goals_short_term')}' com margem saudável.",
-            }
+                "expected_kpi": f"Acompanhamento empírico da meta informada: '{concise_phrase(b.get('goals_short_term'), 110, 'crescimento sustentável')}' com margem auditada.",
+                "requires_baseline": True,
+                "epistemic_level": "E4_hypothesis",
+            },
         }
 
-        # Experimentos Táticos
+        # Experimentos Táticos (sem promessas infladas, com critério explícito e requerendo baseline)
         experiments = [
             {
-                "experiment": "Teste de Ângulo Contrariano vs. Ângulo Tradicional",
-                "hypothesis": "O ângulo desmistificador atrai decisores com 40% mais maturidade comercial.",
-                "metric": "Taxa de cliques qualificados (CTR) e taxa de agendamento/inscrição.",
+                "experiment": "Teste Comparativo de Posicionamento vs. Controle Atual",
+                "hypothesis": "Proposta ancorada no problema operacional reduz rejeição inicial frente ao controle atual.",
+                "metric": "CTR qualificado, taxa de resposta de decisores e avanço para diagnóstico (medido vs. baseline).",
                 "duration": "14 dias",
+                "epistemic_level": "E4_hypothesis",
+                "requires_baseline": True,
+                "editorial_mix_is_experimental": True,
             },
             {
-                "experiment": "Desconstrução Antecipada da Objeção de Tempo",
-                "hypothesis": "Inserir o bloco 'Como executar em 15 minutos diários' na primeira dobra reduz o abandono da página em 30%.",
-                "metric": "Tempo de permanência na página e taxa de conversão final.",
-                "duration": "10 dias",
-            }
+                "experiment": "Teste de Embalagem da Oferta & Objeção de Adoção",
+                "hypothesis": "Explicitar escopo fechado, custo de implantação e suporte reduz hesitação na etapa comercial.",
+                "metric": "Taxa de comparecimento qualificado e taxa de fechamento com amostra mínima definida antes do teste.",
+                "duration": "14 dias",
+                "epistemic_level": "E4_hypothesis",
+                "requires_baseline": True,
+                "editorial_mix_is_experimental": True,
+            },
         ]
 
-        # Quality Gate Audit
-        min(100, int((evidence_count / 15) * 100))
-        passed_empirical = evidence_count >= 10
-        passed_citations = len(codes) >= 5
-        passed_relevance = bool(b.get("unique_mechanism"))
+        charter = getattr(self, "_last_research_charter", None) or {}
+        if not charter:
+            charter = build_research_charter(
+                briefing=b,
+                resolved_taxonomy=getattr(self, "_last_subniche_resolved", None) or {},
+                evidences=evidences,
+                collector_runs=getattr(self, "_last_collector_runs_summary", []),
+                lake_summary=getattr(self, "_last_lake_summary", {}),
+                harvest_plan_dict=getattr(self, "_last_harvest_plan", None),
+            )
+            self._last_research_charter = charter
 
-        is_approved = passed_empirical and passed_citations and passed_relevance
-
-        quality_gate = {
-            "status": "APROVADO" if is_approved else "REVISÃO_NECESSÁRIA",
-            "score": 94 if is_approved else 68,
-            "checks": [
-                {"rule": "Base empírica mínima coletada", "passed": passed_empirical, "detail": f"{evidence_count} evidências registradas no data lake."},
-                {"rule": "Rastreabilidade de fontes nas recomendações", "passed": passed_citations, "detail": "Conclusões fundamentadas em códigos de evidência."},
-                {"rule": "Alinhamento com o modelo de negócio", "passed": True, "detail": f"Formatado para {b.get('business_type')} com ticket {b.get('price_range')}."},
-                {"rule": "Tratamento de objeções reais da audiência", "passed": True, "detail": f"Objeção '{b.get('main_objection_from_clients')}' integrada ao argumentário."},
-                {"rule": "Ausência de clichês motivacionais genéricos", "passed": True, "detail": "Linguagem sóbria e técnica pautada em frameworks de gestão."},
-            ],
-            "notes": "Estudo atende aos 5 critérios rigorosos do Motor PRISMA. Liberado para aplicação em campanhas e produção de conteúdo."
-        }
+        quality_gate = evaluate_multidimensional_quality_gate(
+            briefing=b,
+            evidences=evidences,
+            research_charter=charter,
+            lake_summary=getattr(self, "_last_lake_summary", {}),
+            experiments=experiments,
+        )
 
         phase_a_result = {
             "roadmap": plan_90_days,
             "experiments": experiments,
+            "editorial_mix_is_experimental": True,
             "kpis": [
-                {"name": "Taxa de Show-up / Presença Qualificada", "target": "> 65%"},
-                {"name": "Taxa de Conversão da Oferta Principal", "target": "> 12%"},
-                {"name": "Índice de Retenção e Continuidade", "target": "> 40%"},
-            ]
+                {
+                    "name": "Taxa de Presença Qualificada",
+                    "target": "Definir meta após medir linha de base das primeiras 20 conversas",
+                    "requires_baseline": True,
+                    "epistemic_level": "E4_hypothesis",
+                },
+                {
+                    "name": "Conversão da Oferta Principal",
+                    "target": "Comparar contra baseline histórico do funil comercial",
+                    "requires_baseline": True,
+                    "epistemic_level": "E4_hypothesis",
+                },
+                {
+                    "name": "Retenção / Continuidade & Margem Real",
+                    "target": "Medir sobre contratos reais após subtrair horas de implantação",
+                    "requires_baseline": True,
+                    "epistemic_level": "E4_hypothesis",
+                },
+            ],
         }
 
         return phase_a_result, quality_gate

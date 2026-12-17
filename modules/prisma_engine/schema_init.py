@@ -20,6 +20,8 @@ from database.marco_zero_models import (
     PrismaClaimFeedback,
     PrismaCollectorRun,
     PrismaEvidence,
+    PrismaEvidenceEdge,
+    PrismaEvidenceNode,
     PrismaModelRegistry,
     PrismaSubnicheDossier,
     PrismaSuggestion,
@@ -43,6 +45,8 @@ _PRISMA_V3_ENSURED_ENGINES: set[int] = set()
 
 PRISMA_V3_TABLES = [
     PrismaEvidence.__table__,
+    PrismaEvidenceNode.__table__,
+    PrismaEvidenceEdge.__table__,
     PrismaCollectorRun.__table__,
     PrismaClaim.__table__,
     PrismaClaimEvidence.__table__,

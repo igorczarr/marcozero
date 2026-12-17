@@ -60,6 +60,9 @@ def _ensure_postgres_version_num_width(connection) -> None:
     if length is not None and length < 128:
         connection.execute(text("ALTER TABLE alembic_version ALTER COLUMN version_num TYPE VARCHAR(128)"))
         connection.commit()
+    elif connection.in_transaction():
+        # Encerra transação implícita (autobegin) aberta por `inspect(connection)` no SQLAlchemy 2.0
+        connection.commit()
 
 
 def run_migrations_online() -> None:

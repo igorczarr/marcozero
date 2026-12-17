@@ -11,6 +11,7 @@ from typing import Any, Dict, List
 from database.marco_zero_models import PrismaEvidence
 from database.models import PersonaStudy, Tenant
 from modules.prisma_engine.xray_validators import find_regulatory_violations, is_regulated_niche
+from modules.prisma_intel.gap_field import concise_phrase
 
 
 def _extract_ev_codes(text: str, valid_codes: set[str]) -> List[str]:
@@ -78,9 +79,20 @@ def build_prisma_complete_modules(
                 "confidence": sh.get("confidence") or "moderada",
             })
 
-    # Vozes orgânicas literais ancoradas em [E0xx]
+    # Vozes orgânicas literais ancoradas em [E0xx] (prioriza PT-BR e descarta boilerplate de agregador)
+    def _is_preferred_pt_quote(text: str) -> bool:
+        low = text.lower()
+        if any(ch in text for ch in ("¿", "¡", "ñ", "Ñ")):
+            return False
+        if re.search(r"\b(negocio|trabajo|pequeñ|gracias|quiero|clientes en el|comencé)\b", low):
+            return False
+        return "pesquise reputação de empresas antes de comprar" not in low
+
+    pt_evs = [ev for ev in evidence_index if _is_preferred_pt_quote(ev["excerpt"])]
+    fallback_evs = [ev for ev in evidence_index if not _is_preferred_pt_quote(ev["excerpt"])]
+    ordered_evs = pt_evs if len(pt_evs) >= 4 else (pt_evs + fallback_evs)
     voice_quotes: List[Dict[str, Any]] = []
-    for ev in evidence_index:
+    for ev in ordered_evs:
         ex = ev["excerpt"]
         if len(ex) >= 24 and len(voice_quotes) < 8:
             voice_quotes.append({
@@ -92,14 +104,34 @@ def build_prisma_complete_modules(
 
     # Módulo 1: Voz do Mercado & Persona
     segments = _clean_list(fase_i.get("segments"), 6)
-    objections = _clean_list(fase_p.get("objections") or persona.get("objections"), 8)
+    raw_objections = (
+        fase_p.get("objections")
+        or persona.get("objections")
+        or [concise_phrase(h, 160) for h in (fase_p.get("hypotheses") or []) if concise_phrase(h, 160)]
+        or [
+            u.get("thought")
+            for u in ((persona.get("unspoken") or {}).get("unspoken_items") or [])
+            if isinstance(u, dict) and u.get("thought")
+        ]
+    )
+    objections = _clean_list(raw_objections, 8)
     lexicon = _clean_list(persona.get("lexicon") or fase_i.get("lexicon"), 15)
-    schwartz_levels = _clean_list(fase_m.get("schwartz_levels") or fase_m.get("awareness_angles"), 5)
+    schwartz_raw = (
+        fase_m.get("schwartz_levels")
+        or fase_m.get("awareness_angles")
+        or (list((fase_m.get("schwartz_arguments") or {}).values()) if isinstance(fase_m.get("schwartz_arguments"), dict) else [])
+    )
+    schwartz_levels = _clean_list(schwartz_raw, 5)
+    jtbd_summary = str(fase_i.get("jtbd_summary") or fase_i.get("core_job") or "")
+    if not jtbd_summary and segments and isinstance(segments[0], dict):
+        jf = str(segments[0].get("job_functional") or "").strip()
+        je = str(segments[0].get("job_emotional") or "").strip()
+        jtbd_summary = f"{jf} ({je})".strip(" ()") if (jf or je) else ""
     m1 = {
         "title": "Voz do Mercado & Persona",
         "commercial_bottleneck": str(fase_p.get("commercial_bottleneck") or ""),
         "segments": segments,
-        "jtbd_summary": str(fase_i.get("jtbd_summary") or fase_i.get("core_job") or ""),
+        "jtbd_summary": jtbd_summary,
         "objections": objections,
         "lexicon": lexicon,
         "schwartz_levels": schwartz_levels,
@@ -125,34 +157,65 @@ def build_prisma_complete_modules(
     # Módulo 3: Posicionamento, Big Idea & Arquitetura de Oferta
     pos_options = _clean_list(fase_s.get("positioning_options"), 4)
     primary_pos = pos_options[0] if pos_options and isinstance(pos_options[0], dict) else {}
+    raw_mech = (
+        fase_s.get("unique_mechanism")
+        or primary_pos.get("right_to_win")
+        or brand_sys.get("unique_mechanism")
+        or ""
+    )
+    verbal_from_brand = {
+        k: brand_sys[k]
+        for k in ("tone_of_voice", "tone_adjectives", "allowed_vocabulary", "forbidden_terms")
+        if brand_sys.get(k)
+    }
     m3 = {
         "title": "Posicionamento, Big Idea & Arquitetura de Oferta",
         "positioning_options": pos_options,
         "big_idea": str(fase_m.get("big_idea") or primary_pos.get("thesis") or ""),
-        "unique_mechanism": str(
-            fase_s.get("unique_mechanism")
-            or primary_pos.get("right_to_win")
-            or brand_sys.get("unique_mechanism")
-            or ""
+        "unique_mechanism": concise_phrase(raw_mech, 120, str(raw_mech)),
+        "offer_architecture": (
+            fase_s.get("offer_architecture")
+            or brand_sys.get("offer_architecture")
+            or market.get("offer_recommendations")
+            or {}
         ),
-        "offer_architecture": fase_s.get("offer_architecture") or brand_sys.get("offer_architecture") or {},
-        "verbal_identity": brand_sys.get("verbal_identity") or fase_m.get("tone_of_voice") or {},
+        "verbal_identity": brand_sys.get("verbal_identity") or fase_m.get("verbal_system") or fase_m.get("tone_of_voice") or verbal_from_brand,
     }
 
     # Módulo 4: Funil, Gatilhos de Entrada (CEPs) & Ativos Distintivos
     ceps = _clean_list(fase_s.get("category_entry_points") or fase_s.get("ceps"), 12)
-    assets = _clean_list(fase_s.get("distinctive_assets") or brand_sys.get("distinctive_assets"), 8)
+    assets_raw = (
+        fase_s.get("distinctive_assets")
+        or brand_sys.get("distinctive_assets")
+        or (fase_m.get("distinctive_brand_assets") or {}).get("signature_concepts")
+    )
+    assets = _clean_list(assets_raw, 8)
+    funnel_raw = (
+        fase_s.get("funnel_architecture")
+        or fase_m.get("funnel_stages")
+        or (list((fase_m.get("schwartz_arguments") or {}).values()) if isinstance(fase_m.get("schwartz_arguments"), dict) else [])
+    )
     m4 = {
         "title": "Funil, Gatilhos de Entrada (CEPs) & Ativos Distintivos",
         "category_entry_points": ceps,
         "distinctive_assets": assets,
-        "funnel_stages": _clean_list(fase_s.get("funnel_architecture") or fase_m.get("funnel_stages"), 6),
+        "funnel_stages": _clean_list(funnel_raw, 6),
     }
 
     # Módulo 5: Linha Editorial 60/40 & Banco de Pautas 50/50
     territories = _clean_list(fase_m.get("editorial_territories"), 8)
-    topics = _clean_list(fase_m.get("topic_bank") or fase_m.get("pautas") or fase_a.get("content_topics"), 24)
-    hooks = _clean_list(fase_m.get("hooks") or fase_m.get("copy_5x5"), 12)
+    topics = _clean_list(
+        fase_m.get("topic_bank")
+        or fase_m.get("pautas")
+        or fase_a.get("content_topics")
+        or fase_s.get("opportunity_cards")
+        or brand_sys.get("editorial_pillars"),
+        24,
+    )
+    hooks_raw = fase_m.get("hooks") or fase_m.get("copy_5x5") or [
+        t.get("hook") for t in territories if isinstance(t, dict) and t.get("hook")
+    ]
+    hooks = _clean_list(hooks_raw, 12)
     m5 = {
         "title": "Linha Editorial 60/40 & Banco de Pautas 50/50",
         "editorial_ratio": {"brand_building_pct": 60, "commercial_activation_pct": 40},
@@ -166,11 +229,21 @@ def build_prisma_complete_modules(
     }
 
     # Módulo 6: Plano de Ação, Prioridades & Metas
-    actions = _clean_list(fase_a.get("priorities") or fase_a.get("plan_90_days") or fase_a.get("actions"), 12)
+    raw_roadmap = fase_a.get("priorities") or fase_a.get("plan_90_days") or fase_a.get("actions") or fase_a.get("roadmap")
+    if isinstance(raw_roadmap, dict):
+        roadmap_list: List[Any] = [
+            {"period": k, **v} if isinstance(v, dict) else {"period": k, "detail": v}
+            for k, v in raw_roadmap.items()
+        ]
+    else:
+        roadmap_list = _clean_list(raw_roadmap, 12)
+    if not roadmap_list:
+        roadmap_list = _clean_list(fase_a.get("kpis"), 12)
+    actions = roadmap_list[:12]
     m6 = {
         "title": "Plano de Ação, Prioridades & Metas",
         "horizon_priorities": actions,
-        "quick_wins_7d": _clean_list(fase_a.get("quick_wins"), 6),
+        "quick_wins_7d": _clean_list(fase_a.get("quick_wins") or fase_a.get("experiments"), 6),
         "dual_horizon_goals_framework": {
             "long_term_brand": ["Contas Alcançadas no Período", "Novos Seguidores Qualificados", "Cobertura de CEPs"],
             "short_term_activation": ["Leads Qualificados", "Reuniões / Diagnósticos Agendados", "Receita Atribuída (R$)"],

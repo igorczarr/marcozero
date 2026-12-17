@@ -62,6 +62,41 @@ def infer_evidence_type(text: str, default: str = "dor") -> str:
     return default
 
 
+def infer_evidence_class(platform: str, licence_basis: str = "") -> str:
+    """Classifica o sinal em uma das 4 classes funcionais de evidência (A/B/C/D)."""
+    plat = (platform or "").strip().lower()
+    basis = (licence_basis or "").strip().lower()
+    if plat in {"interview", "focus_group", "survey", "conjoint", "maxdiff", "primary_field"} or "primary" in basis:
+        return "A_primary"
+    if plat in {"crm", "sales_tx", "support_ticket", "analytics_internal", "internal_data"} or "internal" in basis:
+        return "B_internal"
+    if plat in {"academic_paper", "openalex", "ibge", "sebrae", "official_report", "industry_report"} or "secondary" in basis:
+        return "C_secondary"
+    return "D_digital"
+
+
+def infer_signal_class(platform: str, territory: str = "") -> str:
+    """Classifica o canal epistemológico do sinal coletado."""
+    plat = (platform or "").strip().lower()
+    if plat in {"google_autocomplete", "google_busca"}:
+        return "search_intent"
+    if plat in {
+        "reclame_aqui",
+        "google_business",
+        "google_maps",
+        "amazon",
+        "mercado_livre",
+        "app_store",
+        "google_play",
+    }:
+        return "buyer_review"
+    if plat in {"meta_ads_library", "seo_page", "landing_page"}:
+        return "competitor_offer"
+    if (territory or "").strip().lower() == "demanda":
+        return "search_intent"
+    return "spontaneous_voice"
+
+
 @dataclass
 class RawSignal:
     platform: str
@@ -79,12 +114,26 @@ class RawSignal:
     context: str = ""
     content_hash: str = ""
     licence_basis: str = "public_osint_lgpd_anonymized"
+    signal_class: str = ""
+    vertical_id: str = ""
+    evidence_class: str = ""
+    epistemic_level: str = ""
     meta: Dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.text = sanitize_public_text(self.text)
         if not self.published_at:
             self.published_at = datetime.now(timezone.utc).strftime("%Y-%m")
+        if not self.signal_class:
+            self.signal_class = infer_signal_class(self.platform, self.territory)
+        if not self.evidence_class:
+            self.evidence_class = infer_evidence_class(self.platform, self.licence_basis)
+        if not self.epistemic_level:
+            self.epistemic_level = (
+                "E4_hypothesis"
+                if self.licence_basis == "contextual_market_baseline"
+                else "E1_observed"
+            )
         if not self.content_hash:
             base = f"{self.platform}:{self.query}:{self.text[:160].lower()}"
             self.content_hash = hashlib.sha1(base.encode("utf-8")).hexdigest()

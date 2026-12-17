@@ -24,7 +24,7 @@ from .absa_and_survival import (
     detect_outliers_and_sync_live_swipe,
 )
 from .competitors_and_teardowns import discover_and_teardown_competitors
-from .gap_field import compute_demand_supply_gap_field, quantify_swot_and_errc
+from .gap_field import concise_phrase, compute_demand_supply_gap_field, quantify_swot_and_errc
 
 logger = logging.getLogger("prisma.intel.engine")
 
@@ -295,15 +295,16 @@ class MarketIntelEngine:
             "Opção B · Contraste Anti-Oceano Vermelho",
             "Opção C · Domínio de Implementação & Segurança",
         ]
+        short_mech = concise_phrase(mech, 70, "Mecanismo Proprietário")
         for idx, ws in enumerate(white_spaces[:3]):
             d_codes = ws["bilateral_proof"]["demand_evidence_codes"]
             s_codes = ws["bilateral_proof"]["supply_evidence_codes"]
             cited = list(dict.fromkeys(d_codes + s_codes))[:4]
             options.append({
-                "name": f"{labels[idx]} — {ws['title'][:58]}",
+                "name": f"{labels[idx]} — {concise_phrase(ws['title'], 58)}",
                 "thesis": ws["blue_ocean_angle"],
                 "trade_offs": f"Recusar clientes que buscam atalhos amadores do Oceano Vermelho em {sub_name}.",
-                "right_to_win": f"{mech} ({ws['code']} · Gap Score {round(ws['gap_score'] * 100)}%)",
+                "right_to_win": f"{short_mech} ({ws['code']} · Gap Score {round(ws['gap_score'] * 100)}%)",
                 "attractiveness": round(min(9.9, 7.8 + ws["gap_score"] * 2.0), 1),
                 "cited_evidences": cited,
                 "white_space_code": ws["code"],

@@ -18,6 +18,35 @@ logger = logging.getLogger("prisma.intel.competitors")
 
 WAYBACK_CDX_URL = "https://web.archive.org/cdx/search/cdx"
 
+_NON_COMPETITOR_DOMAINS = frozenset(
+    {
+        "reclameaqui.com.br",
+        "blog.reclameaqui.com.br",
+        "manual.reclameaqui.com.br",
+        "youtube.com",
+        "youtu.be",
+        "google.com",
+        "wikipedia.org",
+        "reddit.com",
+        "instagram.com",
+        "tiktok.com",
+        "facebook.com",
+    }
+)
+
+
+def _is_non_competitor_source(url: str, title: str) -> bool:
+    host = (urlparse(url).netloc or "").lower().removeprefix("www.") if "://" in (url or "") else ""
+    if host in _NON_COMPETITOR_DOMAINS or host.endswith(".reclameaqui.com.br"):
+        return True
+    t_low = (title or "").strip().lower()
+    return (
+        t_low.startswith("reclame aqui:")
+        or "área da empresa - reclame aqui" in t_low
+        or t_low.startswith("how to ")
+        or t_low.startswith("como organizar ")
+    )
+
 
 def _extract_domain_or_handle(raw: str) -> str:
     txt = str(raw or "").strip()
@@ -260,6 +289,8 @@ def discover_and_teardown_competitors(
         code = str(getattr(ev, "code", "") if not isinstance(ev, dict) else ev.get("code") or "")
 
         if terr == "concorrencia" or plat in ("reclame_aqui", "google_business", "instagram", "tiktok", "amazon"):
+            if _is_non_competitor_source(url, title):
+                continue
             label = title.split("—")[0].split("|")[0].strip()
             if not label or label.lower() in ("instagram público", "tiktok público", "reclame aqui", "google meu negócio"):
                 dom_hint = _extract_domain_or_handle(url)
@@ -283,9 +314,13 @@ def discover_and_teardown_competitors(
         if len(competitors) >= 10:
             break
         if isinstance(ref, dict) and ref.get("name"):
+            ref_name = str(ref["name"])
+            ref_dom = str(ref.get("domain") or "")
+            if _is_non_competitor_source(ref_dom, ref_name):
+                continue
             _add_comp(
-                name=str(ref["name"]),
-                handle_or_domain=str(ref.get("domain") or ""),
+                name=ref_name,
+                handle_or_domain=ref_dom,
                 origin="subniche_memory",
                 archetype=str(ref.get("archetype") or "referencia_subniche"),
                 promise_text=red_promises[0],

@@ -26,7 +26,21 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from modules.prisma_engine.collectors.base import RawSignal, sanitize_public_text
+from modules.prisma_engine.collectors.base import (
+    RawSignal,
+    infer_evidence_class,
+    infer_signal_class,
+    sanitize_public_text,
+)
+
+try:
+    import langid  # type: ignore
+
+    langid.set_languages(["pt", "es", "en"])
+    HAS_LANGID = True
+except Exception:  # pragma: no cover
+    langid = None  # type: ignore
+    HAS_LANGID = False
 
 try:
     import duckdb  # type: ignore
@@ -47,9 +61,35 @@ _SPAM_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
-_PT_MARKERS = {"não", "nao", "para", "como", "mais", "muito", "está", "esta", "isso", "porque", "fazer", "tenho", "voce", "você"}
-_ES_MARKERS = {"para", "como", "pero", "muy", "está", "hacer", "tengo", "usted", "porque", "cuando", "mejor"}
-_EN_MARKERS = {"the", "and", "with", "that", "this", "have", "from", "they", "would", "about", "really"}
+# Marcadores EXCLUSIVOS (sem tokens ambíguos PT/ES como "para", "como", "está", "porque")
+_PT_EXCLUSIVE = {
+    "não", "nao", "você", "voce", "muito", "mais", "também", "tambem", "isso", "aqui",
+    "fazer", "tenho", "preciso", "serviço", "servico", "serviços", "servicos",
+    "gestão", "gestao", "pequena", "pequenas", "negócio", "negocio", "negócios", "negocios",
+    "trabalho", "planilha", "planilhas", "dinheiro", "hoje", "ainda", "tudo",
+    "quem", "pelo", "pela", "nosso", "nossa", "estou", "estão", "estao",
+    "precisa", "consegue", "consigo", "correr", "joelho", "médicos", "medicos", "passei",
+    "três", "tres", "voltar", "sentir", "empresa", "empresas", "cliente", "clientes",
+    "vendas", "atendimento", "projetos", "tarefas", "consultoria", "pessoas", "buscam",
+    "ativamente", "organizar", "profissionalizar", "administrar", "orcamento", "orçamento",
+}
+_ES_EXCLUSIVE = {
+    "pero", "muy", "hacer", "usted", "ustedes", "cuando", "mejor", "trabajo", "trabajar",
+    "pequeño", "pequeno", "pequeña", "gracias", "encantó", "encanto", "necesitas",
+    "necesito", "comencé", "comence", "sábado", "sabado", "panaderia", "panadería",
+    "muchos", "mucho", "tratando", "posibilidades", "éxito", "exito", "quería", "queria",
+    "dejar", "ahora", "tendré", "tendre", "competir", "bueno", "cuenta", "años", "anos",
+    "sigo", "siendo", "amigo", "salí", "sali", "conocía", "conocia", "decidí", "decidi",
+    "propia", "apenas", "consejo", "busquen", "donde", "herramienta", "herramientas",
+    "personas", "jaja", "jajaja", "tratando", "fracase", "cómo", "haga", "dependiente",
+    "frase", "final", "contenido", "ley", "leí", "adolescente", "adolecente", "solo",
+    "hace", "estoy", "viendo", "tenga", "tener", "valoraban", "gerente", "crea", "crear",
+}
+_EN_EXCLUSIVE = {
+    "the", "and", "with", "that", "this", "have", "from", "they", "would", "about",
+    "really", "though", "during", "helped", "recovery", "business", "company", "software",
+    "review", "customer", "straps", "heavy",
+}
 
 
 def slugify_niche(niche: str) -> str:
@@ -59,15 +99,60 @@ def slugify_niche(niche: str) -> str:
     return slug[:48] or "geral"
 
 
-def detect_language_fast(text: str) -> str:
-    """Heurística determinística rápida de idioma (PT / ES / EN) sem dependência C externa."""
+def detect_language_fast(text: str, *, context_title: str = "") -> str:
+    """Detector rigoroso de idioma (PT / ES / EN / unknown) combinando marcadores exclusivos, título e langid."""
     low = (text or "").lower()
-    words = set(re.findall(r"[a-záàâãéêíóôõúüçñ]{3,}", low))
-    pt_score = len(words & _PT_MARKERS) + (2 if any(ch in low for ch in ("ã", "õ", "ç")) else 0)
-    es_score = len(words & _ES_MARKERS) + (2 if "ñ" in low or "¿" in low else 0)
-    en_score = len(words & _EN_MARKERS)
-    best = max((pt_score, "pt"), (es_score, "es"), (en_score, "en"), key=lambda x: x[0])
-    return best[1] if best[0] >= 1 else "pt"
+    title_low = (context_title or "").lower()
+
+    words = set(re.findall(r"[a-záàâãéêíóôõúüçñ]{2,}", low))
+    title_words = set(re.findall(r"[a-záàâãéêíóôõúüçñ]{2,}", title_low))
+
+    pt_score = len(words & _PT_EXCLUSIVE) + (3 if any(ch in low for ch in ("ã", "õ", "ç")) else 0)
+    es_score = len(words & _ES_EXCLUSIVE) + (3 if any(ch in low for ch in ("ñ", "¿", "¡")) else 0)
+    en_score = len(words & _EN_EXCLUSIVE)
+
+    # Sinais fortes em título (ex.: vídeo do YouTube inteiro em espanhol)
+    title_es_strong = (
+        any(ch in title_low for ch in ("ñ", "¿", "¡"))
+        or bool(title_words & {"cómo", "pequeño", "fracase", "haga", "herramientas", "negocios", "trabajo"})
+    )
+    title_pt_strong = (
+        any(ch in title_low for ch in ("ã", "õ", "ç"))
+        or bool(title_words & {"não", "gestão", "organizar", "pequena", "empresas", "negócio", "serviços"})
+    )
+
+    # Se o título é fortemente ES e o corpo não traz marca inequívoca de PT, bloqueia vazamento ES
+    if title_es_strong and not title_pt_strong and pt_score == 0:
+        return "es"
+
+    if HAS_LANGID and langid is not None and len(low.strip()) >= 20:
+        try:
+            lid_lang, _ = langid.classify(low)
+        except Exception:
+            lid_lang = ""
+        if lid_lang == "es" and pt_score <= 1:
+            return "es"
+        if lid_lang == "en" and en_score >= pt_score and en_score >= es_score:
+            return "en"
+        if lid_lang == "pt" and es_score == 0 and not title_es_strong:
+            return "pt"
+
+    if es_score > pt_score and es_score >= en_score and es_score >= 1:
+        return "es"
+    if en_score > pt_score and en_score > es_score and en_score >= 2:
+        return "en"
+    if pt_score > es_score and pt_score >= en_score and pt_score >= 1:
+        return "pt"
+    if title_es_strong and es_score >= pt_score:
+        return "es"
+    if HAS_LANGID and langid is not None and len(low.strip()) >= 12:
+        try:
+            lid_lang, _ = langid.classify(low)
+            if lid_lang in ("pt", "es", "en"):
+                return lid_lang
+        except Exception:
+            pass
+    return "unknown"
 
 
 def is_bot_or_spam(text: str) -> bool:
@@ -106,20 +191,23 @@ def clean_bronze_to_silver(
     *,
     min_chars: int = 18,
     near_dup_threshold: float = 0.85,
+    allowed_langs: Optional[Sequence[str]] = None,
 ) -> Tuple[List[RawSignal], Dict[str, Any]]:
     """
     Executa o pipeline Silver sobre sinais brutos (Bronze):
     1. Strip HTML + unescape + normalização + anonimização estrita LGPD.
     2. Filtro de comprimento mínimo (`min_chars`).
     3. Detecção e descarte de spam/bots.
-    4. Deduplicação exata (`content_hash`) e quase-exata (Jaccard de shingles >= `near_dup_threshold` por plataforma).
-    5. Inferência de idioma (`pt` | `es` | `en`).
+    4. Inferência rigorosa de idioma (`pt` | `es` | `en` | `unknown`) e filtro opcional `allowed_langs`.
+    5. Deduplicação exata (`content_hash`) e quase-exata (Jaccard de shingles >= `near_dup_threshold` por plataforma).
     """
     raw_count = len(signals)
     short_removed = 0
     spam_removed = 0
     duplicates_removed = 0
+    foreign_lang_removed = 0
     lang_counts: Dict[str, int] = {}
+    allowed_set = {str(lang_code).strip().lower() for lang_code in allowed_langs} if allowed_langs else None
 
     seen_hashes: set[str] = set()
     accepted_shingles_by_platform: Dict[str, List[set[str]]] = {}
@@ -135,6 +223,16 @@ def clean_bronze_to_silver(
 
         if is_bot_or_spam(clean_txt):
             spam_removed += 1
+            continue
+
+        explicit_lang = (sig.lang or "").strip().lower()
+        lang = (
+            explicit_lang
+            if explicit_lang in ("en", "es")
+            else detect_language_fast(clean_txt, context_title=sig.source_title)
+        )
+        if allowed_set is not None and lang not in allowed_set:
+            foreign_lang_removed += 1
             continue
 
         c_hash = hashlib.sha1(f"{sig.platform}:{clean_txt[:180].lower()}".encode("utf-8")).hexdigest()
@@ -156,9 +254,6 @@ def clean_bronze_to_silver(
 
         seen_hashes.add(c_hash)
         plat_bucket.append(shingles)
-
-        explicit_lang = (sig.lang or "").strip().lower()
-        lang = explicit_lang if explicit_lang in ("en", "es") else detect_language_fast(clean_txt)
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
 
         silver_sig = RawSignal(
@@ -177,6 +272,12 @@ def clean_bronze_to_silver(
             context=sanitize_public_text(sig.context),
             content_hash=c_hash,
             licence_basis=sig.licence_basis or "public_osint_lgpd_anonymized",
+            signal_class=sig.signal_class or infer_signal_class(sig.platform, sig.territory),
+            vertical_id=sig.vertical_id or "",
+            evidence_class=sig.evidence_class or infer_evidence_class(sig.platform, sig.licence_basis),
+            epistemic_level=sig.epistemic_level or (
+                "E4_hypothesis" if sig.licence_basis == "contextual_market_baseline" else "E1_observed"
+            ),
             meta=dict(sig.meta or {}),
         )
         silver.append(silver_sig)
@@ -187,6 +288,7 @@ def clean_bronze_to_silver(
         "silver_count": len(silver),
         "short_removed": short_removed,
         "spam_removed": spam_removed,
+        "foreign_lang_removed": foreign_lang_removed,
         "duplicates_removed": duplicates_removed,
         "languages": lang_counts,
     }
@@ -209,6 +311,10 @@ PARQUET_SCHEMA = pa.schema([
     ("context", pa.string()),
     ("content_hash", pa.string()),
     ("licence_basis", pa.string()),
+    ("signal_class", pa.string()),
+    ("vertical_id", pa.string()),
+    ("evidence_class", pa.string()),
+    ("epistemic_level", pa.string()),
 ])
 
 
@@ -256,6 +362,7 @@ class PrismaDataLake:
         niche_name: str,
         raw_signals: Sequence[RawSignal],
         update_niche_partition: bool = True,
+        allowed_langs: Optional[Sequence[str]] = None,
     ) -> Tuple[List[RawSignal], Dict[str, Any]]:
         """
         Grava a camada Bronze imutável, executa limpeza Silver, persiste Silver do estudo
@@ -268,7 +375,10 @@ class PrismaDataLake:
 
         pq.write_table(self._signals_to_arrow_table(raw_signals), bronze_path)
 
-        silver_signals, clean_stats = clean_bronze_to_silver(raw_signals)
+        silver_signals, clean_stats = clean_bronze_to_silver(
+            raw_signals,
+            allowed_langs=allowed_langs,
+        )
         pq.write_table(self._signals_to_arrow_table(silver_signals), silver_path)
 
         niche_path: Optional[Path] = None
@@ -316,35 +426,114 @@ class PrismaDataLake:
                 context=ns.context,
                 content_hash=ns.content_hash,
                 licence_basis="public_osint_lgpd_anonymized",
+                signal_class=ns.signal_class or infer_signal_class(ns.platform, ns.territory),
+                vertical_id=ns.vertical_id or slugify_niche(niche_name),
+                evidence_class=ns.evidence_class or infer_evidence_class(ns.platform, ns.licence_basis),
+                epistemic_level=ns.epistemic_level or "E1_observed",
             )
             merged_by_hash[anon_sig.content_hash] = anon_sig
 
-        # Mantém até os 5.000 sinais mais recentes/engajados por nicho
+        # Mantém até os 25.000 sinais mais relevantes/engajados por vertical
         ordered = sorted(
             merged_by_hash.values(),
             key=lambda s: (s.engagement, s.collected_at),
             reverse=True,
-        )[:5000]
+        )[:25000]
         pq.write_table(self._signals_to_arrow_table(ordered), npath)
         return npath
 
-    def read_niche_silver(self, niche_name: str, limit: int = 200) -> List[RawSignal]:
+    def query_niche_silver_summary(self, niche_name: str) -> Dict[str, Any]:
+        """Retorna estatísticas agregadas via DuckDB do Corpus Vertical acumulado."""
+        npath = self.silver_niche_path(niche_name)
+        if not npath.exists():
+            return {"total": 0, "by_platform": {}, "by_evidence_class": {}, "by_signal_class": {}, "by_lang": {}}
+        if HAS_DUCKDB and duckdb is not None:
+            con = duckdb.connect(":memory:")
+            try:
+                p_str = str(npath).replace("\\", "/")
+                total = int(con.execute("SELECT COUNT(*) FROM read_parquet(?)", [p_str]).fetchone()[0])
+                cols = {r[0] for r in con.execute("DESCRIBE SELECT * FROM read_parquet(?)", [p_str]).fetchall()}
+
+                def _grp(col: str) -> Dict[str, int]:
+                    if col not in cols:
+                        return {}
+                    rows = con.execute(
+                        f"SELECT {col}, COUNT(*) AS cnt FROM read_parquet(?) GROUP BY {col} ORDER BY cnt DESC",
+                        [p_str],
+                    ).fetchall()
+                    return {str(r[0]): int(r[1]) for r in rows}
+
+                return {
+                    "total": total,
+                    "by_platform": _grp("platform"),
+                    "by_evidence_class": _grp("evidence_class"),
+                    "by_signal_class": _grp("signal_class"),
+                    "by_lang": _grp("lang"),
+                }
+            finally:
+                con.close()
+        tbl = pq.read_table(npath)
+        sigs = self._arrow_table_to_signals(tbl)
+        by_p: Dict[str, int] = {}
+        by_ec: Dict[str, int] = {}
+        by_sc: Dict[str, int] = {}
+        by_l: Dict[str, int] = {}
+        for s in sigs:
+            by_p[s.platform] = by_p.get(s.platform, 0) + 1
+            by_ec[s.evidence_class] = by_ec.get(s.evidence_class, 0) + 1
+            by_sc[s.signal_class] = by_sc.get(s.signal_class, 0) + 1
+            by_l[s.lang] = by_l.get(s.lang, 0) + 1
+        return {
+            "total": len(sigs),
+            "by_platform": by_p,
+            "by_evidence_class": by_ec,
+            "by_signal_class": by_sc,
+            "by_lang": by_l,
+        }
+
+    def read_niche_silver(
+        self,
+        niche_name: str,
+        limit: int = 200,
+        *,
+        lang: Optional[str] = None,
+    ) -> List[RawSignal]:
         npath = self.silver_niche_path(niche_name)
         if not npath.exists():
             return []
+        target_lang = (lang or "").strip().lower() or None
+        raw_limit = int(limit) * (3 if target_lang else 1)
         if HAS_DUCKDB and duckdb is not None:
             con = duckdb.connect(":memory:")
             try:
                 parquet_str = str(npath).replace("\\", "/")
-                rel = con.sql(
-                    "SELECT * FROM read_parquet($1) ORDER BY engagement DESC LIMIT $2",
-                    params=[parquet_str, int(limit)],
-                ).to_arrow_table()
-                return self._arrow_table_to_signals(rel)
+                if target_lang:
+                    rel = con.sql(
+                        "SELECT * FROM read_parquet($1) WHERE lower(lang) = $2 ORDER BY engagement DESC LIMIT $3",
+                        params=[parquet_str, target_lang, raw_limit],
+                    ).to_arrow_table()
+                else:
+                    rel = con.sql(
+                        "SELECT * FROM read_parquet($1) ORDER BY engagement DESC LIMIT $2",
+                        params=[parquet_str, raw_limit],
+                    ).to_arrow_table()
+                rows = self._arrow_table_to_signals(rel)
             finally:
                 con.close()
-        tbl = pq.read_table(npath)
-        return self._arrow_table_to_signals(tbl)[:limit]
+        else:
+            tbl = pq.read_table(npath)
+            rows = self._arrow_table_to_signals(tbl)
+            if target_lang:
+                rows = [r for r in rows if (r.lang or "").strip().lower() == target_lang]
+
+        if target_lang:
+            verified = [
+                r
+                for r in rows
+                if detect_language_fast(r.text, context_title=r.source_title) == target_lang
+            ]
+            return verified[:limit]
+        return rows[:limit]
 
     def query_study_silver_summary(self, tenant_id: int, study_id: int) -> Dict[str, Any]:
         """Executa agregação analítica via DuckDB sobre o Parquet Silver do estudo."""

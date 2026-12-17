@@ -2,20 +2,21 @@
 <!-- Teto rigoroso: 40 linhas | Sobrescreva a cada handoff -->
 
 ## Foco Atual
-- **Sprints T2 e T3 Backend** concluídas no working tree (`16/16` pytest, `ruff exit 0`, `LONG.md` intacto, zero UI 2.0, **`[GATE-ETAPA-03]` travado**); `HEAD` local em `1f7b13c` (4 commits locais sem push).
+- **PRISMA 2.0 (Fases 1, 1B, 2, 3, 4 e 5)** concluído e validado no Neon (`alembic head = fase18_prisma_evidence_graph`) e `verify-fast` VERDE, aguardando **`@release-audit` + commit seletivo** sobre `HEAD = 5ab6f2f`.
 
 ## Feito Nesta Sessao
-- **Sprint T1 (`1f7b13c`):** `apiFetch` `AbortController` `15s`, WCAG `#6E5020`, `resolve_authorized_tenant` em 6 routers, `ActiveClientContext` em 10 telas sem falsos sucessos/telas vazias, limpeza ADR-04, `marco_zero_2_models.py` e Alembic `fase10`.
-- **Kit Etapa 03 (`brain\f5770ccf-...`):** `ETAPA_03_KIT_VALIDACAO_EMPIRICA.md`, `etapa03_prototipo_navegavel_ab.html` (`node --check exit 0`), CSV vazio e `etapa03_analisar_resultados.py` (`SELF_TEST_OK`, `HOLD_NO_DATA`).
-- **Sprint T2 Backend:** `modules/brand_memory/*`, `routers/brand_memory_v2.py`, `scripts/backfill_brand_memory.py` e `tests/test_sprint_t2_brand_memory_backend.py`.
-- **Sprint T3 Backend:** `modules/strategy_v2/*`, `routers/decisions.py`, `routers/brand_health.py`, `routers/overview_v2.py` e `tests/test_sprint_t3_strategy_health_overview.py`.
+- **Fases 1 + 1B:** `lang_gate` PT-BR (`langid`), `query_planner.py`, `research_charter.py` (AAPOR 2026), `evidence_graph.py` + `fase18` no Neon, `quality_gate.py` (`G0–G3` 8 dimensões), remoção de nota `94` hardcoded e Big Five comercial; `LONG.md` atualizado (`ADR-05`, `ADR-08`).
+- **Fase 2 + Escala 10k:** `youtube_deep.py`, `app_reviews.py` (paginado), `reddit_deep.py`, `secondary_research.py`, `primary_ingestion.py` e `corpus_harvester.py` -> **`10.620` relatos limpos** em `estruturacao-operacional-crm-pme` (`pt: 10618`, `en: 2`, `es: 0`).
+- **Fases 3 + 4:** coletores comerciais (`reclame_aqui_deep.py`, `ecommerce_reviews.py`, `gmaps_reviews.py`), especialistas **Domínios I–V (`D01–D15`)** em `modules/prisma_engine/specialists/`, `prospective_radar.py` e `decision_loop.py` + rotas em `routers/prisma_study.py`.
+- **Fase 5:** `book_compiler.py` (4 Peças · 11 Partes), `prisma_book_pdf.py` (Markdown/HTML/PDF VRTICE, zero `"dossiê"`), rotas `/strategic-book*` e reconstrução auditada de `#287` -> **Estudo `#289`** (`184` evidências, `193` nós, `gate_level="G1_EXPLORATORY"`, PDF `342.727` bytes).
+- **Verificação:** `ruff check` 0 erros, `pytest` direcionado `36 passed` e `verify-fast` global **VERDE** (5 checks em `347,2s`).
 
 ## Arquivos em Jogo
-- Working tree T2/T3: `main.py`, `modules/brand_memory/` (4), `modules/strategy_v2/` (4), `routers/{brand_memory_v2,decisions,brand_health,overview_v2}.py`, `scripts/backfill_brand_memory.py`, `tests/test_sprint_t{2,3}_*.py`.
-- Kit Etapa 03: `C:\Users\igorc\.gemini\antigravity\brain\f5770ccf-98fc-436d-88b7-a9d04da94771\{ETAPA_03_KIT_VALIDACAO_EMPIRICA.md,scratch\etapa03_*}`.
+- `alembic/versions/fase18_prisma_evidence_graph.py`, `modules/prisma_engine/*`, `modules/exports/prisma_book_pdf.py`, `routers/prisma_study.py`, `scripts/{harvest_vertical_corpus,rebuild_study_287_prisma2}.py`, `tests/test_prisma_phase*.py`.
+- Artefatos: `ESTUDO_PRISMA_2_0_VRTICE_REBUILD.md` e `storage/exports/Strategic-Intelligence-Book-VRTICE-Rebuild-287.pdf`.
 
 ## Status de Verificacao
-- `pytest` (T0+T1+T2+T3): `16 passed` (`86.18s`); `ruff check` (T2+T3): `0` erros (`RUFF_EXIT=0`); `import main`: `10` rotas v2 montadas; `SECRET_SCAN=PASS`.
+- `verify-fast` global: **VERDE** (`Secret Scan`, `TypeScript 8,3s`, `Build 36,8s`, `Ruff 0,1s`, `Pytest 299s`).
 
 ## Proximo Passo Atomico
-- Rodar `@release-audit` e commitar T2+T3 Backend localmente (staging explícito), depois executar **Copilot v2 (`copilot_v2.py`)** ou consolidar sessões reais da **Etapa 03** para destravar `[GATE-ETAPA-03]`.
+- Rodar `@release-audit` e commitar seletivamente o PRISMA 2.0 (excluindo `data/`/`storage/`), e filtrar categoria B2B no `GooglePlayReviewsCollector` para eliminar homônimos de consumo (`Asana Rebel Yoga`, `Bling Bate-papo`, `PicPay`).

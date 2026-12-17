@@ -28,6 +28,8 @@ class ClaimSummarySchema(BaseModel):
     counter_evidence_codes: List[str] = Field(default_factory=list)
     red_team_status: str = "pending"
     human_verdict: Optional[str] = None
+    epistemic_level: str = "E4_hypothesis"
+    evidence_classes: List[str] = Field(default_factory=list)
 
 
 class ConfidenceReportSchema(BaseModel):

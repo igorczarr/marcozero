@@ -4,6 +4,7 @@ Sofisticação de Mercado (Schwartz 1..5) e SWOT/ERRC Quantificados (`gap_field.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Sequence
 
 import numpy as np
@@ -11,6 +12,29 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from modules.prisma_ml.lexicon import tokenize_clean
+
+
+def concise_phrase(text: Any, max_chars: int = 85, fallback: str = "") -> str:
+    """Extrai a primeira frase/linha limpa truncada em fronteira de palavra."""
+    raw = str(text or "").strip()
+    if not raw:
+        return fallback
+    raw = re.sub(
+        r"^(?:objeção central(?: hipotética)?|hipótese prioritária(?: para validação)?|diferencial concreto)\s*:\s*",
+        "",
+        raw,
+        flags=re.IGNORECASE,
+    ).strip()
+    lines = [re.sub(r"\s+", " ", ln).strip(" -•\t\"'") for ln in raw.splitlines() if ln.strip()]
+    first = lines[0] if lines else ""
+    if not first:
+        return fallback
+    sentence_parts = re.split(r"(?<=[.!?])\s+", first, maxsplit=1)
+    candidate = sentence_parts[0].strip().rstrip(".") if sentence_parts[0].strip() else first
+    if len(candidate) <= max_chars:
+        return candidate
+    cut = candidate[:max_chars].rsplit(" ", 1)[0].strip()
+    return cut or candidate[:max_chars].strip()
 
 
 def compute_demand_supply_gap_field(
@@ -29,9 +53,9 @@ def compute_demand_supply_gap_field(
     **>= 3 White-Spaces com evidência bilateral** (demanda real comprovada + falha/ausência na oferta concorrente),
     personalizados para o mecanismo único, ticket e praça deste cliente!
     """
-    client_mech = str(briefing.get("unique_mechanism") or "Método Estruturado").strip()
+    short_mech = concise_phrase(briefing.get("unique_mechanism"), 70, "Método Estruturado")
     client_geo = str(briefing.get("audience_geo") or briefing.get("geo_scope") or "").strip()
-    client_obj = str(briefing.get("main_objection_from_clients") or "receio de errar na escolha").strip()
+    short_obj = concise_phrase(briefing.get("main_objection_from_clients"), 75, "receio de errar na escolha")
 
     demand_candidates: List[Dict[str, Any]] = []
     supply_texts: List[str] = []
@@ -40,7 +64,7 @@ def compute_demand_supply_gap_field(
     for seg in (persona_v2.get("subpersonas") or [])[:3]:
         if isinstance(seg, dict) and seg.get("anxieties"):
             demand_candidates.append({
-                "theme": f"Eliminação segura de: {seg.get('anxieties')[:120]}",
+                "theme": f"Eliminação segura de: {concise_phrase(seg.get('anxieties'), 110)}",
                 "raw_text": f"{seg.get('anxieties')} {seg.get('job_functional', '')} {' '.join(seg.get('c_tfidf_keywords') or [])}",
                 "intensity": float(seg.get("pain_intensity") or 0.72),
                 "demand_codes": list(seg.get("cited_evidences") or [])[:4],
@@ -50,7 +74,7 @@ def compute_demand_supply_gap_field(
     for odi in (persona_v2.get("odi_outcomes") or [])[:3]:
         if isinstance(odi, dict) and odi.get("outcome"):
             demand_candidates.append({
-                "theme": str(odi["outcome"])[:140],
+                "theme": concise_phrase(odi["outcome"], 130),
                 "raw_text": str(odi["outcome"]),
                 "intensity": min(0.98, float(odi.get("opportunity_score") or 13.0) / 17.0),
                 "demand_codes": list(odi.get("cited_evidences") or [])[:4],
@@ -60,7 +84,7 @@ def compute_demand_supply_gap_field(
     for un in ((persona_v2.get("unspoken") or {}).get("unspoken_items") or [])[:2]:
         if isinstance(un, dict) and un.get("thought"):
             demand_candidates.append({
-                "theme": f"Resposta direta ao tabu/não-dito: {un['thought'][:120]}",
+                "theme": f"Resposta direta ao tabu: {concise_phrase(un['thought'], 110)}",
                 "raw_text": str(un["thought"]),
                 "intensity": 0.86,
                 "demand_codes": list(un.get("evidence_codes") or [])[:4],
@@ -84,7 +108,7 @@ def compute_demand_supply_gap_field(
     for asp_key, asp_info in sorted_absa[:3]:
         demand_candidates.append({
             "theme": f"{aspect_labels_pt.get(asp_key, asp_key)} em {subniche_name}",
-            "raw_text": f"{asp_key} {aspect_labels_pt.get(asp_key, '')} {client_obj}",
+            "raw_text": f"{asp_key} {aspect_labels_pt.get(asp_key, '')} {short_obj}",
             "intensity": min(0.95, 0.65 + max(0.0, float(asp_info.get("net_dissatisfaction") or 0.15))),
             "demand_codes": list(asp_info.get("evidence_codes") or [])[:4],
             "pillar_origin": f"absa_{asp_key}",
@@ -149,7 +173,9 @@ def compute_demand_supply_gap_field(
         s_codes = [c for c in supply_ev_codes if c not in d_codes][:2] or supply_ev_codes[:2]
 
         geo_suffix = f" na praça '{client_geo}'" if client_geo else ""
-        comp_vuln = competitors[i % len(competitors)]["detected_vulnerability"] if competitors else "foco em promessas genéricas"
+        raw_vuln = competitors[i % len(competitors)]["detected_vulnerability"] if competitors else "foco em promessas genéricas"
+        short_vuln = concise_phrase(raw_vuln, 110, "foco em promessas genéricas")
+        short_theme = concise_phrase(cand["theme"], 85, cand["theme"][:85])
 
         scored_spaces.append({
             "code": f"WS-{len(scored_spaces) + 1:02d}",
@@ -159,14 +185,14 @@ def compute_demand_supply_gap_field(
             "supply_density": round(supply_coverage, 4),
             "bilateral_proof": {
                 "demand_side": f"Compradores manifestam alta urgência ({round(demand_density * 100)}%) neste critério ({', '.join(d_codes)}).",
-                "supply_side": f"Concorrentes falham por '{comp_vuln[:120]}' ({', '.join(s_codes)}).",
+                "supply_side": f"Concorrentes falham por '{short_vuln}' ({', '.join(s_codes)}).",
                 "demand_evidence_codes": d_codes,
                 "supply_evidence_codes": s_codes,
                 "is_bilateral": bool(d_codes and s_codes),
             },
             "blue_ocean_angle": (
-                f"Posicionar '{client_mech}'{geo_suffix} como a única resposta estruturada para '{cand['theme'][:85]}', "
-                f"neutralizando '{client_obj[:75]}'."
+                f"Posicionar '{short_mech}'{geo_suffix} como resposta estruturada para '{short_theme}', "
+                f"neutralizando '{short_obj}'."
             ),
             "origin": cand["pillar_origin"],
         })
@@ -214,7 +240,7 @@ def quantify_swot_and_errc(
     competitors: Sequence[Dict[str, Any]],
 ) -> Dict[str, Any]:
     """Gera matrizes SWOT e ERRC+ quantificadas com base em ABSA, concorrentes e White-Spaces."""
-    mech = str(briefing.get("unique_mechanism") or "Mecanismo Proprietário").strip()
+    mech = concise_phrase(briefing.get("unique_mechanism"), 70, "Mecanismo Proprietário")
     owner = str(briefing.get("owner_name") or "Especialista").strip()
     base_swot = pre_study.get("baseline_swot") or {}
     red_promises = pre_study.get("red_ocean_promises") or ["Promessas genéricas sem prova"]
@@ -225,7 +251,7 @@ def quantify_swot_and_errc(
 
     swot = {
         "strengths": [
-            f"Mecanismo autoral '{mech}' capaz de atacar diretamente o White-Space '{white_spaces[0]['title'][:80]}'" if white_spaces else f"Mecanismo '{mech}'",
+            f"Mecanismo autoral '{mech}' capaz de atacar diretamente '{concise_phrase(white_spaces[0]['title'], 80)}'" if white_spaces else f"Mecanismo '{mech}'",
             *(base_swot.get("strengths_valued") or [])[:2],
         ],
         "weaknesses_to_mitigate": [
@@ -256,7 +282,7 @@ def quantify_swot_and_errc(
             "Demonstração concreta do custo invisível de adiar a decisão ou escolher soluções amadoras.",
         ],
         "criar": [
-            ws["blue_ocean_angle"][:190]
+            concise_phrase(ws["blue_ocean_angle"], 180)
             for ws in white_spaces[:3]
         ],
         "sustentar": [

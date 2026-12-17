@@ -1,19 +1,18 @@
 /plan /grill-me
 
-A memória em `.agents/memory/` (`SHORT.md`, `MEDIUM.md`, `LONG.md`, `INTELLIGENCE.md`) está atualizada após a entrega das Sprints **T1 (commit `1f7b13c`), T2 Backend, T3 Backend e do Kit de Validação Empírica da Etapa 03** (`LONG.md` intacto; zero código de UI 2.0 criado; **`[GATE-ETAPA-03]` travado**).
+A memória em `.agents/memory/` (`SHORT.md`, `MEDIUM.md`, `LONG.md`, `INTELLIGENCE.md`) está atualizada após a conclusão e validação das **5 Fases do PRISMA 2.0** e a reconstrução auditada do Estudo `#287` (`#289`).
 
-### Estado Verificado do Repositório e Artefatos
-- **`HEAD` local (`1f7b13c` — 4 commits locais à frente de `e8ba804`, sem `git push`):** `0cf52e8`, `9ec6038`, `182aae6`, `1f7b13c`.
-- **Working tree não commitado (Sprint T2 + T3 Backend, zero arquivos UI):** `main.py`, `modules/brand_memory/` (`__init__.py`, `serialization.py`, `governance.py`, `sufficiency.py`), `modules/strategy_v2/` (`__init__.py`, `decisions_service.py`, `brand_health_service.py`, `overview_service.py`), `routers/brand_memory_v2.py`, `routers/decisions.py`, `routers/brand_health.py`, `routers/overview_v2.py`, `scripts/backfill_brand_memory.py`, `tests/test_sprint_t2_brand_memory_backend.py`, `tests/test_sprint_t3_strategy_health_overview.py` *(mais ~679 entradas históricas em `data/`/`storage/` — proibido `git add .`)*.
-- **Verificações verdes:** `pytest tests/test_sprint_t3_strategy_health_overview.py tests/test_sprint_t2_brand_memory_backend.py tests/test_sprint_t1_foundation.py tests/test_trilha0_p0_security_and_billing.py -v` (`16 passed`), `ruff check` nos arquivos T2/T3 (`0` erros), `import main` (`10` rotas v2 montadas) e `SECRET_SCAN=PASS`. *(Obs.: `verify-fast` global ainda sai com `1` por dívida legada: `tests/test_fase1_flow.py:23`, `5` testes antigos e ~1.560 alertas pré-existentes de `ruff`.)*
-- **Kit Etapa 03 (`C:\Users\igorc\.gemini\antigravity\brain\f5770ccf-98fc-436d-88b7-a9d04da94771\`):** `ETAPA_03_KIT_VALIDACAO_EMPIRICA.md`, `scratch\etapa03_prototipo_navegavel_ab.html`, `scratch\etapa03_planilha_coleta.csv` (`0` respostas — `HOLD_NO_DATA`) e `scratch\etapa03_analisar_resultados.py` (`SELF_TEST_OK`).
+### Estado Verificado do Repositório e Banco
+- **Git:** `HEAD = 5ab6f2f` (`chore(ci): trilha de manutencao - verify-fast exit 0`); toda a entrega **PRISMA 2.0 (Fases 1, 1B, 2, 3, 4 e 5)** está validada no working tree local (ainda não commitada).
+- **Neon PostgreSQL:** `alembic current = fase18_prisma_evidence_graph (head)`; Estudo `#287` preservado intacto e **Estudo `#289`** (`parent_study_id=287`, `schema_version=2`) persistido com `184` evidências estratificadas, `193` nós no Evidence Graph, `gate_level="G1_EXPLORATORY"`, `scope_divergent=false`.
+- **Data Lake & Artefatos:** `storage/lake/silver/niche=estruturacao-operacional-crm-pme/signals.parquet` com **`10.620` registros limpos** (`pt: 10618`, `en: 2`, `es: 0`); PDF oficial VRTICE em `storage/exports/Strategic-Intelligence-Book-VRTICE-Rebuild-287.pdf` (`342.727` bytes) e artefato `ESTUDO_PRISMA_2_0_VRTICE_REBUILD.md`.
+- **Última Verificação:** `verify-fast` global **VERDE** (`5` checks em `347,2s`: Secret Scan, TypeScript `8,3s`, Build `36,8s`, Ruff `0,1s`, Pytest `299s`) e `36 passed` na suíte direcionada `S2` + Fases 1–5.
 
-### Contratos Arquiteturais Ativos
-- **Brand Memory v2 (`CA-02..04`):** 8 blocos canônicos; `origin` (`declared`/`observed`/`inferred`) separado de `validation_status`; `inferred` nasce `pending`; dual-write restrito a `ClientBriefing` sem mutar `ContentAsset`.
-- **Estratégia, Health & Overview (`RF-01`, `RF-04`, `CA-05`, `CA-06`):** `BrandDecision` + vínculo `Opportunity`; Brand Health em 2 camadas (5 Saúde Cat. A + 4 Desempenho Cat. B) com `Dados insuficientes` sem nota `0–100` opaca; NBA única + `<= 3` alertas.
-- **Migração `fase10_marco_zero_2_canonical.py`:** validada em SQLite (`upgrade`/`downgrade` idempotentes), ainda não executada contra o PostgreSQL real (`alembic upgrade head`).
+### Contratos-Chave e Principal Ponto Cego
+- **Contratos críticos:** importar `database.models` antes de `database.marco_zero_models`; `DATA_GOVERNANCE_MATRIX` em `sources.py` com `len == 9`; zero `"dossiê"` (`ADR-04`); `60/40` e `50/50` sempre como `experimental_initial_parameter` (`ADR-05`).
+- **Principal Ponto Cego:** no corpus Google Play (`9.408` reviews), termos curtos (`Asana`, `Bling`, `PagBank`) capturaram homônimos/apps de consumo de alto volume (`Asana Rebel: Yoga`, `Bling - Bate-papo por vídeo`, `Banco PicPay`, `Mercado Livre`), que apareceram no topo por engajamento (`OBJ-02..05` e `E002–E024` do `#289`).
 
 ### Próxima Decisão Atômica (conduza o `/grill-me` a partir daqui)
-1. Fechar `@release-audit` + commit explícito das Sprints **T2 + T3 Backend** (e conferência em `localhost` antes de `git push` / `alembic upgrade head` no PostgreSQL); e/ou
-2. Implementar o último bloco backend v2 independente de UI — **`copilot_v2.py`** (`/api/copilot/preview`, `/execute` com `Idempotency-Key` e `copilot_action_logs`, `/operations/{key}` pós-timeout, `/undo` L2/L3) — ou sanear a **Trilha de Manutenção CI** (`verify-fast` exit `0`); e/ou
-3. Analisar resultados reais se você já trouxe o `etapa03_planilha_coleta.csv` preenchido para destravar `[GATE-ETAPA-03]` e liberar as telas da UI 2.0.
+1. Executar **`@release-audit` + commit seletivo** do PRISMA 2.0 em `main` (excluindo `data/`/`storage/` e `database/swipe_profiles_audit_s3.json`); e/ou
+2. Adicionar filtro de categoria B2B/Productivity no `GooglePlayReviewsCollector` (`app_reviews.py`) + re-gerar a estratificação do Estudo `#289`/`#290` e conectar o Lake Silver automaticamente dentro de `PrismaPipeline.run()`; e/ou
+3. Desenhar sob identidade VRTICE real a interface do **Strategic Intelligence Cockpit** (`/strategic-book*` + `/decision-loop/*` + ingestão de entrevistas Classe A para destravar `G2/G3`).

@@ -27,6 +27,7 @@ from database.marco_zero_models import (
     PrismaEvidence,
 )
 from database.models import ClientBriefing, PersonaStudy, Tenant
+from modules.prisma_engine.collectors.base import infer_evidence_class
 from modules.prisma_engine.contract import ClaimSummarySchema, ConfidenceReportSchema
 from modules.prisma_engine.provenance import (
     extract_non_default_business_profile,
@@ -49,6 +50,41 @@ def _norm_tokens(text: str) -> set[str]:
     asc = nfkd.encode("ascii", "ignore").decode("ascii")
     words = re.findall(r"[a-z0-9]{4,}", asc)
     return {w for w in words if w not in _STOPWORDS}
+
+
+def _derive_epistemic_level(
+    *,
+    kind: str,
+    status: str,
+    n_ev: int,
+    n_src: int,
+    matched_pairs: Sequence[Tuple[PrismaEvidence, float]],
+) -> str:
+    if n_ev <= 0:
+        return "E5_unknown"
+    if kind == "client_hypothesis" and status != "accepted":
+        return "E4_hypothesis"
+    if status == "accepted" and n_src >= 2:
+        return "E2_corroborated"
+    if n_ev >= 1 and any(w >= 0.95 for _ev, w in matched_pairs):
+        return "E1_observed" if n_src >= 2 else "E3_inferred"
+    if status == "hypothesis":
+        return "E4_hypothesis"
+    return "E3_inferred"
+
+
+def _claim_evidence_classes(matched_pairs: Sequence[Tuple[PrismaEvidence, float]]) -> List[str]:
+    classes: List[str] = []
+    seen: set[str] = set()
+    for ev, _w in matched_pairs:
+        cls_name = infer_evidence_class(
+            str(getattr(ev, "platform", None) or "web"),
+            str(getattr(ev, "licence_basis", None) or ""),
+        )
+        if cls_name not in seen:
+            seen.add(cls_name)
+            classes.append(cls_name)
+    return classes
 
 
 def _logit(p: float) -> float:
@@ -286,6 +322,14 @@ def generate_claims_for_study(
 
         extra_meta = dict(ws_meta_by_text.get(norm_txt.lower()) or {})
         extra_meta["evidence_codes"] = [ev.code for ev, _w in matched_pairs]
+        extra_meta["evidence_classes"] = _claim_evidence_classes(matched_pairs)
+        extra_meta["epistemic_level"] = _derive_epistemic_level(
+            kind=kind,
+            status=status,
+            n_ev=n_ev,
+            n_src=n_src,
+            matched_pairs=matched_pairs,
+        )
 
         claim = PrismaClaim(
             study_id=study.id,
@@ -377,6 +421,14 @@ def generate_claims_for_study(
             metadata_json={
                 "belief_field": belief_field,
                 "evidence_codes": [ev.code for ev, _w in matched_pairs],
+                "evidence_classes": _claim_evidence_classes(matched_pairs),
+                "epistemic_level": _derive_epistemic_level(
+                    kind="client_hypothesis",
+                    status=status,
+                    n_ev=n_ev,
+                    n_src=n_src,
+                    matched_pairs=matched_pairs,
+                ),
             },
         )
         db.add(h_claim)
@@ -494,6 +546,15 @@ def serialize_claims_for_study(db: Session, study_id: int) -> List[Dict[str, Any
                 counter_evidence_codes=list(cnt_codes),
                 red_team_status=r.red_team_status or "pending",
                 human_verdict=getattr(r, "human_verdict", None),
+                epistemic_level=str(
+                    meta.get("epistemic_level")
+                    or (
+                        "E5_unknown"
+                        if int(r.n_evidences or 0) == 0
+                        else ("E2_corroborated" if r.status == "accepted" and int(r.n_sources or 0) >= 2 else "E4_hypothesis")
+                    )
+                ),
+                evidence_classes=list(meta.get("evidence_classes") or []),
             ).model_dump()
         )
     return out

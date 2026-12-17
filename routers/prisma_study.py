@@ -1083,6 +1083,75 @@ def signoff_study_curation_endpoint(
     )
 
 
+class IngestEvidenceItemPayload(BaseModel):
+    excerpt: str
+    platform: Optional[str] = None
+    territory: Optional[str] = "voz_consumidor"
+    evidence_type: Optional[str] = None
+    source_title: Optional[str] = None
+    source_url: Optional[str] = None
+    query: Optional[str] = None
+    published_at: Optional[str] = None
+    context: Optional[str] = None
+    weight: Optional[int] = None
+    lang: Optional[str] = "pt"
+    participant_id: Optional[str] = None
+
+
+class IngestStructuredEvidencePayload(BaseModel):
+    source_class: str = "A_primary"  # A_primary | B_internal
+    has_quant_experiment: bool = False
+    items: List[IngestEvidenceItemPayload]
+
+
+@router.post("/studies/{study_id}/ingest-evidence")
+def ingest_primary_or_internal_evidence_endpoint(
+    study_id: int,
+    payload: IngestStructuredEvidencePayload,
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
+    db: Session = Depends(get_db),
+):
+    """Ingere relatos primários (Classe A) ou dados internos (Classe B) e recalcula Charter/Graph/Gate."""
+    from modules.prisma_engine.primary_ingestion import ingest_structured_evidence
+
+    _ensure_tables()
+    study = _owned_study(db, current_user, study_id)
+    if payload.source_class not in ("A_primary", "B_internal"):
+        raise HTTPException(status_code=422, detail="source_class deve ser 'A_primary' ou 'B_internal'.")
+    return ingest_structured_evidence(
+        db,
+        study=study,
+        items=[it.model_dump() for it in payload.items],
+        source_class=payload.source_class,
+        has_quant_experiment=payload.has_quant_experiment,
+    )
+
+
+@router.get("/studies/{study_id}/field-instruments")
+def get_study_field_instruments_endpoint(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    _access=Depends(require_active_access),
+    db: Session = Depends(get_db),
+):
+    """Gera roteiro JTBD Switch Interview e desenho MaxDiff para coleta primária Classe A."""
+    from modules.prisma_engine.primary_ingestion import generate_field_instruments
+
+    _ensure_tables()
+    study = _owned_study(db, current_user, study_id)
+    syn = study.synthesis_result if isinstance(study.synthesis_result, dict) else {}
+    briefing = syn.get("briefing_summary") or {
+        "study_name": study.study_name,
+        "desired_audience_profile": study.desired_audience_profile,
+    }
+    return generate_field_instruments(
+        briefing,
+        harvest_plan=(syn.get("enrichment_v2") or {}).get("harvest_plan"),
+        claims=syn.get("claims") or [],
+    )
+
+
 # =====================================================================
 # SPRINT S8: FLYWHEEL CONTÍNUO, FLAGS POR TENANT (`PRISMA_V3_DEFAULT`) & ROLLBACK
 # =====================================================================
@@ -1152,4 +1221,154 @@ def trigger_flywheel_retrain_endpoint(
     tenant = _tenant_for(db, current_user)
     min_gate = float(payload.min_auc_gate) if payload else 0.70
     return run_flywheel_retraining_cycle(db, tenant_id=tenant.id, min_auc_gate=min_gate)
+
+
+# =====================================================================
+# FASE 4 PRISMA 2.0: DECISION LEARNING LOOP CAUSAL
+# =====================================================================
+
+class DecisionOutcomePayload(BaseModel):
+    experiment_code: str
+    outcome: str  # validated | refuted | inconclusive
+    metric_observed: str
+    baseline_value: Optional[float] = None
+    sample_size: int = 0
+    target_decision_code: Optional[str] = None
+    notes: str = ""
+
+
+@router.post("/studies/{study_id}/decision-loop/outcomes", dependencies=[Depends(require_active_access)])
+def post_decision_loop_outcome(
+    study_id: int,
+    payload: DecisionOutcomePayload,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Registra resultado empírico de experimento e atualiza o Evidence Graph (Fase 4 PRISMA 2.0)."""
+    from modules.prisma_engine.decision_loop import record_experiment_outcome
+
+    _ensure_tables()
+    study = _owned_study(db, current_user, study_id)
+    try:
+        return record_experiment_outcome(
+            db,
+            study_id=study.id,
+            experiment_code=payload.experiment_code,
+            outcome=payload.outcome,
+            metric_observed=payload.metric_observed,
+            baseline_value=payload.baseline_value,
+            sample_size=payload.sample_size,
+            target_decision_code=payload.target_decision_code,
+            notes=payload.notes,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.get("/studies/{study_id}/decision-loop/summary", dependencies=[Depends(require_active_access)])
+def get_decision_loop_summary_endpoint(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Retorna o resumo causal de decisões ativas, em revisão e taxa de validação empírica."""
+    from modules.prisma_engine.decision_loop import get_decision_learning_summary
+
+    _ensure_tables()
+    study = _owned_study(db, current_user, study_id)
+    return get_decision_learning_summary(db, study_id=study.id)
+
+
+# =====================================================================
+# FASE 5 PRISMA 2.0: STRATEGIC INTELLIGENCE BOOK (4 PEÇAS · 11 PARTES)
+# =====================================================================
+
+@router.get("/studies/{study_id}/strategic-book", dependencies=[Depends(require_active_access)])
+def get_strategic_intelligence_book(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Retorna o Strategic Intelligence Book completo (4 Peças · 11 Partes Editoriais)."""
+    from modules.prisma_engine.book_compiler import build_strategic_intelligence_book
+    from modules.prisma_engine.decision_loop import get_decision_learning_summary
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    dec_summary = get_decision_learning_summary(db, study_id=study.id)
+    return build_strategic_intelligence_book(study, tenant, evidences, decision_summary=dec_summary)
+
+
+@router.get("/studies/{study_id}/strategic-book/markdown", dependencies=[Depends(require_active_access)])
+def get_strategic_intelligence_book_markdown(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Renderiza o Strategic Intelligence Book em Markdown auditável."""
+    from modules.exports.prisma_book_pdf import build_strategic_book_markdown
+    from modules.prisma_engine.book_compiler import build_strategic_intelligence_book
+    from modules.prisma_engine.decision_loop import get_decision_learning_summary
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    book = build_strategic_intelligence_book(
+        study, tenant, evidences, decision_summary=get_decision_learning_summary(db, study_id=study.id)
+    )
+    return {"markdown": build_strategic_book_markdown(book)}
+
+
+@router.get("/studies/{study_id}/strategic-book/html", response_class=HTMLResponse, dependencies=[Depends(require_active_access)])
+def get_strategic_intelligence_book_html(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Renderiza o Strategic Intelligence Book em HTML editorial oficial VRTICE."""
+    from modules.exports.prisma_book_pdf import build_strategic_book_html
+    from modules.prisma_engine.book_compiler import build_strategic_intelligence_book
+    from modules.prisma_engine.decision_loop import get_decision_learning_summary
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    book = build_strategic_intelligence_book(
+        study, tenant, evidences, decision_summary=get_decision_learning_summary(db, study_id=study.id)
+    )
+    return HTMLResponse(content=build_strategic_book_html(book))
+
+
+@router.get("/studies/{study_id}/strategic-book/pdf", dependencies=[Depends(require_active_access)])
+def get_strategic_intelligence_book_pdf(
+    study_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Compila e baixa o PDF editorial oficial VRTICE do Strategic Intelligence Book."""
+    from modules.exports.prisma_book_pdf import render_strategic_book_pdf_bytes
+    from modules.prisma_engine.book_compiler import build_strategic_intelligence_book
+    from modules.prisma_engine.decision_loop import get_decision_learning_summary
+
+    study = _owned_study(db, current_user, study_id)
+    if study.status not in ("complete", "completed") or not isinstance(study.synthesis_result, dict):
+        raise HTTPException(status_code=409, detail="O estudo ainda não foi concluído.")
+    tenant = db.query(Tenant).filter(Tenant.id == study.tenant_id).first()
+    evidences = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == study.id).all()
+    book = build_strategic_intelligence_book(
+        study, tenant, evidences, decision_summary=get_decision_learning_summary(db, study_id=study.id)
+    )
+    pdf_bytes, filename = render_strategic_book_pdf_bytes(book)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 

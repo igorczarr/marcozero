@@ -2,25 +2,24 @@
 <!-- Teto rigoroso: 70 linhas | Sem elogios vazios; atualize com sinais reais via handoff ou @project-pulse -->
 
 ## 1. Coerencia Produto x Codigo
-- O backend canônico do Marco Zero 2.0 já cobre **Fundação (`1f7b13c`)**, **Brand Memory Governada + Backfill (Sprint T2)** e **Decisões Estratégicas + Brand Health 2 Camadas + Overview Cockpit (Sprint T3)** com `16/16` testes verdes e `0` erros `ruff` nos módulos novos.
-- A governança está sendo cumprida: nenhuma tela nova do Marco Zero 2.0 foi codificada e `LONG.md` permanece intacto enquanto **`[GATE-ETAPA-03]` segue travado**.
+- O núcleo intelectual **PRISMA 2.0** agora reflete integralmente a arquitetura de 5 Domínios (`D01–D15`), 8 escolas científicas, `Research Charter`, `Evidence Graph` em Postgres (`fase18`), `Quality Gate G0–G3` (8 dimensões) e compilação em **4 Peças / 11 Partes Editoriais** sob a identidade VRTICE (`ADR-04`, zero `"dossiê"`).
+- O **Estudo `#289`** reconstruiu o Estudo `#287` (`@igorvrtice`) sobre **`10.620` relatos reais PT-BR** (`0` em espanhol, `scope_divergent=false`, `8` concorrentes reais ERP/CRM na SERP) mantendo honestamente `gate_level="G1_EXPLORATORY"` e `modality="market_scan"` enquanto não há dados `A_primary`/`B_internal`.
 
 ## 2. Pontos Cegos & Riscos Silenciosos
-- **Acúmulo de fila local sem deploy/push:** há **4 commits locais** ainda não enviados (`0cf52e8`, `9ec6038`, `182aae6`, `1f7b13c`) mais os arquivos das **Sprints T2 e T3 Backend no working tree**, além de ~679 entradas sujas em `data/`/`storage/` exigindo staging explícito (proibido `git add .`).
-- **Gargalo humano em `[GATE-ETAPA-03]`:** o Kit, o protótipo A/B offline e o analisador estão prontos (`HOLD_NO_DATA`), mas com `0` participantes reais até agora; sem Rodadas 1–2 reais, todas as APIs v2 (`T2` e `T3`) ficam sem interface consumidora em produção.
-- **Migração `fase10` validada só em SQLite:** `alembic/versions/fase10_marco_zero_2_canonical.py` passou no teste SQLite (`upgrade`/`downgrade`), mas **ainda precisa de `alembic upgrade head` no PostgreSQL real** antes de qualquer endpoint v2 ir ao ar — e `ContentAsset`/`StudioPlanItem` ainda não expõem `decision_id` no ORM (*expand-and-contract* intencional).
-- **Sinal vermelho global no `verify-fast`:** apesar de `tsc`, `next build` (`39/39` rotas) e suítes T0–T3 estarem verdes, `verify-fast` global ainda sai com `1` por dívida legada (`tests/test_fase1_flow.py:23` `ImportError: ASAAS_WEBHOOK_TOKEN`, `5` testes antigos e ~1.560 alertas `ruff`).
+- **Contaminação por homônimos B2C no Google Play (`E002–E024` e `OBJ-02..05` do `#289`):** a busca por termos curtos como `"Asana"`, `"Bling"` e `"PagBank"` retornou aplicativos B2C de alto volume (`Asana Rebel: Yoga`, `Bling - Bate-papo por vídeo`, `Banco PicPay`, `Mercado Livre`) que dominaram o `ORDER BY engagement DESC`, poluindo as objeções de topo do `#289`.
+- **Entrega inteira ainda não commitada:** todas as Fases 1–5 do PRISMA 2.0 estão no working tree local sobre `5ab6f2f`; qualquer queda de máquina ou `git reset` descuidado coloca o ciclo em risco sem commit auditado e push.
+- **Teto `G1_EXPLORATORY` como risco comercial:** o motor agora barra promessas infladas, mas na prática todo estudo automático nasce em `market_scan`. Sem fluxo rápido de ingestão de 8–10 entrevistas reais (Classe A) na UI, o produto pode entregar "exploratório demais" para clientes que esperam decisão fechada.
+- **Desconexão Backend 2.0 x Frontend VRTICE:** já existem endpoints v2 de Memory/Strategy/Copilot + `/strategic-book*` + `/decision-loop/*`, mas o frontend ainda não expõe o Cockpit nem o Book 2.0 (protótipo A/B anterior foi rejeitado pelo fundador por perder identidade).
 
 ## 3. Trade-offs & Dissonancias Abertas
-- **Backend à frente da UI:** avançar T2/T3 Backend antes do `[GATE-ETAPA-03]` acelera a entrega futura, mas aumenta o inventário de rotas sem frontend (`brand_memory_v2`, `decisions`, `brand_health`, `overview_v2`) sujeitas a ajuste caso os Testes A–E mudem fluxos ou vocabulário.
-- **Deprecação `HTTP_422_UNPROCESSABLE_ENTITY`:** Starlette/pytest emitiu warning em T3; padronizar novos roteadores para `HTTP_422_UNPROCESSABLE_CONTENT` (ou `422` literal).
-- **`integracoes/page.tsx` (`>300` linhas):** dívida modular registrada na Trilha 0, a ser absorvida em `Conta e Configurações` (`Sprint T6`).
+- **`rebuild_study_287_prisma2.py` vs `PrismaPipeline.run()`:** a reconstrução usou o mesmo núcleo (`PersonaMLEngine`, `build_research_charter`, `run_all_five_domains_pipeline`, `Evidence Graph`, `Quality Gate`, `book_compiler`), mas a amostragem estratificada veio do Lake Silver pré-coletado; no fluxo end-to-end da UI (`PrismaPipeline.run()`), convém garantir leitura automática do Lake Silver da vertical quando o estudo tiver menos de 200 sinais frescos.
+- **YouTube Data API HTTP 429:** a busca via Serper `/videos` + `youtube_comment_downloader` contornou o bloqueio sem custo extra de proxy, mas depende de créditos Serper.
 
 ## 4. Alavancas 80/20 (Maior Retorno Agora)
-1. **Desempilhar entrega com segurança:** `@release-audit` + commit explícito de T2/T3 Backend + conferência manual em `localhost` + `git push` e `alembic upgrade head` controlado.
-2. **Rodar Etapa 03 com usuários reais:** preencher `etapa03_planilha_coleta.csv` (Rodada 1 `n=6–9`; Rodada 2 `n>=18`) e executar `etapa03_analisar_resultados.py` para destravar `[GATE-ETAPA-03]`.
-3. **Fechar último bloco backend v2 + CI verde:** implementar `copilot_v2.py` (`Preview → Execute c/ Idempotency-Key → Undo`) e sanear `verify-fast` (`exit 0`).
+1. **`@release-audit` + Commit seletivo do PRISMA 2.0 (`Fases 1–5`):** proteger todo o trabalho verificado no `main` / `origin/main` com higiene estrita (zero `data/`/`storage/`).
+2. **Filtro B2B/Productivity no `GooglePlayReviewsCollector` + re-amostragem de `#289`:** remover homônimos B2C (`genreId` / whitelist de pacotes ERP/CRM) para deixar 100% das citações `[E0xx]` e `OBJ-01..05` cirúrgicas ao comprador de gestão/CRM.
+3. **Frontend VRTICE Cockpit + Fluxo Classe A:** expor as 4 Peças (`/strategic-book*`) e o Decision Loop (`/decision-loop/*`) em UI sob a paleta VRTICE real, com botão direto para subir entrevistas (Classe A) e destravar `G2/G3`.
 
 ## 5. Pulso Atual
-- **Estado:** `HEAD = 1f7b13c` · Sprints T2 + T3 Backend testadas no working tree (`16/16` pytest) · Kit Etapa 03 pronto · `LONG.md` intacto.
-- **Risco Principal:** Continuar empilhando backend v2 sem rodar a Etapa 03 real nem subir `0cf52e8..1f7b13c` + migração `fase10` para validação integrada.
+- **Estado:** `HEAD = 5ab6f2f` + working tree PRISMA 2.0 completo (`verify-fast` VERDE em `347,2s`) + Neon em `fase18` + Corpus `10.620` + Estudo `#289` salvo.
+- **Risco Principal:** Working tree grande ainda fora do Git + homônimos B2C da Play Store aparecendo nas objeções de topo do `#289`.

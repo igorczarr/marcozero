@@ -159,6 +159,17 @@ class PersonaMLEngine:
         false_belief = self._synthesize_false_belief(unspoken, dom_seg, b)
         buyer_role, demographics = self._infer_role_and_demographics(items, b, dom_seg)
 
+        if isinstance(psychometrics, dict):
+            psychometrics = {
+                **psychometrics,
+                "deprecated_for_commercial_diagnosis": True,
+                "epistemic_level": "E4_hypothesis",
+                "notice": (
+                    "Big Five inferido de comentários foi rebaixado na metodologia PRISMA 2.0 "
+                    "e não é utilizado como fundamento de segmentação ou decisão comercial."
+                ),
+            }
+
         identity = {
             "dominant_archetype_label": dom_seg.get("segment_name") or f"Decisor em {niche_name}",
             "target_buyer_role": buyer_role,

@@ -55,6 +55,17 @@ class FetchResult:
             self.h2s = []
 
 
+def _decode_html_bytes(body: bytes, header_encoding: Optional[str]) -> str:
+    """Decodifica HTML priorizando UTF-8 estrito antes de cair para latin-1."""
+    if not body:
+        return ""
+    try:
+        return body.decode("utf-8")
+    except UnicodeDecodeError:
+        fallback = header_encoding if header_encoding and header_encoding.lower() != "utf-8" else "latin-1"
+        return body.decode(fallback, errors="replace")
+
+
 class PublicFetcher:
     def __init__(self) -> None:
         self._robots: Dict[str, Optional[robotparser.RobotFileParser]] = {}
@@ -104,7 +115,7 @@ class PublicFetcher:
                 stream=True,
             )
             body = resp.raw.read(MAX_BYTES, decode_content=True) if resp.raw else b""
-            html = body.decode(resp.encoding or "utf-8", errors="ignore")
+            html = _decode_html_bytes(body, resp.encoding)
         except Exception as exc:
             return FetchResult(url, "error", reason=str(exc)[:160])
 

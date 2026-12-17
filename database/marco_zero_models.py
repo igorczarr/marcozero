@@ -645,3 +645,41 @@ class SwipePerformance(Base):
     avg_engagement_rate = Column(Float, nullable=False, default=0.0)
     lift_score = Column(Float, nullable=False, default=0.0)  # Lift normalizado [-1.0 .. +1.0] frente à mediana do nicho
     updated_at = Column(DateTime(timezone=True), default=_utcnow, onupdate=_utcnow, nullable=False)
+
+
+class PrismaEvidenceNode(Base):
+    """Nó canônico do Evidence Graph PRISMA 2.0 (Source -> Evidence -> Construct/Insight -> Decision -> Experiment)."""
+    __tablename__ = "prisma_evidence_nodes"
+    __table_args__ = (
+        UniqueConstraint("study_id", "node_code", name="uq_prisma_ev_node_study_code"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    study_id = Column(Integer, ForeignKey("persona_studies.id", ondelete="CASCADE"), nullable=False, index=True)
+    tenant_id = Column(Integer, ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    node_code = Column(String(40), nullable=False, index=True)
+    node_type = Column(String(30), nullable=False, index=True)  # source | evidence | construct | insight | decision | experiment
+    evidence_class = Column(String(20), nullable=False, default="D_digital")  # A_primary | B_internal | C_secondary | D_digital | derived
+    epistemic_level = Column(String(20), nullable=False, default="E1_observed")  # E1_observed..E5_unknown
+    dimension_code = Column(String(12), nullable=False, default="D04", index=True)  # D01..D15
+    label = Column(String(300), nullable=False)
+    payload_json = Column(JSON, default=dict, nullable=False)
+    status = Column(String(24), nullable=False, default="active", index=True)  # active | invalidated | needs_review
+    created_at = Column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class PrismaEvidenceEdge(Base):
+    """Aresta direcionada do Evidence Graph conectando origem, evidência, insight, decisão e experimento."""
+    __tablename__ = "prisma_evidence_edges"
+    __table_args__ = (
+        UniqueConstraint("source_node_id", "target_node_id", "relation_type", name="uq_prisma_ev_edge_src_tgt_rel"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    study_id = Column(Integer, ForeignKey("persona_studies.id", ondelete="CASCADE"), nullable=False, index=True)
+    source_node_id = Column(Integer, ForeignKey("prisma_evidence_nodes.id", ondelete="CASCADE"), nullable=False, index=True)
+    target_node_id = Column(Integer, ForeignKey("prisma_evidence_nodes.id", ondelete="CASCADE"), nullable=False, index=True)
+    relation_type = Column(String(30), nullable=False, index=True)  # extracted_from | supports | contradicts | informs | validates | refutes
+    weight = Column(Float, nullable=False, default=1.0)
+    rationale = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), default=_utcnow, nullable=False)

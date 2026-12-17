@@ -214,11 +214,17 @@ def collect_seo_and_serp(
             "scrape_status": res.status,
         }
         if res.status == "ok":
+            low_text = res.text.lower()
             entry["page_title"] = res.title[:160]
             entry["h1"] = res.h1
             entry["h2s"] = res.h2s
             entry["copy_excerpt"] = res.text[:700]
-            entry["has_whatsapp_hint"] = "whatsapp" in res.text.lower()
+            entry["markdown_excerpt"] = re.sub(r"\s+", " ", res.text).strip()[:900]
+            entry["pricing_mentions"] = re.findall(r"R\$\s?[\d.,]+", res.text)[:8]
+            entry["has_guarantee_hint"] = any(
+                tok in low_text for tok in ("garantia", "reembolso", "sem multa", "cancelamento gratuito")
+            )
+            entry["has_whatsapp_hint"] = "whatsapp" in low_text
             entry["word_count_sample"] = len(re.findall(r"\w+", res.text))
         top_pages_analyzed.append(entry)
 

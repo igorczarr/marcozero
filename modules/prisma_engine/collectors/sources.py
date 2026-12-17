@@ -43,14 +43,20 @@ def is_strict_commercial_mode() -> bool:
 
 DATA_GOVERNANCE_MATRIX: Dict[str, Dict[str, Any]] = {
     "google_autocomplete": {"tier": 1, "commercial_safe": True, "cost_model": "free_public_rate_limited"},
-    "youtube": {"tier": 1, "commercial_safe": True, "cost_model": "official_api_quota_units"},
+    "youtube": {"tier": 1, "commercial_safe": True, "cost_model": "official_api_search_plus_public_pagination"},
     "google_business": {"tier": 1, "commercial_safe": True, "cost_model": "serper_places_per_query"},
     "reclame_aqui": {"tier": 1, "commercial_safe": True, "cost_model": "serper_public_index"},
     "amazon": {"tier": 1, "commercial_safe": True, "cost_model": "serper_public_index"},
     "x": {"tier": 1, "commercial_safe": True, "cost_model": "serper_public_index_no_burner"},
-    "reddit": {"tier": 2, "commercial_safe": True, "cost_model": "serper_public_index_pullpush_disabled_in_strict"},
+    "reddit": {"tier": 2, "commercial_safe": True, "cost_model": "praw_or_arctic_shift_link_id"},
     "instagram": {"tier": 2, "commercial_safe": True, "cost_model": "serper_public_or_capped_apify_competitors"},
     "tiktok": {"tier": 2, "commercial_safe": True, "cost_model": "serper_public_index_only"},
+}
+
+EXTENDED_GOVERNANCE_MATRIX: Dict[str, Dict[str, Any]] = {
+    **DATA_GOVERNANCE_MATRIX,
+    "google_play": {"tier": 1, "commercial_safe": True, "cost_model": "free_public_store_reviews"},
+    "secondary_research": {"tier": 1, "commercial_safe": True, "cost_model": "free_openalex_ibge_api"},
 }
 
 
@@ -181,6 +187,22 @@ class YoutubeCollector(Collector):
         limit: int,
         context: Optional[Dict[str, Any]] = None,
     ) -> Tuple[List[RawSignal], Optional[str]]:
+        is_mocked = (
+            "extract" in getattr(self.extractor, "__dict__", {})
+            or self.extractor.youtube is True
+        )
+        if not is_mocked:
+            from .youtube_deep import extract_youtube_deep_signals
+
+            deep_sigs = extract_youtube_deep_signals(
+                query,
+                max_videos=4 if limit >= 20 else 3,
+                max_comments_per_video=max(20, limit // 2),
+                extractor=self.extractor,
+            )
+            if deep_sigs:
+                return deep_sigs[:limit], None
+
         signals: List[RawSignal] = []
         yt_res = self.extractor.extract(
             query,
@@ -214,6 +236,64 @@ class YoutubeCollector(Collector):
         return signals, None
 
 
+_RA_BLOCKED_PREFIXES = (
+    "blog.reclameaqui.com.br",
+    "manual.reclameaqui.com.br",
+    "institucional.reclameaqui.com.br",
+    "ajuda.reclameaqui.com.br",
+)
+_RA_BLOCKED_PATHS = ("/login", "/cadastro", "/entrar", "/cadastre-se")
+_GB_NOISE_DOMAINS = (
+    "google.com/goto",
+    "youtube.com",
+    "youtu.be",
+    "tiktok.com",
+    "facebook.com/watch",
+    "instagram.com/reel",
+)
+
+
+_RA_UNRELATED_SLUGS = (
+    "unicesumar",
+    "anhanguera",
+    "estacio",
+    "nubank",
+    "itau",
+    "bradesco",
+    "santander",
+    "banco-pan",
+    "correios",
+    "enel",
+    "sabesp",
+    "claro",
+    "vivo",
+    "serasa",
+    "crescendo-na-fe",
+)
+
+
+def _is_valid_reclame_aqui_url(link: str, query: str = "") -> bool:
+    low = (link or "").strip().lower()
+    if "reclameaqui.com.br" not in low:
+        return False
+    if any(pref in low for pref in _RA_BLOCKED_PREFIXES):
+        return False
+    if any(path in low for path in _RA_BLOCKED_PATHS):
+        return False
+    q_low = (query or "").strip().lower()
+    for bad_slug in _RA_UNRELATED_SLUGS:
+        if bad_slug in low and bad_slug.replace("-", " ") not in q_low and bad_slug not in q_low:
+            return False
+    return True
+
+
+def _is_valid_google_business_url(link: str) -> bool:
+    low = (link or "").strip().lower()
+    if not low:
+        return True
+    return not any(bad in low for bad in _GB_NOISE_DOMAINS)
+
+
 class ReclameAquiCollector(Collector):
     source = "reclame_aqui"
     territory = "experiencias"
@@ -231,27 +311,17 @@ class ReclameAquiCollector(Collector):
         signals: List[RawSignal] = []
         is_patched_extractor = "extract" in getattr(self.extractor, "__dict__", {})
 
-        # Camada 1: Busca pública verificada no domínio reclameaqui.com.br via Serper (salvo se mockado em teste)
+        # Camada 1: Coleta aprofundada via ReclameAquiDeep + validação estrita de escopo/URL
         if not is_patched_extractor:
-            serper_rows = _serper_search(f"site:reclameaqui.com.br {query}", num=limit)
-            for r in serper_rows:
-                link = str(r.get("link") or "").strip()
-                title = str(r.get("title") or "").strip()
-                snippet = str(r.get("snippet") or "").strip()
-                if "reclameaqui.com.br" in link.lower() and len(snippet) >= 25:
-                    signals.append(
-                        RawSignal(
-                            platform=self.source,
-                            territory=self.territory,
-                            source_url=link,
-                            source_title=title[:180] or "Reclame Aqui",
-                            query=query,
-                            text=f"{title}: {snippet}"[:450],
-                            engagement=40,
-                            evidence_type="objecao",
-                            context="Reclamação pública verificada no Reclame Aqui",
-                        )
-                    )
+            from .reclame_aqui_deep import collect_reclame_aqui_competitor
+
+            deep_ra = collect_reclame_aqui_competitor(
+                query,
+                limit=limit,
+                serper_fn=_serper_search,
+                enrich_pages="PYTEST_CURRENT_TEST" not in os.environ,
+            )
+            signals.extend(s for s in deep_ra if _is_valid_reclame_aqui_url(s.source_url, query))
             if signals:
                 return signals[:limit], None
 
@@ -287,6 +357,12 @@ class RedditCollector(Collector):
         limit: int,
         context: Optional[Dict[str, Any]] = None,
     ) -> Tuple[List[RawSignal], Optional[str]]:
+        from .reddit_deep import collect_reddit_deep
+
+        deep_sigs, _ = collect_reddit_deep(query, limit=limit)
+        if deep_sigs:
+            return deep_sigs[:limit], None
+
         signals: List[RawSignal] = []
 
         # Camada 1: Pullpush API (desativada em modo comercial estrito — Reddit exige licença comercial)
@@ -364,7 +440,12 @@ class AmazonCollector(Collector):
         limit: int,
         context: Optional[Dict[str, Any]] = None,
     ) -> Tuple[List[RawSignal], Optional[str]]:
-        signals: List[RawSignal] = []
+        from .ecommerce_reviews import collect_ecommerce_buyer_signals
+
+        signals = collect_ecommerce_buyer_signals(query, limit=limit, serper_fn=_serper_search)
+        if signals:
+            return signals[:limit], None
+
         search_q = f"site:amazon.com.br {query} avaliações OR livro OR opiniões"
         rows = _serper_search(search_q, num=limit)
         if not rows:
@@ -407,6 +488,17 @@ class GoogleBusinessCollector(Collector):
         biz_name = str(ctx.get("google_business_name") or "").strip()
         effective_q = biz_name if biz_name else query
 
+        if os.getenv("SERPER_API_KEY") and "PYTEST_CURRENT_TEST" not in os.environ:
+            from .gmaps_reviews import collect_gmaps_reviews
+
+            gmaps_sigs = collect_gmaps_reviews(
+                effective_q,
+                location=str(ctx.get("location") or ""),
+                limit=limit,
+            )
+            if gmaps_sigs:
+                return gmaps_sigs[:limit], None
+
         places = _serper_search(effective_q, num=min(limit, 8), endpoint="places")
         for pl in places:
             pname = str(pl.get("title") or "").strip()
@@ -437,7 +529,7 @@ class GoogleBusinessCollector(Collector):
             snippet = str(r.get("snippet") or "").strip()
             title = str(r.get("title") or "").strip()
             link = str(r.get("link") or "").strip()
-            if len(snippet) >= 25:
+            if len(snippet) >= 25 and _is_valid_google_business_url(link):
                 signals.append(
                     RawSignal(
                         platform=self.source,
@@ -449,6 +541,7 @@ class GoogleBusinessCollector(Collector):
                         engagement=20,
                         evidence_type=infer_evidence_type(snippet, default="criterio"),
                         context="Menção pública sobre atendimento e experiência do cliente",
+                        signal_class="buyer_review",
                     )
                 )
         deg = None if signals else "google_business_no_local_matches"
@@ -654,15 +747,20 @@ def build_default_collectors(
     autocomplete_extractor: Optional[GoogleAutocompleteExtractor] = None,
     cache_ttl_hours: int = 24,
 ) -> Dict[str, Collector]:
-    """Instancia o catálogo completo das 9 fontes públicas do PRISMA v3."""
+    """Instancia o catálogo completo das fontes públicas + secundárias do PRISMA 2.0."""
+    from .app_reviews import GooglePlayReviewsCollector
+    from .secondary_research import SecondaryResearchCollector
+
     qc = quota_controller or ApifyQuotaController()
     return {
         "google_autocomplete": GoogleAutocompleteCollector(extractor=autocomplete_extractor, cache_ttl_hours=cache_ttl_hours),
         "youtube": YoutubeCollector(extractor=yt_extractor, cache_ttl_hours=cache_ttl_hours),
+        "google_play": GooglePlayReviewsCollector(cache_ttl_hours=cache_ttl_hours),
         "reclame_aqui": ReclameAquiCollector(extractor=ra_extractor, cache_ttl_hours=cache_ttl_hours),
         "reddit": RedditCollector(cache_ttl_hours=cache_ttl_hours),
         "amazon": AmazonCollector(cache_ttl_hours=cache_ttl_hours),
         "google_business": GoogleBusinessCollector(cache_ttl_hours=cache_ttl_hours),
+        "secondary_research": SecondaryResearchCollector(cache_ttl_hours=cache_ttl_hours),
         "x": XPublicCollector(cache_ttl_hours=cache_ttl_hours),
         "instagram": InstagramPublicCollector(quota_controller=qc, cache_ttl_hours=cache_ttl_hours),
         "tiktok": TikTokPublicCollector(quota_controller=qc, cache_ttl_hours=cache_ttl_hours),

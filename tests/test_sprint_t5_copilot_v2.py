@@ -75,7 +75,10 @@ def _exec(client: TestClient, hdr: dict, tenant_id: int, key: str, token: str, o
 def test_alembic_dag_has_single_head_fase17():
     cfg = Config("alembic.ini")
     script = ScriptDirectory.from_config(cfg)
-    assert script.get_heads() == ["fase17_merge_mz2_heads"]
+    heads = script.get_heads()
+    assert len(heads) == 1, f"Alembic DAG deve manter um único head linear, encontrado: {heads}"
+    ancestors = {r.revision for r in script.walk_revisions(base="base", head=heads[0])}
+    assert "fase17_merge_mz2_heads" in ancestors
 
 
 def test_copilot_preview_is_readonly_and_token_tamper_proof(monkeypatch):
