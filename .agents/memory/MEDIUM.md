@@ -2,25 +2,26 @@
 <!-- Teto rigoroso: 60 linhas | Poda obrigatoria: mantenha apenas os ultimos 5-8 marcos -->
 
 ## 1. Foco do Ciclo Atual
-- **PRISMA 2.2 + 2.3** validados localmente sobre `HEAD = 93fa429` (`61 passed` PRISMA, Estudo `#297` no Neon com `prisma-eval` `PASS` e `coherence_auditor` `PASS`, `0` erros em ambos). Próximo ciclo: fechar 2 desvios editoriais residuais (`0A` tabela de plataformas + `S02` `alpha`), rodar `verify-fast` + `@release-audit` para commit seletivo em `main`, executar pesquisa primária Classe A/B (12 entrevistas + 3–5 pilotos pagos) para destravar `G2/G3` e conectar o Cockpit VRTICE.
+- **Consolidacao & PRISMA Research Core (Fase 1):** commit seletivo do PRISMA 2.4 + `git push origin main` local; aprovacao final de `docs/prisma/RESEARCH_CORE_SPEC.md` v1.1 e execucao incremental das Etapas 1–8 em PostgreSQL real (Neon + pgvector + RLS + FKs compostas) com prova ponta a ponta de 1 entrevista real Classe A (termo LGPD, Docling, dupla codificacao, adjudicacao imutavel sem alterar alpha).
 
 ## 2. Marcos e Sprints Concluidos Recentemente
-- [Sprints T1–T3 (`1f7b13c`..`9c9aa88`) & `copilot_v2` (`eba515a`)] Fundação v2, `brand_memory`, `decisions`, `brand_health` e `/api/copilot/*`.
-- [PRISMA 2.0 (`9fad9cc`)] Fases 1–5 (Research Charter, Evidence Graph `fase18`, Quality Gate G0–G3, Domínios I–V, Strategic Book PDF e `#289`).
-- [PRISMA 2.1 + Hardening (`632f83e`..`93fa429`)] Data Plane 4 tiers, Matriz VoC 8 planos, Evaluation Suite v0.1.0 (`40/40`), `24/24` adversariais e `#290`/`#291` no Neon.
-- [PRISMA 2.2 (`local`)] Síntese completa 4 passos `S01..S15`, coletor público de concorrentes (`competitor_intel.py`), `decision_defense.py` (painel 3 papéis + rubrica 10D) e Estudo `#296`.
-- [PRISMA 2.3 (`local`)] Saneamento P0 (`E-051`, `E-029` geodésia, `amazon` -> `adjacent_benchmark`, `google_business` sem `_nota_`, 9 naturezas, URLs oficiais de concorrentes), `coherence_auditor.py` (10 casos), upgrades comerciais `S04/S07/S08/S09/S11` e Estudo `#297` (`eval_passed=true`, `coherence_passed=true`, `61 passed`).
+- [Sprints T1–T3 & `copilot_v2` (`eba515a`)] Fundacao v2, `brand_memory`, `decisions`, `brand_health`, `/api/copilot/*`.
+- [PRISMA 2.0 (`9fad9cc`)] Research Charter, Evidence Graph, Quality Gate G0–G3, Dominios I–V, Strategic Book PDF.
+- [PRISMA 2.1 + Hardening (`632f83e`..`93fa429`)] Data Plane 4 tiers, Matriz VoC, Evaluation Suite v0.1.0, adversariais.
+- [PRISMA 2.2/2.3 + Hardening #297 (`cad1c7c`)] Sintese S01..S15, `decision_defense`, `GovernanceFactsRegistry` v1, 0A corrigida, #297 PASS/PASS.
+- [Governance v2 + #298 + Spec v1.1 (`c7b7f3c`)] `GovernanceFactsRegistry` v2, Estudo `#298` PASS/PASS (`60.5/100`), `docs/prisma/RESEARCH_CORE_SPEC.md` v1.1 revisada (7 P0s da auditoria corrigidos; `fase19` ainda NAO executada).
+- [PRISMA 2.4 · Estudo #299 (uncommitted)] Saneamento P0 de corpus (0 financas pessoais/IBGE racial/IPCC/TCU), funil 0A exaustivo, 3 progressoes 0C, `coherence_auditor` 20 checks, Peca 1 (Playbook Executivo + 3 SVGs + Modulo 7 `Jay Abraham #50`) + Peca 2 (`#299` PASS/PASS, `68.5/100`, 80 testes PRISMA, `verify-fast` VERDE).
 
 ## 3. Dividas Tecnicas Abertas (Priorizadas)
-- [Editorial/Audit #297 P0] Corrigir leitura de chaves do `corpus_manifest` na tabela `## 0A` de `prisma_complete_book_renderer.py` (renderizou 0 linhas) e adicionar checagem determinística em `coherence_auditor.py` impedindo divergência entre `alpha` real do Quality Gate (`0.615`) e texto livre de `S02` (`0.72`).
-- [Release PRISMA 2.2/2.3 P0] Rodar `verify-fast` global + `@release-audit` e fazer commit seletivo em `main` (mantendo fora `frontend/`, `data/`, `storage/`, `prisma/` e `database/swipe_profiles_audit_s3.json`).
-- [Pesquisa Primária P0] Coletar 12 entrevistas reais Classe A (4 grupos x 3) + 3–5 pilotos comerciais pagos (Classe B: horas reais, margem, CAC, WTP) para sair de `G1_EXPLORATORY` e elevar nota do painel 3 papéis (`59.0/100`).
-- [Frontend / Cockpit VRTICE P1] Alterações locais em `frontend/` seguem fora do commit aguardando sprint dedicada do Strategic Intelligence Cockpit (`/strategic-book*`, `/decision-loop/*` e `/primary-ingestion`).
-- [Quota/Providers P2] `OPENAI_API_KEY` retorna `429 credit_balance_exhausted` (síntese rodando em `PRISMA_SYNTHESIS_PROVIDER=gemini`); YouTube Data API v3 atinge 429 diário (coberto por fallback Serper).
+- [Pesquisa Primaria P0] 12 entrevistas Classe A (4 segmentos x 3) + 3–5 pilotos pagos Classe B (Margem de Contribuicao real) — caminho critico humano.
+- [Research Core Spec / Etapa 1–2 P0] Aprovar `docs/prisma/RESEARCH_CORE_SPEC.md` v1.1 e executar `fase19` + testes reais de RLS/FKs compostas/triggers em PostgreSQL (Neon).
+- [Git Sync P1] Commit seletivo das mudancas PRISMA 2.4 (`modules/`, `scripts/`, `tests/`) + `git push origin main` interativo (`[ahead 2]` + novo commit).
+- [Frontend / Cockpit VRTICE P1] `frontend/`, `storage/`, `data/`, `prisma/` locais fora do commit, aguardando sprint do Cockpit.
+- [Swipe Fit & Cobertura P2] Selecao de carta do Swipe File por aderencia de modelo de negocio/oferta B2B (evitar formatos agressivos como Dutch Auction) e ampliar cobertura de `used_evidence_count` (`9/160` -> maior cobertura nos findings).
+- [Providers LLM P2] `OPENAI_API_KEY` em `429` sem saldo; Gemini 3.5-lite oscila `503` em payloads >20KB.
 
 ## 4. Licoes Aprendidas & Bugs Recorrentes Resolvidos
-- **Ordem ORM & contratos:** importar `database.models` antes de `database.marco_zero_models`; `DATA_GOVERNANCE_MATRIX` exige `len == 9`; zero `dossiê` (ADR-04).
-- **IBGE/Amazon/Google Business:** nunca incluir `query` no match de relevância IBGE/Sebrae (evita vazamento de Geodésia/Maregráfica); `amazon` é `adjacent_benchmark`; remover `| Nota X/5` e `/ Nota X/5` ao calcular `independence_group`.
-- **Schema `prisma-eval` & `normalize_sections_and_findings`:** filtrar estritamente chaves permitidas em `sections[*]` (Gemini pode emitir campos extras como `depth`), garantir `experiment_id` em decisões `E3/E4/E5` e isolar verificações contextuais (ex.: `R$ 800`) por seção para evitar vazamento entre capítulos.
-- **Modelos Gemini v1beta:** `gemini-2.5-flash-lite` retornou `404` e `gemini-3.5-flash-lite` oscila em `429/503`; manter pool independente `gemini-3.1-flash-lite-preview` -> `gemini-3.5-flash-lite` -> `gemini-flash-lite-latest` -> `gemini-3.1-flash-lite` -> `gemini-2.5-flash` separado do sintetizador (`gemini-3-flash-preview`).
-- **Fixtures `data/`:** testes `test_prisma_phase*.py` alteram 3 JSONs em `data/` (`tenant_2.json`, `simulator_leads.json`, `tenant_15.json`) — restaurar sempre com `git checkout --`.
+- **Gemini cross-gen:** sintese estavel com `gemini-3.1-flash-lite` (`maxOutputTokens=12288`, sem `3.5-flash` 429); revisor independente separado (`gemini-3.5-flash-lite` / `gemini-flash-lite-latest`).
+- **JSON/Checkpoints LLM:** `_parse_llm_json("")` nunca pode retornar `{}` silenciosamente; validar checkpoints não-vazios antes de ler/gravar e preencher títulos canônicos `S01..S15` + podar citações `NOT_SUPPORTED` no `repair_flagged_findings`.
+- **Contratos ORM/Audit:** `database.models` antes de `database.marco_zero_models`; `len(DATA_GOVERNANCE_MATRIX) == 9`; zero `dossie`; `normalize_sections_and_findings` e o enforcement unico; 1-decimal `%` de plataforma precisa estar em `corpus_manifest.selection_method`.
+- **Operacao Windows:** PowerShell 5.1 exige `Get-ChildItem` para glob de `pytest`; restaurar `data/{consultoria_meetings/tenant_2,leads/simulator_leads,style_memory/tenant_15}.json` via `git checkout --`; `git push` interativo via terminal do usuario (`git-credential-manager`).

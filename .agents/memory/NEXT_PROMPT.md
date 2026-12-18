@@ -1,21 +1,23 @@
 /plan /grill-me
 
-A memória em `.agents/memory/` (`SHORT.md`, `MEDIUM.md`, `LONG.md`, `INTELLIGENCE.md`) está atualizada após a conclusão do ciclo **PRISMA 2.2 + 2.3** e a auditoria completa do **Estudo `#297`** (rebuild de `#287`).
+Memoria `.agents/memory/` atualizada apos o **PRISMA 2.4 (Estudo `#299` em 2 pecas)** e revisao **v1.1** da spec do Research Core. Leia `LONG` (ADR-11 atualizado + ADR-12 novo) -> `MEDIUM` -> `SHORT` -> `INTELLIGENCE`.
 
-### Estado Verificado do Repositório, Banco e Artefatos
-- **Git:** `HEAD = 93fa429` (`docs(memory): sincroniza pacote pos-hardening no Neon antes do push`). Toda a entrega PRISMA 2.2 + 2.3 (`corpus_auditor.py`, `voc_classifier.py`, `competitor_intel.py`, `coherence_auditor.py`, `quality_gate.py`, `full_book_synthesizer.py`, `decision_defense.py`, `prisma_complete_book_renderer.py`, `generate_full_audit_study_prisma21.py` e `tests/test_prisma_2_3_coherence_and_adversarial.py`) está validada no working tree local (ainda não commitada). `frontend/`, `data/`, `storage/`, `prisma/` e `database/swipe_profiles_audit_s3.json` seguem fora do commit.
-- **Neon PostgreSQL & Pacote `#297`:** Estudo `#297` (`parent_study_id=287`, `G1_EXPLORATORY`) persistido e exportado em `storage/exports/prisma_2_3_audit_complete/`:
-  - `STRATEGIC_INTELLIGENCE_BOOK_VRTICE_PRISMA_2_3_STUDY_297.md` (`39.690` chars) e PDF (`267.465` bytes);
-  - `prisma-eval --full-book --require-semantic-review`: **PASS** (`0` erros, `16` warnings: `14 MODEL_CITATION_REVIEW_NEEDS_ADJUDICATION` + `2 SEMANTIC_CITATION_PARTIAL`; revisão independente `gemini-3.1-flash-lite-preview`: `14 SUPPORTED`, `2 PARTIALLY_SUPPORTED`);
-  - `coherence_auditor`: **PASS** (`0` erros, `1` warning: `UNREFERENCED_FINDING_EVIDENCES_IN_SECTIONS`);
-  - Painel independente em 3 papéis (`three_role_audit_review.json`): `PASS_WITH_G1_LIMITS`, rubrica 10D **`59.0/100` (`REPROVADO` para liberação comercial final sem Classe A/B)**;
-  - Data Plane `#297` saneado (`160` evidências, `0` `amazon` em `DIRECT`, `0` geodésia `E-029`, `0` finanças pessoais `E-051`, `0` `_nota_` em `google_business` e `7/7` concorrentes com URLs oficiais limpas).
-- **Últimas Verificações:** `ruff check` `All checks passed!` (10 arquivos PRISMA 2.3) e `pytest -q` (`tests/test_prisma_2_*.py` + `tests/test_prisma_phase*.py`) = **`61 passed, 5 warnings in 29.01s`** (`data/` fixtures restauradas). `verify-fast` global ainda pendente pós-PRISMA 2.2/2.3.
+## Estado Verificado
+- **Git:** `HEAD = c7b7f3c` (`main...origin/main [ahead 2]`, push local bloqueado por `git-credential-manager` interativo) + alteracoes PRISMA 2.4 prontas no working tree (`modules/prisma_engine/{corpus_auditor,quality_gate,coherence_auditor,full_book_synthesizer,executive_playbook_builder,decision_defense}.py`, `modules/exports/{prisma_complete_book_renderer,prisma_executive_playbook_renderer}.py`, `scripts/generate_full_audit_study_prisma21.py`, `tests/test_prisma_governance_facts.py`). `frontend/`, `data/`, `storage/`, `prisma/` seguem fora.
+- **Testes & Build:** `verify-fast` global **VERDE** (`5 checks em 345,7s`: Secret Scan, TS, Build, Ruff, Pytest); suíte PRISMA **80 passed** (montar via `Get-ChildItem`, glob nao expande no PowerShell 5.1); 3 fixtures `data/` restaurados.
+- **Estudo `#299` (Neon, `G1_EXPLORATORY`):** corpus saneado (`160` evidencias B2B, teto `45.6%`, `0` financas pessoais / IBGE racial / IPCC / TCU); `prisma-eval` **PASS** (`0` erros / `9` warnings); `coherence_auditor` **PASS** (`0` erros / `2` warnings, `20` checks); revisao semantica cross-geracao (`gemini-3.1-flash-lite` synth vs `gemini-flash-lite-latest` revisor: `8 SUPPORTED`, `1 PARTIALLY_SUPPORTED`, `0 NOT_SUPPORTED`); Rubrica 10D **`68.5/100`** (`#298` era `60.5/100`).
+- **Entregaveis `#299` em `storage/exports/prisma_2_3_audit_complete/`:**
+  - Peca 1 (`Playbook Executivo`): `EXECUTIVE_STRATEGIC_PLAYBOOK_VRTICE_STUDY_299.md` + PDF (`175.171` bytes, 3 SVGs VRTICE, Modulo 7 modelado em `Jay Abraham Letter #50`).
+  - Peca 2 (`Livro de Auditoria`): `STRATEGIC_INTELLIGENCE_BOOK_VRTICE_PRISMA_2_3_STUDY_299.md` + PDF (`292.300` bytes, 0A exaustiva, 0C 3 progressoes, warnings explícitos).
+- **Spec Research Core:** `docs/prisma/RESEARCH_CORE_SPEC.md` revisada para **v1.1** (todos os 7 bloqueios P0 corrigidos: FKs compostas, RLS estrito + `set_config(..., true)`, triggers separados `DEFERRABLE`, `alpha` apenas nos codigos originais imutaveis, LGPD multi-campo + `pending_review`, rollback forward-fix, gates/experimentos normalizados). **`alembic` `fase19` ainda NAO executada.**
 
-### Contratos-Chave & Principal Ponto Cego
-- **Contratos críticos:** importar `database.models` antes de `database.marco_zero_models`; `len(DATA_GOVERNANCE_MATRIX) == 9`; zero `dossiê` (ADR-04); `PRISMA_SYNTHESIS_PROVIDER=gemini` (OpenAI em `429` sem saldo) mantendo modelo revisor independente (`gemini-3.1-flash-lite-preview` vs sintetizador `gemini-3-flash-preview`); `normalize_sections_and_findings` deve manter whitelist de chaves em `sections[*]` e `experiment_id` em decisões `E3/E4/E5`.
-- **Principal Ponto Cego observado na leitura integral do `#297`:** (1) a tabela por plataforma em `## 0A` renderizou 0 linhas porque `prisma_complete_book_renderer.py` procurou `by_platform` ausente em `corpus_audit_manifest.json`; (2) no texto livre de `S02` a LLM escreveu `Alpha de Krippendorff | 0.72 | APROVADO`, contradizendo o Quality Gate determinístico (`alpha=0.615 < 0.667`, `Não`) em `## 0`, `S05` e `S12`; e (3) `S07` marcou 7 de 8 componentes de custo como `Validado` sem pilotos pagos.
+## Contratos-Chave
+- `governance_facts.py` v2 + `normalize_sections_and_findings` (enforcement unico com titulos canonicos `S01..S15` e poda deterministica de `NOT_SUPPORTED`); `coherence_auditor` (20 checks, `< 300` linhas); `database.models` antes de `database.marco_zero_models`; `len(DATA_GOVERNANCE_MATRIX) == 9`; zero `dossiê`; nunca deixar `_parse_llm_json("")` retornar `{}` silenciosamente.
+- Provedores LLM: `OPENAI_API_KEY` em `429` sem saldo; Gemini sintese estavel com `gemini-3.1-flash-lite` (`maxOutputTokens=12288`) e revisor independente `gemini-3.5-flash-lite` / `gemini-flash-lite-latest`.
 
-### Próxima Decisão Atômica (conduza o `/grill-me` a partir daqui)
-1. **Fechar os 3 micro-fixes determinísticos do `#297`** (chaves da tabela `0A`, checagem de divergência `alpha`/status `Validado` em `S07` no `coherence_auditor.py`, re-render do `#297`) + rodar `verify-fast` global + `@release-audit` e commitar seletivamente o PRISMA 2.2/2.3 em `main`; e/ou
-2. **Construir/conectar a ingestão primária Classe A/B e o Cockpit VRTICE** (`/strategic-book*`, `/decision-loop/*`, `/primary-ingestion` + adjudicação humana dos 16 pares) para destravar `G2/G3` e superar o teto de `59.0/100` na rubrica 10D.
+## Proxima Decisao Atomica (conduza o /grill-me daqui)
+1. Fazer commit seletivo das mudancas PRISMA 2.4 (`modules/`, `scripts/`, `tests/`) + orientar `git push origin main` local para proteger os commits `cad1c7c`, `c7b7f3c` e PRISMA 2.4.
+2. Revisar/aprovar `docs/prisma/RESEARCH_CORE_SPEC.md` v1.1 como contrato final e executar apenas as **Etapas 1–2** (migration aditiva `fase19` + testes reais de isolamento multi-tenant/RLS/FKs compostas/triggers em PostgreSQL/Neon) rumo à prova ponta a ponta com 1 entrevista real Classe A — mantendo ClickBank, 10 especialistas, DSPy e Cockpit fora da Fase 1.
+3. Decidir se calibramos antes a seleção de carta B2B em `executive_playbook_builder.py` (evitar `Dutch Auction`) e a cobertura de `used_evidence_count` (`9/160`).
+
+Provocacao: Voce tem agora um Playbook de `68.5/100` pronto para vender e uma spec `v1.1` pronta para migrar — o maior risco e deixar o time rodar anuncios do Modulo 7 sem entrevistas Classe A ou abrir `fase19` no banco antes de garantir os testes de isolamento no PostgreSQL real e o `git push` das 3 entregas anteriores.

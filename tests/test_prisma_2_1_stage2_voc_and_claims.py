@@ -16,6 +16,7 @@ from modules.prisma_engine.voc_classifier import (
     build_voc_matrix_and_claims,
     classify_objection_eligibility,
     classify_voc_plane,
+    compute_independence_group,
     compute_nominal_krippendorff_alpha,
     persist_voc_claims_to_db,
 )
@@ -181,3 +182,24 @@ def test_google_play_only_claims_never_reach_e2_corroborated():
     assert all(c["epistemic_level"] != "E2_corroborated" for c in claims)
     assert all(c["status"] == "hypothesis" for c in claims)
     assert all(c["direct_sources"] == [] for c in claims)
+
+
+def test_entity_independence_grouping_prevents_double_counting_same_listing():
+    assert compute_independence_group("google_business", "https://maps.google.com/?cid=123", "", "[Total Soluções / Nota 1/5] Ruim") == "google_business:total_solucoes"
+    assert compute_independence_group("reclame_aqui", "https://www.reclameaqui.com.br/contaazul/caso-1/") == "reclame_aqui:contaazul"
+
+    same_entities = [
+        {"code": "E001", "platform": "google_business", "evidence_type": "objecao", "relevance_tier": "core_b2b", "source_url": "https://maps.google.com/?cid=1", "excerpt": "[Total Soluções / Nota 1/5] Sistema trava e suporte ruim caso 1."},
+        {"code": "E002", "platform": "google_business", "evidence_type": "objecao", "relevance_tier": "core_b2b", "source_url": "https://maps.google.com/?cid=1", "excerpt": "[Total Soluções / Nota 1/5] Sistema trava e suporte ruim caso 2."},
+        {"code": "E003", "platform": "reclame_aqui", "evidence_type": "objecao", "relevance_tier": "core_b2b", "source_url": "https://reclameaqui.com.br/contaazul/a/", "excerpt": "Sistema trava e suporte nao responde caso 3."},
+    ]
+    res = build_voc_matrix_and_claims(same_entities, max_claims=1)
+    # 2 grupos independentes reais (`google_business:total_solucoes` + `reclame_aqui:contaazul`), mas se reduzirmos a 1 só grupo não pode aprovar E2
+    single_entity = [
+        {"code": "E001", "platform": "google_business", "evidence_type": "objecao", "relevance_tier": "core_b2b", "source_url": "https://maps.google.com/?cid=1", "excerpt": "[Total Soluções / Nota 1/5] Sistema trava no modulo fiscal caso 1."},
+        {"code": "E002", "platform": "google_business", "evidence_type": "objecao", "relevance_tier": "core_b2b", "source_url": "https://maps.google.com/?cid=1", "excerpt": "[Total Soluções / Nota 1/5] Sistema trava no modulo fiscal caso 2."},
+        {"code": "E003", "platform": "google_business", "evidence_type": "objecao", "relevance_tier": "core_b2b", "source_url": "https://maps.google.com/?cid=1", "excerpt": "[Total Soluções / Nota 1/5] Sistema trava no modulo fiscal caso 3."},
+    ]
+    res_single = build_voc_matrix_and_claims(single_entity, max_claims=2)
+    assert all(c["epistemic_level"] != "E2_corroborated" for c in res_single["claim_candidates"])
+    assert len(res["claim_candidates"]) >= 1

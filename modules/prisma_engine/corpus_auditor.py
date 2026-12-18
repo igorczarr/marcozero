@@ -100,18 +100,39 @@ _EXCLUDED_GENRES: set[str] = {
 
 _CONSUMER_BLOCKLIST_PHRASES: Tuple[str, ...] = (
     "picpay", "pagbank", "yoga", "fitness", "bate-papo", "video chat",
-    "minhas financas", "controle financeiro pessoal", "controle de gastos",
+    "minhas financas", "minha financa", "controle financeiro pessoal", "controle de gastos",
     "ir da bolsa", "whatsapp messenger", "figurinhas", "status de video",
     "apostas", "tigrinho", "cassino", "namoro", "jogo ",
     "nao gasta dinheiro o dia todo", "gastos pessoais", "planilha de gastos pessoais", "meu salario",
     "primeiro emprego", "desde o primeiro emprego", "desde meu primeiro emprego",
     "carro e moto", "juntar dinheiro", "economia domestica", "educacao financeira pessoal",
     "reserva de emergencia", "tesouro direto", "mesada",
+    "deixar de gastar", "anotar gastos", "anotava no caderno", "planilha pessoal",
+    "minha planilha", "meu dinheiro", "meu orcamento", "gasto pessoal",
+    "conta de luz", "cartao de credito pessoal", "formulazinhas",
 )
 
 _IBGE_OFF_TOPIC_PHRASES: Tuple[str, ...] = (
     "geodesia", "maregrafica", "cartografica", "nivel do mar",
     "rotas de integracao", "rede maregrafica", "rede geodesica", "sondagem maritima",
+    "desigualdade racial", "saneamento", "mortalidade", "esperanca de vida",
+    "cor ou raca", "censo demografico", "relatorio de gestao", "tribunal de contas", "tcu", "acordao",
+)
+
+_OPENALEX_OFF_TOPIC_PHRASES: Tuple[str, ...] = (
+    "ipcc", "climate change", "mudancas climaticas", "global warming", "greenhouse",
+    "biodiversity", "clinical trial", "patient", "cancer", "covid", "geodesy",
+)
+
+_YOUTUBE_B2B_CUES: Tuple[str, ...] = (
+    "empresa", "pme", "negocio", "loja", "comercio", "cliente", "clientes", "equipe",
+    "funcionario", "estoque", "nota fiscal", "nf-e", "nfe", "cnpj", "erp", "crm",
+    "bling", "omie", "conta azul", "clickup", "pipedrive", "agendor", "implantacao",
+    "faturamento", "vendas", "fornecedor", "processos", "gestao empresarial", "consultoria",
+)
+
+_EDUCATIONAL_VIDEO_CUES: Tuple[str, ...] = (
+    "professor", "profesores", "explicando o que significa", "didatica", "aula ", "video aula", "curso de erp",
 )
 
 _DIRECTORY_AND_FAQ_BOILERPLATE: Tuple[str, ...] = (
@@ -288,6 +309,8 @@ def classify_corpus_record(record: Dict[str, Any], *, strict_commercial: bool = 
 
     if plat == "openalex":
         low_all = _norm_ascii(f"{title} {text} {query}")
+        if any(p in low_all for p in _OPENALEX_OFF_TOPIC_PHRASES):
+            return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "openalex_off_topic"}
         ok = any(k in low_all for k in _OPENALEX_B2B_TERMS)
         return {"relevance_tier": "core_b2b" if ok else "excluded", "b2b_category": "erp_gestao_empresarial" if ok else None, "legal_status": "approved", "eligible_for_primary": ok, "audit_reason": "openalex_b2b_match" if ok else "openalex_off_topic"}
 
@@ -306,6 +329,12 @@ def classify_corpus_record(record: Dict[str, Any], *, strict_commercial: bool = 
             return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": f"non_pt_language:{lang}"}
     if any(p in _norm_ascii(f"{title} {text}") for p in _CONSUMER_BLOCKLIST_PHRASES):
         return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "consumer_noise_match"}
+    if plat == "youtube":
+        yt_norm = _norm_ascii(f"{title} {text}")
+        if any(c in yt_norm for c in _EDUCATIONAL_VIDEO_CUES):
+            return {"relevance_tier": "adjacent_benchmark", "b2b_category": "conteudo_educacional", "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "educational_video_feedback"}
+        if not any(c in yt_norm for c in _YOUTUBE_B2B_CUES):
+            return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "non_b2b_youtube_comment"}
     if plat == "amazon":
         return {
             "relevance_tier": "adjacent_benchmark",
@@ -404,6 +433,10 @@ def audit_and_stratify_silver_corpus(
     cat_counts: Counter[str] = Counter()
     plat_raw_counts: Counter[str] = Counter()
     quarantined_by_plat: Counter[str] = Counter()
+    excluded_by_plat: Counter[str] = Counter()
+    adjacent_by_plat: Counter[str] = Counter()
+    eligible_core_by_plat: Counter[str] = Counter()
+    exclusion_reasons: Counter[str] = Counter()
     core_pool: List[Dict[str, Any]] = []
     adj_pool: List[Dict[str, Any]] = []
     annotated: List[Dict[str, Any]] = []
@@ -419,9 +452,14 @@ def audit_and_stratify_silver_corpus(
             cat_counts[str(audit["b2b_category"])] += 1
         if audit["relevance_tier"] == "quarantine":
             quarantined_by_plat[plat] += 1
+        elif audit["relevance_tier"] == "excluded":
+            excluded_by_plat[plat] += 1
+            exclusion_reasons[str(audit.get("audit_reason") or "excluded")] += 1
         elif audit["relevance_tier"] == "core_b2b" and audit["eligible_for_primary"]:
+            eligible_core_by_plat[plat] += 1
             core_pool.append(enriched)
         elif audit["relevance_tier"] == "adjacent_benchmark":
+            adjacent_by_plat[plat] += 1
             adj_pool.append(enriched)
 
     core_dedup, core_removed = deduplicate_records(core_pool)
@@ -465,6 +503,10 @@ def audit_and_stratify_silver_corpus(
         "by_relevance_tier": dict(tier_counts),
         "by_b2b_category": dict(cat_counts),
         "quarantined_by_platform": dict(quarantined_by_plat),
+        "excluded_by_platform": dict(excluded_by_plat),
+        "adjacent_by_platform": dict(adjacent_by_plat),
+        "eligible_core_by_platform": dict(eligible_core_by_plat),
+        "exclusion_reasons_counts": dict(exclusion_reasons.most_common(12)),
         "core_b2b_before_dedup": len(core_pool),
         "core_b2b_after_dedup": len(core_dedup),
         "adjacent_after_dedup": len(adj_dedup),

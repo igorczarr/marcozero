@@ -84,10 +84,13 @@ def _run_independent_semantic_review(study_id: str, bundle: Dict[str, Any], outp
         f'Retorne JSON: {{"study_id": "{study_id}", "review_version": "2.1", "reviews": [{{"finding_id": "...", "evidence_id": "...", "verdict": "SUPPORTED|PARTIALLY_SUPPORTED|NOT_SUPPORTED|CONTRADICTED", "rationale": "...", "supporting_spans": ["..."], "reviewer_type": "independent_model", "reviewer_id": "gemini-3.5-flash-lite"}}]}}'
     )
     synth_env = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "").strip()
-    reviewer_pool = tuple(
-        m for m in ("gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash")
-        if m != synth_env
-    )
+    if "3.1" in synth_env:
+        reviewer_pool = ("gemini-3.5-flash-lite", "gemini-flash-lite-latest")
+    else:
+        reviewer_pool = tuple(
+            m for m in ("gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite", "gemini-flash-lite-latest")
+            if m != synth_env
+        )
     last_resp = None
     for m_name in reviewer_pool:
         for attempt in range(3):
@@ -191,7 +194,7 @@ def _build_official_bundle(
         "study_metadata": {"study_id": study_id, "parent_study_id": "287", "tenant_id": "vrtice", "version": "2.1", "created_at": datetime.now(timezone.utc).isoformat(), "locale": "pt-BR", "vertical": "estruturacao_operacional_crm_pme", "region": "Feira de Santana, BA, Brasil"},
         "research_charter": {
             "business_description": str(briefing.get("oferta") or "Estruturação Operacional & CRM White-Label para PMEs"),
-            "research_questions": ["Qual é o ICP prioritário (5 blocos) e que critérios realmente determinam contratação?", "Como concorrentes por categoria comparável precificam, implantam e atendem?", "Que oferta empacotada (5 etapas + 8 limites), estratégia de marketing e experimento merecem teste pago?"],
+            "research_questions": ["Qual é o ICP prioritário (5 blocos) e que critérios realmente determinam contratação?", "Como concorrentes por categoria comparável precificam, implantam e atendem?", "Que oferta empacotada (4 fases + 8 limites), estratégia de marketing e experimento merecem teste pago?"],
             "target_population": f"PMEs brasileiras de serviços com operação fragmentada; estudo exploratório digital (n={len(sample)} de {int(manifest.get('total_raw_records') or 10620)}+ registros).",
             "unit_of_analysis": "Entidade/grupo independente B2B (Reclame Aqui, Maps, YouTube, páginas públicas de concorrentes, IBGE/Sebrae)",
             "geography": "Brasil (foco comercial inicial Bahia/Feira de Santana)", "time_window": "2026-Q4",
@@ -216,7 +219,7 @@ def _build_official_bundle(
         "offer_economics": {"reference_ticket": "R$ 800", "unit_economics_status": "E5_unknown", "customization_risk_note": "Sem limites contratuais de processos/usuários/horas, os 20% sob medida comprimem margem (E5_unknown)."},
         "scientific_mechanism_ledger": [{"mechanism": "Método de Implantação Progressiva", "product_specific_validation": "not_validated", "secondary_refs": len(((d3_dims.get("D09") or {}).get("mechanism_ledger") or {}).get("scientific_literature_refs_class_c") or [])}],
         "opportunities": (d4_dims.get("D10") or {}).get("opportunities") or [],
-        "decisions": [{"decision_id": "DEC-01", "title": "Padronizar oferta Estruturação Operacional Assistida em 5 etapas e 8 limites contratuais"}, {"decision_id": "DEC-02", "title": "Validar 3 hipóteses de personas e ICP em 5 blocos antes de fechar discurso"}, {"decision_id": "DEC-03", "title": "Executar 12 entrevistas Classe A (4 grupos x 3) + 5 pilotos comerciais pagos"}],
+        "decisions": [{"decision_id": "DEC-01", "title": "Padronizar oferta Estruturação Operacional Assistida em 4 fases e 8 limites contratuais"}, {"decision_id": "DEC-02", "title": "Validar 3 hipóteses de personas e ICP em 5 blocos antes de fechar discurso"}, {"decision_id": "DEC-03", "title": "Executar 12 entrevistas Classe A (4 grupos x 3) + 5 pilotos comerciais pagos"}],
         "experiments": [{"experiment_id": "EXP-01", "status": "PROPOSED", "type": "controlled_experiment", "sample_size_per_arm": 377, "total_sample_size": 754, "power": 0.8}, {"experiment_id": "PILOT-01", "status": "PROPOSED", "type": "pilot_test", "sample_size": 5}, {"experiment_id": "OBS-01", "status": "PROPOSED", "type": "observational_monitoring", "sample_size": 15}],
         "unknowns_and_limitations": ["Ausência de 12 entrevistas primárias Classe A (4 grupos x 3: planilhas, satisfeitos ERP, abandonaram, contrataram implantação).", "Ausência de dados transacionais Classe B (CAC, LTV, horas humanas/cliente, margem em pilotos pagos).", "Reviews da Play Store são evidência adjacente de uso de ferramenta, não intenção direta de compra.", "Mix 60/40 e 50/50 são parâmetros experimentais iniciais sem baseline local validado."],
     }
@@ -236,6 +239,7 @@ def main() -> None:
     from database.connection import SessionLocal
     from database.models import PersonaStudy, Tenant  # noqa: F401
     from database.marco_zero_models import PrismaEvidence
+    from modules.exports.prisma_executive_playbook_renderer import render_executive_playbook_md_and_pdf
     from modules.prisma_engine.ai_synthesizer import build_study_bundle_v21, synthesize_domain2_from_bundle
     from modules.prisma_engine.coherence_auditor import audit_cross_chapter_coherence
     from modules.prisma_engine.collectors.competitor_intel import collect_competitor_public_intel
@@ -243,6 +247,7 @@ def main() -> None:
     from modules.prisma_engine.corpus_auditor import audit_and_stratify_silver_corpus
     from modules.prisma_engine.decision_defense import run_three_role_audit_review
     from modules.prisma_engine.evidence_graph import build_study_evidence_graph, export_evidence_graph_snapshot
+    from modules.prisma_engine.executive_playbook_builder import build_executive_playbook_content, select_best_swipe_letter_for_study
     from modules.prisma_engine.full_book_synthesizer import normalize_sections_and_findings, render_complete_audit_book_md_and_pdf, repair_flagged_findings, synthesize_complete_book_output
     from modules.prisma_engine.lake import PrismaDataLake
     from modules.prisma_engine.pipeline import PrismaPipeline
@@ -404,7 +409,7 @@ def main() -> None:
 
     flagged = [r for r in (sem_rev.get("reviews") or []) if r.get("verdict") in ("NOT_SUPPORTED", "CONTRADICTED")]
     if (not eval_rep.get("passed")) or (not coherence_rep.get("passed")) or flagged:
-        err_issues = [{"error": i.get("code"), "msg": i.get("message")} for i in (eval_rep.get("issues") or []) if i.get("severity") == "ERROR"]
+        err_issues = [{"error": i.get("code"), "location": i.get("location"), "msg": i.get("message")} for i in (eval_rep.get("issues") or []) if i.get("severity") == "ERROR"]
         err_issues.extend(coherence_rep.get("errors") or [])
         output_json = repair_flagged_findings(official_bundle, output_json, flagged + err_issues, synth_sys, quality_gate=qgate, model=synth_model)
         output_p.write_text(json.dumps(output_json, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -414,7 +419,7 @@ def main() -> None:
         coherence_rep = audit_cross_chapter_coherence(output_json, official_bundle, quality_gate=qgate, corpus_manifest=manifest)
 
     synth_env = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "").strip()
-    three_role_model = next((m for m in ("gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-3.5-flash-lite") if m != synth_env), "gemini-3.1-flash-lite-preview")
+    three_role_model = "gemini-3.5-flash-lite" if "3.1" in synth_env else next((m for m in ("gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite") if m != synth_env), "gemini-3.1-flash-lite-preview")
     three_role = run_three_role_audit_review(str(new_study_id), official_bundle, output_json, model=three_role_model)
     reviewer_label = str(((sem_rev.get("reviews") or [{}])[0] or {}).get("reviewer_id") or three_role.get("reviewer_model") or three_role_model)
     synth_label = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "gemini-3-flash-preview") if domain2_dict.get("synthesis_mode") == "gemini_validated" else synth_model
@@ -424,6 +429,29 @@ def main() -> None:
     pdf_path = OUT_DIR / f"Strategic-Intelligence-Book-VRTICE-PRISMA-2-3-Study-{new_study_id}.pdf"
     md_path.write_text(md_book, encoding="utf-8")
     pdf_path.write_bytes(pdf_bytes)
+
+    briefing_ctx = official_bundle.get("research_charter") or {}
+    swipe_letter = select_best_swipe_letter_for_study(briefing_ctx, output_json.get("findings") or [])
+    exec_playbook = build_executive_playbook_content(
+        new_study_id,
+        official_bundle,
+        output_json,
+        qgate,
+        swipe_letter,
+        checkpoint_dir=str(OUT_DIR / f"checkpoints_{new_study_id}"),
+        model=synth_model,
+    )
+    exec_md, exec_pdf = render_executive_playbook_md_and_pdf(
+        study_id=new_study_id,
+        playbook=exec_playbook,
+        quality_gate=qgate,
+        corpus_manifest=manifest,
+    )
+    exec_md_path = OUT_DIR / f"EXECUTIVE_STRATEGIC_PLAYBOOK_VRTICE_STUDY_{new_study_id}.md"
+    exec_pdf_path = OUT_DIR / f"Executive-Strategic-Playbook-VRTICE-Study-{new_study_id}.pdf"
+    exec_md_path.write_text(exec_md, encoding="utf-8")
+    exec_pdf_path.write_bytes(exec_pdf)
+    (OUT_DIR / f"executive_playbook_{new_study_id}.json").write_text(json.dumps(exec_playbook, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT_DIR / "coherence_audit_report.json").write_text(json.dumps(coherence_rep, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT_DIR / "adjacent_benchmarks_sample.json").write_text(json.dumps(adj_sample, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     (OUT_DIR / "competitor_intel_public.json").write_text(json.dumps({"telemetry": comp_telemetry, "dossiers": comp_dossiers}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -448,6 +476,9 @@ def main() -> None:
         "three_role_rubric_band": three_role["strategic_review"]["rubric_band"],
         "defense_protocol_counts": three_role["decision_defense_protocol"]["counts_by_status"],
         "md_path": str(md_path), "pdf_path": str(pdf_path), "md_chars": len(md_book), "pdf_bytes": len(pdf_bytes),
+        "exec_md_path": str(exec_md_path), "exec_pdf_path": str(exec_pdf_path),
+        "exec_md_chars": len(exec_md), "exec_pdf_bytes": len(exec_pdf),
+        "swipe_letter_title": swipe_letter.get("title"),
     }, ensure_ascii=False, indent=2))
 
 

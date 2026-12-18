@@ -266,3 +266,44 @@ def test_excludes_reclame_aqui_boilerplate_and_amazon_off_topic():
     assert amz_drop["relevance_tier"] == "excluded"
     assert amz_drop["eligible_for_primary"] is False
     assert amz_drop["audit_reason"] == "boilerplate_faq_or_off_topic"
+
+
+def test_excludes_residual_ibge_geodesia_amazon_offtopic_ra_udemy_and_personal_yt():
+    ibge_geo = classify_corpus_record({
+        "platform": "ibge",
+        "source_title": "IBGE lança novas funcionalidades da Rede Maregráfica Permanente para Geodésia",
+        "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/1",
+        "text": "Dados sobre variação do nível do mar e geodésia no território nacional.",
+        "lang": "pt",
+    })
+    assert ibge_geo["relevance_tier"] == "excluded"
+    assert ibge_geo["audit_reason"] == "ibge_sebrae_off_topic"
+
+    amz_anti = classify_corpus_record({
+        "platform": "amazon",
+        "source_title": "Gestão antiwoke: Como construir empresas bilionárias",
+        "source_url": "https://www.amazon.com.br/dp/B09ANTI",
+        "text": "Em Gestão Antiwoke reúne duas décadas para defender tese corporativa.",
+        "lang": "pt",
+    })
+    assert amz_anti["relevance_tier"] == "excluded"
+
+    ra_bio = classify_corpus_record({
+        "platform": "reclame_aqui",
+        "source_title": "Conta Azul - Institucional",
+        "source_url": "https://www.reclameaqui.com.br/empresa/conta-azul/",
+        "text": "A Conta Azul é a empresa brasileira que está transformando o Brasil por meio do empreendedorismo.",
+        "lang": "pt",
+    })
+    assert ra_bio["relevance_tier"] == "excluded"
+    assert ra_bio["audit_reason"] == "boilerplate_faq_or_off_topic"
+
+    yt_personal = classify_corpus_record({
+        "platform": "youtube",
+        "source_title": "Planilha financeira pessoal",
+        "source_url": "https://youtube.com/watch?v=pers1",
+        "text": "Eu faço isso há 3 anos e até pq a gente não gasta dinheiro o dia todo com salário.",
+        "lang": "pt",
+    })
+    assert yt_personal["relevance_tier"] == "excluded"
+    assert yt_personal["audit_reason"] == "consumer_noise_match"

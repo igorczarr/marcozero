@@ -256,6 +256,28 @@ def evaluate_multidimensional_quality_gate(
         if quality_alerts:
             notes += " | Alertas: " + " ".join(quality_alerts)
 
+    has_class_a = "A_primary" in classes_present
+    has_class_b = "B_internal" in classes_present
+    meth_level = "VALIDATED" if (cons_score >= 80 and corr_score >= 70 and val_score >= 75) else ("CORROBORATED" if (cons_passed and corr_passed and val_score >= 65) else "EXPLORATORY")
+    three_progressions = {
+        "methodological_maturity": {
+            "level": meth_level,
+            "score": overall_score,
+            "alpha": round(float(krippendorff_alpha), 3) if krippendorff_alpha is not None else None,
+            "detail": f"alpha={round(float(krippendorff_alpha), 3) if krippendorff_alpha is not None else 'não medido'}; cadeia={round(chain_ratio, 3)}.",
+        },
+        "market_validation": {
+            "level": "CORROBORATED" if (has_class_a and corr_passed) else ("IN_FIELD" if has_class_a else "NOT_STARTED"),
+            "has_class_a": has_class_a,
+            "detail": "Evidências primárias Classe A presentes." if has_class_a else "Sem entrevistas ou surveys Classe A com compradores reais.",
+        },
+        "commercial_validation": {
+            "level": "VALIDATED" if (has_class_b and any(bool(e.get("outcome") == "validated") for e in exps if isinstance(e, dict))) else ("IN_PILOT" if has_class_b else "NOT_STARTED"),
+            "has_class_b": has_class_b,
+            "detail": "Dados transacionais/pilotos pagos Classe B presentes." if has_class_b else "Sem pilotos pagos Classe B (CAC, horas reais e margem em aberto).",
+        },
+    }
+
     return {
         "gate_version": "PRISMA-2.1-G0G3",
         "gate_level": gate_level,
@@ -266,6 +288,7 @@ def evaluate_multidimensional_quality_gate(
         "blocking_reasons": blocking_conditions,
         "blocking_conditions": blocking_conditions,
         "quality_alerts": quality_alerts,
+        "three_progressions": three_progressions,
         "promotion_rules": _promotion_rules_table(),
         "dimensions": dimensions,
         "checks": [{"rule": d["label"], "passed": d["passed"], "score": d["score"], "detail": d["detail"]} for d in dimensions],

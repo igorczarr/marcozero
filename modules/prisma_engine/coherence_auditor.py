@@ -24,7 +24,7 @@ def audit_cross_chapter_coherence(
     quality_gate: Optional[Dict[str, Any]] = None,
     corpus_manifest: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Executa 16 verificações determinísticas de coerência inter-capítulos sobre o livro PRISMA 2.3."""
+    """Executa 20 verificações determinísticas de coerência inter-capítulos sobre o livro PRISMA 2.4."""
     errors: List[Dict[str, str]] = []
     warnings: List[Dict[str, str]] = []
 
@@ -176,11 +176,26 @@ def audit_cross_chapter_coherence(
         for code, msg in find_governance_violations(txt, gov_facts):
             errors.append(_issue(code, loc, msg))
 
+    # Case 17-20: Epistemico por plataforma, consistencia 4 fases, estudo de caso concorrente em S11, migracao sem riscos
+    s02_txt = _norm((sec_map.get("S02") or {}).get("content_markdown") or "")
+    for ln in s02_txt.split("\n"):
+        if "e2_corroborated" in ln and any(p in ln for p in ("google_play", "google play", "youtube", "reclame_aqui", "reclame aqui", "sebrae")):
+            if not any(k in ln for k in ("nao atribuir", "nao e fonte", "pertence a afirmacao")):
+                errors.append(_issue("PLATFORM_LEVEL_EPISTEMIC_LABEL", "S02", "S02 atribui E2_CORROBORATED a uma plataforma inteira em vez de afirmacoes."))
+                break
+    if any(k in all_book_text for k in ("5 etapas", "cinco etapas", "fase 5", "quinta etapa")):
+        errors.append(_issue("INCONSISTENT_METHOD_STAGE_COUNT", "book", "Metodo canonico tem 4 fases (Diagnostico -> 1 Processo -> Expansao -> Gestao); referencia a 5 etapas/fase 5 detectada."))
+    if "estudo de caso" in s11_txt and any(c in s11_txt for c in [c.lower() for c in gb_cits]):
+        if not any(k in s11_txt for k in ("terceiro", "concorrente", "analise externa")):
+            errors.append(_issue("COMPETITOR_CASE_STUDY_IN_S11", "S11", "S11 propoe estudo de caso apoiado em avaliacao de concorrente (Google Business)."))
+    if "migracao sem riscos" in all_book_text or ("garantir que a migracao" in all_book_text and "sem interrupcao" in all_book_text):
+        errors.append(_issue("ABSOLUTE_ZERO_RISK_MIGRATION", "book", "Promessa absoluta de 'migracao sem riscos' ou 'sem interrupcao' proibida."))
+
     return {
         "passed": len(errors) == 0,
         "error_count": len(errors),
         "warning_count": len(warnings),
         "errors": errors,
         "warnings": warnings,
-        "checks_run": 16,
+        "checks_run": 20,
     }

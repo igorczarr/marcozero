@@ -125,3 +125,63 @@ def test_book_and_pdf_render_full_domain2_audit_graph_without_truncations():
     assert "#090909" in html_doc and "#C7A86F" in html_doc and "dossiê" not in html_doc.lower()
     pdf_bytes, _ = render_strategic_book_pdf_bytes(book)
     assert pdf_bytes.startswith(b"%PDF-")
+
+
+def test_regression_dec03_not_observed_brand_e5_unknown_and_unique_hypotheses():
+    out_d3 = run_domain3_brand_specialist(
+        briefing={"brand_name": "VRTICE", "oferta": "Estruturação operacional CRM/ERP para PMEs"},
+        evidences=[SimpleNamespace(code="E001", platform="google_business", evidence_type="experiencia", licence_basis="public_url", source_url="https://x", excerpt="Bom atendimento")],
+        brand_system={},
+        research_charter={"modality": "market_scan", "scope_divergence": {"divergent": False}},
+    )
+    rows_d07 = out_d3.dimensions["D07"]["brand_reality_gap_table"]
+    trust_row = next(r for r in rows_d07 if "Confiança" in r["dimension"])
+    assert trust_row["epistemic_level"] == "E5_unknown"
+
+    evs = [SimpleNamespace(code=f"E{i:03d}", platform="reclame_aqui" if i % 2 else "youtube", evidence_type="objecao", licence_basis="public_url", source_url=f"https://ex.com/{i}", excerpt=f"Sistema trava no módulo fiscal e suporte demora {i}.") for i in range(1, 9)]
+    voc_res = build_voc_matrix_and_claims(evs, max_claims=4)
+    bundle = build_study_bundle_v21(study_id=292, client_name="VRTICE", vertical_slug="ops", modality="market_scan", briefing={"oferta": "CRM PME"}, corpus_manifest={"total_raw_records": 100}, voc_result=voc_res, evidences=evs)
+    fb = synthesize_domain2_from_bundle(bundle, use_llm=False)
+    hyp_ids = [h.hypothesis_id for h in fb.commercial_hypotheses]
+    assert len(hyp_ids) == len(set(hyp_ids))
+
+    study = SimpleNamespace(
+        id=292, parent_study_id=287, schema_version=2, study_name="S292", business_description="CRM", unique_mechanism="80/20", subniche_slug="ops", custom_niche_label="CRM PME",
+        synthesis_result={"briefing_summary": {"brand_name": "VRTICE", "oferta": "CRM"}, "research_charter": {"modality": "market_scan"}},
+    )
+    book = build_strategic_intelligence_book(study, SimpleNamespace(id=1, name="VRTICE", social_handle="@v", niche="CRM"), evs)
+    dec03 = next(d for d in book["piece_01_executive_brief"]["priority_decisions"] if d["decision_code"] == "DEC-03")
+    assert dec03["epistemic_level"] != "E1_observed"
+
+
+def test_prisma22_decision_cap_sanitization_and_governance_matrix_len():
+    from modules.prisma_engine.collectors.sources import DATA_GOVERNANCE_MATRIX, SOURCE_PERMISSION_REGISTRY
+    from modules.prisma_engine.full_book_synthesizer import normalize_sections_and_findings
+
+    assert len(DATA_GOVERNANCE_MATRIX) == 9
+    assert "competitor_web" in SOURCE_PERMISSION_REGISTRY
+
+    bundle = {
+        "evidence_records": [
+            {"evidence_id": "E-001", "source_name": "google_business", "independence_group": "google_business:total", "relevance_to_study": "DIRECT", "source_rights_status": "approved", "text_excerpt": "[Total / Nota 1/5] Ruim."},
+            {"evidence_id": "E-002", "source_name": "google_business", "independence_group": "google_business:total", "relevance_to_study": "DIRECT", "source_rights_status": "approved", "text_excerpt": "[Total / Nota 1/5] Lento."},
+        ],
+        "counterevidence": [],
+    }
+    raw_out = {
+        "findings": [
+            {"finding_id": "F-01", "statement": "Atrito observado com barreira de saída emocional no dossiê.", "epistemic_class": "E2_CORROBORATED", "evidence_ids": ["E-001", "E-002"], "counterevidence_ids": [], "source_mix": ["google_business"]}
+        ],
+        "decisions": [
+            {"recommendation_id": "REC-01", "recommendation": "Testar", "linked_findings": ["F-01"], "evidence_status": "E2_CORROBORATED"}
+        ],
+        "sections": [
+            {"section_id": "S01", "title": "Brief", "status": "READY", "content_markdown": "Usar barreira de saída emocional sobre E-001.", "finding_ids": ["F-01"], "citation_ids": []}
+        ],
+    }
+    norm = normalize_sections_and_findings(raw_out, bundle)
+    assert norm["findings"][0]["epistemic_class"] == "E3_INFERRED"
+    assert norm["decisions"][0]["evidence_status"] == "E3_INFERRED"
+    assert "barreira de saída emocional" not in norm["sections"][0]["content_markdown"].lower()
+    assert "dossiê" not in norm["findings"][0]["statement"].lower()
+    assert "E-001" in norm["sections"][0]["citation_ids"]

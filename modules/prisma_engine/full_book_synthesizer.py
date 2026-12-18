@@ -20,6 +20,23 @@ from modules.prisma_engine.voc_classifier import compute_independence_group
 
 _EPI_RANK = {"E1_OBSERVED": 1, "E2_CORROBORATED": 2, "E3_INFERRED": 3, "E4_HYPOTHESIS": 4, "E5_UNKNOWN": 5}
 _RANK_TO_EPI = {v: k for k, v in _EPI_RANK.items()}
+_CANONICAL_SECTION_TITLES: Dict[str, str] = {
+    "S01": "Executive Intelligence Brief",
+    "S02": "Methodology and Quality Gate",
+    "S03": "Market and Category Intelligence",
+    "S04": "Human and Customer Intelligence",
+    "S05": "Brand Identity and Brand Equity",
+    "S06": "Competitive Intelligence",
+    "S07": "Product, Offer and Mechanism Evidence Ledger",
+    "S08": "Opportunity and Positioning Alternatives",
+    "S09": "Narrative and Community Architecture",
+    "S10": "Go-to-Market Strategy",
+    "S11": "Integrated Marketing Execution Blueprint",
+    "S12": "Measurement, Experimentation and Foresight",
+    "S13": "Evidence and Methodology Annex",
+    "S14": "Decision Register",
+    "S15": "Unknowns, Risks and Required Research",
+}
 
 
 def _scrub_forbidden(obj: Any) -> Any:
@@ -30,6 +47,10 @@ def _scrub_forbidden(obj: Any) -> Any:
         s = re.sub(r"amadorismo das planilhas", "limites de controles manuais em crescimento", s, flags=re.IGNORECASE)
         s = re.sub(r"30 dias zero risco", "Garantia de Escopo e Marcos de Entrega", s, flags=re.IGNORECASE)
         s = re.sub(r"20%\s+dos\s+(?:dados|controles).{0,40}80%[^\n.]*", "controles prioritários de maior impacto operacional", s, flags=re.IGNORECASE)
+        s = re.sub(r"migra[cç][aã]o\s+sem\s+riscos?", "migração planejada por etapas com mitigação de riscos", s, flags=re.IGNORECASE)
+        s = re.sub(r"garantir\s+que\s+a\s+migra[cç][aã]o\s+e\s+a\s+estrutura[cç][aã]o\s+dos\s+fluxos\s+de\s+trabalho\s+ocorram\s+sem\s+interrup[cç][aã]o", "planejar a migração por etapas buscando preservar a continuidade operacional", s, flags=re.IGNORECASE)
+        s = re.sub(r"(?:na|da|em)\s+(?:fase\s*5|quinta\s+etapa)\b", "na Fase 4 (Gestão)", s, flags=re.IGNORECASE)
+        s = re.sub(r"\b(?:5|cinco)\s+etapas\b", "4 fases", s, flags=re.IGNORECASE)
         return re.sub(r"migra[cç][aã]o gratuita em 48\s*horas?", "migração padrão condicionada à base validada", s, flags=re.IGNORECASE)
     if isinstance(obj, list):
         return [_scrub_forbidden(x) for x in obj]
@@ -43,12 +64,15 @@ def _parse_llm_json(raw: str) -> Dict[str, Any]:
     clean = (raw or "").strip()
     if clean.startswith("```"):
         clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", clean, flags=re.IGNORECASE | re.DOTALL).strip()
+    if not clean:
+        raise json.JSONDecodeError("Empty JSON response from LLM", "", 0)
     clean = re.sub(r"\\u(?![0-9a-fA-F]{4})", r"\\\\u", clean)
     clean = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", clean)
     try:
         parsed = json.loads(clean, strict=False)
-        if isinstance(parsed, dict):
+        if isinstance(parsed, dict) and parsed:
             return parsed
+        raise json.JSONDecodeError("Empty or non-object JSON from LLM", clean, 0)
     except json.JSONDecodeError as first_exc:
         dec = json.JSONDecoder(strict=False)
         objs: List[Dict[str, Any]] = []
@@ -59,7 +83,7 @@ def _parse_llm_json(raw: str) -> Dict[str, Any]:
                 break
             try:
                 obj, end = dec.raw_decode(clean, idx)
-                if isinstance(obj, dict):
+                if isinstance(obj, dict) and obj:
                     objs.append(obj)
                 pos = end
             except json.JSONDecodeError:
@@ -69,12 +93,13 @@ def _parse_llm_json(raw: str) -> Dict[str, Any]:
         if len(objs) > 1:
             if any("sections" in o for o in objs):
                 merged = [s for o in objs for s in (o.get("sections") or []) if isinstance(s, dict)]
-                return {"sections": merged}
+                if merged:
+                    return {"sections": merged}
+                raise first_exc
             if any("section_id" in o for o in objs):
                 return {"sections": [o for o in objs if o.get("section_id")]}
             return objs[0]
         raise first_exc
-    return {}
 
 
 def _llm_json_call(client: Optional[OpenAI], model: str, system_prompt: str, user_prompt: str, max_tokens: int = 8192) -> Dict[str, Any]:
@@ -92,12 +117,12 @@ def _llm_json_call(client: Optional[OpenAI], model: str, system_prompt: str, use
 
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     g_model = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "gemini-3-flash-preview")
-    model_pool = [g_model] + [m for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest") if m != g_model]
+    model_pool = [g_model] + [m for m in ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest") if m != g_model]
     prompt_cur = user_prompt
     backoffs = (4, 8, 15, 25, 25)
     for attempt in range(5):
         m_name = model_pool[attempt % len(model_pool)]
-        cfg: Dict[str, Any] = {"responseMimeType": "application/json", "temperature": 0.15, "maxOutputTokens": max(24576, max_tokens)}
+        cfg: Dict[str, Any] = {"responseMimeType": "application/json", "temperature": 0.15, "maxOutputTokens": max(12288, max_tokens)}
         if "gemini-3" in m_name and "lite" not in m_name:
             cfg["thinkingConfig"] = {"thinkingBudget": 1024}
         try:
@@ -123,7 +148,14 @@ def _llm_json_call(client: Optional[OpenAI], model: str, system_prompt: str, use
             print(f"[WARN] Gemini {m_name} HTTP 404 (attempt {attempt + 1}/5); rotating model...")
             continue
         resp.raise_for_status()
-        cand = resp.json()["candidates"][0]
+        candidates = resp.json().get("candidates") or []
+        if not candidates:
+            print(f"[WARN] Gemini {m_name} returned empty candidates (attempt {attempt + 1}/5); rotating/retrying...")
+            if attempt == 4:
+                raise RuntimeError(f"Gemini {m_name} returned empty candidates on final attempt")
+            time.sleep(backoffs[attempt])
+            continue
+        cand = candidates[0]
         parts = cand.get("content", {}).get("parts") or []
         raw = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
         try:
@@ -133,7 +165,7 @@ def _llm_json_call(client: Optional[OpenAI], model: str, system_prompt: str, use
             if attempt == 4:
                 raise
             prompt_cur = f"{user_prompt}\n\nATENÇÃO: JSON anterior inválido ({exc}). Escape quebras de linha como \\n e evite aspas duplas dentro de strings. Retorne apenas JSON válido."
-    return {}
+    raise RuntimeError("Gemini _llm_json_call exhausted all 5 attempts without valid JSON")
 
 
 def _compact_bundle_for_prompt(bundle: Dict[str, Any], limit_ev: int = 125) -> Dict[str, Any]:
@@ -225,6 +257,9 @@ def normalize_sections_and_findings(
     for sec in out.get("sections") or []:
         if not isinstance(sec, dict):
             continue
+        sid = str(sec.get("section_id") or "")
+        if not str(sec.get("title") or "").strip():
+            sec["title"] = _CANONICAL_SECTION_TITLES.get(sid, f"Seção {sid}")
         sec["finding_ids"] = [fid for fid in (sec.get("finding_ids") or []) if fid in valid_fids]
         inline_ids = set(re.findall(r"\bE-[A-Z0-9_-]+\b", sec.get("content_markdown") or ""))
         if inline_ids - valid_eids:
@@ -281,12 +316,19 @@ def synthesize_complete_book_output(
         f"STUDY_BUNDLE:\n{json.dumps(compact, ensure_ascii=False)}"
     )
     ckpt_a = ckpt_root / "pass_a_core.json" if ckpt_root else None
+    core: Optional[Dict[str, Any]] = None
     if ckpt_a and ckpt_a.exists():
-        print("[PASS] Reusing checkpoint pass_a_core.json")
-        core = json.loads(ckpt_a.read_text(encoding="utf-8"))
-    else:
+        loaded_core = json.loads(ckpt_a.read_text(encoding="utf-8"))
+        if isinstance(loaded_core, dict) and loaded_core.get("findings"):
+            print("[PASS] Reusing checkpoint pass_a_core.json")
+            core = loaded_core
+        else:
+            print("[WARN] Ignoring invalid/empty checkpoint pass_a_core.json; regenerating...")
+    if core is None:
         print("[PASS] Generating Core...")
         core = _llm_json_call(client, model, system_prompt, prompt_a, max_tokens=8192)
+        if not isinstance(core, dict) or not core.get("findings"):
+            raise RuntimeError("Core synthesis returned empty findings")
         if ckpt_a:
             ckpt_a.write_text(json.dumps(core, ensure_ascii=False, indent=2), encoding="utf-8")
         time.sleep(5)
@@ -294,8 +336,11 @@ def synthesize_complete_book_output(
     def _gen_sections(sec_range: str, spec_txt: str, ckpt_name: str) -> List[Dict[str, Any]]:
         ckpt_p = ckpt_root / ckpt_name if ckpt_root else None
         if ckpt_p and ckpt_p.exists():
-            print(f"[PASS] Reusing checkpoint {ckpt_name}")
-            return list(json.loads(ckpt_p.read_text(encoding="utf-8")))
+            loaded_secs = json.loads(ckpt_p.read_text(encoding="utf-8"))
+            if isinstance(loaded_secs, list) and len(loaded_secs) > 0:
+                print(f"[PASS] Reusing checkpoint {ckpt_name}")
+                return list(loaded_secs)
+            print(f"[WARN] Ignoring invalid/empty checkpoint {ckpt_name}; regenerating...")
         print(f"[PASS] Generating {sec_range}...")
         prompt_s = (
             f"{rules_block}\nGere JSON {{\"sections\": [...]}} para as seções {sec_range} conforme `sections[*]`.\n"
@@ -307,6 +352,8 @@ def synthesize_complete_book_output(
             f"EVIDÊNCIAS:\n{json.dumps(compact['evidence_records'], ensure_ascii=False)[:14000]}"
         )
         secs = list(_llm_json_call(client, model, system_prompt, prompt_s, max_tokens=10240).get("sections") or [])
+        if not secs:
+            raise RuntimeError(f"Section synthesis returned empty list for {sec_range}")
         if ckpt_p:
             ckpt_p.write_text(json.dumps(secs, ensure_ascii=False, indent=2), encoding="utf-8")
         time.sleep(2)
@@ -315,26 +362,26 @@ def synthesize_complete_book_output(
     section_blocks = (
         ("S01..S03", "pass_b1_s01_s03.json",
          "S01 Executive Intelligence Brief: decisões G1, consequência de negócio e alerta explícito de que o livro orienta hipóteses/pilotos (não validação comercial final sem Classe A).\n"
-         "S02 Methodology and Quality Gate: 8 dimensões, Krippendorff, agrupamento por `independence_group` (explicando bloqueio não-compensatório quando consistência reprova).\n"
-         "S03 Market and Category Intelligence: PESTEL, Porter e tabela comparando grupos investigados vs lacunas, mantendo saturação/vácuo de confiança como E4_HYPOTHESIS."),
+         "S02 Methodology and Quality Gate: 8 dimensões, Krippendorff, agrupamento por `independence_group` (explicando bloqueio não-compensatório quando consistência reprova). NUNCA atribua E2_CORROBORATED a plataformas inteiras (o nível epistemológico pertence a afirmações individuais).\n"
+         "S03 Market and Category Intelligence: PESTEL, Porter como perguntas organizadoras e lacunas explícitas sem inventar conclusões nem manter saturação/vácuo como fato."),
         ("S04..S05", "pass_b2_s04_s05.json",
-         "S04 Human and Customer Intelligence (status PARTIAL se alpha<0.667): ICP em 5 blocos + tabela das 10 perguntas comerciais (E5_UNKNOWN) + Unidade de Decisão B2B em 5 papéis (Comprador Econômico, Usuário Principal, Influenciador, Responsável Operacional, Aprovador) + 3 Arquétipos Exploratórios (`E4_HYPOTHESIS`, NUNCA 'personas validadas') detalhados nos 8 blocos (Contexto, Responsabilidade, Problema, Consequência, Gatilho, Alternativas, Critério, Economia).\n"
-         "S05 Brand Identity and Brand Equity (status PARTIAL se alpha<0.667): 11 construtos D07, CBBE E5_UNKNOWN, 8 ativos de execução acumulada e narrativa 'Automatize o que é repetitivo. Tenha especialistas quando sua operação precisar'."),
+         "S04 Human and Customer Intelligence (status PARTIAL se alpha<0.667): ICP como `ICP_HYPOTHESIS` em 5 blocos + tabela das 10 perguntas comerciais (E5_UNKNOWN) + Unidade de Decisão B2B em 5 papéis (distinguindo papel de pessoa) + 3 Arquétipos Exploratórios (`E4_HYPOTHESIS`, NUNCA 'personas validadas').\n"
+         "S05 Brand Identity and Brand Equity (status PARTIAL se alpha<0.667): 11 construtos D07 (sem prometer migração sem interrupção), CBBE E5_UNKNOWN, ativos classificados como `ASSET_PROPOSED`/`ASSET_IN_DEVELOPMENT` e narrativa 'Automatize o que é repetitivo. Tenha especialistas quando sua operação precisar'."),
         ("S06..S08", "pass_c1_s06_s08.json",
-         "S06 Competitive Intelligence: fichas nas 10 dimensões por categoria comparável usando `competitor_dossiers` (domínios oficiais, marcando E5_unknown onde não houver dado) + análise específica de Não-Consumo (planilhas, WhatsApp, cadernos).\n"
-         "S08 Opportunity and Positioning Alternatives: ERRC e comparativo Opção A vs Opção B vs Opção C recomendada (Arquitetura Operacional Assistida — Organize sua operação. Estruture seus processos. Cresça com clareza)."),
+         "S06 Competitive Intelligence: fichas nas 10 dimensões separando ERP (Bling/Omie/Conta Azul) vs Gestão de Tarefas (ClickUp) vs Consultorias vs Não-Consumo, marcando lacunas E5_UNKNOWN sem generalizar a todos os SaaS.\n"
+         "S08 Opportunity and Positioning Alternatives: ERRC e comparativo Opção A vs Opção B vs Opção C recomendada (Arquitetura Operacional Assistida — Organize sua operação. Estruture seus processos. Cresça com clareza), tratando diferenciação como hipótese a validar (sem declarar vantagem sustentável comprovada)."),
         ("S07", "pass_c1_s07.json",
-         "S07 Product, Offer and Mechanism Evidence Ledger: oferta em 3 pacotes modulares por complexidade (Essencial 1 processo / Integrado 2-3 / Estruturação), jornada Diagnóstico -> 1 Processo Crítico -> Expansão -> Gestão, Método de Implantação Progressiva (sem 80/20 quantitativo), separação Migração Padrão vs Higienização vs Complexa (sem 48h), Garantia de Escopo e Marcos de Entrega (sem 30 dias zero risco), tabela com os 8 componentes de custo (diagnóstico, configuração, migração, capacitação, acompanhamento, infraestrutura, gestão, manutenção) + alerta explícito de que R$ 800 é hipótese não validada sujeita a 3-5 pilotos + liberdade diagnóstica para recomendar NÃO contratar software quando processo estiver desorganizado."),
+         "S07 Product, Offer and Mechanism Evidence Ledger: oferta em 3 pacotes modulares por complexidade com limites objetivos (usuários, bases, horas, integrações), jornada CANÔNICA em 4 fases (1. Diagnóstico -> 2. 1 Processo Crítico -> 3. Expansão -> 4. Gestão; NUNCA 5 etapas ou fase 5), Método de Implantação Progressiva, separação Migração Padrão vs Higienização vs Complexa (sem 48h e sem prometer 'migração sem riscos'), Garantia de Escopo e Marcos de Entrega, tabela com os 8 componentes de desenho do serviço rotulados como `Hipótese (E5)` + alerta explícito de que R$ 800 é hipótese não validada sujeita a 3-5 pilotos + liberdade diagnóstica para recomendar NÃO contratar software."),
         ("S09..S10", "pass_c2_s09_s10.json",
-         "S09 Narrative and Community Architecture: tese unificada 'Sua empresa cresceu. Seus controles conseguem acompanhar?', 10 blocos narrativos e linha argumentativa em 7 etapas sem atacar planilhas nem generalizar contra IA.\n"
+         "S09 Narrative and Community Architecture: tese unificada 'Sua empresa cresceu. Seus controles conseguem acompanhar?', 10 blocos narrativos e linha argumentativa em 7 etapas sem atacar planilhas nem prometer migração sem riscos.\n"
          "S10 Go-to-Market Strategy: funil e playbooks separados para PMEs estruturando operação vs triagem/diagnóstico de margem e hora-técnica."),
         ("S11..S13", "pass_d1_s11_s13.json",
-         "S11 Integrated Marketing Execution Blueprint: separar aquisição de PMEs estabelecidas vs educação para novos empreendedores; PROIBIDO citar avaliação de concorrente/Google Business como prova social ou depoimento da VRTICE; 3 campanhas nos 12 campos + Arquitetura Editorial em 8 territórios + Calendário Editorial Operacional de 4 semanas com 8 peças completas (semana, território, formato, tema, evidência, objetivo, CTA, indicador) rotulado E4_HYPOTHESIS + mixes 60/40 e 50/50 como `experimental_initial_parameter`.\n"
-         "S12 Measurement, Experimentation and Foresight (status PARTIAL se alpha<0.667): 3-5 pilotos comerciais pagos medindo horas reais e margem antes de escalar R$ 800 + Experimento Controlado vs Pilot Test + Radar 12/24/36m.\n"
-         "S13 Evidence and Methodology Annex: inventário do corpus (base B2B elegível vs Amazon `adjacent_benchmark` vs exclusões IBGE geodesia/pessoal), `independence_group` e trilha de auditoria."),
+         "S11 Integrated Marketing Execution Blueprint: separar aquisição de PMEs estabelecidas vs educação para novos empreendedores; PROIBIDO citar avaliação de concorrente/Google Business (como E-016) como estudo de caso ou prova social da VRTICE; 3 campanhas nos 12 campos + Arquitetura Editorial em 8 territórios + Calendário Editorial Operacional de 4 semanas com 8 peças completas rotulado E4_HYPOTHESIS + mixes 60/40 e 50/50 como `experimental_initial_parameter`.\n"
+         "S12 Measurement, Experimentation and Foresight (status PARTIAL se alpha<0.667): 3-5 pilotos comerciais pagos medindo Margem de Contribuição (Receita - Custos Variáveis de Entrega) antes de escalar R$ 800 + Experimento Controlado vs Pilot Test + Radar 12/24/36m.\n"
+         "S13 Evidence and Methodology Annex: metodologia PRISMA 2.4, inventário exaustivo do corpus, `independence_group` e trilha de auditoria."),
         ("S14..S15", "pass_d2_s14_s15.json",
-         "S14 Decision Register: registro de decisões, donos, KPIs e próximos passos.\n"
-         "S15 Unknowns, Risks and Required Research: plano Classe A (12 entrevistas 4x3) + MaxDiff + Premortem 10 riscos."),
+         "S14 Decision Register: registro de decisões alinhado estritamente às 4 fases canônicas (sem fase 5), donos, KPIs e próximos passos.\n"
+         "S15 Unknowns, Risks and Required Research: plano Classe A (12 entrevistas exploratórias 4x3) + MaxDiff (sem alegar amostra probabilística sem frame) + Premortem 10 riscos."),
     )
     by_sid: Dict[str, Dict[str, Any]] = {}
     for rng, ckpt_name, spec in section_blocks:
@@ -368,6 +415,18 @@ def repair_flagged_findings(bundle: Dict[str, Any], output: Dict[str, Any], flag
         fixed_f = _llm_json_call(client, model, system_prompt, prompt_f, max_tokens=6000)
         if isinstance(fixed_f.get("findings"), list) and fixed_f["findings"]:
             output["findings"] = fixed_f["findings"]
+        bad_pairs = {
+            (str(item.get("finding_id") or ""), str(item.get("evidence_id") or ""))
+            for item in cit_flags
+            if str(item.get("verdict") or "").upper() in ("NOT_SUPPORTED", "CONTRADICTED")
+        }
+        if bad_pairs:
+            for f in output.get("findings") or []:
+                fid = str(f.get("finding_id") or "")
+                eids = list(f.get("evidence_ids") or [])
+                pruned = [e for e in eids if (fid, e) not in bad_pairs]
+                if pruned:
+                    f["evidence_ids"] = pruned
 
     if err_flags:
         locs = {str(e.get("location") or "") for e in err_flags if e.get("location")}

@@ -112,7 +112,7 @@ def run_three_role_audit_review(
         "Você é um painel independente com TRÊS revisores rigorosos auditando um Strategic Intelligence Book PRISMA antes da liberação comercial. "
         "NÃO seja indulgente: reconheça limites reais de estudo G1 exploratório sem entrevistas primárias Classe A ou dados internos Classe B.\n\n"
         f"RUBRICA OFICIAL (10 DIMENSÕES, NOTAS INTEIRAS 0..4):\n{json.dumps(rubric_list, ensure_ascii=False)}\n\n"
-        f"ESTUDO PARA AUDITORIA:\n{json.dumps(payload, ensure_ascii=False)[:24000]}\n\n"
+        f"ESTUDO PARA AUDITORIA:\n{json.dumps(payload, ensure_ascii=False)[:14000]}\n\n"
         "Retorne EXCLUSIVAMENTE JSON válido no formato:\n"
         "{\n"
         f'  "study_id": "{study_id}",\n'
@@ -124,18 +124,20 @@ def run_three_role_audit_review(
         "  }\n"
         "}"
     )
-    models_pool = [model] + [m for m in ("gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash") if m != model]
+    synth_env = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "").strip()
+    fallback_candidates = ("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview") if "3.1" in synth_env else ("gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite", "gemini-flash-lite-latest")
+    models_pool = [model] + [m for m in fallback_candidates if m != model and m != synth_env]
     raw_txt = ""
     used_model = model
     for m_name in models_pool:
         ok = False
-        for wait_s in (3, 6):
+        for wait_s in (4, 8, 15, 20):
             resp = httpx.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent",
                 headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
                 json={
                     "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0, "maxOutputTokens": 12288},
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0, "maxOutputTokens": 8192},
                 },
                 timeout=120.0,
             )

@@ -28,12 +28,14 @@ def _corpus_platform_rows(corpus_manifest: Dict[str, Any], *, include_share: boo
     raw = corpus_manifest.get("by_platform_raw") or {}
     sel = corpus_manifest.get("selected_by_platform") or {}
     quar = corpus_manifest.get("quarantined_by_platform") or {}
-    platforms = sorted(set(raw) | set(sel) | set(quar))
+    adj = corpus_manifest.get("adjacent_by_platform") or {}
+    excl = corpus_manifest.get("excluded_by_platform") or {}
+    platforms = sorted(set(raw) | set(sel) | set(quar) | set(adj) | set(excl))
     if not include_share:
         return [f"| {p} | {raw.get(p, 0)} | {sel.get(p, 0)} | {quar.get(p, 0)} |" for p in platforms]
     total_sel = max(1, sum(int(v or 0) for v in sel.values()))
     return [
-        f"| {p} | {raw.get(p, 0)} | {sel.get(p, 0)} | {(int(sel.get(p, 0)) / total_sel) * 100.0:.1f}% | {quar.get(p, 0)} |"
+        f"| {p} | {raw.get(p, 0)} | {sel.get(p, 0)} | {(int(sel.get(p, 0)) / total_sel) * 100.0:.1f}% | {adj.get(p, 0)} | {excl.get(p, 0)} | {quar.get(p, 0)} |"
         for p in platforms
     ]
 
@@ -84,10 +86,23 @@ def render_complete_audit_book_md_and_pdf(
         "", "---", "## 0. Quality Gate Multidimensional (8 Dimensões)",
         "| Dimensão | Score | Aprovada | Racional |\n| --- | --- | --- | --- |",
         *[f"| {d.get('label') or d.get('dimension')} | {d.get('score')} | {'Sim' if d.get('passed') else 'Não'} | {str(d.get('detail') or d.get('rationale') or '').replace('|', '/')} |" for d in (quality_gate.get("dimensions") or [])],
-        "", "## 0A. Inventário Determinístico do Corpus & Natureza Epistemológica",
-        "| Plataforma | Brutos | Selecionados na Amostra | % Amostra | Em Quarentena |\n| --- | --- | --- | --- | --- |",
+        "", "## 0A. Inventário Exaustivo do Corpus (Funil Completo) & Natureza Epistemológica",
+        "| Plataforma | Brutos | Selecionados | % Amostra | Adjacentes | Excluídos | Quarentena |\n| --- | --- | --- | --- | --- | --- | --- |",
     ]
     md_parts.extend(_corpus_platform_rows(corpus_manifest, include_share=True))
+    excl_reasons = corpus_manifest.get("exclusion_reasons_counts") or {}
+    if excl_reasons:
+        md_parts.extend(["", "**Motivos de Exclusão Registrados (`raw -> excluded`):** " + ", ".join(f"`{k}`={v}" for k, v in excl_reasons.items())])
+    prog = quality_gate.get("three_progressions") or {}
+    if prog:
+        md_parts.extend([
+            "", "## 0C. Três Progressões Independentes de Governança",
+            "| Dimensão | Nível Atual | Evidência / Detalhe |",
+            "| --- | --- | --- |",
+            f"| Maturidade Metodológica | `{prog.get('methodological_maturity', {}).get('level', '-')}` | {prog.get('methodological_maturity', {}).get('detail', '-')} |",
+            f"| Validação de Mercado | `{prog.get('market_validation', {}).get('level', '-')}` | {prog.get('market_validation', {}).get('detail', '-')} |",
+            f"| Validação Comercial | `{prog.get('commercial_validation', {}).get('level', '-')}` | {prog.get('commercial_validation', {}).get('detail', '-')} |",
+        ])
     nature_counts = Counter(
         classify_evidence_nature({"platform": e.get("source_name"), "title": e.get("source_title", ""), "text": e.get("text_excerpt", "")})
         for e in (bundle_json.get("evidence_records") or [])
@@ -107,6 +122,17 @@ def render_complete_audit_book_md_and_pdf(
             f"*Status:* `{sec.get('status')}` · *Findings:* `{', '.join(sec.get('finding_ids') or [])}` · *Citações:* `{', '.join(sec.get('citation_ids') or [])}`",
             "",
             str(sec.get("content_markdown") or ""),
+            "",
+        ])
+
+    eval_warnings = [i for i in (eval_report.get("issues") or []) if i.get("severity") != "ERROR"]
+    if eval_warnings:
+        md_parts.extend([
+            "---",
+            f"## Advertências Explícitas do `prisma-eval` ({len(eval_warnings)} warnings)",
+            "| Código | Localização | Mensagem |",
+            "| --- | --- | --- |",
+            *[f"| `{w.get('code')}` | `{w.get('location')}` | {str(w.get('message') or '').replace('|', '/')} |" for w in eval_warnings],
             "",
         ])
 
