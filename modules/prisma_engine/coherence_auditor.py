@@ -24,7 +24,7 @@ def audit_cross_chapter_coherence(
     quality_gate: Optional[Dict[str, Any]] = None,
     corpus_manifest: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Executa 10 verificações determinísticas de coerência inter-capítulos sobre o livro PRISMA 2.3."""
+    """Executa 16 verificações determinísticas de coerência inter-capítulos sobre o livro PRISMA 2.3."""
     errors: List[Dict[str, str]] = []
     warnings: List[Dict[str, str]] = []
 
@@ -95,7 +95,10 @@ def audit_cross_chapter_coherence(
     # Case 5: Proibido "personas validadas" sem evidencias Classe A; exige arquetipos exploratorios + unidade de decisao
     has_class_a = any(str(e.get("source_class") or "").upper() == "A" or "A_primary" in str(e.get("source_class") or "") for e in ev_items)
     s04_txt = _norm((sec_map.get("S04") or {}).get("content_markdown") or "")
-    if not has_class_a and ("personas validadas" in s04_txt or "persona validada" in s04_txt):
+    if not has_class_a and any(
+        not any(neg in s04_txt[max(0, m.start() - 40) : m.start()] for neg in ("nao ", "sem ", "nunca ", "nao representa", "nao sao"))
+        for m in re.finditer(r"personas?\s+validadas?", s04_txt)
+    ):
         errors.append(_issue("PREMATURE_VALIDATED_PERSONAS", "S04", "S04 declara personas validadas sem pesquisa primaria Classe A."))
     if s04_txt and not any(k in s04_txt for k in ("comprador economico", "unidade de decisao", "aprovador", "influenciador")):
         warnings.append(_issue("MISSING_BUYING_UNIT_ROLES", "S04", "S04 deve explicitar os 5 papeis da unidade de decisao B2B."))
@@ -159,11 +162,19 @@ def audit_cross_chapter_coherence(
         if not (corpus_manifest.get("selected_by_platform") or corpus_manifest.get("by_platform_raw")):
             errors.append(_issue("EMPTY_CORPUS_TABLE", "0A", "Manifest sem selected_by_platform/by_platform_raw: tabela 0A sairia vazia."))
 
-    # Case 11-13: Backstop de governanca deterministica (alpha, status, `Validado` sem Classe A/B, placeholders)
-    gov_facts = build_governance_facts(quality_gate, bundle)
+    # Case 11-16: Backstop de governanca deterministica (alpha, status, `Validado` sem Classe A/B, placeholders, gate, n amostral, % plataforma)
+    gov_facts = build_governance_facts(quality_gate, bundle, corpus_manifest=corpus_manifest)
+    gov_targets: List[tuple[str, str]] = []
+    if output_json.get("executive_summary"):
+        gov_targets.append(("executive_summary", str(output_json.get("executive_summary") or "")))
+    for d in decisions:
+        d_loc = str(d.get("decision_id") or d.get("recommendation_id") or "decision")
+        gov_targets.append((d_loc, str(d.get("statement") or d.get("recommendation") or "")))
     for s in sections:
-        for code, msg in find_governance_violations(str(s.get("content_markdown") or ""), gov_facts):
-            errors.append(_issue(code, str(s.get("section_id") or "section"), msg))
+        gov_targets.append((str(s.get("section_id") or "section"), str(s.get("content_markdown") or "")))
+    for loc, txt in gov_targets:
+        for code, msg in find_governance_violations(txt, gov_facts):
+            errors.append(_issue(code, loc, msg))
 
     return {
         "passed": len(errors) == 0,
@@ -171,5 +182,5 @@ def audit_cross_chapter_coherence(
         "warning_count": len(warnings),
         "errors": errors,
         "warnings": warnings,
-        "checks_run": 13,
+        "checks_run": 16,
     }

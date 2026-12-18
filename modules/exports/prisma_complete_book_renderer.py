@@ -14,6 +14,7 @@ from modules.exports.xray_editorial_charts import BASE_DIR, encode_image_data_ur
 from modules.exports.xray_pdf_generator import _render_playwright_pdf_bytes
 from modules.prisma_engine.corpus_auditor import classify_evidence_nature
 from modules.prisma_engine.decision_defense import render_decision_defense_markdown
+from modules.prisma_engine.governance_facts import build_governance_facts
 
 
 def _scrub_editorial_terms(text: str) -> str:
@@ -22,13 +23,19 @@ def _scrub_editorial_terms(text: str) -> str:
     return re.sub(r"\bPorto Seguro\b", "Arquitetura Operacional Assistida", clean, flags=re.IGNORECASE)
 
 
-def _corpus_platform_rows(corpus_manifest: Dict[str, Any]) -> List[str]:
+def _corpus_platform_rows(corpus_manifest: Dict[str, Any], *, include_share: bool = False) -> List[str]:
     """Linhas da tabela 0A a partir das chaves reais do `corpus_audit_manifest.json`."""
     raw = corpus_manifest.get("by_platform_raw") or {}
     sel = corpus_manifest.get("selected_by_platform") or {}
     quar = corpus_manifest.get("quarantined_by_platform") or {}
     platforms = sorted(set(raw) | set(sel) | set(quar))
-    return [f"| {p} | {raw.get(p, 0)} | {sel.get(p, 0)} | {quar.get(p, 0)} |" for p in platforms]
+    if not include_share:
+        return [f"| {p} | {raw.get(p, 0)} | {sel.get(p, 0)} | {quar.get(p, 0)} |" for p in platforms]
+    total_sel = max(1, sum(int(v or 0) for v in sel.values()))
+    return [
+        f"| {p} | {raw.get(p, 0)} | {sel.get(p, 0)} | {(int(sel.get(p, 0)) / total_sel) * 100.0:.1f}% | {quar.get(p, 0)} |"
+        for p in platforms
+    ]
 
 
 def render_complete_audit_book_md_and_pdf(
@@ -59,6 +66,12 @@ def render_complete_audit_book_md_and_pdf(
     )
     eval_m = eval_report.get("metrics") or {}
     coh = coherence_report or {"passed": True, "error_count": 0, "warning_count": 0}
+    gov_facts = build_governance_facts(quality_gate, bundle_json, corpus_manifest=corpus_manifest)
+    findings_heading = (
+        "## 0B. Resumo dos Achados Estruturados & Independência de Fontes"
+        if gov_facts.has_primary_evidence
+        else "## 0B. Resumo dos Achados Estruturados (Exploratórios) & Independência de Fontes"
+    )
     md_parts: List[str] = [
         f"# PRISMA 2.3 · Strategic Intelligence Book Completo — VRTICE (Estudo #{study_id})",
         f"**Identidade:** `@igorvrtice` · **Estudo Neon:** `#{study_id}` *(Parent: `#287`)* · **Gate:** `{output_json.get('quality_gate')}` · **Corpus Bruto:** `{corpus_manifest.get('total_raw_records', corpus_manifest.get('raw_total', 10620))}` · **Bundle Ativo:** `{len(ev_map)}`",
@@ -72,9 +85,9 @@ def render_complete_audit_book_md_and_pdf(
         "| Dimensão | Score | Aprovada | Racional |\n| --- | --- | --- | --- |",
         *[f"| {d.get('label') or d.get('dimension')} | {d.get('score')} | {'Sim' if d.get('passed') else 'Não'} | {str(d.get('detail') or d.get('rationale') or '').replace('|', '/')} |" for d in (quality_gate.get("dimensions") or [])],
         "", "## 0A. Inventário Determinístico do Corpus & Natureza Epistemológica",
-        "| Plataforma | Brutos | Selecionados na Amostra | Em Quarentena |\n| --- | --- | --- | --- |",
+        "| Plataforma | Brutos | Selecionados na Amostra | % Amostra | Em Quarentena |\n| --- | --- | --- | --- | --- |",
     ]
-    md_parts.extend(_corpus_platform_rows(corpus_manifest))
+    md_parts.extend(_corpus_platform_rows(corpus_manifest, include_share=True))
     nature_counts = Counter(
         classify_evidence_nature({"platform": e.get("source_name"), "title": e.get("source_title", ""), "text": e.get("text_excerpt", "")})
         for e in (bundle_json.get("evidence_records") or [])
@@ -82,7 +95,7 @@ def render_complete_audit_book_md_and_pdf(
     if nature_counts:
         md_parts.extend(["", "**Natureza Epistemológica das Evidências no Bundle Ativo (Reconciliado):** " + ", ".join(f"`{k}`={v}" for k, v in sorted(nature_counts.items()))])
     md_parts.extend([
-        "", "## 0B. Resumo dos Findings Validados & Independência de Fontes",
+        "", findings_heading,
         "| ID | Nível | Evidências | Contra-Evidências | Achado |\n| --- | --- | --- | --- | --- |",
         *[f"| {f.get('finding_id')} | {f.get('epistemic_class')} | {', '.join(f.get('evidence_ids') or [])} | {', '.join(f.get('counterevidence_ids') or [])} | {str(f.get('statement') or '').replace('|', '/')} |" for f in (output_json.get("findings") or [])],
         "",

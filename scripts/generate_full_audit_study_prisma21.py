@@ -83,7 +83,11 @@ def _run_independent_semantic_review(study_id: str, bundle: Dict[str, Any], outp
         f"PARES FINDING-EVIDENCE PARA REVISÃO ({len(pairs)} pares):\n{json.dumps(pairs, ensure_ascii=False)}\n\n"
         f'Retorne JSON: {{"study_id": "{study_id}", "review_version": "2.1", "reviews": [{{"finding_id": "...", "evidence_id": "...", "verdict": "SUPPORTED|PARTIALLY_SUPPORTED|NOT_SUPPORTED|CONTRADICTED", "rationale": "...", "supporting_spans": ["..."], "reviewer_type": "independent_model", "reviewer_id": "gemini-3.5-flash-lite"}}]}}'
     )
-    reviewer_pool = ("gemini-3.1-flash-lite-preview", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash")
+    synth_env = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "").strip()
+    reviewer_pool = tuple(
+        m for m in ("gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash")
+        if m != synth_env
+    )
     last_resp = None
     for m_name in reviewer_pool:
         for attempt in range(3):
@@ -194,7 +198,18 @@ def _build_official_bundle(
             "decision_context": "Definir ICP, oferta padronizada, posicionamento defensável e protocolo de 12 entrevistas (4x3) + 5 pilotos pagos.",
         },
         "quality_gate_report": {"gate": "G1_EXPLORATORY", "blocking_issues": list(qgate.get("blocking_conditions") or []) + list(qgate.get("quality_alerts") or []), "dimension_results": {d["dimension"]: d["score"] for d in (qgate.get("dimensions") or [])}},
-        "corpus_manifest": {"raw_record_count": int(manifest.get("total_raw_records") or 10620), "eligible_record_count": len(ev_records), "quarantined_record_count": sum((manifest.get("quarantined_by_platform") or {}).values()), "excluded_record_count": int((manifest.get("by_relevance_tier") or {}).get("excluded") or 0), "sources": sources_list, "selection_method": "Estratificado core_b2b pós-dedup + fichas públicas concorrentes com teto <=50% por plataforma e independence_group.", "language_distribution": {"pt-BR": len(ev_records)}},
+        "corpus_manifest": {
+            "raw_record_count": int(manifest.get("total_raw_records") or 10620),
+            "eligible_record_count": len(ev_records),
+            "quarantined_record_count": sum((manifest.get("quarantined_by_platform") or {}).values()),
+            "excluded_record_count": int((manifest.get("by_relevance_tier") or {}).get("excluded") or 0),
+            "sources": sources_list,
+            "selection_method": (
+                "Estratificado core_b2b pós-dedup + fichas públicas concorrentes com teto <=50% por plataforma e independence_group. "
+                + "Distribuição da amostra: " + ", ".join(f"{p}={round((int(c) / total_sel) * 100.0, 1):.1f}%" for p, c in sorted(plat_counts.items())) + "."
+            ),
+            "language_distribution": {"pt-BR": len(ev_records)},
+        },
         "source_rights_report": rights_rows, "evidence_records": ev_records, "findings": findings, "counterevidence": counter_rows,
         "segments": domain2_dict.get("behavioral_segments") or [], "competitor_dossiers": competitors,
         "brand_diagnostics": (d3_dims.get("D07") or {}).get("brand_diagnostic_11_constructs") or [],
@@ -215,6 +230,7 @@ def _run_prisma_eval(bundle_path: Path, output_path: Path, sem_path: Path, rep_m
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--resume-study-id", type=int, default=None)
+    parser.add_argument("--synthesize-study-id", type=int, default=None)
     args = parser.parse_args()
 
     from database.connection import SessionLocal
@@ -262,10 +278,46 @@ def main() -> None:
             comp_telemetry = {"resumed_from_study_id": st.id}
             adj_sample = []
             new_study_id = st.id
-            output_json = normalize_sections_and_findings(output_json, official_bundle, quality_gate=qgate)
+            output_json = normalize_sections_and_findings(output_json, official_bundle, quality_gate=qgate, corpus_manifest=manifest)
             output_p.write_text(json.dumps(output_json, ensure_ascii=False, indent=2), encoding="utf-8")
         finally:
             db.close()
+    elif args.synthesize_study_id is not None:
+        db = SessionLocal()
+        try:
+            st = db.query(PersonaStudy).filter(PersonaStudy.id == args.synthesize_study_id).first()
+            if st is None:
+                raise RuntimeError(f"Estudo #{args.synthesize_study_id} não encontrado no banco.")
+            syn = dict(st.synthesis_result or {})
+            briefing = syn.get("briefing_summary") or {}
+            manifest = syn.get("corpus_audit") or {}
+            domain2_dict = syn.get("domain2_deep_output") or {}
+            all5 = {"domains_i_iii": syn.get("domains_i_iii") or {}, "domains_iv_v": syn.get("domains_iv_v") or {}}
+            radar = syn.get("prospective_radar") or {}
+            eg_summary = syn.get("evidence_graph") or {}
+            qgate = (syn.get("audit") or {}).get("quality_gate") or {}
+            eg_snap = export_evidence_graph_snapshot(db, study_id=st.id)
+            ev_rows_db = db.query(PrismaEvidence).filter(PrismaEvidence.study_id == st.id).order_by(PrismaEvidence.id.asc()).all()
+            sample = [{"code": e.code, "platform": e.platform, "territory": e.territory, "evidence_type": e.evidence_type, "source_url": e.source_url, "source_title": e.source_title, "text": e.excerpt, "lang": e.lang, "licence_basis": e.licence_basis} for e in ev_rows_db]
+            new_study_id = st.id
+        finally:
+            db.close()
+        comp_path = OUT_DIR / "competitor_intel_public.json"
+        if comp_path.exists():
+            comp_payload = json.loads(comp_path.read_text(encoding="utf-8"))
+            comp_dossiers, comp_telemetry = comp_payload.get("dossiers") or [], {"reused_from": str(comp_path)}
+        else:
+            comp_dossiers, _, comp_telemetry = collect_competitor_public_intel()
+        adj_sample = []
+        voc_res = build_voc_matrix_and_claims(sample, max_claims=8)
+        bundle_schema = json.loads((SUITE_DIR / "schemas" / "PRISMA_2_1_STUDY_BUNDLE.schema.json").read_text(encoding="utf-8"))
+        output_schema = json.loads((SUITE_DIR / "schemas" / "PRISMA_2_1_SYNTHESIS_OUTPUT.schema.json").read_text(encoding="utf-8"))
+        official_bundle = _build_official_bundle(study_id=str(new_study_id), briefing=briefing, manifest=manifest, sample=sample, voc_res=voc_res, domain2_dict=domain2_dict, all5=all5, competitors=comp_dossiers, qgate=qgate)
+        Draft202012Validator(bundle_schema, format_checker=FormatChecker()).validate(official_bundle)
+        bundle_p.write_text(json.dumps(official_bundle, ensure_ascii=False, indent=2), encoding="utf-8")
+        extra_ctx = {"domains_i_iii": all5["domains_i_iii"], "domains_iv_v": all5["domains_iv_v"], "prospective_radar": radar, "competitor_dossiers": comp_dossiers, "competitor_telemetry": comp_telemetry, "evidence_graph_summary": eg_summary}
+        output_json = synthesize_complete_book_output(official_bundle, domain2_dict, extra_ctx, synth_sys, output_schema, quality_gate=qgate, model=synth_model, checkpoint_dir=str(OUT_DIR / f"checkpoints_{new_study_id}"))
+        output_p.write_text(json.dumps(output_json, ensure_ascii=False, indent=2), encoding="utf-8")
     else:
         lake = PrismaDataLake()
         comp_dossiers, comp_evs, comp_telemetry = collect_competitor_public_intel()
@@ -274,7 +326,16 @@ def main() -> None:
         base_sample = list(audit_res["eligible_sample"])
         if comp_evs:
             base_sample = base_sample[: max(1, 160 - len(comp_evs))] + comp_evs
+            raw_by_plat = dict(manifest.get("by_platform_raw") or {})
+            for comp_plat, comp_cnt in Counter(str(r.get("platform") or "web").lower() for r in comp_evs).items():
+                if comp_plat not in raw_by_plat:
+                    raw_by_plat[comp_plat] = comp_cnt
+            manifest["by_platform_raw"] = raw_by_plat
         sample, adj_sample = base_sample, audit_res["adjacent_benchmark_sample"]
+        sel_counts = dict(Counter(str(r.get("platform") or "web").lower() for r in sample))
+        manifest["selected_by_platform"] = sel_counts
+        manifest["selected_sample_count"] = len(sample)
+        manifest["selected_max_platform_share"] = round(max(sel_counts.values()) / max(1, len(sample)), 4) if sel_counts else 0.0
         for idx, item in enumerate(sample, 1):
             item["code"] = f"E{idx:03d}"
 
@@ -331,9 +392,9 @@ def main() -> None:
         output_schema = json.loads((SUITE_DIR / "schemas" / "PRISMA_2_1_SYNTHESIS_OUTPUT.schema.json").read_text(encoding="utf-8"))
         official_bundle = _build_official_bundle(study_id=str(new_study_id), briefing=briefing, manifest=manifest, sample=sample, voc_res=voc_res, domain2_dict=domain2_dict, all5=all5, competitors=comp_dossiers, qgate=qgate)
         Draft202012Validator(bundle_schema, format_checker=FormatChecker()).validate(official_bundle)
-        extra_ctx = {"domains_i_iii": all5["domains_i_iii"], "domains_iv_v": all5["domains_iv_v"], "prospective_radar": radar, "competitor_dossiers": comp_dossiers, "competitor_telemetry": comp_telemetry, "evidence_graph_summary": eg_summary}
-        output_json = synthesize_complete_book_output(official_bundle, domain2_dict, extra_ctx, synth_sys, output_schema, quality_gate=qgate, model=synth_model)
         bundle_p.write_text(json.dumps(official_bundle, ensure_ascii=False, indent=2), encoding="utf-8")
+        extra_ctx = {"domains_i_iii": all5["domains_i_iii"], "domains_iv_v": all5["domains_iv_v"], "prospective_radar": radar, "competitor_dossiers": comp_dossiers, "competitor_telemetry": comp_telemetry, "evidence_graph_summary": eg_summary}
+        output_json = synthesize_complete_book_output(official_bundle, domain2_dict, extra_ctx, synth_sys, output_schema, quality_gate=qgate, model=synth_model, checkpoint_dir=str(OUT_DIR / f"checkpoints_{new_study_id}"))
         output_p.write_text(json.dumps(output_json, ensure_ascii=False, indent=2), encoding="utf-8")
 
     sem_rev = _run_independent_semantic_review(str(new_study_id), official_bundle, output_json)
@@ -352,8 +413,10 @@ def main() -> None:
         eval_rep = _run_prisma_eval(bundle_p, output_p, sem_p, rep_md, rep_json)
         coherence_rep = audit_cross_chapter_coherence(output_json, official_bundle, quality_gate=qgate, corpus_manifest=manifest)
 
-    three_role = run_three_role_audit_review(str(new_study_id), official_bundle, output_json, model="gemini-3.5-flash-lite")
-    reviewer_label = str(((sem_rev.get("reviews") or [{}])[0] or {}).get("reviewer_id") or three_role.get("reviewer_model") or "gemini-3.5-flash-lite")
+    synth_env = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "").strip()
+    three_role_model = next((m for m in ("gemini-3.1-flash-lite-preview", "gemini-flash-lite-latest", "gemini-3.5-flash-lite") if m != synth_env), "gemini-3.1-flash-lite-preview")
+    three_role = run_three_role_audit_review(str(new_study_id), official_bundle, output_json, model=three_role_model)
+    reviewer_label = str(((sem_rev.get("reviews") or [{}])[0] or {}).get("reviewer_id") or three_role.get("reviewer_model") or three_role_model)
     synth_label = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "gemini-3-flash-preview") if domain2_dict.get("synthesis_mode") == "gemini_validated" else synth_model
     md_book, pdf_bytes = render_complete_audit_book_md_and_pdf(study_id=new_study_id, output_json=output_json, bundle_json=official_bundle, domain2_dict=domain2_dict, quality_gate=qgate, corpus_manifest=manifest, evidence_graph_snap=eg_snap, eval_report=eval_rep, semantic_review=sem_rev, three_role_review=three_role, coherence_report=coherence_rep, synthesizer_label=synth_label, reviewer_label=reviewer_label)
 

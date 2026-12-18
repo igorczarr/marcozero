@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import re
 import time
 from typing import Any, Dict, List, Optional
@@ -28,12 +29,52 @@ def _scrub_forbidden(obj: Any) -> Any:
         s = re.sub(r"\bPorto Seguro\b", "Arquitetura Operacional Assistida", s, flags=re.IGNORECASE)
         s = re.sub(r"amadorismo das planilhas", "limites de controles manuais em crescimento", s, flags=re.IGNORECASE)
         s = re.sub(r"30 dias zero risco", "Garantia de Escopo e Marcos de Entrega", s, flags=re.IGNORECASE)
+        s = re.sub(r"20%\s+dos\s+(?:dados|controles).{0,40}80%[^\n.]*", "controles prioritários de maior impacto operacional", s, flags=re.IGNORECASE)
         return re.sub(r"migra[cç][aã]o gratuita em 48\s*horas?", "migração padrão condicionada à base validada", s, flags=re.IGNORECASE)
     if isinstance(obj, list):
         return [_scrub_forbidden(x) for x in obj]
     if isinstance(obj, dict):
         return {k: _scrub_forbidden(v) for k, v in obj.items()}
     return obj
+
+
+def _parse_llm_json(raw: str) -> Dict[str, Any]:
+    """Parseia resposta JSON de LLM, tolerando texto extra ou múltiplos blocos JSON concatenados."""
+    clean = (raw or "").strip()
+    if clean.startswith("```"):
+        clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", clean, flags=re.IGNORECASE | re.DOTALL).strip()
+    clean = re.sub(r"\\u(?![0-9a-fA-F]{4})", r"\\\\u", clean)
+    clean = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", clean)
+    try:
+        parsed = json.loads(clean, strict=False)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError as first_exc:
+        dec = json.JSONDecoder(strict=False)
+        objs: List[Dict[str, Any]] = []
+        pos = 0
+        while True:
+            idx = clean.find("{", pos)
+            if idx < 0:
+                break
+            try:
+                obj, end = dec.raw_decode(clean, idx)
+                if isinstance(obj, dict):
+                    objs.append(obj)
+                pos = end
+            except json.JSONDecodeError:
+                pos = idx + 1
+        if len(objs) == 1:
+            return objs[0]
+        if len(objs) > 1:
+            if any("sections" in o for o in objs):
+                merged = [s for o in objs for s in (o.get("sections") or []) if isinstance(s, dict)]
+                return {"sections": merged}
+            if any("section_id" in o for o in objs):
+                return {"sections": [o for o in objs if o.get("section_id")]}
+            return objs[0]
+        raise first_exc
+    return {}
 
 
 def _llm_json_call(client: Optional[OpenAI], model: str, system_prompt: str, user_prompt: str, max_tokens: int = 8192) -> Dict[str, Any]:
@@ -51,41 +92,45 @@ def _llm_json_call(client: Optional[OpenAI], model: str, system_prompt: str, use
 
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     g_model = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "gemini-3-flash-preview")
-    model_pool = [g_model] + [m for m in ("gemini-flash-latest", "gemini-3.1-flash-lite") if m != g_model]
+    model_pool = [g_model] + [m for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest") if m != g_model]
     prompt_cur = user_prompt
-    for attempt in range(3):
-        m_name = model_pool[min(attempt, len(model_pool) - 1)]
+    backoffs = (4, 8, 15, 25, 25)
+    for attempt in range(5):
+        m_name = model_pool[attempt % len(model_pool)]
         cfg: Dict[str, Any] = {"responseMimeType": "application/json", "temperature": 0.15, "maxOutputTokens": max(24576, max_tokens)}
-        if "gemini-3" in m_name:
+        if "gemini-3" in m_name and "lite" not in m_name:
             cfg["thinkingConfig"] = {"thinkingBudget": 1024}
-        resp = httpx.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent",
-            headers={"x-goog-api-key": gemini_key, "Content-Type": "application/json"},
-            json={"systemInstruction": {"parts": [{"text": system_prompt}]}, "contents": [{"parts": [{"text": prompt_cur}]}], "generationConfig": cfg},
-            timeout=180.0,
-        )
-        if resp.status_code in (429, 503):
-            print(f"[WARN] Gemini {m_name} HTTP {resp.status_code} (attempt {attempt + 1}); rotating/retrying...")
-            time.sleep(3)
-            if attempt == 2:
+        try:
+            resp = httpx.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent",
+                headers={"x-goog-api-key": gemini_key, "Content-Type": "application/json"},
+                json={"systemInstruction": {"parts": [{"text": system_prompt}]}, "contents": [{"parts": [{"text": prompt_cur}]}], "generationConfig": cfg},
+                timeout=210.0,
+            )
+        except httpx.TimeoutException as exc:
+            print(f"[WARN] Gemini {m_name} timeout (attempt {attempt + 1}/5): {exc}; rotating/retrying...")
+            if attempt == 4:
+                raise
+            time.sleep(backoffs[attempt])
+            continue
+        if resp.status_code in (429, 503, 504):
+            print(f"[WARN] Gemini {m_name} HTTP {resp.status_code} (attempt {attempt + 1}/5); rotating/retrying...")
+            if attempt == 4:
                 resp.raise_for_status()
+            time.sleep(backoffs[attempt])
+            continue
+        if resp.status_code == 404 and attempt < 4:
+            print(f"[WARN] Gemini {m_name} HTTP 404 (attempt {attempt + 1}/5); rotating model...")
             continue
         resp.raise_for_status()
         cand = resp.json()["candidates"][0]
         parts = cand.get("content", {}).get("parts") or []
         raw = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
-        if raw.startswith("```"):
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE | re.DOTALL).strip()
-        m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-        if m:
-            raw = m.group(0)
-        raw = re.sub(r"\\u(?![0-9a-fA-F]{4})", r"\\\\u", raw)
-        raw = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", raw)
         try:
-            return json.loads(raw, strict=False)
+            return _parse_llm_json(raw)
         except json.JSONDecodeError as exc:
-            print(f"[WARN] Gemini full_book JSON attempt {attempt + 1} failed ({cand.get('finishReason')}): {exc}")
-            if attempt == 2:
+            print(f"[WARN] Gemini full_book JSON attempt {attempt + 1}/5 failed ({cand.get('finishReason')}): {exc}")
+            if attempt == 4:
                 raise
             prompt_cur = f"{user_prompt}\n\nATENÇÃO: JSON anterior inválido ({exc}). Escape quebras de linha como \\n e evite aspas duplas dentro de strings. Retorne apenas JSON válido."
     return {}
@@ -110,7 +155,12 @@ def _compact_bundle_for_prompt(bundle: Dict[str, Any], limit_ev: int = 125) -> D
     return compact
 
 
-def normalize_sections_and_findings(out: Dict[str, Any], bundle: Dict[str, Any], quality_gate: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def normalize_sections_and_findings(
+    out: Dict[str, Any],
+    bundle: Dict[str, Any],
+    quality_gate: Optional[Dict[str, Any]] = None,
+    corpus_manifest: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     """Garante independência por entidade, consistência com Quality Gate, teto de decisões e higiene PRISMA 2.3."""
     out = _scrub_forbidden(out)
     ev_map = {e["evidence_id"]: e for e in (bundle.get("evidence_records") or [])}
@@ -164,7 +214,12 @@ def normalize_sections_and_findings(out: Dict[str, Any], bundle: Dict[str, Any],
 
     dims = {str(d.get("dimension") or ""): d for d in list((quality_gate or {}).get("dimensions") or []) if isinstance(d, dict)}
     cons_failed = bool(dims.get("consistencia")) and not bool(dims["consistencia"].get("passed"))
-    gov_facts = build_governance_facts(quality_gate, bundle)
+    gov_facts = build_governance_facts(quality_gate, bundle, corpus_manifest=corpus_manifest)
+    if isinstance(out.get("executive_summary"), str):
+        out["executive_summary"], _ = enforce_governance_in_markdown(out["executive_summary"], gov_facts)
+    for dec in out.get("decisions") or []:
+        if isinstance(dec, dict) and isinstance(dec.get("statement"), str):
+            dec["statement"], _ = enforce_governance_in_markdown(dec["statement"], gov_facts)
     _valid_sec_keys = ("section_id", "title", "status", "content_markdown", "finding_ids", "citation_ids")
     cleaned_secs = []
     for sec in out.get("sections") or []:
@@ -193,8 +248,12 @@ def synthesize_complete_book_output(
     *,
     quality_gate: Optional[Dict[str, Any]] = None,
     model: str = "gpt-4o",
+    checkpoint_dir: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Executa síntese em 4 passes (Core + S01..S05 + S06..S10 + S11..S15) atendendo auditoria PRISMA 2.3."""
+    ckpt_root = Path(checkpoint_dir) if checkpoint_dir else None
+    if ckpt_root is not None:
+        ckpt_root.mkdir(parents=True, exist_ok=True)
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     client = OpenAI(api_key=api_key, timeout=150.0, max_retries=1) if (api_key and os.getenv("PRISMA_SYNTHESIS_PROVIDER", "auto").lower() != "gemini") else None
     compact = _compact_bundle_for_prompt(bundle, limit_ev=125)
@@ -221,9 +280,23 @@ def synthesize_complete_book_output(
         f"DOMÍNIO II:\n{json.dumps(d2_compact, ensure_ascii=False)[:8500]}\n"
         f"STUDY_BUNDLE:\n{json.dumps(compact, ensure_ascii=False)}"
     )
-    core = _llm_json_call(client, model, system_prompt, prompt_a, max_tokens=8192)
+    ckpt_a = ckpt_root / "pass_a_core.json" if ckpt_root else None
+    if ckpt_a and ckpt_a.exists():
+        print("[PASS] Reusing checkpoint pass_a_core.json")
+        core = json.loads(ckpt_a.read_text(encoding="utf-8"))
+    else:
+        print("[PASS] Generating Core...")
+        core = _llm_json_call(client, model, system_prompt, prompt_a, max_tokens=8192)
+        if ckpt_a:
+            ckpt_a.write_text(json.dumps(core, ensure_ascii=False, indent=2), encoding="utf-8")
+        time.sleep(5)
 
-    def _gen_sections(sec_range: str, spec_txt: str) -> List[Dict[str, Any]]:
+    def _gen_sections(sec_range: str, spec_txt: str, ckpt_name: str) -> List[Dict[str, Any]]:
+        ckpt_p = ckpt_root / ckpt_name if ckpt_root else None
+        if ckpt_p and ckpt_p.exists():
+            print(f"[PASS] Reusing checkpoint {ckpt_name}")
+            return list(json.loads(ckpt_p.read_text(encoding="utf-8")))
+        print(f"[PASS] Generating {sec_range}...")
         prompt_s = (
             f"{rules_block}\nGere JSON {{\"sections\": [...]}} para as seções {sec_range} conforme `sections[*]`.\n"
             "Cada seção deve ter `status='READY'`, `finding_ids` válidos de CORE_FINDINGS, `citation_ids` com TODOS os `E-xxx` citados em `content_markdown`, e **profundidade executiva prática** (350–650 palavras com tabelas Markdown, zero jargão vazio).\n"
@@ -233,33 +306,42 @@ def synthesize_complete_book_output(
             f"EXTRA (Concorrentes 10D, D07, D09, D10-D15):\n{json.dumps(extra_context, ensure_ascii=False)[:9500]}\n"
             f"EVIDÊNCIAS:\n{json.dumps(compact['evidence_records'], ensure_ascii=False)[:14000]}"
         )
-        return list(_llm_json_call(client, model, system_prompt, prompt_s, max_tokens=10240).get("sections") or [])
+        secs = list(_llm_json_call(client, model, system_prompt, prompt_s, max_tokens=10240).get("sections") or [])
+        if ckpt_p:
+            ckpt_p.write_text(json.dumps(secs, ensure_ascii=False, indent=2), encoding="utf-8")
+        time.sleep(2)
+        return secs
 
-    secs_b = _gen_sections(
-        "S01..S05",
-        "S01 Executive Intelligence Brief: decisões G1, consequência de negócio e alerta explícito de que o livro orienta hipóteses/pilotos (não validação comercial final sem Classe A).\n"
-        "S02 Methodology and Quality Gate: 8 dimensões, Krippendorff, agrupamento por `independence_group` (explicando bloqueio não-compensatório quando consistência reprova).\n"
-        "S03 Market and Category Intelligence: PESTEL, Porter e tabela comparando grupos investigados vs lacunas, mantendo saturação/vácuo de confiança como E4_HYPOTHESIS.\n"
-        "S04 Human and Customer Intelligence (status PARTIAL se alpha<0.667): ICP em 5 blocos + tabela das 10 perguntas comerciais (E5_UNKNOWN) + Unidade de Decisão B2B em 5 papéis (Comprador Econômico, Usuário Principal, Influenciador, Responsável Operacional, Aprovador) + 3 Arquétipos Exploratórios (`E4_HYPOTHESIS`, NUNCA 'personas validadas') detalhados nos 8 blocos (Contexto, Responsabilidade, Problema, Consequência, Gatilho, Alternativas, Critério, Economia).\n"
-        "S05 Brand Identity and Brand Equity (status PARTIAL se alpha<0.667): 11 construtos D07, CBBE E5_UNKNOWN, 8 ativos de execução acumulada e narrativa 'Automatize o que é repetitivo. Tenha especialistas quando sua operação precisar'.",
+    section_blocks = (
+        ("S01..S03", "pass_b1_s01_s03.json",
+         "S01 Executive Intelligence Brief: decisões G1, consequência de negócio e alerta explícito de que o livro orienta hipóteses/pilotos (não validação comercial final sem Classe A).\n"
+         "S02 Methodology and Quality Gate: 8 dimensões, Krippendorff, agrupamento por `independence_group` (explicando bloqueio não-compensatório quando consistência reprova).\n"
+         "S03 Market and Category Intelligence: PESTEL, Porter e tabela comparando grupos investigados vs lacunas, mantendo saturação/vácuo de confiança como E4_HYPOTHESIS."),
+        ("S04..S05", "pass_b2_s04_s05.json",
+         "S04 Human and Customer Intelligence (status PARTIAL se alpha<0.667): ICP em 5 blocos + tabela das 10 perguntas comerciais (E5_UNKNOWN) + Unidade de Decisão B2B em 5 papéis (Comprador Econômico, Usuário Principal, Influenciador, Responsável Operacional, Aprovador) + 3 Arquétipos Exploratórios (`E4_HYPOTHESIS`, NUNCA 'personas validadas') detalhados nos 8 blocos (Contexto, Responsabilidade, Problema, Consequência, Gatilho, Alternativas, Critério, Economia).\n"
+         "S05 Brand Identity and Brand Equity (status PARTIAL se alpha<0.667): 11 construtos D07, CBBE E5_UNKNOWN, 8 ativos de execução acumulada e narrativa 'Automatize o que é repetitivo. Tenha especialistas quando sua operação precisar'."),
+        ("S06..S08", "pass_c1_s06_s08.json",
+         "S06 Competitive Intelligence: fichas nas 10 dimensões por categoria comparável usando `competitor_dossiers` (domínios oficiais, marcando E5_unknown onde não houver dado) + análise específica de Não-Consumo (planilhas, WhatsApp, cadernos).\n"
+         "S08 Opportunity and Positioning Alternatives: ERRC e comparativo Opção A vs Opção B vs Opção C recomendada (Arquitetura Operacional Assistida — Organize sua operação. Estruture seus processos. Cresça com clareza)."),
+        ("S07", "pass_c1_s07.json",
+         "S07 Product, Offer and Mechanism Evidence Ledger: oferta em 3 pacotes modulares por complexidade (Essencial 1 processo / Integrado 2-3 / Estruturação), jornada Diagnóstico -> 1 Processo Crítico -> Expansão -> Gestão, Método de Implantação Progressiva (sem 80/20 quantitativo), separação Migração Padrão vs Higienização vs Complexa (sem 48h), Garantia de Escopo e Marcos de Entrega (sem 30 dias zero risco), tabela com os 8 componentes de custo (diagnóstico, configuração, migração, capacitação, acompanhamento, infraestrutura, gestão, manutenção) + alerta explícito de que R$ 800 é hipótese não validada sujeita a 3-5 pilotos + liberdade diagnóstica para recomendar NÃO contratar software quando processo estiver desorganizado."),
+        ("S09..S10", "pass_c2_s09_s10.json",
+         "S09 Narrative and Community Architecture: tese unificada 'Sua empresa cresceu. Seus controles conseguem acompanhar?', 10 blocos narrativos e linha argumentativa em 7 etapas sem atacar planilhas nem generalizar contra IA.\n"
+         "S10 Go-to-Market Strategy: funil e playbooks separados para PMEs estruturando operação vs triagem/diagnóstico de margem e hora-técnica."),
+        ("S11..S13", "pass_d1_s11_s13.json",
+         "S11 Integrated Marketing Execution Blueprint: separar aquisição de PMEs estabelecidas vs educação para novos empreendedores; PROIBIDO citar avaliação de concorrente/Google Business como prova social ou depoimento da VRTICE; 3 campanhas nos 12 campos + Arquitetura Editorial em 8 territórios + Calendário Editorial Operacional de 4 semanas com 8 peças completas (semana, território, formato, tema, evidência, objetivo, CTA, indicador) rotulado E4_HYPOTHESIS + mixes 60/40 e 50/50 como `experimental_initial_parameter`.\n"
+         "S12 Measurement, Experimentation and Foresight (status PARTIAL se alpha<0.667): 3-5 pilotos comerciais pagos medindo horas reais e margem antes de escalar R$ 800 + Experimento Controlado vs Pilot Test + Radar 12/24/36m.\n"
+         "S13 Evidence and Methodology Annex: inventário do corpus (base B2B elegível vs Amazon `adjacent_benchmark` vs exclusões IBGE geodesia/pessoal), `independence_group` e trilha de auditoria."),
+        ("S14..S15", "pass_d2_s14_s15.json",
+         "S14 Decision Register: registro de decisões, donos, KPIs e próximos passos.\n"
+         "S15 Unknowns, Risks and Required Research: plano Classe A (12 entrevistas 4x3) + MaxDiff + Premortem 10 riscos."),
     )
-    secs_c = _gen_sections(
-        "S06..S10",
-        "S06 Competitive Intelligence: fichas nas 10 dimensões por categoria comparável usando `competitor_dossiers` (domínios oficiais, marcando E5_unknown onde não houver dado) + análise específica de Não-Consumo (planilhas, WhatsApp, cadernos).\n"
-        "S07 Product, Offer and Mechanism Evidence Ledger: oferta em 3 pacotes modulares por complexidade (Essencial 1 processo / Integrado 2-3 / Estruturação), jornada Diagnóstico -> 1 Processo Crítico -> Expansão -> Gestão, Método de Implantação Progressiva (sem 80/20 quantitativo), separação Migração Padrão vs Higienização vs Complexa (sem 48h), Garantia de Escopo e Marcos de Entrega (sem 30 dias zero risco), tabela com os 8 componentes de custo (diagnóstico, configuração, migração, capacitação, acompanhamento, infraestrutura, gestão, manutenção) + alerta explícito de que R$ 800 é hipótese não validada sujeita a 3-5 pilotos + liberdade diagnóstica para recomendar NÃO contratar software quando processo estiver desorganizado.\n"
-        "S08 Opportunity and Positioning Alternatives: ERRC e comparativo Opção A vs Opção B vs Opção C recomendada (Arquitetura Operacional Assistida — Organize sua operação. Estruture seus processos. Cresça com clareza).\n"
-        "S09 Narrative and Community Architecture: tese unificada 'Sua empresa cresceu. Seus controles conseguem acompanhar?', 10 blocos narrativos e linha argumentativa em 7 etapas sem atacar planilhas nem generalizar contra IA.\n"
-        "S10 Go-to-Market Strategy: funil e playbooks separados para PMEs estruturando operação vs triagem/diagnóstico de margem e hora-técnica.",
-    )
-    secs_d = _gen_sections(
-        "S11..S15",
-        "S11 Integrated Marketing Execution Blueprint: separar aquisição de PMEs estabelecidas vs educação para novos empreendedores; PROIBIDO citar avaliação de concorrente/Google Business como prova social ou depoimento da VRTICE; 3 campanhas nos 12 campos + Arquitetura Editorial em 8 territórios + Calendário Editorial Operacional de 4 semanas com 8 peças completas (semana, território, formato, tema, evidência, objetivo, CTA, indicador) rotulado E4_HYPOTHESIS + mixes 60/40 e 50/50 como `experimental_initial_parameter`.\n"
-        "S12 Measurement, Experimentation and Foresight (status PARTIAL se alpha<0.667): 3-5 pilotos comerciais pagos medindo horas reais e margem antes de escalar R$ 800 + Experimento Controlado vs Pilot Test + Radar 12/24/36m.\n"
-        "S13 Evidence and Methodology Annex: inventário do corpus (base B2B elegível vs Amazon `adjacent_benchmark` vs exclusões IBGE geodesia/pessoal), `independence_group` e trilha de auditoria.\n"
-        "S14 Decision Register: registro de decisões, donos, KPIs e próximos passos.\n"
-        "S15 Unknowns, Risks and Required Research: plano Classe A (12 entrevistas 4x3) + MaxDiff + Premortem 10 riscos.",
-    )
-    core["sections"] = secs_b + secs_c + secs_d
+    by_sid: Dict[str, Dict[str, Any]] = {}
+    for rng, ckpt_name, spec in section_blocks:
+        for sec in _gen_sections(rng, spec, ckpt_name):
+            if isinstance(sec, dict) and sec.get("section_id"):
+                by_sid[str(sec["section_id"])] = sec
+    core["sections"] = [by_sid[k] for k in sorted(by_sid.keys())]
     return normalize_sections_and_findings(core, bundle, quality_gate=quality_gate)
 
 
