@@ -53,7 +53,7 @@ def _build_d07_brand_reality_gap(
             "pretensao_empresa": "Autoridade consultiva e implantação confiável",
             "percepcao_publica": "Desconhecido — sem pesquisa de lembrança espontânea ou estimulada (E5_unknown)",
             "evidencia_entrega": "Provas observadas no corpus" if has_public_proof else "Casos documentados ausentes (E5_unknown)",
-            "epistemic_level": "E2_corroborated" if has_public_proof else "E5_unknown",
+            "epistemic_level": "E5_unknown",
         },
     ]
 

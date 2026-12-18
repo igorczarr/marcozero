@@ -11,6 +11,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 from sklearn.cluster import KMeans
@@ -202,6 +203,58 @@ def compute_nominal_krippendorff_alpha(coder_a: Sequence[str], coder_b: Sequence
     return round(max(-1.0, min(1.0, 1.0 - (d_o / d_e))), 4)
 
 
+def compute_independence_group(
+    platform: str,
+    source_url: str = "",
+    source_title: str = "",
+    text: str = "",
+) -> str:
+    """Normaliza a unidade de observação para impedir dupla contagem da mesma empresa/listagem."""
+    plat = str(platform or "web").strip().lower()
+    url = str(source_url or "").strip()
+    parsed = urlparse(url) if url else None
+    host = parsed.netloc.lower().removeprefix("www.") if parsed else ""
+
+    if plat == "google_business":
+        m = re.match(r"^\s*\[([^\]]+)\]", str(text or ""))
+        if m:
+            raw_biz = re.split(
+                r"\s*(?:[/|·—-]\s*nota\b|[/|])",
+                m.group(1),
+                maxsplit=1,
+                flags=re.I,
+            )[0].strip()
+            slug = re.sub(r"[^a-z0-9]+", "_", _norm_ascii(raw_biz)).strip("_")
+            if slug:
+                return f"google_business:{slug[:48]}"
+        if parsed:
+            cid = (parse_qs(parsed.query).get("cid") or [""])[0].strip()
+            if cid:
+                return f"google_business:cid_{cid[:24]}"
+        title_slug = re.sub(r"[^a-z0-9]+", "_", _norm_ascii(source_title)).strip("_")
+        return f"google_business:{title_slug[:48] or 'listing'}"
+
+    if plat == "reclame_aqui" and parsed:
+        segs = [s for s in parsed.path.split("/") if s]
+        comp = re.sub(r"[^a-z0-9_-]+", "_", segs[0].lower()) if segs else "empresa"
+        return f"reclame_aqui:{comp[:40]}"
+
+    if plat == "google_play" and parsed:
+        aid = (parse_qs(parsed.query).get("id") or [""])[0].strip().lower()
+        if aid:
+            return f"google_play:{aid[:48]}"
+
+    if plat == "youtube" and parsed:
+        vid = (parse_qs(parsed.query).get("v") or [""])[0].strip()
+        if vid:
+            return f"youtube:{vid[:24]}"
+
+    if host:
+        return f"{plat}:{host[:48]}"
+    fallback_slug = re.sub(r"[^a-z0-9]+", "_", _norm_ascii(source_title or text[:40])).strip("_")
+    return f"{plat}:{fallback_slug[:36] or 'item'}"
+
+
 def _tfidf_loo_coder(texts: List[str], labels_a: List[str]) -> List[str]:
     """Codificador B independente por centróide TF-IDF leave-one-out sobre texto puro."""
     if len(texts) < 4:
@@ -253,8 +306,12 @@ def build_voc_matrix_and_claims(evidences: Sequence[Any], *, max_claims: int = 8
         plat = str(_extract_field(ev, "platform", "") or "web").lower()
         text = str(_extract_field(ev, "excerpt", "") or _extract_field(ev, "text", "") or "").strip()
         title = str(_extract_field(ev, "source_title", "") or "")
+        url = str(_extract_field(ev, "source_url", "") or "")
         ev_type = str(_extract_field(ev, "evidence_type", "") or "")
         tier = str(_extract_field(ev, "relevance_tier", "") or "core_b2b")
+        ind_group = str(_extract_field(ev, "independence_group", "") or "") or compute_independence_group(
+            plat, source_url=url, source_title=title, text=text
+        )
 
         voc = classify_voc_plane(text, platform=plat, evidence_type=ev_type, title=title)
         obj_elig = classify_objection_eligibility(
@@ -264,6 +321,7 @@ def build_voc_matrix_and_claims(evidences: Sequence[Any], *, max_claims: int = 8
         obj_summary[obj_elig["objection_basis"]] += 1
         rec = {
             "code": code, "platform": plat, "evidence_type": ev_type, "relevance_tier": tier,
+            "independence_group": ind_group,
             "excerpt": text[:240], "voc_plane": voc["voc_plane"], "voc_confidence": voc["confidence"],
             "is_commercial_buying_signal": voc["is_commercial_buying_signal"], **obj_elig,
         }
@@ -344,9 +402,10 @@ def build_voc_matrix_and_claims(evidences: Sequence[Any], *, max_claims: int = 8
                 cnt_codes = [m["code"] for m in cnt]
                 srcs = {m["platform"] for m in sup}
                 direct_srcs = {m["platform"] for m in sup if str(m["platform"]).lower() != "google_play"}
+                direct_groups = {m["independence_group"] for m in sup if str(m["platform"]).lower() != "google_play"}
                 top_words = [str(terms[j]) for j in centroid.argsort()[-4:][::-1] if centroid[j] > 0]
                 kind = "objecao" if dom_plane in ("insatisfacao", "decisao_compra") else ("desejo" if dom_plane in ("necessidade", "intencao_compra") else "dor")
-                accepted = len(sup_codes) >= 3 and len(direct_srcs) >= 2
+                accepted = len(sup_codes) >= 3 and len(direct_srcs) >= 2 and len(direct_groups) >= 2
                 ep = "E2_corroborated" if accepted else ("E3_inferred" if len(sup_codes) >= 2 else "E4_hypothesis")
                 claims.append({
                     "code": f"C-{idx_c:02d}",
@@ -359,6 +418,7 @@ def build_voc_matrix_and_claims(evidences: Sequence[Any], *, max_claims: int = 8
                     "n_evidences": len(sup_codes) + len(cnt_codes),
                     "n_sources": len(srcs),
                     "direct_sources": sorted(direct_srcs),
+                    "independent_groups": sorted(direct_groups),
                     "status": "accepted" if accepted else "hypothesis",
                     "epistemic_level": ep,
                 })
@@ -401,7 +461,11 @@ def persist_voc_claims_to_db(
         n_ev = len(sup_evs) + len(cnt_evs)
         n_src = len({str(e.platform) for e in sup_evs})
         direct_src = len({str(e.platform) for e in sup_evs if str(e.platform).lower() != "google_play"})
-        status = "accepted" if (len(sup_evs) >= 3 and direct_src >= 2) else "hypothesis"
+        direct_groups = len({
+            compute_independence_group(str(e.platform), str(e.source_url or ""), str(e.source_title or ""), str(e.excerpt or ""))
+            for e in sup_evs if str(e.platform).lower() != "google_play"
+        })
+        status = "accepted" if (len(sup_evs) >= 3 and direct_src >= 2 and direct_groups >= 2) else "hypothesis"
         cl = PrismaClaim(
             study_id=study.id,
             tenant_id=study.tenant_id,

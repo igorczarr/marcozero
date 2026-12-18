@@ -80,7 +80,16 @@ def _render_part_md(part: Dict[str, Any]) -> str:
         lines.append(_fmt_table(["Opção", "Categoria de Referência", "Proposta", "Sacrifício Principal"], [[a.get("title"), a.get("categoria_referencia"), a.get("proposta_valor"), ", ".join(a.get("sacrificios_estrategicos") or [])] for a in alts]))
     elif num == 8 and c.get("D12"):
         se = c["D12"].get("seven_elements") or {}
-        lines.append(_fmt_table(["Elemento", "Definição"], [[k, str(v)] for k, v in se.items()]))
+        def _fmt_d12_val(val: Any) -> str:
+            if isinstance(val, list):
+                return ", ".join(str(x) for x in val)
+            if isinstance(val, dict):
+                return "; ".join(
+                    f"{k}: {', '.join(str(z) for z in v) if isinstance(v, list) else v}"
+                    for k, v in val.items()
+                )
+            return str(val)
+        lines.append(_fmt_table(["Elemento", "Definição"], [[k, _fmt_d12_val(v)] for k, v in se.items()]))
     elif num == 9 and c.get("D13"):
         ch = c["D13"].get("recommended_channels") or []
         lines.append(_fmt_table(["Canal", "Prioridade", "Papel Estratégico", "Métrica"], [[x.get("channel"), x.get("priority"), x.get("role"), x.get("metric")] for x in ch]))
@@ -108,7 +117,7 @@ def build_strategic_book_markdown(book_payload: Dict[str, Any]) -> str:
     qg = p1.get("quality_gate") or {}
 
     out: List[str] = [
-        f"# PRISMA 2.0 · Strategic Intelligence Book — {m.get('client_name', 'Cliente')}",
+        f"# PRISMA 2.1 · Strategic Intelligence Book — {m.get('client_name', 'Cliente')}",
         f"**Identidade:** `{m.get('social_handle', '')}` · **Estudo:** `#{m.get('study_id')}` *(Parent: `#{m.get('parent_study_id')}`)* · **Vertical:** `{m.get('vertical_slug')}`",
         f"**Modalidade:** `{m.get('modality')}` · **Quality Gate:** `{m.get('gate_level')}` · **Corpus:** `{m.get('corpus_total_records')}` relatos no Data Lake · **Evidências Indexadas:** `{m.get('evidences_indexed_count')}`",
         "",
@@ -134,12 +143,17 @@ def build_strategic_book_markdown(book_payload: Dict[str, Any]) -> str:
     by_plat = corp.get("by_platform") or {}
     by_lang = corp.get("by_lang") or {}
     audit_md, graph_md = render_corpus_audit_and_graph_markdown(p3, p4)
+    def _fmt_kv(d: Any) -> str:
+        if not isinstance(d, dict) or not d:
+            return "-"
+        return ", ".join(f"{k}: {v}" for k, v in d.items())
+
     out.extend([
         "---",
         "## Peça 03 · Evidence & Methodology Annex",
         "### Distribuição do Corpus Vertical no Data Lake",
         _fmt_table(["Plataforma", "Registros"], [[k, v] for k, v in by_plat.items()]),
-        f"**Idiomas:** `{by_lang}` · **Classes:** `{corp.get('by_evidence_class', {})}` · **Sinais:** `{corp.get('by_signal_class', {})}`",
+        f"**Idiomas:** {_fmt_kv(by_lang)} · **Classes:** {_fmt_kv(corp.get('by_evidence_class'))} · **Sinais:** {_fmt_kv(corp.get('by_signal_class'))}",
         "",
         audit_md,
         "### Amostra de Evidências Rastreáveis `[E0xx]`",
@@ -149,7 +163,7 @@ def build_strategic_book_markdown(book_payload: Dict[str, Any]) -> str:
         f"- **Linhagem:** Estudo `#{ (p4.get('lineage') or {}).get('study_id') }` (reconstrução auditada de `#{ (p4.get('lineage') or {}).get('parent_study_id') }`)",
         f"- **Evidence Graph:** `{(p4.get('evidence_graph_summary') or {}).get('nodes_count', 0)}` nós · `{(p4.get('evidence_graph_summary') or {}).get('edges_count', 0)}` arestas",
         graph_md,
-        f"- **Radar Prospectivo:** `{list(((p4.get('prospective_radar') or {}).get('levels') or {}).keys())}`",
+        f"- **Radar Prospectivo:** {', '.join(str(k) for k in ((p4.get('prospective_radar') or {}).get('levels') or {}).keys())}",
     ])
     return "\n".join(out)
 

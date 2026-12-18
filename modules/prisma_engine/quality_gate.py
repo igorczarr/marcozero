@@ -233,18 +233,28 @@ def evaluate_multidimensional_quality_gate(
         blocking_conditions.append(f"dominancia_plataforma: {round(max_platform_share*100,1)}% > 50%")
 
     raw_weighted = sum(d["score"] for d in dimensions) / len(dimensions)
+    quality_alerts: List[str] = []
+    if not cons_passed:
+        quality_alerts.append(
+            f"CONSISTENCIA_REPROVADA: {cons_detail} Secoes dependentes de codificacao qualitativa devem permanecer PARTIAL e o estudo nao pode ser promovido a G2."
+        )
+    if not has_red_team:
+        quality_alerts.append("RED_TEAM_PENDENTE: revisao adversarial obrigatoria antes de promocao decisoria.")
+
     if blocking_conditions:
         gate_level, overall_score, status_v1 = "G0_BLOCKED", min(49, _clamp100(raw_weighted)), "BLOQUEADO_G0"
         notes = "BLOQUEIO CRÍTICO G0 (não-compensatório): " + "; ".join(blocking_conditions[:4])
     elif "A_primary" in classes_present and cons_score >= 80 and corr_score >= 70 and val_score >= 75:
         gate_level, overall_score, status_v1 = "G3_DECISION_VALIDATED", _clamp100(raw_weighted), "APROVADO_G3"
         notes = "VALIDAÇÃO DECISÓRIA G3: estudo sustenta decisões com evidência Classe A e cadeia íntegra."
-    elif modality != "market_scan" and dim_cobertura["score"] >= 65 and cons_score >= 67 and corr_score >= 65 and val_score >= 65:
+    elif modality != "market_scan" and dim_cobertura["score"] >= 65 and cons_passed and cons_score >= 67 and corr_score >= 65 and val_score >= 65:
         gate_level, overall_score, status_v1 = "G2_CORROBORATED", _clamp100(raw_weighted), "APROVADO_G2"
         notes = "ANÁLISE CORROBORADA G2: hipóteses sustentadas por múltiplas fontes independentes."
     else:
         gate_level, overall_score, status_v1 = "G1_EXPLORATORY", min(79, _clamp100(raw_weighted)), "EXPLORATORIO_G1"
         notes = "NÍVEL G1 EXPLORATÓRIO: travas G0 limpas, mas baseado em sinais secundários/digitais — decisões dependem de validação Classe A."
+        if quality_alerts:
+            notes += " | Alertas: " + " ".join(quality_alerts)
 
     return {
         "gate_version": "PRISMA-2.1-G0G3",
@@ -255,6 +265,7 @@ def evaluate_multidimensional_quality_gate(
         "formula": "non-compensatory mean(8 dimensions); G0<=49 on any blocking condition; G1<=79",
         "blocking_reasons": blocking_conditions,
         "blocking_conditions": blocking_conditions,
+        "quality_alerts": quality_alerts,
         "promotion_rules": _promotion_rules_table(),
         "dimensions": dimensions,
         "checks": [{"rule": d["label"], "passed": d["passed"], "score": d["score"], "detail": d["detail"]} for d in dimensions],

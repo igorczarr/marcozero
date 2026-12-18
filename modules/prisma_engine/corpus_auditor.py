@@ -103,6 +103,15 @@ _CONSUMER_BLOCKLIST_PHRASES: Tuple[str, ...] = (
     "minhas financas", "controle financeiro pessoal", "controle de gastos",
     "ir da bolsa", "whatsapp messenger", "figurinhas", "status de video",
     "apostas", "tigrinho", "cassino", "namoro", "jogo ",
+    "nao gasta dinheiro o dia todo", "gastos pessoais", "planilha de gastos pessoais", "meu salario",
+    "primeiro emprego", "desde o primeiro emprego", "desde meu primeiro emprego",
+    "carro e moto", "juntar dinheiro", "economia domestica", "educacao financeira pessoal",
+    "reserva de emergencia", "tesouro direto", "mesada",
+)
+
+_IBGE_OFF_TOPIC_PHRASES: Tuple[str, ...] = (
+    "geodesia", "maregrafica", "cartografica", "nivel do mar",
+    "rotas de integracao", "rede maregrafica", "rede geodesica", "sondagem maritima",
 )
 
 _DIRECTORY_AND_FAQ_BOILERPLATE: Tuple[str, ...] = (
@@ -115,6 +124,11 @@ _DIRECTORY_AND_FAQ_BOILERPLATE: Tuple[str, ...] = (
     "como reclamar",
     "central de ajuda",
     "todas as reclamacoes para",
+    "como solicito o cancelamento",
+    "e importante lembrar que, caso esteja no periodo de teste",
+    "e a empresa brasileira que esta transformando",
+    "udemy",
+    "videos do curso",
 )
 
 _OFF_TOPIC_ECOM_PHRASES: Tuple[str, ...] = (
@@ -124,7 +138,67 @@ _OFF_TOPIC_ECOM_PHRASES: Tuple[str, ...] = (
     "programa de afiliados",
     "renda extra na internet",
     "shopee do zero",
+    "antiwoke",
+    "fulfillment",
+    "o sistema amazon",
+    "bilionarias",
+    "melhorar as postagens",
+    "alugueis dos moveis",
+    "abrir meu cnpj",
 )
+
+_IBGE_SEBRAE_B2B_TERMS: Tuple[str, ...] = (
+    "pme", "microempresa", "pequena empresa", "pequenas empresas", "empreendedor",
+    "servicos", "comercio", "empresas", "cnpj", "gestao", "crm", "erp",
+    "digitalizacao", "produtividade", "pib", "faturamento", "negocio", "mei",
+    "varejo", "mercado de trabalho",
+)
+
+_AMAZON_B2B_TERMS: Tuple[str, ...] = (
+    "pequena empresa", "pequenas empresas", "pme", "erp", "crm",
+    "gestao empresarial", "fluxo de caixa", "processos", "planilha", "organizacao",
+)
+
+EVIDENCE_NATURES: Tuple[str, ...] = (
+    "experiencia_negativa_observada",
+    "experiencia_positiva_observada",
+    "comportamento_individual_contextual",
+    "conteudo_educacional",
+    "manifestacao_espontanea_contextual",
+    "oferta_editorial_interesse_tematico",
+    "fonte_secundaria_institucional",
+    "evidencia_estatistica_metodologica",
+    "experiencia_compra_comprovada",
+)
+
+
+def classify_evidence_nature(record: Dict[str, Any]) -> str:
+    """Classifica a natureza epistemologica do registro em 9 categorias auditaveis (PRISMA 2.3)."""
+    plat = str(record.get("platform") or "").strip().lower()
+    norm = _norm_ascii(f"{record.get('title', '')} {record.get('text', '')}")
+    if plat == "amazon":
+        return "oferta_editorial_interesse_tematico"
+    if plat == "ibge":
+        return "evidencia_estatistica_metodologica"
+    if plat in ("sebrae", "openalex", "macro_gov", "b2b_research"):
+        return "fonte_secundaria_institucional"
+    if any(p in norm for p in _CONSUMER_BLOCKLIST_PHRASES):
+        return "comportamento_individual_contextual"
+    if plat in ("youtube", "reddit"):
+        if any(k in norm for k in ("tutorial", "passo a passo", "como fazer", "aula", "curso", "template")):
+            return "conteudo_educacional"
+        return "manifestacao_espontanea_contextual"
+    if any(k in norm for k in ("contratei", "implantacao", "assinatura", "cancelei", "renovacao", "reembolso", "cobranca", "orcamento", "fatura")):
+        if any(k in norm for k in ("elogio", "recomendo", "excelente", "nota 5/5", "nota 4/5", "atendimento otimo", "resolveu")):
+            return "experiencia_positiva_observada"
+        return "experiencia_compra_comprovada"
+    if plat == "reclame_aqui" or any(k in norm for k in ("nota 1/5", "nota 2/5", "pessimo", "nao funciona", "trava", "sem suporte", "reclamacao")):
+        return "experiencia_negativa_observada"
+    if any(k in norm for k in ("nota 5/5", "nota 4/5", "excelente", "otimo", "parabens", "recomendo", "pratico", "eficiente")):
+        return "experiencia_positiva_observada"
+    if plat in ("google_business", "google_play"):
+        return "experiencia_negativa_observada"
+    return "manifestacao_espontanea_contextual"
 
 _B2B_TITLE_HINTS: Tuple[Tuple[str, str], ...] = (
     ("agendor", "crm_gestao_comercial"), ("pipedrive", "crm_gestao_comercial"),
@@ -221,11 +295,25 @@ def classify_corpus_record(record: Dict[str, Any], *, strict_commercial: bool = 
         norm_meta = _norm_ascii(f"{title} {text} {url}")
         if any(p in norm_meta for p in (_DIRECTORY_AND_FAQ_BOILERPLATE + _OFF_TOPIC_ECOM_PHRASES)):
             return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "boilerplate_faq_or_off_topic"}
-    if plat not in ("ibge", "sebrae"):
+        if plat == "amazon" and not any(t in norm_meta for t in _AMAZON_B2B_TERMS):
+            return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "boilerplate_faq_or_off_topic"}
+    if plat in ("ibge", "sebrae"):
+        norm_macro = _norm_ascii(f"{title} {text}")
+        if any(p in norm_macro for p in _IBGE_OFF_TOPIC_PHRASES) or not any(t in norm_macro for t in _IBGE_SEBRAE_B2B_TERMS):
+            return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "ibge_sebrae_off_topic"}
+    else:
         if lang != "pt" or detect_language_fast(text, context_title=title) != "pt":
             return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": f"non_pt_language:{lang}"}
     if any(p in _norm_ascii(f"{title} {text}") for p in _CONSUMER_BLOCKLIST_PHRASES):
         return {"relevance_tier": "excluded", "b2b_category": None, "legal_status": "approved", "eligible_for_primary": False, "audit_reason": "consumer_noise_match"}
+    if plat == "amazon":
+        return {
+            "relevance_tier": "adjacent_benchmark",
+            "b2b_category": "editorial_benchmark",
+            "legal_status": "approved",
+            "eligible_for_primary": False,
+            "audit_reason": "editorial_book_catalog_adjacent",
+        }
     return {"relevance_tier": "core_b2b", "b2b_category": "erp_gestao_empresarial", "legal_status": "approved", "eligible_for_primary": True, "audit_reason": "approved_ptbr_b2b_signal"}
 
 

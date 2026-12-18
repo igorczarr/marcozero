@@ -142,7 +142,7 @@ def build_strategic_intelligence_book(
             "decision_code": "DEC-03",
             "title": "Executar pesquisa primária Classe A (8–12 entrevistas + MaxDiff de oferta)",
             "rationale": "Elevar o estudo de market_scan (G1) para inteligência validada comercialmente (G2/G3).",
-            "epistemic_level": "E1_observed",
+            "epistemic_level": "E4_hypothesis",
             "validation_experiment": "CLASS-A-INTERVIEWS",
         },
     ]

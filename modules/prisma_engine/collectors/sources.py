@@ -198,6 +198,14 @@ SOURCE_PERMISSION_REGISTRY: Dict[str, Dict[str, Any]] = {
         model_training=False,
         legal_note="Relatórios públicos institucionais Sebrae com citação obrigatória.",
     ),
+    "competitor_web": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Páginas institucionais e tabelas públicas de preços/planos coletadas respeitando robots.txt.",
+    ),
     "reddit": _perm(
         legal_status="quarantined_legal",
         collect=False,

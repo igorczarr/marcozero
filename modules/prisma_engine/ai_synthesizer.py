@@ -10,8 +10,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from typing import Any, Dict, List, Optional, Sequence
 
+import httpx
 from openai import OpenAI
 
 from modules.prisma_engine.contracts_v21 import (
@@ -210,6 +212,80 @@ def audit_and_enforce_domain2_output(
     return out
 
 
+_EPI_MAP = {
+    "e1_observed": "E1_observed", "e2_corroborated": "E2_corroborated",
+    "e3_inferred": "E3_inferred", "e4_hypothesis": "E4_hypothesis", "e5_unknown": "E5_unknown",
+}
+_PRIORITY_MAP = {"alta": "alta", "high": "alta", "media": "media", "medium": "media", "exploratoria": "exploratoria", "baixa": "exploratoria", "low": "exploratoria"}
+_IMPORTANCE_MAP = {"decisiva": "decisiva", "critica": "decisiva", "alta": "alta", "high": "alta", "media": "media", "medium": "media"}
+_BARRIER_MAP = {"operacional": "operacional", "financeira": "financeira", "psicologica": "psicologica", "suporte_tecnico": "suporte_tecnico", "contrato": "contrato"}
+_CAT_MAP = {"nao_consumo_informal": "nao_consumo_informal", "saas_self_service": "saas_self_service", "erp_tradicional": "erp_tradicional", "planilha_manual": "planilha_manual"}
+_FACT_MAP = {"direct_buying_objection": "direct_buying_objection", "inferred_from_usage_friction": "inferred_from_usage_friction", "adjacent_benchmark_hypothesis": "adjacent_benchmark_hypothesis"}
+
+
+def _norm_enum(val: Any, table: Dict[str, str], default: str) -> str:
+    k = str(val or "").strip().lower()
+    return table.get(k, default)
+
+
+def _normalize_domain2_raw_dict(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Normaliza casing/Literais da saída do LLM para evitar falhas triviais de Pydantic."""
+    if not isinstance(data, dict):
+        return {}
+    for i, item in enumerate(data.get("needs_map") or [], 1):
+        if isinstance(item, dict):
+            item["need_id"] = str(item.get("need_id") or f"NEED-{i:02d}")
+            item["priority"] = _norm_enum(item.get("priority"), _PRIORITY_MAP, "media")
+            item["epistemic_level"] = _norm_enum(item.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    seen_seg: set[str] = set()
+    for i, seg in enumerate(data.get("behavioral_segments") or [], 1):
+        if isinstance(seg, dict):
+            sid = str(seg.get("segment_id") or f"SEG-{i:02d}")
+            if sid in seen_seg:
+                sid = f"SEG-{i:02d}"
+            seen_seg.add(sid)
+            seg["segment_id"] = sid
+            seg["epistemic_level"] = _norm_enum(seg.get("epistemic_level"), _EPI_MAP, "E4_hypothesis")
+    for jb in data.get("jtbd_by_segment") or []:
+        if isinstance(jb, dict):
+            jb["epistemic_level"] = _norm_enum(jb.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    triad = data.get("pains_triad") or {}
+    if isinstance(triad, dict):
+        for k in ("functional_pains", "emotional_pains", "social_pains"):
+            for it in triad.get(k) or []:
+                if isinstance(it, dict):
+                    it["epistemic_level"] = _norm_enum(it.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    for i, bc in enumerate(data.get("buying_circumstances") or [], 1):
+        if isinstance(bc, dict):
+            bc["cep_id"] = str(bc.get("cep_id") or f"CEP-{i:02d}")
+            bc["epistemic_level"] = _norm_enum(bc.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    for sb in data.get("switching_barriers") or []:
+        if isinstance(sb, dict):
+            sb["barrier_type"] = _norm_enum(sb.get("barrier_type"), _BARRIER_MAP, "operacional")
+            sb["epistemic_level"] = _norm_enum(sb.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    for sc in data.get("selection_criteria") or []:
+        if isinstance(sc, dict):
+            sc["importance"] = _norm_enum(sc.get("importance"), _IMPORTANCE_MAP, "alta")
+            sc["epistemic_level"] = _norm_enum(sc.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    la = data.get("language_architecture")
+    if isinstance(la, dict):
+        la["epistemic_level"] = _norm_enum(la.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    for i, obj in enumerate(data.get("traceable_objections") or [], 1):
+        if isinstance(obj, dict):
+            obj["card_id"] = str(obj.get("card_id") or f"OBJ-{i:02d}")
+            obj["fact_or_inference"] = _norm_enum(obj.get("fact_or_inference"), _FACT_MAP, "inferred_from_usage_friction")
+            obj["epistemic_level"] = _norm_enum(obj.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    for alt in data.get("current_alternatives") or []:
+        if isinstance(alt, dict):
+            alt["category"] = _norm_enum(alt.get("category"), _CAT_MAP, "nao_consumo_informal")
+            alt["epistemic_level"] = _norm_enum(alt.get("epistemic_level"), _EPI_MAP, "E3_inferred")
+    for i, hyp in enumerate(data.get("commercial_hypotheses") or [], 1):
+        if isinstance(hyp, dict):
+            hyp["hypothesis_id"] = f"HYP-{i:02d}"
+            hyp["epistemic_level"] = _norm_enum(hyp.get("epistemic_level"), _EPI_MAP, "E4_hypothesis")
+    return data
+
+
 def _deterministic_domain2_fallback(bundle: StudyBundleV21) -> DomainIIHumanIntelligenceOutputV21:
     evs = bundle.eligible_evidences
     codes = [e.code for e in evs[:6]]
@@ -241,10 +317,50 @@ def _deterministic_domain2_fallback(bundle: StudyBundleV21) -> DomainIIHumanInte
         language_architecture=LanguageArchitectureV21(plane_distribution_commentary=f"Distribuição nos 8 planos VoC: {bundle.voc_eight_planes}", spontaneous_lexicon=["planilha", "suporte", "implantação", "cancelar"], commercial_lexicon=["orçamento", "mensalidade", "migração"], usage_vs_buying_distinction="Avaliações de uso pós-adoção foram separadas de intenção direta de compra.", epistemic_level="E2_corroborated"),
         traceable_objections=[TraceableObjectionV21(card_id=f"OBJ-{i:02d}", objection=e.excerpt[:120], literal_quote=e.excerpt[:260], evidence_code=e.code, platform=e.platform, voc_plane=e.voc_plane, relevance_tier=e.relevance_tier, fact_or_inference="direct_buying_objection" if e.objection_basis == "direct_buying_objection" else "inferred_from_usage_friction", epistemic_level="E1_observed" if e.objection_basis == "direct_buying_objection" else "E3_inferred", response_hypothesis="Validar onboarding guiado por etapas com critério de aceite.") for i, e in enumerate(obj_evs[:5], 1)],
         current_alternatives=[CurrentAlternativeV21(alternative="Planilhas + WhatsApp", category="planilha_manual", perceived_strength="Zero custo de licença e familiaridade imediata", operational_friction="Perda de histórico e retrabalho ao escalar", evidence_codes=codes[:2], epistemic_level="E3_inferred")],
-        commercial_hypotheses=[CommercialHypothesisV21(hypothesis_id="HYP-01", statement=c.text[:180], supporting_codes=c.support_evidence_codes[:4], counter_evidence_codes=c.counter_evidence_codes[:3], epistemic_level=c.epistemic_level, what_would_falsify="Entrevistas Classe A apontando preferência por self-service puro") for c in bundle.claims[:4]] or [CommercialHypothesisV21(hypothesis_id="HYP-01", statement="Implantação guiada supera SaaS self-service para PMEs sem TI", supporting_codes=codes[:2], epistemic_level="E4_hypothesis", what_would_falsify="Recusa de taxa de setup em 8 de 10 entrevistas")],
+        commercial_hypotheses=[CommercialHypothesisV21(hypothesis_id=f"HYP-{idx:02d}", statement=c.text[:180], supporting_codes=c.support_evidence_codes[:4], counter_evidence_codes=c.counter_evidence_codes[:3], epistemic_level=c.epistemic_level, what_would_falsify="Entrevistas Classe A apontando preferência por self-service puro") for idx, c in enumerate(bundle.claims[:4], 1)] or [CommercialHypothesisV21(hypothesis_id="HYP-01", statement="Implantação guiada supera SaaS self-service para PMEs sem TI", supporting_codes=codes[:2], epistemic_level="E4_hypothesis", what_would_falsify="Recusa de taxa de setup em 8 de 10 entrevistas")],
         primary_validation_plan=PrimaryValidationPlanV21(target_interviews=10, recruitment_profile="Sócios/gestores de PMEs (5–40 colaboradores) em troca ou adoção de CRM/ERP", interview_blocks=["Contexto operacional atual", "Gatilho de busca (CEP)", "Experiência com alternativas", "Barreiras de migração", "Teste de oferta modular e preço"], anti_bias_rules=["Não apresentar solução antes do bloco 4", "Perguntar comportamento passado real, não intenção hipotética"], quant_followup_design="Survey MaxDiff pós-entrevistas (n>=60) para priorizar entregáveis e sensibilidade a preço", hypotheses_to_test=["HYP-01"]),
         synthesis_mode="deterministic_fallback",
     )
+
+
+def _call_gemini_json(system_prompt: str, user_prompt: str, *, model: str = "gemini-3-flash-preview", max_tokens: int = 8192) -> str:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY ausente")
+    candidates_models = [model] + [m for m in ("gemini-flash-latest", "gemini-3.1-flash-lite") if m != model]
+    last_exc: Optional[Exception] = None
+    for idx_m, m_name in enumerate(candidates_models):
+        for backoff in (2, 5):
+            try:
+                cfg: Dict[str, Any] = {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": max(24576, max_tokens)}
+                if "gemini-3" in m_name:
+                    cfg["thinkingConfig"] = {"thinkingBudget": 1024}
+                resp = httpx.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{m_name}:generateContent",
+                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                    json={"systemInstruction": {"parts": [{"text": system_prompt}]}, "contents": [{"parts": [{"text": user_prompt}]}], "generationConfig": cfg},
+                    timeout=150.0,
+                )
+                if resp.status_code in (429, 503):
+                    last_exc = httpx.HTTPStatusError(f"HTTP {resp.status_code}", request=resp.request, response=resp)
+                    time.sleep(backoff)
+                    continue
+                resp.raise_for_status()
+                parts = resp.json()["candidates"][0].get("content", {}).get("parts") or []
+                raw = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                if raw.startswith("```"):
+                    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE | re.DOTALL).strip()
+                raw = re.sub(r"\\u(?![0-9a-fA-F]{4})", r"\\\\u", raw)
+                raw = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", raw)
+                return raw
+            except httpx.HTTPStatusError as exc:
+                last_exc = exc
+                if exc.response.status_code in (404, 429, 503) and idx_m < len(candidates_models) - 1:
+                    break
+                raise
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("Falha ao consultar Gemini")
 
 
 def synthesize_domain2_from_bundle(
@@ -255,33 +371,60 @@ def synthesize_domain2_from_bundle(
     use_llm: bool = True,
     allow_fallback: bool = True,
 ) -> DomainIIHumanIntelligenceOutputV21:
-    """Executa síntese do Domínio II (12 entregáveis) via OpenAI + JSON Schema + auditoria pós-IA."""
+    """Executa síntese do Domínio II (12 entregáveis) via OpenAI ou Gemini + JSON Schema + auditoria pós-IA."""
+    provider = os.getenv("PRISMA_SYNTHESIS_PROVIDER", "auto").strip().lower()
+    compact_bundle = bundle.model_dump()
+    compact_bundle["eligible_evidences"] = compact_bundle["eligible_evidences"][:60]
+    compact_bundle["adjacent_benchmarks"] = compact_bundle["adjacent_benchmarks"][:10]
+    schema_json = json.dumps(DomainIIHumanIntelligenceOutputV21.model_json_schema(), ensure_ascii=False)
+    user_msg = f"SCHEMA OBRIGATÓRIO:\n{schema_json}\n\nSTUDY BUNDLE:\n{json.dumps(compact_bundle, ensure_ascii=False)}"
+
     llm_client = client
-    if llm_client is None and use_llm:
+    if llm_client is None and use_llm and provider != "gemini":
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
         if api_key:
             llm_client = OpenAI(api_key=api_key, timeout=90.0, max_retries=2)
 
+    last_err: Optional[Exception] = None
     if use_llm and llm_client is not None:
-        compact_bundle = bundle.model_dump()
-        compact_bundle["eligible_evidences"] = compact_bundle["eligible_evidences"][:60]
-        compact_bundle["adjacent_benchmarks"] = compact_bundle["adjacent_benchmarks"][:10]
-        schema_json = json.dumps(DomainIIHumanIntelligenceOutputV21.model_json_schema(), ensure_ascii=False)
-        user_msg = f"SCHEMA OBRIGATÓRIO:\n{schema_json}\n\nSTUDY BUNDLE:\n{json.dumps(compact_bundle, ensure_ascii=False)}"
         messages = [{"role": "system", "content": PRISMA_2_1_SYSTEM_PROMPT}, {"role": "user", "content": user_msg}]
-        last_err: Optional[Exception] = None
-        for attempt in range(2):
+        raw_json = ""
+        for attempt in range(3):
             try:
-                resp = llm_client.chat.completions.create(model=model, response_format={"type": "json_object"}, temperature=0.2, messages=messages)
+                resp = llm_client.chat.completions.create(
+                    model=model, response_format={"type": "json_object"}, temperature=0.2, max_tokens=8000, messages=messages
+                )
                 raw_json = resp.choices[0].message.content or "{}"
-                parsed = DomainIIHumanIntelligenceOutputV21.model_validate_json(raw_json)
+                normalized = _normalize_domain2_raw_dict(json.loads(raw_json))
+                parsed = DomainIIHumanIntelligenceOutputV21.model_validate(normalized)
                 parsed.synthesis_mode = "openai_validated"
                 return audit_and_enforce_domain2_output(parsed, bundle)
             except Exception as exc:
                 last_err = exc
-                if attempt == 0:
-                    messages.append({"role": "user", "content": f"O JSON anterior falhou na validação Pydantic ({exc}). Corrija e retorne APENAS o JSON válido completo."})
-        if not allow_fallback and last_err is not None:
-            raise last_err
+                print(f"[WARN] Domain II OpenAI attempt {attempt + 1} failed: {exc}")
+                if "credit_balance_exhausted" in str(exc) or "insufficient_quota" in str(exc):
+                    break
+                if attempt < 2:
+                    if raw_json:
+                        messages.append({"role": "assistant", "content": raw_json})
+                    messages.append({"role": "user", "content": f"O JSON anterior falhou na validação Pydantic ({exc}). Corrija preservando todos os campos obrigatórios e retorne APENAS o JSON válido completo."})
+
+    if use_llm and client is None and os.getenv("GEMINI_API_KEY", "").strip():
+        g_model = os.getenv("PRISMA_GEMINI_SYNTH_MODEL", "gemini-3-flash-preview")
+        prompt_g = user_msg
+        for attempt in range(3):
+            try:
+                raw_g = _call_gemini_json(PRISMA_2_1_SYSTEM_PROMPT, prompt_g, model=g_model, max_tokens=8192)
+                normalized_g = _normalize_domain2_raw_dict(json.loads(raw_g, strict=False))
+                parsed_g = DomainIIHumanIntelligenceOutputV21.model_validate(normalized_g)
+                parsed_g.synthesis_mode = "gemini_validated"
+                return audit_and_enforce_domain2_output(parsed_g, bundle)
+            except Exception as exc:
+                last_err = exc
+                print(f"[WARN] Domain II Gemini attempt {attempt + 1} failed: {exc}")
+                prompt_g = f"{user_msg}\n\nATENÇÃO: sua resposta anterior falhou ({exc}). Preencha TODOS os 12 blocos exigidos no SCHEMA OBRIGATÓRIO e retorne apenas JSON válido."
+
+    if not allow_fallback and last_err is not None:
+        raise last_err
 
     return audit_and_enforce_domain2_output(_deterministic_domain2_fallback(bundle), bundle)
