@@ -54,6 +54,7 @@ def run_domains_i_to_iii_pipeline(
     brand_system: Dict[str, Any] | None = None,
     enrichment_v2: Dict[str, Any] | None = None,
     research_charter: Dict[str, Any] | None = None,
+    domain2_deep_output: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Executa a cadeia de especialistas Domínio I -> II -> III e retorna bundle serializável."""
     safe_charter = research_charter or {}
@@ -78,6 +79,7 @@ def run_domains_i_to_iii_pipeline(
         persona_v2=persona_v2 or {},
         research_charter=safe_charter,
         upstream_gate=dom1.stage_gate,
+        domain2_deep_output=domain2_deep_output,
     )
     dom3 = run_domain3_brand_specialist(
         briefing=briefing or {},
@@ -181,6 +183,7 @@ def run_all_five_domains_pipeline(
     brand_system: Dict[str, Any] | None = None,
     enrichment_v2: Dict[str, Any] | None = None,
     research_charter: Dict[str, Any] | None = None,
+    domain2_deep_output: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Executa os 5 Domínios (D01–D15) em cadeia stage-gated completa."""
     d13 = run_domains_i_to_iii_pipeline(
@@ -191,6 +194,7 @@ def run_all_five_domains_pipeline(
         brand_system=brand_system,
         enrichment_v2=enrichment_v2,
         research_charter=research_charter,
+        domain2_deep_output=domain2_deep_output,
     )
     d45 = run_domains_iv_to_v_pipeline(
         briefing=briefing,

@@ -7,6 +7,8 @@ D15: Mensuração, Experimentação Causal & Antecipação (3 horizontes + desen
 
 from __future__ import annotations
 
+import math
+from statistics import NormalDist
 from typing import Any, Dict, List
 
 from .contracts import (
@@ -15,6 +17,25 @@ from .contracts import (
     evaluate_specialist_stage_gate,
     evidence_field,
 )
+
+
+def compute_two_proportion_sample_size(
+    baseline_rate: float,
+    mde_abs: float,
+    alpha: float = 0.05,
+    power: float = 0.80,
+) -> int:
+    """Calcula n mínimo por braço para comparação de duas proporções (teste bicaudal)."""
+    p1 = min(0.98, max(0.02, float(baseline_rate)))
+    p2 = min(0.99, max(0.01, p1 + float(mde_abs)))
+    if abs(p2 - p1) < 1e-6:
+        raise ValueError("mde_abs deve ser diferente de zero.")
+    p_bar = (p1 + p2) / 2.0
+    dist = NormalDist()
+    z_alpha = dist.inv_cdf(1.0 - float(alpha) / 2.0)
+    z_beta = dist.inv_cdf(float(power))
+    num = (z_alpha * math.sqrt(2.0 * p_bar * (1.0 - p_bar)) + z_beta * math.sqrt(p1 * (1.0 - p1) + p2 * (1.0 - p2))) ** 2
+    return int(math.ceil(num / ((p2 - p1) ** 2)))
 
 
 def _build_d13_gtm(briefing: Dict[str, Any], domain4_strategy: Dict[str, Any]) -> Dict[str, Any]:
@@ -117,6 +138,63 @@ def _build_d14_execution_blueprint(briefing: Dict[str, Any], domains_i_iii: Dict
 
 
 def _build_d15_measurement(briefing: Dict[str, Any]) -> Dict[str, Any]:
+    n_arm_conv = compute_two_proportion_sample_size(0.15, 0.08, alpha=0.05, power=0.80)
+    controlled_exp = {
+        "experiment_code": "EXP-01",
+        "study_type": "controlled_experiment",
+        "design_variant": "ab_test",
+        "hypothesis": "Ângulo comparativo (planilha/WhatsApp vs fluxo integrado) altera taxa de conversão qualificada ou CPL-Q frente ao controle institucional.",
+        "baseline_status": "E5_unknown",
+        "assumed_baseline_for_sizing": 0.15,
+        "mde_abs": 0.08,
+        "alpha": 0.05,
+        "power": 0.80,
+        "sample_size_per_arm": n_arm_conv,
+        "total_sample_size": n_arm_conv * 2,
+        "minimum_sample_size": n_arm_conv * 2,
+        "planned_duration_weeks": 6,
+        "primary_metric": "Taxa de conversão para diagnóstico qualificado e CPL-Q",
+        "win_criteria": f"Diferença >= 8 p.p. com p < 0.05 e poder 80% ({n_arm_conv} por braço)",
+        "stop_rule": "Não encerrar antes de atingir n mínimo por braço ou 6 semanas completas; proibido peeking ad-hoc.",
+        "confounders_control": "Randomização por lead/conta + estratificação por canal de origem e semana.",
+        "inconclusive_action": "Descartar variante inferior e testar novo CEP de D11 em novo ciclo controlado.",
+        "causal_design": "randomized_holdout_or_ab",
+        "epistemic_level": "E4_hypothesis",
+    }
+    pilot_test = {
+        "experiment_code": "PILOT-01",
+        "study_type": "pilot_test",
+        "hypothesis": "Oferta modular com limites explícitos de personalização é compreendida sem atrito em reuniões diagnósticas.",
+        "baseline_status": "E5_unknown",
+        "minimum_sample_size": 20,
+        "sample_size_per_arm": 20,
+        "total_sample_size": 20,
+        "planned_duration_weeks": 3,
+        "primary_metric": "Compreensão de escopo, objeções qualitativas e tempo de proposta",
+        "win_criteria": "Clareza operacional aprovada em >= 80% das conversas piloto (NÃO constitui prova causal estatística).",
+        "stop_rule": "Encerrar após 20 interações qualitativas estruturadas ou ajuste imediato se houver erro logístico grave.",
+        "confounders_control": "Roteiro padronizado de diagnóstico com registro literal de objeções.",
+        "inconclusive_action": "Refinar ficha de escopo e linguagem antes de escalar para experimento controlado.",
+        "causal_design": "exploratory_pilot_not_causal",
+        "epistemic_level": "E4_hypothesis",
+    }
+    observational = {
+        "experiment_code": "OBS-01",
+        "study_type": "observational_monitoring",
+        "hypothesis": "Clientes com onboarding assistido nas 3 rotinas críticas apresentam maior retenção e margem líquida por hora.",
+        "baseline_status": "E5_unknown",
+        "minimum_sample_size": 15,
+        "sample_size_per_arm": None,
+        "total_sample_size": None,
+        "planned_duration_weeks": 12,
+        "primary_metric": "Horas reais de implantação, margem líquida e retenção 90d",
+        "win_criteria": "Estabilização de margem >= 45% e acompanhamento longitudinal sem viés de seleção não declarado.",
+        "stop_rule": "Revisão mensal de coorte; usar apenas como monitoramento observacional, nunca inferência causal pura.",
+        "confounders_control": "Registro explícito de porte da empresa e maturidade prévia.",
+        "inconclusive_action": "Converter variáveis críticas em hipótese randomizável no próximo ciclo.",
+        "causal_design": "observational_tracking",
+        "epistemic_level": "E4_hypothesis",
+    }
     return {
         "dimension_code": "D15",
         "title": "Mensuração, Experimentação Causal & Antecipação",
@@ -125,31 +203,13 @@ def _build_d15_measurement(briefing: Dict[str, Any]) -> Dict[str, Any]:
             "H2_demanda_comportamento": ["Buscas pela marca", "Leads qualificados por definição explícita", "Taxa de show-up e objeções registradas"],
             "H3_desempenho_economico": ["Receita", "Margem de contribuição após horas de implantação", "CAC vs LTV e retenção real"],
         },
-        "causal_experiments_plan": [
-            {
-                "experiment_code": "EXP-01",
-                "hypothesis": "Oferta modular com escopo e limite de personalização explícitos eleva taxa de proposta aceita sem corroer margem.",
-                "baseline_status": "E5_unknown",
-                "minimum_sample_size": 20,
-                "primary_metric": "Taxa de conversão diagnóstico -> contrato fechado",
-                "win_criteria": "Diferença positiva >= 15 p.p. ou margem >= 45% em 20 reuniões",
-                "inconclusive_action": "Estender coleta ou revisar faixa de ticket com dados qualitativos das recusas",
-                "causal_design": "randomized_holdout_or_ab",
-                "epistemic_level": "E4_hypothesis",
-            },
-            {
-                "experiment_code": "EXP-02",
-                "hypothesis": "Ângulo comparativo (planilha/WhatsApp vs fluxo integrado) reduz custo por lead qualificado vs anúncio institucional.",
-                "baseline_status": "E5_unknown",
-                "minimum_sample_size": 40,
-                "primary_metric": "Custo por lead qualificado validado (CPL-Q)",
-                "win_criteria": "Redução estatisticamente consistente com n >= 40 leads por variante",
-                "inconclusive_action": "Descartar variante inferior e testar novo CEP de D11",
-                "causal_design": "randomized_holdout_or_ab",
-                "epistemic_level": "E4_hypothesis",
-            },
-        ],
-        "causal_methodology_note": "Baseado em evidência experimental (Gordon et al. 2019): inferência puramente observacional não substitui experimentos randomizados ou holdout.",
+        "causal_experiments_plan": [controlled_exp, pilot_test, observational],
+        "measurement_tracks": {
+            "pilot_tests": [pilot_test],
+            "controlled_experiments": [controlled_exp],
+            "observational_monitoring": [observational],
+        },
+        "causal_methodology_note": "Separação estrita PRISMA 2.1: Pilot Test (compreensão/logística, n=20), Controlled Experiment (poder estatístico 80%, alpha=0.05) e Observational Monitoring.",
     }
 
 

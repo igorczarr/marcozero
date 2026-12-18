@@ -82,6 +82,7 @@ def build_strategic_intelligence_book(
             brand_system=syn.get("brand_system") or {},
             enrichment_v2=syn.get("enrichment_v2") or {},
             research_charter=charter,
+            domain2_deep_output=syn.get("domain2_deep_output"),
         )
         d13 = d13 or all5.get("domains_i_iii") or {}
         d45 = d45 or all5.get("domains_iv_v") or {}
@@ -220,9 +221,11 @@ def build_strategic_intelligence_book(
         for idx, ev in enumerate(list(evidences or [])[:80], start=1)
     ]
 
+    corpus_audit_manifest = syn.get("corpus_audit") or (lake_summary if isinstance(lake_summary, dict) and "by_relevance_tier" in lake_summary else None)
     piece_03 = {
         "title": "03 · Evidence & Methodology Annex",
         "corpus_summary": corpus_info,
+        "corpus_audit_manifest": corpus_audit_manifest or {},
         "aapor_disclosure": charter.get("aapor_disclosure") or {},
         "what_was_not_researched": charter.get("what_was_not_researched") or [],
         "epistemic_legend": {
@@ -237,9 +240,12 @@ def build_strategic_intelligence_book(
     }
 
     # Peça 4 — Strategic Intelligence Cockpit State
+    eg_sum = dict(syn.get("evidence_graph") or {})
+    for k in ("by_node_type", "by_edge_type", "orphan_decisions_count", "isolated_nodes_count", "contradicted_claims_count", "chain_integrity_ratio", "decision_lineage"):
+        eg_sum.setdefault(k, {} if k in ("by_node_type", "by_edge_type", "decision_lineage") else 0)
     piece_04 = {
         "title": "04 · Strategic Intelligence Cockpit",
-        "evidence_graph_summary": syn.get("evidence_graph") or {},
+        "evidence_graph_summary": eg_sum,
         "prospective_radar": radar,
         "decision_learning_summary": decision_summary or {},
         "lineage": {
@@ -250,7 +256,7 @@ def build_strategic_intelligence_book(
     }
 
     return {
-        "version": "prisma_2.0_strategic_book",
+        "version": "prisma_2.1_strategic_book",
         "metadata": {
             "study_id": getattr(study, "id", None),
             "parent_study_id": getattr(study, "parent_study_id", None),

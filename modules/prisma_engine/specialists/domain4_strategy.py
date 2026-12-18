@@ -19,6 +19,14 @@ from .contracts import (
 )
 
 
+def _clean_clip(text: Any, max_len: int = 240) -> str:
+    s = " ".join(str(text or "").split())
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len].rsplit(" ", 1)[0].rstrip(",;:-")
+    return f"{cut}..." if cut else s[:max_len]
+
+
 def _has_commercial_primary_or_internal(evidences: List[Any], research_charter: Dict[str, Any]) -> bool:
     cls_map = (research_charter or {}).get("evidence_classes") or {}
     if isinstance(cls_map, dict) and (cls_map.get("A_primary", 0) > 0 or cls_map.get("B_internal", 0) > 0):
@@ -61,7 +69,7 @@ def _build_d10_opportunities(
     raw_gaps = list(market_v2.get("white_spaces") or [])
     opps: List[Dict[str, Any]] = []
     seeds = [
-        {"title": raw_gaps[0].get("title") if raw_gaps and isinstance(raw_gaps[0], dict) else f"Implantação guiada sobre {dor[:60]}", "type": "produto_e_posicionamento"},
+        {"title": raw_gaps[0].get("title") if raw_gaps and isinstance(raw_gaps[0], dict) else f"Implantação guiada sobre {_clean_clip(dor, 180)}", "type": "produto_e_posicionamento"},
         {"title": raw_gaps[1].get("title") if len(raw_gaps) > 1 and isinstance(raw_gaps[1], dict) else "Transição assistida de planilhas/WhatsApp sem fricção", "type": "oferta_e_onboarding"},
         {"title": "Consolidação de indicadores operacionais para decisão semanal do gestor", "type": "retencao_e_expansao"},
     ]
@@ -69,7 +77,7 @@ def _build_d10_opportunities(
         opps.append(
             {
                 "opportunity_id": f"OPP-{idx:02d}",
-                "title": str(item["title"])[:160],
+                "title": _clean_clip(item["title"], 220),
                 "opportunity_type": item["type"],
                 "validation_status": val_status,
                 "epistemic_level": ep_lvl,
@@ -78,7 +86,7 @@ def _build_d10_opportunities(
                     "insatisfacao": {"signal": "Fricções de suporte, implantação lenta e complexidade em ERPs tradicionais", "epistemic_level": "E3_inferred"},
                     "economia": {"signal": "Disposição de pagamento sem validação Classe A direta" if not has_ab else "Validada por base interna/primária", "epistemic_level": "E4_hypothesis" if not has_ab else "E2_corroborated"},
                     "competicao": {"signal": "Substitutos informais (planilhas/WhatsApp) e SaaS self-service sem onboarding", "epistemic_level": "E3_inferred"},
-                    "capacidade": {"signal": f"Aderente à entrega proposta ({oferta[:70]}) com limite explícito de escopo", "epistemic_level": "E4_hypothesis"},
+                    "capacidade": {"signal": f"Aderente à entrega proposta ({_clean_clip(oferta, 180)}) com limite explícito de escopo", "epistemic_level": "E4_hypothesis"},
                     "potencial": {"signal": "Diferenciação por resultado de implantação versus software genérico", "epistemic_level": "E4_hypothesis"},
                 },
                 "evidence_refs": ev_codes,
@@ -121,8 +129,8 @@ def _build_d11_positioning(
             "title": "Arquitetura Operacional Guiada para PMEs",
             "categoria_referencia": "Implantação operacional e organização de gestão empresarial (não apenas agência de marketing)",
             "publico_prioritario": f"Empresas de pequeno porte ({cidade}) presas entre planilhas/WhatsApp e ERPs complexos",
-            "problema_central": dor[:160],
-            "proposta_valor": f"{oferta[:140]} com escopo modular, implantação assistida e indicadores claros",
+            "problema_central": _clean_clip(dor, 240),
+            "proposta_valor": f"{_clean_clip(oferta, 220)} com escopo modular, implantação assistida e indicadores claros",
             "diferenciacao": "União de núcleo padronizado confiável + adequação operacional enxuta dentro de limites contratuais claros",
             "reasons_to_believe": list(brand_system.get("voice_pillars") or ["Evidências do corpus operacional e protocolo verificável"])[:3],
             "sacrificios_estrategicos": ["Não competir por preço de software self-service sem suporte", "Não vender customização ilimitada fora de escopo"],

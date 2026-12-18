@@ -59,6 +59,202 @@ EXTENDED_GOVERNANCE_MATRIX: Dict[str, Dict[str, Any]] = {
     "secondary_research": {"tier": 1, "commercial_safe": True, "cost_model": "free_openalex_ibge_api"},
 }
 
+_FIRST_PARTY_PLATFORMS = {
+    "interview",
+    "focus_group",
+    "survey",
+    "conjoint",
+    "maxdiff",
+    "primary_field",
+    "crm",
+    "sales_tx",
+    "support_ticket",
+    "analytics_internal",
+    "internal_data",
+}
+
+
+def _perm(
+    *,
+    legal_status: str,
+    collect: bool,
+    commercial_use: bool,
+    report_inclusion: bool,
+    model_training: bool,
+    legal_note: str,
+) -> Dict[str, Any]:
+    return {
+        "legal_status": legal_status,
+        "collect": collect,
+        "commercial_use": commercial_use,
+        "report_inclusion": report_inclusion,
+        "model_training": model_training,
+        "legal_note": legal_note,
+    }
+
+
+SOURCE_PERMISSION_REGISTRY: Dict[str, Dict[str, Any]] = {
+    "google_autocomplete": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Sinais públicos agregados de sugestão de busca; uso analítico sem PII.",
+    ),
+    "youtube": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Metadados via YouTube Data API v3 e comentários públicos anonimizados (LGPD).",
+    ),
+    "google_business": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Avaliações públicas indexadas via Serper Places/Maps com anonimização de autor.",
+    ),
+    "reclame_aqui": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Reclamações públicas indexadas com remoção estrita de PII.",
+    ),
+    "amazon": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Avaliações públicas indexadas com citação de URL.",
+    ),
+    "x": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Postagens públicas indexadas via Serper sem contas burner.",
+    ),
+    "instagram": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Perfis públicos/ativos autorizados sem burla de autenticação.",
+    ),
+    "tiktok": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Metadados públicos indexados sem scraping autenticado.",
+    ),
+    "google_play": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Reviews públicas da loja para análise editorial; Developer Reply API é restrita a apps próprios.",
+    ),
+    "secondary_research": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Bases científicas e estatísticas abertas (OpenAlex, Crossref, IBGE, Sebrae).",
+    ),
+    "openalex": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Metadados bibliográficos abertos CC0 via OpenAlex API.",
+    ),
+    "ibge": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Dados públicos oficiais IBGE SIDRA/Agregados.",
+    ),
+    "sebrae": _perm(
+        legal_status="approved",
+        collect=True,
+        commercial_use=True,
+        report_inclusion=True,
+        model_training=False,
+        legal_note="Relatórios públicos institucionais Sebrae com citação obrigatória.",
+    ),
+    "reddit": _perm(
+        legal_status="quarantined_legal",
+        collect=False,
+        commercial_use=False,
+        report_inclusion=False,
+        model_training=False,
+        legal_note="Termos Reddit (jul/2026) exigem autorização/acordo comercial para produtos monetizados e proíbem uso em IA sem licença.",
+    ),
+    "meta_insights": _perm(
+        legal_status="developer_only",
+        collect=False,
+        commercial_use=False,
+        report_inclusion=False,
+        model_training=False,
+        legal_note="Meta Insights API opera exclusivamente sobre ativos e contas autorizadas pelo titular.",
+    ),
+    "google_ads_insights": _perm(
+        legal_status="developer_only",
+        collect=False,
+        commercial_use=False,
+        report_inclusion=False,
+        model_training=False,
+        legal_note="Google Ads Insights condicionado a permissões de conta e escopos aprovados da API.",
+    ),
+    "google_trends": _perm(
+        legal_status="alpha_restricted",
+        collect=False,
+        commercial_use=False,
+        report_inclusion=False,
+        model_training=False,
+        legal_note="Google Trends API oficial em programa alpha de acesso antecipado; requer solicitação formal.",
+    ),
+}
+
+
+def is_source_allowed_for_report(
+    platform: str,
+    *,
+    strict_commercial: Optional[bool] = None,
+) -> Tuple[bool, str]:
+    """Valida se a fonte possui permissão legal de inclusão em relatórios comerciais."""
+    plat = (platform or "").strip().lower()
+    if plat in _FIRST_PARTY_PLATFORMS:
+        return True, "first_party_authorized"
+
+    strict = is_strict_commercial_mode() if strict_commercial is None else bool(strict_commercial)
+    entry = SOURCE_PERMISSION_REGISTRY.get(plat)
+    if entry is None:
+        return (False, "unregistered_source_policy") if strict else (True, "research_permissive_unregistered")
+
+    legal_status = str(entry.get("legal_status") or "unknown")
+    if entry.get("report_inclusion") and legal_status == "approved":
+        return True, "approved"
+    if not strict and legal_status == "quarantined_legal":
+        return True, "research_permissive_override"
+    return False, f"{legal_status}: {entry.get('legal_note', 'Sem autorização comercial')}"
+
 
 def _serper_search(
     query: str,

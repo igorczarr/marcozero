@@ -12,6 +12,10 @@ import os
 import re
 from typing import Any, Dict, List, Tuple
 
+from modules.exports.prisma_book_domain2_md import (
+    render_corpus_audit_and_graph_markdown,
+    render_domain2_part_markdown,
+)
 from modules.exports.xray_editorial_charts import BASE_DIR, encode_image_data_uri
 from modules.exports.xray_editorial_styles import SOVEREIGN_PRINT_CSS
 
@@ -53,20 +57,15 @@ def _render_part_md(part: Dict[str, Any]) -> str:
         lines.append("#### 5 Forças de Porter & Estrutura (D02)")
         lines.append(_fmt_table(["Força", "Leitura", "Nível"], [[f.get("force"), f.get("status"), f.get("epistemic_level")] for f in porter]))
     elif num == 3 and c.get("D04"):
-        planes = c["D04"].get("language_planes") or {}
-        lines.append("#### Planos de Linguagem (D04 — Busca vs. Espontânea vs. Compra)")
-        lines.append(_fmt_table(["Plano", "Qtd"], [[k, (v or {}).get("count", 0)] for k, v in planes.items()]))
-        cards = (c.get("D06") or {}).get("objection_cards") or []
-        lines.append("#### Fichas Auditáveis de Objeção (D06)")
-        lines.append(_fmt_table(["Código", "Objeção", "Nível", "Status"], [[o.get("card_id"), str(o.get("claim"))[:110], o.get("epistemic_level"), o.get("status")] for o in cards]))
+        lines.append(render_domain2_part_markdown(c.get("D04") or {}, c.get("D05") or {}, c.get("D06") or {}))
     elif num == 4 and c.get("D07"):
         rows = c["D07"].get("brand_reality_gap_table") or []
         lines.append("#### Brand Reality Gap (D07)")
-        lines.append(_fmt_table(["Dimensão", "Pretensão", "Percepção", "Entrega", "Nível"], [[r.get("dimension"), str(r.get("pretensao_empresa"))[:80], str(r.get("percepcao_publica"))[:80], str(r.get("evidencia_entrega"))[:80], r.get("epistemic_level")] for r in rows]))
+        lines.append(_fmt_table(["Dimensão", "Pretensão", "Percepção", "Entrega", "Nível"], [[r.get("dimension"), r.get("pretensao_empresa"), r.get("percepcao_publica"), r.get("evidencia_entrega"), r.get("epistemic_level")] for r in rows]))
     elif num == 5 and c.get("D03"):
         comp = ((c["D03"].get("five_groups") or {}).get("concorrentes_diretos") or [])
         lines.append("#### Concorrentes Diretos / SERP Observados (D03)")
-        lines.append(_fmt_table(["Domínio", "Posição", "Headline", "Preços"], [[x.get("name"), x.get("serp_position"), str(x.get("headline"))[:75], ", ".join(x.get("pricing_mentions") or []) or "-"] for x in comp]))
+        lines.append(_fmt_table(["Domínio", "Posição", "Headline", "Preços"], [[x.get("name"), x.get("serp_position"), x.get("headline"), ", ".join(x.get("pricing_mentions") or []) or "-"] for x in comp]))
     elif num == 6 and c.get("D09"):
         led = c["D09"].get("mechanism_ledger") or {}
         lines.append(f"- **Mecanismo analisado:** {led.get('claimed_mechanism')}")
@@ -78,10 +77,10 @@ def _render_part_md(part: Dict[str, Any]) -> str:
         lines.append(_fmt_table(["ID", "Oportunidade", "Status", "Nível"], [[o.get("opportunity_id"), o.get("title"), o.get("validation_status"), o.get("epistemic_level")] for o in opps]))
         alts = (c.get("D11") or {}).get("positioning_alternatives") or []
         lines.append("#### Alternativas de Posicionamento (D11)")
-        lines.append(_fmt_table(["Opção", "Categoria de Referência", "Proposta", "Sacrifício Principal"], [[a.get("title"), a.get("categoria_referencia"), str(a.get("proposta_valor"))[:80], ", ".join(a.get("sacrificios_estrategicos") or [])[:75]] for a in alts]))
+        lines.append(_fmt_table(["Opção", "Categoria de Referência", "Proposta", "Sacrifício Principal"], [[a.get("title"), a.get("categoria_referencia"), a.get("proposta_valor"), ", ".join(a.get("sacrificios_estrategicos") or [])] for a in alts]))
     elif num == 8 and c.get("D12"):
         se = c["D12"].get("seven_elements") or {}
-        lines.append(_fmt_table(["Elemento", "Definição"], [[k, str(v)[:140]] for k, v in se.items()]))
+        lines.append(_fmt_table(["Elemento", "Definição"], [[k, str(v)] for k, v in se.items()]))
     elif num == 9 and c.get("D13"):
         ch = c["D13"].get("recommended_channels") or []
         lines.append(_fmt_table(["Canal", "Prioridade", "Papel Estratégico", "Métrica"], [[x.get("channel"), x.get("priority"), x.get("role"), x.get("metric")] for x in ch]))
@@ -93,8 +92,8 @@ def _render_part_md(part: Dict[str, Any]) -> str:
         lines.append(_fmt_table(["Atividade", "Prazo", "Canal", "Indicador"], [[s.get("atividade"), s.get("prazo"), s.get("canal"), s.get("indicador")] for s in sched]))
     elif num == 11 and c.get("D15"):
         exps = c["D15"].get("causal_experiments_plan") or []
-        lines.append("#### Experimentos Causais (D15)")
-        lines.append(_fmt_table(["Código", "Desenho", "Baseline", "Amostra Mín.", "Métrica"], [[e.get("experiment_code"), e.get("causal_design"), e.get("baseline_status"), e.get("minimum_sample_size"), e.get("primary_metric")] for e in exps]))
+        lines.append("#### Experimentos, Pilotos & Monitoramento (D15)")
+        lines.append(_fmt_table(["Código", "Tipo de Estudo", "Desenho", "Baseline", "Amostra/Braço", "Amostra Total", "Poder", "Métrica"], [[e.get("experiment_code"), e.get("study_type") or "controlled_experiment", e.get("causal_design"), e.get("baseline_status"), e.get("sample_size_per_arm") or "-", e.get("total_sample_size") or e.get("minimum_sample_size"), e.get("power") or "-", e.get("primary_metric")] for e in exps]))
 
     return "\n".join(lines) + "\n"
 
@@ -117,7 +116,7 @@ def build_strategic_book_markdown(book_payload: Dict[str, Any]) -> str:
         "## Peça 01 · Executive Intelligence Brief",
         "",
         "### Quality Gate Multidimensional (8 Dimensões)",
-        _fmt_table(["Dimensão", "Score", "Aprovada", "Racional"], [[d.get("label") or d.get("dimension"), d.get("score"), "Sim" if d.get("passed") else "Não", d.get("rationale")] for d in (qg.get("dimensions") or [])]),
+        _fmt_table(["Dimensão", "Score", "Aprovada", "Racional"], [[d.get("label") or d.get("dimension"), d.get("score"), "Sim" if d.get("passed") else "Não", d.get("detail") or d.get("rationale")] for d in (qg.get("dimensions") or [])]),
         "### Decisões Prioritárias",
         _fmt_table(["Código", "Decisão", "Nível", "Experimento"], [[d.get("decision_code"), d.get("title"), d.get("epistemic_level"), d.get("validation_experiment")] for d in (p1.get("priority_decisions") or [])]),
         "### Lacunas Críticas & O Que Não Foi Pesquisado",
@@ -134,6 +133,7 @@ def build_strategic_book_markdown(book_payload: Dict[str, Any]) -> str:
     corp = p3.get("corpus_summary") or {}
     by_plat = corp.get("by_platform") or {}
     by_lang = corp.get("by_lang") or {}
+    audit_md, graph_md = render_corpus_audit_and_graph_markdown(p3, p4)
     out.extend([
         "---",
         "## Peça 03 · Evidence & Methodology Annex",
@@ -141,12 +141,14 @@ def build_strategic_book_markdown(book_payload: Dict[str, Any]) -> str:
         _fmt_table(["Plataforma", "Registros"], [[k, v] for k, v in by_plat.items()]),
         f"**Idiomas:** `{by_lang}` · **Classes:** `{corp.get('by_evidence_class', {})}` · **Sinais:** `{corp.get('by_signal_class', {})}`",
         "",
+        audit_md,
         "### Amostra de Evidências Rastreáveis `[E0xx]`",
-        _fmt_table(["Código", "Plataforma", "Tipo", "Trecho"], [[e.get("code"), e.get("platform"), e.get("evidence_type"), str(e.get("excerpt"))[:120]] for e in (p3.get("evidence_sample_index") or [])[:30]]),
+        _fmt_table(["Código", "Plataforma", "Tipo", "Trecho"], [[e.get("code"), e.get("platform"), e.get("evidence_type"), e.get("excerpt")] for e in (p3.get("evidence_sample_index") or [])[:40]]),
         "---",
         "## Peça 04 · Strategic Intelligence Cockpit",
         f"- **Linhagem:** Estudo `#{ (p4.get('lineage') or {}).get('study_id') }` (reconstrução auditada de `#{ (p4.get('lineage') or {}).get('parent_study_id') }`)",
         f"- **Evidence Graph:** `{(p4.get('evidence_graph_summary') or {}).get('nodes_count', 0)}` nós · `{(p4.get('evidence_graph_summary') or {}).get('edges_count', 0)}` arestas",
+        graph_md,
         f"- **Radar Prospectivo:** `{list(((p4.get('prospective_radar') or {}).get('levels') or {}).keys())}`",
     ])
     return "\n".join(out)
@@ -158,7 +160,14 @@ def build_strategic_book_html(book_payload: Dict[str, Any]) -> str:
     p1 = book_payload.get("piece_01_executive_brief") or {}
     p2 = book_payload.get("piece_02_strategic_book") or {}
     p3 = book_payload.get("piece_03_evidence_annex") or {}
+    p4 = book_payload.get("piece_04_cockpit_state") or {}
     qg = p1.get("quality_gate") or {}
+    d2_part = next((pt for pt in (p2.get("parts") or []) if pt.get("part_number") == 3), {})
+    d04 = (d2_part.get("content") or {}).get("D04") or {}
+    d06 = (d2_part.get("content") or {}).get("D06") or {}
+    eg_sum = p4.get("evidence_graph_summary") or {}
+    d2_badge = f"Needs={len(d04.get('needs_map') or [])} · Objeções={len(d06.get('traceable_objections') or d06.get('objection_cards') or [])} · Hipóteses={len(d06.get('commercial_hypotheses') or [])}"
+    eg_badge = f"Nós={eg_sum.get('nodes_count', 0)} · Arestas={eg_sum.get('edges_count', 0)} · Órfãs={eg_sum.get('orphan_decisions_count', 0)} · Integridade={eg_sum.get('chain_integrity_ratio', 0.0)}"
 
     logo_uri = encode_image_data_uri(BASE_DIR / "assets" / "vrtice_logo.png")
     logo_html = f'<img class="vrtice-logo-sm" src="{logo_uri}" alt="VRTICE" />' if logo_uri else '<span class="wordmark">VRTICE</span>'
@@ -208,6 +217,10 @@ def build_strategic_book_html(book_payload: Dict[str, Any]) -> str:
         f"""
         <section class="page" style="background:#FFFFFF;color:#090909;">
           <div class="header-bar">{logo_html}<div class="page-tag">PEÇA 03–04 · ANEXO DE EVIDÊNCIAS & COCKPIT</div></div>
+          <div style="background:#131E34;color:#EFEBE0;padding:10px 12px;border-radius:8px;margin-bottom:10px;border-left:4px solid #C7A86F;font-size:8.5pt;">
+            <div><strong>Domínio II (Human Intelligence):</strong> {_e(d2_badge)}</div>
+            <div style="margin-top:4px;"><strong>Evidence Graph:</strong> {_e(eg_badge)}</div>
+          </div>
           <table style="width:100%;font-size:8.5pt;border-collapse:collapse;"><thead><tr><th>Código</th><th>Fonte</th><th>Trecho Auditável</th></tr></thead><tbody>{ev_rows}</tbody></table>
         </section>
         """,

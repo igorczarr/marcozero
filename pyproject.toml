@@ -51,6 +51,7 @@ norecursedirs = [
     "storage",
     "data",
     "Galeria",
+    "prisma",
 ]
 
 [tool.ruff]
@@ -64,6 +65,7 @@ extend-exclude = [
     "frontend",
     "node_modules",
     ".agent",
+    "prisma",
 ]
 
 [tool.ruff.lint.per-file-ignores]

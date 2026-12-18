@@ -51,16 +51,31 @@ def _build_d07_brand_reality_gap(
         {
             "dimension": "Confiança & Prova Pública",
             "pretensao_empresa": "Autoridade consultiva e implantação confiável",
-            "percepcao_publica": "Baixa familiaridade / sem pesquisa de lembrança espontânea",
+            "percepcao_publica": "Desconhecido — sem pesquisa de lembrança espontânea ou estimulada (E5_unknown)",
             "evidencia_entrega": "Provas observadas no corpus" if has_public_proof else "Casos documentados ausentes (E5_unknown)",
             "epistemic_level": "E2_corroborated" if has_public_proof else "E5_unknown",
         },
+    ]
+
+    constructs_11 = [
+        {"construct": "identidade_pretendida", "status": "Documentada no briefing interno", "epistemic_level": "E1_observed" if declared_promise else "E5_unknown"},
+        {"construct": "percepcao_atual", "status": "Desconhecido — sem aferição direta com mercado", "epistemic_level": "E5_unknown"},
+        {"construct": "associacoes_espontaneas", "status": "Desconhecido — requer survey top-of-mind Classe A", "epistemic_level": "E5_unknown"},
+        {"construct": "associacoes_estimuladas", "status": "Desconhecido — requer teste estimulado Classe A", "epistemic_level": "E5_unknown"},
+        {"construct": "reconhecimento", "status": "Desconhecido — sem pesquisa de reconhecimento", "epistemic_level": "E5_unknown"},
+        {"construct": "relevancia", "status": "Desconhecido — sem pesquisa com decisores", "epistemic_level": "E5_unknown"},
+        {"construct": "diferenciacao", "status": "Conflito bio vs oferta detectado" if coherence_conflict else "Diferenciação percebida não aferida", "epistemic_level": "E1_observed" if coherence_conflict else "E5_unknown"},
+        {"construct": "confianca", "status": "Desconhecido — requer avaliação com compradores", "epistemic_level": "E5_unknown"},
+        {"construct": "qualidade_percebida", "status": "Provas parciais no corpus" if has_public_proof else "Desconhecido — sem avaliação de clientes", "epistemic_level": "E2_corroborated" if has_public_proof else "E5_unknown"},
+        {"construct": "razoes_preferencia", "status": "Desconhecido — requer entrevistas de ganho/perda", "epistemic_level": "E5_unknown"},
+        {"construct": "experiencia_real_entrega", "status": "Provas observadas" if has_public_proof else "Desconhecido — sem dados Classe B/A de entrega", "epistemic_level": "E2_corroborated" if has_public_proof else "E5_unknown"},
     ]
 
     return {
         "dimension_code": "D07",
         "title": "Diagnóstico Interno & Brand Reality Gap",
         "brand_reality_gap_table": gap_rows,
+        "brand_diagnostic_11_constructs": constructs_11,
         "coherence_conflict_detected": coherence_conflict,
     }
 

@@ -11,6 +11,7 @@ import logging
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from modules.prisma_engine.collectors.base import Collector, RawSignal, hash_author
+from modules.prisma_engine.corpus_auditor import classify_app_relevance
 
 logger = logging.getLogger("prisma.collectors.app_reviews")
 
@@ -25,36 +26,53 @@ class GooglePlayReviewsCollector(Collector):
         search_fn: Optional[Callable[..., List[Dict[str, Any]]]] = None,
         reviews_fn: Optional[Callable[..., Tuple[List[Dict[str, Any]], Any]]] = None,
         max_apps_per_query: int = 2,
+        b2b_only: bool = True,
+        include_adjacent: bool = False,
         **kwargs: Any,
     ):
         super().__init__(**kwargs)
         self._search_fn = search_fn
         self._reviews_fn = reviews_fn
         self.max_apps_per_query = max(1, int(max_apps_per_query))
+        self.b2b_only = bool(b2b_only)
+        self.include_adjacent = bool(include_adjacent)
 
-    def _resolve_app_ids(self, query: str) -> List[Tuple[str, str]]:
+    def _resolve_apps_with_meta(self, query: str) -> List[Tuple[str, str, Dict[str, Any]]]:
+        n_hits = max(self.max_apps_per_query * 4, 8) if self.b2b_only else self.max_apps_per_query
         try:
             if self._search_fn is not None:
-                hits = list(self._search_fn(query, lang="pt", country="br", n_hits=self.max_apps_per_query) or [])
+                hits = list(self._search_fn(query, lang="pt", country="br", n_hits=n_hits) or [])
             else:
                 from google_play_scraper import search  # type: ignore
 
-                hits = list(search(query, lang="pt", country="br", n_hits=self.max_apps_per_query) or [])
+                hits = list(search(query, lang="pt", country="br", n_hits=n_hits) or [])
         except Exception as exc:
             logger.debug("[app_reviews] search falhou em '%s': %s", query, exc)
             return []
 
-        apps: List[Tuple[str, str]] = []
+        apps: List[Tuple[str, str, Dict[str, Any]]] = []
         seen: set[str] = set()
         for h in hits:
             aid = str(h.get("appId") or "").strip()
             title = str(h.get("title") or aid).strip()
-            if aid and aid not in seen:
-                seen.add(aid)
-                apps.append((aid, title))
+            if not aid or aid in seen:
+                continue
+            genre_id = str(h.get("genreId") or h.get("genre") or "").strip()
+            rel = classify_app_relevance(app_id=aid, title=title, genre_id=genre_id, query=query)
+            tier = str(rel.get("relevance_tier") or "quarantine")
+            if self.b2b_only:
+                if tier in ("excluded", "quarantine"):
+                    continue
+                if tier == "adjacent_benchmark" and not self.include_adjacent:
+                    continue
+            seen.add(aid)
+            apps.append((aid, title, rel))
             if len(apps) >= self.max_apps_per_query:
                 break
         return apps
+
+    def _resolve_app_ids(self, query: str) -> List[Tuple[str, str]]:
+        return [(aid, title) for aid, title, _rel in self._resolve_apps_with_meta(query)]
 
     def _fetch_app_reviews(self, app_id: str, count_per_bucket: int, score_filter: Optional[int]) -> List[Dict[str, Any]]:
         try:
@@ -104,7 +122,7 @@ class GooglePlayReviewsCollector(Collector):
         limit: int,
         context: Optional[Dict[str, Any]] = None,
     ) -> Tuple[List[RawSignal], Optional[str]]:
-        apps = self._resolve_app_ids(query)
+        apps = self._resolve_apps_with_meta(query)
         if not apps:
             return [], "google_play_no_matching_apps"
 
@@ -120,7 +138,7 @@ class GooglePlayReviewsCollector(Collector):
             (5, max(4, per_app_target // 4)),
         ]
 
-        for app_id, app_title in apps:
+        for app_id, app_title, rel_info in apps:
             app_url = f"https://play.google.com/store/apps/details?id={app_id}"
             for score_filter, bucket_cnt in bucket_plan:
                 raw_revs = self._fetch_app_reviews(app_id, bucket_cnt, score_filter)
@@ -136,6 +154,7 @@ class GooglePlayReviewsCollector(Collector):
                     score = int(r.get("score") or score_filter or 3)
                     thumbs = int(r.get("thumbsUpCount") or 0)
                     ev_type = "objecao" if score <= 2 else ("dor" if score == 3 else "criterio")
+                    voc_hint = "insatisfacao" if score <= 2 else ("pos_compra" if score == 3 else "experiencia")
                     pub_at = str(r.get("at") or "")[:10] or None
                     eng = thumbs + (25 if score <= 3 else 15)
 
@@ -156,7 +175,15 @@ class GooglePlayReviewsCollector(Collector):
                             signal_class="buyer_review",
                             evidence_class="D_digital",
                             epistemic_level="E1_observed",
-                            meta={"rating": score, "app_id": app_id, "app_title": app_title},
+                            meta={
+                                "rating": score,
+                                "app_id": app_id,
+                                "app_title": app_title,
+                                "relevance_tier": rel_info.get("relevance_tier"),
+                                "b2b_category": rel_info.get("b2b_category"),
+                                "relevance_reason": rel_info.get("reason"),
+                                "voc_plane_hint": voc_hint,
+                            },
                         )
                     )
                     if len(signals) >= limit:

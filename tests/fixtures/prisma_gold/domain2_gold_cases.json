@@ -1,0 +1,35 @@
+{
+  "version": "prisma_2.1_gold_v1",
+  "app_reclassification_cases": [
+    {"app_id": "com.picpay", "title": "Banco PicPay: Cartão, Pix e +", "genre_id": "FINANCE", "expected_tier": "excluded"},
+    {"app_id": "com.asanayoga.asanarebel", "title": "Asana Rebel: Yoga e Fitness", "genre_id": "HEALTH_AND_FITNESS", "expected_tier": "excluded"},
+    {"app_id": "com.live.bling.android", "title": "Bling - Bate-papo por vídeo", "genre_id": "SOCIAL", "expected_tier": "excluded"},
+    {"app_id": "com.mercadolibre", "title": "Mercado Livre: Presentes Natal", "genre_id": "SHOPPING", "expected_tier": "quarantine"},
+    {"app_id": "com.whatsapp.w4b", "title": "WhatsApp Business", "genre_id": "COMMUNICATION", "expected_tier": "adjacent_benchmark"},
+    {"app_id": "com.mercadopago.wallet", "title": "Mercado Pago: Conta Digital", "genre_id": "FINANCE", "expected_tier": "adjacent_benchmark"},
+    {"app_id": "com.google.android.apps.docs.editors.sheets", "title": "Google Planilhas", "genre_id": "PRODUCTIVITY", "expected_tier": "adjacent_benchmark"},
+    {"app_id": "com.microsoft.office.excel", "title": "Microsoft Excel: Spreadsheets", "genre_id": "PRODUCTIVITY", "expected_tier": "adjacent_benchmark"},
+    {"app_id": "com.trello", "title": "Trello: organize o que quiser!", "genre_id": "PRODUCTIVITY", "expected_tier": "adjacent_benchmark"},
+    {"app_id": "br.com.uol.ps.pagvendas.gp", "title": "PagVendas: Tap, Vendas, Gestão", "genre_id": "BUSINESS", "expected_tier": "core_b2b"},
+    {"app_id": "com.organisyssoftware.bling", "title": "Bling!", "genre_id": "BUSINESS", "expected_tier": "core_b2b"},
+    {"app_id": "br.com.agendor", "title": "Agendor - CRM para Vendas", "genre_id": "BUSINESS", "expected_tier": "core_b2b"},
+    {"app_id": "br.com.omie", "title": "Omie", "genre_id": "BUSINESS", "expected_tier": "core_b2b"}
+  ],
+  "voc_plane_cases": [
+    {"platform": "google_play", "rating": 1, "evidence_type": "objecao", "text": "[WhatsApp Business · 1/5] Agora estao cobrando por lista de transmissao que antes era gratuita.", "expected_planes": ["pos_compra", "insatisfacao"], "must_not_be": "intencao_compra"},
+    {"platform": "google_play", "rating": 3, "evidence_type": "dor", "text": "[Trello · 3/5] Depois que atualizou mudou a versao anterior e a migracao da equipe travou.", "expected_planes": ["pos_compra"], "must_not_be": "intencao_compra"},
+    {"platform": "reclame_aqui", "rating": 1, "evidence_type": "objecao", "text": "Sistema trava na emissao de nota e suporte nao responde.", "expected_planes": ["insatisfacao"], "must_not_be": "intencao_compra"},
+    {"platform": "youtube", "rating": null, "evidence_type": "dor", "text": "Perdemos historico de vendas no WhatsApp e planilha nao aguenta mais.", "expected_planes": ["problema"], "must_not_be": "experiencia"},
+    {"platform": "youtube", "rating": null, "evidence_type": "desejo", "text": "Precisamos centralizar os pedidos e automatizar a rotina comercial.", "expected_planes": ["necessidade"], "must_not_be": "insatisfacao"},
+    {"platform": "google_play", "rating": 5, "evidence_type": "criterio", "text": "[Omie · 5/5] Muito bom e pratico, centralizou fluxo de caixa no dia a dia.", "expected_planes": ["experiencia"], "must_not_be": "insatisfacao"},
+    {"platform": "youtube", "rating": null, "evidence_type": "desejo", "text": "Estou comparando Bling vs Omie para substituir planilha da empresa.", "expected_planes": ["avaliacao_alternativas"], "must_not_be": "pos_compra"},
+    {"platform": "google_business", "rating": null, "evidence_type": "desejo", "text": "Quero contratar implantacao de CRM, quanto custa e qual melhor para PME?", "expected_planes": ["intencao_compra"], "must_not_be": "insatisfacao"},
+    {"platform": "youtube", "rating": null, "evidence_type": "objecao", "text": "Desisti de fechar contrato anual pelo custo de implantacao elevado.", "expected_planes": ["decisao_compra"], "must_not_be": "experiencia"}
+  ],
+  "objection_fact_vs_inference_cases": [
+    {"relevance_tier": "excluded", "platform": "google_play", "text": "PicPay travou", "expected_eligible": false, "expected_basis": "disqualified_tier", "expected_epistemic": "E5_unknown"},
+    {"relevance_tier": "adjacent_benchmark", "platform": "google_play", "text": "Trello sem relatorio gerencial", "expected_eligible": true, "expected_basis": "adjacent_benchmark_hypothesis", "expected_epistemic": "E3_inferred"},
+    {"relevance_tier": "core_b2b", "platform": "google_play", "text": "[Omie · 1/5] Sistema trava ao emitir boleto e suporte ruim", "expected_eligible": true, "expected_basis": "inferred_from_usage_friction", "expected_epistemic": "E3_inferred"},
+    {"relevance_tier": "core_b2b", "platform": "reclame_aqui", "text": "Nao quero contratar outro sistema caro sem garantir implantacao da equipe", "expected_eligible": true, "expected_basis": "direct_buying_objection", "expected_epistemic": "E1_observed"}
+  ]
+}
