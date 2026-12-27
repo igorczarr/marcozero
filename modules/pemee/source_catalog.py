@@ -201,6 +201,30 @@ SOURCE_CATALOG: Dict[str, SourceCatalogEntry] = {
         "Somente com contrato/autorizacao do cliente e pseudonimizacao LGPD.",
         ["crm", "vendas", "atendimento"],
     ),
+    "competitor_public_web": _s(
+        "competitor_public_web", "Site / Landing Page Publica de Concorrente", "competitive_web",
+        SourceAccessPolicy.AUTHORIZED_PUBLIC,
+        "Estrutura publica de posicionamento, ofertas, precos, promessas, CTAs, garantias e links de funil.",
+        "Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita.",
+        "Respeitar robots.txt e termos; proibido burlar login, paywall ou CAPTCHA (SCIP/LGPD).",
+        ["site", "landing_pages", "paginas_vendas", "checkout_publico", "vsl_lsl"],
+    ),
+    "authorized_funnel_material": _s(
+        "authorized_funnel_material", "Material de Funil Autorizado (E-mail/VSL/Anuncio Arquivado)", "funnel_material",
+        SourceAccessPolicy.FIRST_PARTY_CONSENT,
+        "Sequencias de e-mail, transcricoes de VSL/LSL, anuncios e materiais de funil fornecidos com autorizacao.",
+        "Material pode representar recorte temporal especifico; persistencia nao prova lucro ou conversao.",
+        "Somente com consentimento/origem licita registrada e pseudonimizacao LGPD quando aplicavel.",
+        ["emails_autorizados", "vsl_lsl", "anuncios", "paginas_vendas", "materiais_afiliados"],
+    ),
+    "primary_human_research": _s(
+        "primary_human_research", "Pesquisa Primaria Humana (Entrevistas/JTBD/Surveys/Win-Loss)", "primary_research",
+        SourceAccessPolicy.FIRST_PARTY_CONSENT,
+        "Motivacoes, gatilhos, objecoes, criterios de escolha e relatos reais de clientes/nao-clientes.",
+        "Suficiencia depende de poder de informacao ou tamanho/desenho amostral; nao generalizar alem do recorte.",
+        "Consentimento informado LGPD obrigatorio e pseudonimizacao de participantes.",
+        ["entrevistas", "pesquisa_quantitativa", "win_loss"],
+    ),
 }
 
 

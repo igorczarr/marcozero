@@ -15,6 +15,7 @@ if config.config_file_name is not None:
 from database.models import Base
 import database.research_core_models  # noqa: F401
 import database.research_core_decision_models  # noqa: F401
+import database.pemee_models  # noqa: F401
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

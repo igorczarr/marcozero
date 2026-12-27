@@ -36,6 +36,7 @@ def _create_test_schema():
         return "INTEGER"
 
     import database.marco_zero_models  # noqa: F401
+    import database.pemee_models  # noqa: F401
     import database.marco_zero_2_models  # noqa: F401
     import database.studio_v3_models  # noqa: F401
     import database.research_core_models  # noqa: F401
@@ -144,12 +145,15 @@ def _isolate_lake_and_caches(monkeypatch, tmp_path):
     from modules.persona_engine import niche_cache
     from modules.prisma_engine import lake, subniche_memory
     from modules.prisma_engine.collectors import base
+    from modules.prisma_ml import annotation_tool, swipe_profiler
     from modules.scale import pmf_survey
     from modules.triangulation import style_memory
     from routers import market_xray, public_simulator
 
     monkeypatch.setattr(lake, "DEFAULT_LAKE_DIR", tmp_path / "lake")
     monkeypatch.setattr(subniche_memory, "GOLD_LAKE_DIR", tmp_path / "lake" / "gold")
+    monkeypatch.setattr(swipe_profiler, "AUDIT_EXPORT_PATH", tmp_path / "swipe_profiles_audit_s3.json")
+    monkeypatch.setattr(annotation_tool, "DEFAULT_GOLD_DATASET_PATH", tmp_path / "lake" / "gold" / "classifier_annotations.jsonl")
     monkeypatch.setattr(niche_cache, "DEFAULT_CACHE_DIR", str(tmp_path / "niche_cache"))
     monkeypatch.setattr(base, "DEFAULT_COLLECTOR_CACHE_DIR", tmp_path / "collector_cache")
 

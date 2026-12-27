@@ -21,3 +21,11 @@ storage/rc_vault/
 *.avi
 *.mkv
 /prisma/
+
+# Runtime caches & local exports (nao versionar novos artefatos)
+storage/lake/_collector_cache/
+storage/lake/bronze/
+storage/lake/silver/
+storage/exports/
+storage/brand_assets/
+data/persona_niche_cache/

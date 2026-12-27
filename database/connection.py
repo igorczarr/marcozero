@@ -12,6 +12,7 @@ import database.copywriter_models  # noqa: F401 - registra tabelas Fase 3 (Copyw
 import database.marco_zero_2_models  # noqa: F401 - registra modelos canonicos 2.0 no Base.metadata
 import database.research_core_models  # noqa: F401 - registra Research Core v1.1 Parte 1
 import database.research_core_decision_models  # noqa: F401 - registra Research Core v1.1 Parte 2
+import database.pemee_models  # noqa: F401 - registra tabelas PEMEE Etapa 2 no Base.metadata
 
 # Carrega as variáveis ocultas do ficheiro .env
 load_dotenv()

@@ -26,6 +26,21 @@ from modules.pemee.method_library import (
     MethodDefinition,
     select_methods_for_question,
 )
+from modules.pemee.public_fetcher import (
+    BlockedCaptureError,
+    ExtractedFunnelSignals,
+    PublicFetchResult,
+    compute_content_sha256,
+    extract_funnel_signals,
+    fetch_public_url,
+)
+from modules.pemee.research_service import (
+    capture_public_funnel_url,
+    evaluate_project_research_gate,
+    ingest_manual_capture,
+    init_research_project,
+    render_research_audit_markdown,
+)
 from modules.pemee.schemas import (
     Claim,
     CodedObservation,
@@ -56,9 +71,12 @@ from modules.pemee.source_catalog import (
 
 __all__ = [
     "BLUEPRINT_DELIVERABLES",
+    "BlockedCaptureError",
     "EPISTEMIC_DISCLAIMER",
+    "ExtractedFunnelSignals",
     "KNOWLEDGE_BASES",
     "METHOD_LIBRARY",
+    "PublicFetchResult",
     "SOURCE_CATALOG",
     "SPECIALIST_ROLES",
     "Claim",
@@ -95,10 +113,18 @@ __all__ = [
     "StrategicOption",
     "StudyGateInput",
     "assert_source_allowed",
+    "capture_public_funnel_url",
+    "compute_content_sha256",
     "evaluate_execution_gate",
     "evaluate_modeling_gate",
+    "evaluate_project_research_gate",
     "evaluate_research_gate",
     "evaluate_study_gate",
+    "extract_funnel_signals",
+    "fetch_public_url",
+    "ingest_manual_capture",
+    "init_research_project",
     "list_funnel_audit_sources",
+    "render_research_audit_markdown",
     "select_methods_for_question",
 ]
