@@ -16,6 +16,7 @@ from modules.pemee.research_service import (
     render_research_audit_markdown,
 )
 from modules.pemee.schemas import ResearchCharter
+from modules.pemee.study_cli import dispatch_study_command, register_study_subcommands
 
 
 def _default_session_factory() -> Callable[[], Session]:
@@ -66,6 +67,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--tenant-id", type=int, required=True)
     p_rep.add_argument("--project-id", required=True)
     p_rep.add_argument("--out", default=None)
+
+    register_study_subcommands(sub)
 
     return parser
 
@@ -159,6 +162,10 @@ def main(
             else:
                 print(md)
             return 0
+
+        study_rc = dispatch_study_command(args, db, _print_json)
+        if study_rc is not None:
+            return study_rc
 
         return 1
     finally:

@@ -2,23 +2,25 @@
 <!-- Teto rigoroso: 40 linhas | Sobrescreva a cada handoff -->
 
 ## Foco Atual
-- **PEMEE Etapa 2** (`619e2d1`) commitada com higiene de testes/gitignore e **Piloto Real VRTICE (Passo 01)** executado com sucesso no **Neon PostgreSQL real** (`vrtice-piloto-2026`, `tenant_id=7`, `Gate Pesquisa = PASS`).
+- **PEMEE Etapa 3 concluida e auditada** em `vrtice-piloto-2026` no Neon (`fase21_pemee_study_engine_core (head)`, 15 tabelas `FORCE RLS` provadas). Rascunhos `01–03` gerados em `docs/pemee/piloto_vrtice/` com `Gate Estudo = FAIL` **intencional** (aguardando revisao humana via `review-claim`).
 
 ## Feito Nesta Sessao
-- Higiene concluida: `swipe_profiler.AUDIT_EXPORT_PATH` e `annotation_tool.DEFAULT_GOLD_DATASET_PATH` isolados em `tests/conftest.py`; caches/exports de `storage/` e `data/persona_niche_cache/` adicionados ao `.gitignore`; arquivos rastreados mutados restaurados.
-- `modules/pemee/research_service.py` (297 linhas) blindado contra `expire_on_commit` sob `FORCE ROW LEVEL SECURITY`.
-- Commit `619e2d1`: 14 arquivos explicitos da Etapa 2 + higiene (sem harness local).
-- Piloto real VRTICE (`vrtice-piloto-2026`, `tenant_id=7`) no Neon via `python -m modules.pemee.cli`:
-  - `6` fontes (`client_first_party_crm` #198 sem PII, 2 `sebrae`, 3 `competitor_public_web`: `Mkt4Sales`, `Demand Consultoria`, `MktPass`), `6` snapshots, `26` observacoes, `4` entradas em `competitors`, `5` ofertas, `5` criativos, `1` avaliacao `Gate Pesquisa = PASS`.
-  - **Deduplicacao SHA-256** provada em producao (`Mkt4Sales`: `deduplicated=true`, `observations_created=0`).
-  - **RLS real** provado com `SET LOCAL ROLE pemee_app_rw`: `tenant_id=7` le tudo; `tenant_id=999` le `0` nas 9 tabelas.
-  - Relatorio gerado: `docs/pemee/PILOTO_VRTICE_PESQUISA_AUDIT.md` (zero PII).
+- `git push origin main` publicou `619e2d1` e `009a4f4` (`8ca27e5..009a4f4`).
+- Saneados os 5 ruidos do Passo 01 em `public_fetcher.py` (282L) e `research_service.py` (285L) + limpeza cirurgica em `vrtice-piloto-2026` (sem tocar em `pemee_source_snapshots`).
+- Capturadas eticamente `b2bagency.com.br` e `markp.com.br` (`RC=0`, ambas eram paginas HTTP 200 publicas com `g-recaptcha` apenas em `<form>`).
+- Criados `database/pemee_study_models.py` e `alembic/versions/fase21_pemee_study_engine_core.py`, aplicada no Neon com prova real `pemee_app_rw` nas **15 tabelas** (`0` rows cross-tenant e cross-project).
+- Implementados `study_repository.py`, `study_coder.py`, `study_service.py` (258L), `study_audit.py`, `study_cli.py`, extensao em `schemas.py`/`cli.py`/`__init__.py` e `docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`.
+- Executado Passo 02 real no Neon: `auto-code` (57 codigos), `import-study` (2 segmentos, 2 JTBDs, 7 claims, 3 counterclaims), `evaluate-study-gate` (`FAIL`, `RC=2`, unicamente `critical_claims_human_reviewed=false` + warnings de 0 entrevistas), `render-deliverables` (`01–03` em `docs/pemee/piloto_vrtice/`).
+- Escrito `tests/test_pemee_study_engine_slice.py`; `docs/pemee/` inteiro varrido (0 PII, 0 segredos, 0 termo legado/`dossie`).
 
 ## Status de Verificacao
 - Ruff: `All checks passed!`
-- Pytest (`constitution`, `research_funnel_slice`, `prisma_retirement_isolation`): **17 passed**.
-- Neon `alembic current`: `fase20_pemee_research_funnel_core (head)`.
-- `database/swipe_profiles_audit_s3.json` e `storage/lake/gold/classifier_annotations.jsonl`: limpos.
+- Pytest (4 suites PEMEE/PRISMA): `21 passed`.
+- `agy-audit --changed --strict`: `ERRORS=0 | WARNS=1` (`database/pemee_models.py` com 311L).
+- Neon: `alembic current = fase21_pemee_study_engine_core (head)`; 15 tabelas com `RLS + FORCE RLS`.
+- `vrtice-piloto-2026`: `Gate Pesquisa = PASS` (8 fontes, 41 obs, 5 concorrentes B2B); `Gate Estudo = FAIL` (intencional, aguardando revisao humana).
 
 ## Proximo Passo Atomico
-- Iniciar **Etapa 3 do PEMEE (Motor de Estudo — Passo 02)** sobre `vrtice-piloto-2026`: corrigir ruido do extrator (fontes institucionais fora de `competitors`, nav/footer/preco truncado, `raw_text[:500]`) e construir `CodedObservation`, `Claim`/`Counterclaim`, `Segment`, `JobToBeDone`, `Gate Estudo` e entregaveis `01`–`03`.
+1. Voce revisar os 3 rascunhos em `docs/pemee/piloto_vrtice/` e rodar `review-claim` nas 5 claims criticas (so depois reavaliar `Gate Estudo`).
+2. Conduzir 3–5 entrevistas reais JTBD/Win-Loss (`docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`) e ingerir via `ingest-interview`.
+3. Planejar Etapa 4 (Modelagem — Passo 03, entregaveis 04–06) apos o `Gate Estudo` do piloto.

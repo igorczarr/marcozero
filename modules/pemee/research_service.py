@@ -11,39 +11,24 @@ from database.pemee_models import PemeeProject
 from modules.pemee.constitution import KnowledgeState, OfferPerformanceClass
 from modules.pemee.method_library import select_methods_for_question
 from modules.pemee.public_fetcher import (
-    PublicFetchResult,
-    compute_content_sha256,
-    extract_funnel_signals,
-    fetch_public_url,
+    PublicFetchResult, compute_content_sha256, extract_funnel_signals,
+    fetch_public_url, segment_raw_text,
 )
 from modules.pemee.repository import (
-    find_source_by_ref,
-    get_project,
-    save_creative_asset,
-    save_observation,
-    save_offer,
-    save_question,
-    save_snapshot_idempotent,
-    save_source,
-    upsert_competitor,
-    upsert_project,
+    find_source_by_ref, get_project, save_creative_asset, save_observation,
+    save_offer, save_question, save_snapshot_idempotent, save_source,
+    upsert_competitor, upsert_project,
 )
-from modules.pemee.research_audit import (
-    evaluate_project_research_gate,
-    render_research_audit_markdown,
-)
+from modules.pemee.research_audit import evaluate_project_research_gate, render_research_audit_markdown
 from modules.pemee.schemas import (
-    Competitor,
-    CreativeAsset,
-    Observation,
-    OfferRecord,
-    ResearchCharter,
-    ResearchProject,
-    ResearchQuestion,
-    SourceRecord,
-    SourceSnapshot,
+    Competitor, CreativeAsset, Observation, OfferRecord, ResearchCharter,
+    ResearchProject, ResearchQuestion, SourceRecord, SourceSnapshot,
 )
 from modules.pemee.source_catalog import assert_source_allowed
+
+_COMPETITIVE_SOURCE_CATEGORIES = frozenset({
+    "competitive_web", "offer_marketplace", "ads_creative", "funnel_material",
+})
 
 
 def _uid(prefix: str) -> str:
@@ -150,7 +135,8 @@ def capture_public_funnel_url(
     fetcher: Optional[Callable[[str], PublicFetchResult]] = None,
 ) -> Dict[str, Any]:
     project = _ensure_project_exists(db, tenant_id, project_id)
-    assert_source_allowed(catalog_source_id, commercial_use=True)
+    entry = assert_source_allowed(catalog_source_id, commercial_use=True)
+    is_competitive = entry.category in _COMPETITIVE_SOURCE_CATEGORIES
     result = (fetcher or fetch_public_url)(url)
     signals = extract_funnel_signals(result.raw_html, result.final_url)
     src_row = _get_or_create_source(
@@ -169,13 +155,15 @@ def capture_public_funnel_url(
         http_status=result.status_code, content_type=result.content_type,
         extracted_meta_json=signals.model_dump(),
     )
-    comp_name = (competitor_name or _infer_competitor_name(result.final_url)).strip()
-    comp_row = upsert_competitor(db, Competitor(
-        id=_uid("cmp"), tenant_id=tenant_id, project_id=project_id,
-        name=comp_name, category=project.category, website_url=result.final_url,
-        positioning_summary=signals.h1_headings[0] if signals.h1_headings else signals.meta_description,
-        pricing_summary="; ".join(signals.price_mentions[:5]), funnel_surfaces_audited=[surface],
-    ))
+    comp_id: Optional[str] = None
+    comp_name = (competitor_name or (_infer_competitor_name(result.final_url) if is_competitive else entry.name)).strip()
+    if is_competitive:
+        comp_id = upsert_competitor(db, Competitor(
+            id=_uid("cmp"), tenant_id=tenant_id, project_id=project_id,
+            name=comp_name, category=project.category, website_url=result.final_url,
+            positioning_summary=signals.h1_headings[0] if signals.h1_headings else signals.meta_description,
+            pricing_summary="; ".join(signals.price_mentions[:5]), funnel_surfaces_audited=[surface],
+        )).id
     obs_created, offer_id, asset_id = 0, None, None
     if created:
         for excerpt in signals.excerpt_candidates[:5]:
@@ -187,11 +175,11 @@ def capture_public_funnel_url(
                 knowledge_state=KnowledgeState.OBSERVED,
             ))
             obs_created += 1
-        if signals.h1_headings or signals.price_mentions or signals.guarantee_mentions:
+        if is_competitive and (signals.h1_headings or signals.price_mentions or signals.guarantee_mentions):
             offer_id = save_offer(
                 db, OfferRecord(
                     id=_uid("ofr"), tenant_id=tenant_id, project_id=project_id,
-                    competitor_id=comp_row.id,
+                    competitor_id=comp_id,
                     offer_name=(signals.title or f"Oferta observada - {comp_name}")[:240],
                     promise=signals.h1_headings[0] if signals.h1_headings else "",
                     price_structure="; ".join(signals.price_mentions[:5]),
@@ -201,10 +189,10 @@ def capture_public_funnel_url(
                 ),
                 source_snapshot_id=snap_row.id,
             ).id
-        if signals.h1_headings or signals.ctas:
+        if is_competitive and (signals.h1_headings or signals.ctas):
             asset_id = save_creative_asset(db, CreativeAsset(
                 id=_uid("crt"), tenant_id=tenant_id, project_id=project_id,
-                competitor_id=comp_row.id, offer_id=offer_id, source_snapshot_id=snap_row.id,
+                competitor_id=comp_id, offer_id=offer_id, source_snapshot_id=snap_row.id,
                 surface=surface, format_type="web_page",
                 hook=signals.h1_headings[0] if signals.h1_headings else "",
                 lead=signals.meta_description, cta=signals.ctas[0] if signals.ctas else "",
@@ -213,7 +201,7 @@ def capture_public_funnel_url(
     result_payload = {
         "source_id": src_row.id, "snapshot_id": snap_row.id, "deduplicated": not created,
         "content_hash": snap_row.content_hash, "observations_created": obs_created,
-        "competitor_id": comp_row.id, "offer_id": offer_id, "creative_asset_id": asset_id,
+        "competitor_id": comp_id, "offer_id": offer_id, "creative_asset_id": asset_id,
         "signals": signals.model_dump(),
     }
     db.commit()
@@ -250,7 +238,7 @@ def ingest_manual_capture(
         )).id
     obs_created, offer_id, asset_id = 0, None, None
     if created:
-        for block in (excerpts if excerpts is not None else [raw_text.strip()[:500]]):
+        for block in (excerpts if excerpts is not None else segment_raw_text(raw_text)):
             clean = block.strip()
             if not clean:
                 continue

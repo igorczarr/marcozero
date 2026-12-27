@@ -156,6 +156,7 @@ class PemeeObservation(Base):
     created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
 
     __table_args__ = (
+        UniqueConstraint("id", "tenant_id", "project_id", name="uq_pemee_observations_scope"),
         ForeignKeyConstraint(
             ["source_id", "tenant_id", "project_id"],
             ["pemee_sources.id", "pemee_sources.tenant_id", "pemee_sources.project_id"],

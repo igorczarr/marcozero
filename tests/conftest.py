@@ -37,6 +37,7 @@ def _create_test_schema():
 
     import database.marco_zero_models  # noqa: F401
     import database.pemee_models  # noqa: F401
+    import database.pemee_study_models  # noqa: F401
     import database.marco_zero_2_models  # noqa: F401
     import database.studio_v3_models  # noqa: F401
     import database.research_core_models  # noqa: F401

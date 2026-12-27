@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field, model_validator
 
 from modules.pemee.constitution import (
+    DeliverableId,
     KnowledgeState,
     OfferPerformanceClass,
     PemeeStep,
@@ -101,12 +102,17 @@ class CodedObservation(_ScopedEntity):
 
 
 class Claim(_ScopedEntity):
+    deliverable_id: DeliverableId = DeliverableId.CONSUMER_INTELLIGENCE
     statement: str = Field(..., min_length=5)
     knowledge_state: KnowledgeState
     supporting_observation_ids: List[str] = Field(default_factory=list)
     independent_source_ids: List[str] = Field(default_factory=list)
     limitations: str = ""
+    is_critical: bool = False
     human_reviewed: bool = False
+    reviewed_by: Optional[str] = None
+    reviewed_at: Optional[datetime] = None
+    review_notes: str = ""
 
     @model_validator(mode="after")
     def _enforce_epistemic_support(self) -> "Claim":
@@ -121,6 +127,8 @@ class Claim(_ScopedEntity):
                 raise ValueError(
                     "Claim 'corroborated' exige ao menos 2 fontes independentes."
                 )
+        if self.human_reviewed and not (self.reviewed_by or "").strip():
+            raise ValueError("Claim revisada por humano exige 'reviewed_by' preenchido.")
         return self
 
 
@@ -140,6 +148,7 @@ class Segment(_ScopedEntity):
     decision_unit_roles: List[str] = Field(default_factory=list)
     willingness_to_pay_notes: str = ""
     strategy_impact_note: str = ""
+    evidence_basis: str = "secondary_and_1p"
     limitations: str = ""
 
 

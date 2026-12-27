@@ -14,38 +14,31 @@
 | `sebrae` | https://sebraepr.com.br/impulsiona/pesquisa-maturidade-digital-dos-pequenos-negocios-2026/ | `authorized_public` | `a5ced26bc04acd19` | `general` | Recortes metodologicos variam por estudo; conferir data e universo. |
 | `competitor_public_web` | https://demandconsultoria.com.br/ | `authorized_public` | `60d4696cea77d3b8` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
 | `competitor_public_web` | https://mktpass.com/ | `authorized_public` | `b4e149a2678796df` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
+| `competitor_public_web` | https://b2bagency.com.br/ | `authorized_public` | `459963c7c14f197b` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
+| `competitor_public_web` | https://www.markp.com.br/ | `authorized_public` | `9fcc413abf64191b` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
 
 ## Concorrentes & Superficies Auditadas
+- **B2B Agency** — superficies: `site` | precos: R$ 4 mil; R$ 7 mil; R$ 10 mil; R$ 20 mil
 - **Demand Consultoria** — superficies: `site` | precos: n/d
-- **Mercado PME Brasil (Sebrae)** — superficies: `general` | precos: R$ 13,5
+- **MarkP** — superficies: `site` | precos: US$ 4; US$ 1
 - **Mkt4Sales** — superficies: `site` | precos: n/d
 - **MktPass** — superficies: `site` | precos: n/d
 
 ## Ofertas Observadas
-- **Operação digital está concentrada em apenas uma pessoa nos pequenos negócios, aponta pesquisa inédita | ASN Nacional - Agência Sebrae de Notícias** (`unknown_result`) — preco: n/d | garantia: n/d
 - **Mkt4Sales - Consultoria comercial em estratégia de vendas B2B** (`unknown_result`) — preco: n/d | garantia: n/d
-- **Pesquisa Pesquisa Maturidade Digital Dos Pequenos Negócios - 2026 | Sebrae/PR** (`unknown_result`) — preco: R$ 13,5 | garantia: n/d
 - **Consultoria de Marketing B2B e Geração de Demanda | Demand Consultoria** (`unknown_result`) — preco: n/d | garantia: n/d
 - **MktPass — Marketing inteligente para profissionais** (`unknown_result`) — preco: n/d | garantia: n/d
+- **B2B Agency | Marketing Digital B2B com foco em resultados** (`unknown_result`) — preco: R$ 4 mil; R$ 7 mil; R$ 10 mil; R$ 20 mil | garantia: n/d
+- **MarkP: Marketing e Geração de Leads para o Mercado de TI** (`unknown_result`) — preco: US$ 4; US$ 1 | garantia: n/d
 
 ## Criativos, Hooks & CTAs
-- [general/web_page] Hook: *Agência Sebrae de Notícias* | CTA: *Alto contraste* (`observed_format`)
 - [site/web_page] Hook: *Otimize processos e acelere suas vendas* | CTA: *Falar com especialista* (`observed_format`)
-- [general/web_page] Hook: *Pesquisa Maturidade Digital dos Pequenos Negócios – 2026* | CTA: *Enviar* (`observed_format`)
 - [site/web_page] Hook: *Atraia os clientes certos e transforme marketing em oportunidades.* | CTA: *Agendar Diagnóstico* (`observed_format`)
 - [site/web_page] Hook: *MktPass — Educação, tecnologia e marketing para acelerar negócios* | CTA: *n/d* (`observed_format`)
+- [site/web_page] Hook: *Agência de Marketing B2B e Industrial : transformamos indústrias em máquinas de vendas* | CTA: *Quero Gerar Mais Vendas B2B* (`observed_format`)
+- [site/web_page] Hook: *n/d* | CTA: *Campanha Vantagem em dobro MarkP!* (`observed_format`)
 
 ## Observacoes Rastreadas
-- `observed` [src_54344444b4774f84/snp_01a2bedaeed94d51]: Sintese factual interna (sem PII) extraida de ClientBriefing #198 do Tenant 7 (VRTICE).
-
-Identificacao do Negocio:
-- Marca: VRTICE (Vrtice Inteligencia & Tecnologia), segmento B2B de Consultoria & Servicos Especializados em Marketing e Gestao.
-- Tempo de mercado: 3-5 anos. Faixa de faturamento declarada: ate R$ 20.000/mes.
-- Ticket medio historico: R$ 500.
-
-Oferta Anterior (Baseline Interna):
-- Nome: Programa de Acompanhamento Estrategico.
-- Preco declarado: R$ 5.000 (alvo da nova consultoria PE
 - `observed` [src_e440c270e88f40f9/snp_a63295e66d4e4425]: Embora a presença online seja uma realidade para pequenos negócios, o desafio para o crescimento sustentável está agora na superação de gargalos operacionais e não apenas na adesão ao mercado digital. É o que revela a pesquisa inédita Radar Mercado Digital 2026, realizada pelo Sebrae em parceria com o E-Commerce Brasil, lançada nesta quarta-feira (29), durante o Fórum E-commerce Brasil, no Distrito Anhembi, em São Paulo (SP).
 - `observed` [src_e440c270e88f40f9/snp_a63295e66d4e4425]: De acordo com o estudo, que ouviu 3.081 empresários de todas as regiões do país, a operação do e-commerce dos pequenos negócios, compostos por micro e pequenas empresas (MPE) e pelos microempreendedores individuais (MEI), é realizada em grande parte por uma única pessoa (59,2%).
 - `observed` [src_e440c270e88f40f9/snp_a63295e66d4e4425]: Entre os MEI, o percentual alcança 76,2% e cai para 42,2% entre as microempresas (ME) , chegando a 28,9% se consideradas apenas as empresas de pequeno porte (EPP). Juntos, esses três segmentos reúnem 24 milhões de negócios e representam mais de 90% dos CNPJs ativos do Brasil.
@@ -56,7 +49,6 @@ Oferta Anterior (Baseline Interna):
 - `observed` [src_bfe9031662064266/snp_56f6fb77e54e41a8]: Somos uma consultoria de vendas especializada em implementação de Máquina de Vendas e estratégias Account Based Marketing (ABM) para empresas B2B de vendas complexas.
 - `observed` [src_bfe9031662064266/snp_56f6fb77e54e41a8]: Identificamos o perfil de cliente ideal, definimos a estratégia de prospecção, estruturamos o funil de vendas, criamos os conteúdos e cadências de abordagem comercial.
 - `observed` [src_bfe9031662064266/snp_56f6fb77e54e41a8]: Ajudamos na seleção e configuramos o melhor conjunto de tecnologias de marketing e vendas para otimizar a operação.
-- `observed` [src_7b31a3aa3eba4eaa/snp_ec0111fef87744f2]: Conteúdos Gratuitos Arquivos Artigos eBooks Guia de inovação Guia de Tendências IMPULSIONA Modelos de Documentos Planilhas Podcasts Vídeos Webstories Ver Todos
 - `observed` [src_7b31a3aa3eba4eaa/snp_ec0111fef87744f2]: Indicado para: Empresas de Pequeno Porte , Futuros empresários , Investidores , MEIs , Microempresas , Startups
 - `observed` [src_7b31a3aa3eba4eaa/snp_ec0111fef87744f2]: Temáticas: Comportamento Empreendedor , Empreendedorismo , Estratégias empresariais , Modelos de Negócios , Negócios , Pequenos Negócios
 - `observed` [src_7b31a3aa3eba4eaa/snp_ec0111fef87744f2]: Autor(es) da Publicação: Sebrae Nacional
@@ -70,3 +62,5 @@ Oferta Anterior (Baseline Interna):
 - `observed` [src_ff3759e8587440c3/snp_e2d9fd2e30e3468f]: Escola de Negócios: educação executiva, treinamentos online e imersões presenciais em Porto Alegre e São Paulo.
 - `observed` [src_ff3759e8587440c3/snp_e2d9fd2e30e3468f]: Consultoria Estratégica: marketing e performance para operações B2B, B2C e B2B2C.
 - `observed` [src_ff3759e8587440c3/snp_e2d9fd2e30e3468f]: Tecnologia & Growth: implementação de ecossistemas de IA e automação para vendas e atendimento.
+- `observed` [src_ff3759e8587440c3/snp_e2d9fd2e30e3468f]: Comunidade: networking de alto nível entre empresários e alunos.
+- `observed` [src_54344444b4774f84/snp_01a2bedaeed94d51]: Sintese factual interna (sem PII) extraida de ClientBriefing #198 do Tenant 7 (VRTICE).

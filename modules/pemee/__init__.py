@@ -33,6 +33,7 @@ from modules.pemee.public_fetcher import (
     compute_content_sha256,
     extract_funnel_signals,
     fetch_public_url,
+    segment_raw_text,
 )
 from modules.pemee.research_service import (
     capture_public_funnel_url,
@@ -40,6 +41,27 @@ from modules.pemee.research_service import (
     ingest_manual_capture,
     init_research_project,
     render_research_audit_markdown,
+)
+from modules.pemee.study_audit import (
+    evaluate_project_study_gate,
+    render_study_deliverables_markdown,
+)
+from modules.pemee.study_coder import (
+    analyze_claim_origin_independence,
+    auto_code_observation,
+    extract_root_domain,
+    resolve_independent_origin_key,
+)
+from modules.pemee.study_service import (
+    auto_code_project_observations,
+    import_study_payload,
+    ingest_interview_transcript,
+    register_claim,
+    register_counterclaim,
+    register_jtbd,
+    register_participant,
+    register_segment,
+    review_claim_human,
 )
 from modules.pemee.schemas import (
     Claim,
@@ -113,18 +135,34 @@ __all__ = [
     "StrategicOption",
     "StudyGateInput",
     "assert_source_allowed",
+    "auto_code_observation",
+    "auto_code_project_observations",
+    "analyze_claim_origin_independence",
     "capture_public_funnel_url",
     "compute_content_sha256",
     "evaluate_execution_gate",
     "evaluate_modeling_gate",
     "evaluate_project_research_gate",
+    "evaluate_project_study_gate",
     "evaluate_research_gate",
     "evaluate_study_gate",
     "extract_funnel_signals",
+    "extract_root_domain",
     "fetch_public_url",
+    "import_study_payload",
+    "ingest_interview_transcript",
     "ingest_manual_capture",
     "init_research_project",
     "list_funnel_audit_sources",
+    "register_claim",
+    "register_counterclaim",
+    "register_jtbd",
+    "register_participant",
+    "register_segment",
     "render_research_audit_markdown",
+    "render_study_deliverables_markdown",
+    "resolve_independent_origin_key",
+    "review_claim_human",
+    "segment_raw_text",
     "select_methods_for_question",
 ]

@@ -2,26 +2,24 @@
 <!-- Teto rigoroso: 70 linhas | Sem elogios vazios; atualize com sinais reais via handoff ou @project-pulse -->
 
 ## 1. Coerencia Produto x Codigo
-- O PEMEE saiu do papel e agora tem **inteligencia real rastreavel em producao no Neon** (`vrtice-piloto-2026`, `tenant_id=7`, `Gate Pesquisa = PASS`, RLS provado com `pemee_app_rw`, SHA-256 idempotente).
-- Evidencia competitiva real inicial (3 consultorias B2B BR): **nenhuma** expoe preco ou garantia publicamente; todas convertem via diagnostico/reuniao e WhatsApp (`Mkt4Sales`, `Demand Consultoria`, `MktPass`).
-- Evidencia institucional real (**Sebrae** Radar Mercado Digital 2026, `n = 3.081`): `59,2%` operam digital com 1 pessoa (`76,2%` MEI, `42,2%` ME, `28,9%` EPP); `78,8%` usam apenas 1–2 canais.
+- O PEMEE tem **Passo 01 saneado + Passo 02 deterministico funcionando em producao no Neon** (`vrtice-piloto-2026`, `tenant_id=7`, 15 tabelas `FORCE RLS`, 8 fontes, 41 observacoes, 57 codigos, 7 claims, 3 counterclaims).
+- Evidencia competitiva ampliada (**5 players B2B BR**: `Mkt4Sales`, `Demand Consultoria`, `MktPass`, `B2B Agency`, `MarkP`): **nenhum** exibe honorarios nem garantias publicas na homepage; todos convertem via diagnostico/contato/WhatsApp.
+- Convergencia `corroborated` (3–5 origens externas distintas): gargalo digital -> pipeline de vendas (Sebrae + 3 players B2B) e posicionamento *"maquina de vendas" / vendas complexas / ICP*.
 - PRISMA segue 100% isolado (`PRISMA_ENABLED=false`).
 
-## 2. Pontos Cegos & Riscos Silenciosos
-- **Ruido real no extrator HTML (`public_fetcher.py` / `research_service.py`):**
-  1. Fontes institucionais (`sebrae`) hoje criam registros em `pemee_competitors` / `pemee_offers` (`Mercado PME Brasil (Sebrae)`), poluindo analise competitiva.
-  2. Nav/footer (`Alto contraste`, `Enviar`, `Conteudos Gratuitos...`) vazam para `ctas` e `excerpt_candidates`.
-  3. Regex de preco truncou `R$ 13,5` (sem unidade `mil/milhoes/bilhoes`).
-  4. `detect_access_block` casa substring `g-recaptcha` em HTML inteiro, bloqueando sites normais com formulario de contato (`b2bagency.com.br`, `markp.com.br`).
-  5. `ingest_manual_capture` sem `excerpts` trunca `raw_text[:500]` na `Observation` (texto integral segue salvo em `pemee_source_snapshots.raw_text`).
-- **Infraestrutura do piloto:** `https://www.vrtice.com.br/` falhou resolucao DNS (`getaddrinfo failed`) — gap real antes de vender consultoria de R$ 10.000.
-- **Harness local fora do git:** `.antigravityignore`, `AGENTS.md`, `.agents/CLAUDE_FLASH_PROTOCOL.md`, `.agents/CODE_SKELETON.md` e `.agents/workflows/*` seguem apenas locais (nunca usar `git add .`).
+## 2. Pontos Cegos, Riscos & Armadilhas Tecnicas
+- **Falso sinal de preco desmascarado manualmente:** em `b2bagency.com.br`, `R$ 4 mil..R$ 20 mil/mes` era dropdown de **verba de marketing do lead** no formulario de contato (nao honorario); em `markp.com.br`, `US$ 4/US$ 1` era citacao ESG de Cornell em post de blog. Mantido como `counterclaim` explicito no piloto.
+- **Lacuna comercial critica:** `0` entrevistas primarias humanas (JTBD/Win-Loss) e `vrtice.com.br` fora do ar (DNS `getaddrinfo failed`). **Nenhum** dado de dor de compra, objecao ou disposicao a pagar **R$ 10.000** esta corroborado ainda.
+- **Descompasso de universo (Sebrae x B2B complexo):** o estudo Sebrae (`n=3.081`) pesa MEI/ME/EPP (76,2% MEI solo), enquanto Mkt4Sales/B2B Agency vendem para times comerciais complexos. Registrado como `counterclaim` `high`.
+- **Contratos automaticos:** todo `modules/pemee/*.py` deve ter `<= 300` linhas (maior hoje: `research_service.py` com 285L; `public_fetcher.py` 282L; `study_repository.py` 276L; `study_audit.py` 274L; `study_service.py` 258L). `database/pemee_models.py` esta em 311L (`SLOP-002` warn).
+- **Harness local fora do git:** `.antigravityignore`, `AGENTS.md`, `.agents/CLAUDE_FLASH_PROTOCOL.md`, `.agents/CODE_SKELETON.md`, `.agents/workflows/*` e `.agents/memory/NEXT_PROMPT.md` sao apenas locais (nunca usar `git add .`).
 - **Providers LLM:** `OPENAI_API_KEY` em `429` sem saldo; Gemini 3.5-lite oscila `503` em payloads >20KB.
 
 ## 3. Trade-offs & Dissonancias
-- Executar o piloto real via CLI **antes** de criar `/api/pemee/*` ou UI validou o core e revelou 5 defeitos reais de extracao em 5 minutos — sem custo de retrabalho em frontend.
-- `ClientBriefing #198` (R$ 5.000 autodeclarado, ticket medio R$ 500) ancora a transicao para R$ 10.000, mas **ainda faltam entrevistas independentes e win/loss real** de compradores.
+- Executar o Passo 02 100% deterministico (zero LLM) eliminou fragilidade de API e alucinacao de citacoes; o custo e curadoria humana/JSON explicita nas claims e counterclaims.
+- Permitir `Gate Estudo = PASS` sem entrevistas (com `warning` obrigatorio + banner `NAO CORROBORADO` em `01_consumer_intelligence.md`) cria risco psicologico de tratar `PASS` tecnico como validacao comercial — mitigado por manter a revisao humana obrigatoria (`FAIL` intencional no piloto real).
+- `ClientBriefing #198` (ticket historico R$ 500, programa anterior R$ 5.000 -> meta R$ 10.000) segue carimbado como autodeclaracao 1P (`client_first_party_crm`), incapaz de corroborar sozinho.
 
 ## 4. Alavancas 80/20
-- Na **Etapa 3**, antes de gerar prompts complexos: (a) limpar as 4 falhas de extracao acima + paginar/segmentar `raw_text` em `ingest_manual_capture`; (b) persistir `CodedObservation`, `Claim`/`Counterclaim`, `Segment`, `JobToBeDone` e `Gate Estudo` com **>= 2 fontes independentes** obrigatorias para `CORROBORATED`.
-- Corrigir o DNS de `vrtice.com.br` e coletar ao menos 3–5 entrevistas reais/win-loss antes de declarar qualquer tese comercial como corroborada.
+- **Antes de abrir Etapa 4 (Modelagem):** (1) corrigir DNS de `vrtice.com.br`; (2) realizar 3–5 entrevistas reais JTBD/Win-Loss usando `docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`; (3) revisar as 5 claims criticas via `review-claim`.
+- No extrator futuro, considerar excluir `<form>` e snippets de blog da lista de `price_mentions` para reduzir falsos positivos.
