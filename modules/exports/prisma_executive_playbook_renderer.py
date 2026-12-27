@@ -104,10 +104,24 @@ def build_positioning_matrix_svg() -> str:
     )
 
 
-def _format_module_7_markdown(m7: Dict[str, Any], swipe: Dict[str, Any]) -> str:
+def _format_module_7_markdown(
+    m7: Dict[str, Any],
+    swipe: Dict[str, Any],
+    *,
+    gate_level: str = "G1_EXPLORATORY",
+    has_class_b: bool = False,
+) -> str:
     parts = [
         "---",
         "## Módulo 7 — Central de Ativação Comercial & Copy Aplicável (Modelada no Swipe File)",
+    ]
+    gl_upper = str(gate_level or "G1_EXPLORATORY").upper()
+    if gl_upper in ("G0_BLOCKED", "G1_EXPLORATORY") or not (gl_upper == "G3_VALIDATED" and has_class_b):
+        parts.extend([
+            f"> **[BLOQUEIO COMERCIAL — {gl_upper}]** Este módulo reúne hipóteses criativas (`E4`/`E5`) para validação qualitativa. **NÃO veicular anúncios pagos nem escalar VSL/LSL** antes das entrevistas Classe A e dos 3–5 pilotos pagos Classe B.",
+            "",
+        ])
+    parts.extend([
         f"**Carta-Modelo Selecionada:** `{swipe.get('title')}` *({swipe.get('category')} · {swipe.get('author')})*",
         f"**Framework:** `{swipe.get('framework')}` · **Big Idea Base:** {swipe.get('reusable_big_idea')}",
         f"**Por que esta carta:** {m7.get('swipe_adaptation_rationale') or swipe.get('fit_reason')}",
@@ -125,7 +139,7 @@ def _format_module_7_markdown(m7: Dict[str, Any], swipe: Dict[str, Any]) -> str:
         "", "### 7.4 Oferta & Garantia de Escopo",
         str(m7.get("offer_and_guarantee_copy") or "-"),
         "",
-    ]
+    ])
     vsl = m7.get("vsl_script") or {}
     parts.extend([f"### 7.5 Roteiro de VSL — {vsl.get('title') or 'VRTICE'} ({vsl.get('estimated_minutes', 6)} min)"])
     for st in vsl.get("sections") or []:
@@ -176,7 +190,16 @@ def render_executive_playbook_md_and_pdf(
         elif mid == "M5":
             md_parts.extend(["*Fluxograma Canônico em 4 Fases (Método de Implantação Progressiva):*", svg_method, ""])
     md_parts.extend(["*Painel das Três Progressões Independentes:*", svg_prog, ""])
-    md_parts.append(_format_module_7_markdown(playbook.get("module_7") or {}, playbook.get("swipe_letter") or {}))
+    gate_lvl = str(quality_gate.get("gate_level") or "G1_EXPLORATORY")
+    has_class_b = bool(((quality_gate.get("three_progressions") or {}).get("commercial_validation") or {}).get("has_class_b"))
+    md_parts.append(
+        _format_module_7_markdown(
+            playbook.get("module_7") or {},
+            playbook.get("swipe_letter") or {},
+            gate_level=gate_lvl,
+            has_class_b=has_class_b,
+        )
+    )
 
     md_text = _scrub_exec("\n".join(md_parts))
     body_html = md_lib.markdown(md_text, extensions=["tables", "fenced_code"])
@@ -191,7 +214,7 @@ def render_executive_playbook_md_and_pdf(
         "h1,h2{color:#131E34;border-bottom:2px solid #C7A86F;padding-bottom:4px;margin-top:20px;page-break-after:avoid;}"
         "h3{color:#3E2B1D;margin-top:14px;page-break-after:avoid;}table{width:100%;border-collapse:collapse;margin:10px 0 16px 0;font-size:8pt;}"
         "th{background:#131E34;color:#EFEBE0;text-align:left;padding:6px;border:1px solid #3E2B1D;}td{padding:6px;border:1px solid #D9D2C4;vertical-align:top;}"
-        "tr:nth-child(even) td{background:#EFEBE0;}code{background:#EFEBE0;padding:1px 4px;border-radius:3px;}hr{border:none;border-top:1px solid #C7A86F;margin:16px 0;}</style></head><body>"
+        "tr:nth-child(even) td{background:#EFEBE0;}code{background:#EFEBE0;padding:1px 4px;border-radius:3px;}blockquote{background:#EFEBE0;border-left:4px solid #C7A86F;color:#3E2B1D;padding:8px 12px;margin:10px 0;}hr{border:none;border-top:1px solid #C7A86F;margin:16px 0;}</style></head><body>"
         f"<div class='cover'><div>{logo_html}<p style='color:#C7A86F;letter-spacing:0.18em;font-size:8.5pt;margin-top:26mm;'>MARCO ZERO · PLAYBOOK ESTRATÉGICO EXECUTIVO</p>"
         f"<h1 style='color:#FFFFFF;border:none;font-size:24pt;'>VRTICE · Arquitetura Operacional Assistida (#{study_id})</h1>"
         f"<p style='color:#EFEBE0;font-size:11pt;'>Peça 1 de 2 · Inteligência Aplicável + Central de Ativação Modelada no Swipe File</p></div>"

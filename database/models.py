@@ -1024,6 +1024,10 @@ class PersonaStudy(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     tenant_id = Column(Integer, ForeignKey('tenants.id', ondelete="CASCADE"), nullable=False, index=True)
+    project_id = Column(Integer, nullable=True, index=True)
+    __table_args__ = (
+        UniqueConstraint("id", "tenant_id", "project_id", name="uq_persona_studies_id_tenant_project"),
+    )
 
     # Configuração do estudo
     study_name = Column(String(255))                               # Nome descritivo (ex: "Estudo Q4 2026 - Marketing Digital")

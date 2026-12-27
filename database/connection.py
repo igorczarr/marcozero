@@ -10,6 +10,8 @@ import database.cost_models  # noqa: F401 - registra tabelas de unit economics e
 import database.growth_models  # noqa: F401 - registra tabelas P1 (Raio-X, Relatorios, WhatsApp, Parceiros)
 import database.copywriter_models  # noqa: F401 - registra tabelas Fase 3 (Copywriter Dedicado por Cliente)
 import database.marco_zero_2_models  # noqa: F401 - registra modelos canonicos 2.0 no Base.metadata
+import database.research_core_models  # noqa: F401 - registra Research Core v1.1 Parte 1
+import database.research_core_decision_models  # noqa: F401 - registra Research Core v1.1 Parte 2
 
 # Carrega as variáveis ocultas do ficheiro .env
 load_dotenv()

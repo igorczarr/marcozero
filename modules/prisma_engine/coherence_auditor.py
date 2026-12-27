@@ -24,7 +24,7 @@ def audit_cross_chapter_coherence(
     quality_gate: Optional[Dict[str, Any]] = None,
     corpus_manifest: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Executa 20 verificações determinísticas de coerência inter-capítulos sobre o livro PRISMA 2.4."""
+    """Executa 23 verificações determinísticas de coerência inter-capítulos sobre o livro PRISMA 2.4."""
     errors: List[Dict[str, str]] = []
     warnings: List[Dict[str, str]] = []
 
@@ -191,11 +191,38 @@ def audit_cross_chapter_coherence(
     if "migracao sem riscos" in all_book_text or ("garantir que a migracao" in all_book_text and "sem interrupcao" in all_book_text):
         errors.append(_issue("ABSOLUTE_ZERO_RISK_MIGRATION", "book", "Promessa absoluta de 'migracao sem riscos' ou 'sem interrupcao' proibida."))
 
+    # Check 21: Secoes redigidas em ingles (todo o corpo deve estar em PT-BR)
+    _en_sw = {"the", "this", "that", "with", "from", "which", "between", "their", "these", "must", "should", "addresses", "focusing", "through", "without", "while", "where", "however"}
+    _pt_sw = {"que", "para", "com", "uma", "dos", "das", "nao", "por", "mais", "como", "sobre", "entre", "pelo", "pela", "este", "esta", "sao", "em"}
+    for sec in sections:
+        sid = str(sec.get("section_id") or "section")
+        toks = re.findall(r"[a-z]{2,}", _norm(sec.get("content_markdown") or ""))
+        en_hits = sum(1 for t in toks if t in _en_sw)
+        pt_hits = sum(1 for t in toks if t in _pt_sw)
+        if en_hits >= 6 and en_hits > pt_hits:
+            errors.append(_issue("NON_PORTUGUESE_SECTION", sid, "Secao redigida majoritariamente em ingles; todo o corpo do estudo deve estar em PT-BR."))
+
+    # Check 22: Ataque direto a planilhas (proibido em M6 / Modulo 7 / livro)
+    for atk in ("pare de usar planilhas", "abandone as planilhas", "chega de planilhas", "fim das planilhas"):
+        if atk in all_book_text:
+            errors.append(_issue("ANTI_SPREADSHEET_ATTACK", "book", "Narrativa ataca planilhas diretamente; substitua por limites de escala sem atacar controles manuais."))
+            break
+
+    # Check 23: Cobertura rasa de findings em corpus grande (>=100 evidencias)
+    if len(ev_items) >= 100 and (len(findings) < 6 or len(f_ids) < 15):
+        errors.append(
+            _issue(
+                "SHALLOW_FINDINGS_COVERAGE",
+                "findings",
+                f"Cobertura rasa para corpus de {len(ev_items)} evidencias: {len(findings)} findings e {len(f_ids)} evidencias distintas (minimo exigido: >=6 findings e >=15 evidencias).",
+            )
+        )
+
     return {
         "passed": len(errors) == 0,
         "error_count": len(errors),
         "warning_count": len(warnings),
         "errors": errors,
         "warnings": warnings,
-        "checks_run": 20,
+        "checks_run": 23,
     }

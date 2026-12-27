@@ -1,7 +1,7 @@
 # PRISMA Research Core — Especificação Contratual v1.1 (Fase 1)
 
-**Status:** Revisão v1.1 (incorporando parecer de engenharia — aguarda aprovação antes da migration `fase19_research_core_evidence_layer`)  
-**Data:** 2026-12-18 · **Base de Código:** `cad1c7c` + Governança Determinística v2 (`GovernanceFactsRegistry`, `coherence_auditor` 16 checks)  
+**Status:** Aprovada (v1.1) — Etapas 1–2 em execução (`fase19_research_core_evidence_layer`)  
+**Data:** 2026-12-18 · **Base de Código:** `d25c6da` + PRISMA 2.4.1 (`GovernanceFactsRegistry` v2, `coherence_auditor` 23 checks)  
 **ADRs Vinculantes:** `ADR-01` (módulos coesos), `ADR-04` (paleta VRTICE, zero termos proibidos), `ADR-08` (Evidence Graph & Quality Gate G0–G3), `ADR-10` (separação Data Plane -> Analytical Intelligence -> Síntese & Revisão Independente), `ADR-11` (`GovernanceFactsRegistry` como fonte única da verdade).
 
 ---
@@ -254,7 +254,7 @@ CREATE TABLE rc_signal_adjudications (
 ```
 
 #### 5) `rc_claims` + Relação Canônica Única `rc_claim_evidence_units` (Invariante Física)
-Elimina a triplicação de relações: `rc_claim_evidence_units` é a **única associação** entre `rc_claims` e `rc_evidence_units` (`role IN ('support','counter')`), com exatamente 1 vínculo `is_primary = true` (quando definido) e `n_direct_sources` / `n_independence_groups` calculados por consulta/view (`vw_rc_claim_metrics`), nunca por contador solto sujeito a deriva.
+Elimina a triplicação de relações: `rc_claim_evidence_units` é a **única associação** entre `rc_claims` e `rc_evidence_units` (`role IN ('support','counter')`), com exatamente 1 vínculo `is_primary = true` (quando definido) e `n_direct_sources` / `n_independence_groups` calculados por consulta/view (`vw_rc_claim_metrics` criada `WITH (security_invoker = true)` para respeitar RLS sob `prisma_app_rw`), nunca por contador solto sujeito a deriva.
 ```sql
 CREATE TABLE rc_claims (
   id              SERIAL PRIMARY KEY,
@@ -460,7 +460,7 @@ sequenceDiagram
 | **M2 · Integridade de Filtragem** | **Não exige `excluded == 0`**: exige 100% de registros excluídos com `exclusion_reason` pré-registrado, contabilização transparente do denominador no `corpus_manifest` e zero alteração post-hoc de critério sem nova versão |
 | **M3 · Concentração & Independência** | Separa canal de coleta (`origin_class='primary_research'` pode ter >50% via entrevistas mantendo participantes independentes via `rc_independence_groups`) de viés de plataforma passiva (`market_scan` mantém trava anti-monocultura de fonte digital) |
 | **M4 · Directness & Corroboração** | `directness` (`direct_evidence\|indirect_proxy\|adjacent_benchmark`) desacoplado do nome da plataforma; `E2_corroborated` exige `>= 2` grupos independentes distintos com `directness='direct_evidence'` |
-| **M5 · Confiabilidade & Semântica** | `G2` exige `alpha >= 0.667` com `sample_sufficient=true` e 0 erros em `coherence_auditor` (16 checks) + `prisma-eval`; `G3` exige confiabilidade humana (`human_human`/`human_machine`, `alpha >= 0.80`) + revisão de citações limpa |
+| **M5 · Confiabilidade & Semântica** | `G2` exige `alpha >= 0.667` com `sample_sufficient=true` e 0 erros em `coherence_auditor` (23 checks) + `prisma-eval`; `G3` exige confiabilidade humana (`human_human`/`human_machine`, `alpha >= 0.80`) + revisão de citações limpa |
 | **M6 · Uso de Rótulos** | `Exploratório` = hipóteses/achados digitais ou `n` inicial; `Corroborado` = múltiplos grupos independentes diretos; **`Validado`** = exclusivamente após prova empírica (`rc_experiment_results.outcome='validated'` com `proof_evidence_unit_id` Classe A/B ou evidência primária suficiente — **1 entrevista real NÃO valida persona/preço/oferta**) |
 
 ### 6.2 Matriz Risco × Incerteza (P0.7)

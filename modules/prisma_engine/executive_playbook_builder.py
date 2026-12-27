@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import time
 from typing import Any, Dict, Optional, Sequence
+import unicodedata
 
 from openai import OpenAI
 
@@ -28,11 +29,17 @@ _EXEC_SYSTEM_PROMPT = (
     "- NUNCA use a palavra proibida 'doss...' ou 'dossiê'; use 'estudo' ou 'playbook'.\n"
     "- NUNCA invente percentuais, números de amostra, ticket validado ou resultados de clientes inexistentes.\n"
     "- NUNCA use citações de concorrentes (ex.: Total Soluções / Google Business E-016) como estudo de caso da VRTICE.\n"
+    "- NUNCA ataque planilhas (proibido 'pare de usar planilhas', 'abandone as planilhas', 'chega de planilhas').\n"
     "- Método canônico tem exatamente 4 Fases (1. Diagnóstico -> 2. 1 Processo Crítico -> 3. Expansão -> 4. Gestão); NUNCA cite 5 etapas ou Fase 5.\n"
     "- NUNCA prometa 'migração sem riscos', 'sem interrupção garantida' ou '48 horas'.\n"
     "- Diferencie com naturalidade o que já é sinal observado no mercado vs o que é hipótese para validar nos 3–5 pilotos pagos.\n"
     "- NUNCA copie métricas de auditoria cruas nem placeholders `{{gov:*}}` para o texto final.\n"
 )
+
+
+def _norm_swipe(text: Any) -> str:
+    s = unicodedata.normalize("NFKD", str(text or ""))
+    return "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
 
 
 def select_best_swipe_letter_for_study(
@@ -68,28 +75,43 @@ def select_best_swipe_letter_for_study(
             " ".join(str(f.get("statement") or "") for f in (findings or []) if isinstance(f, dict)),
         ]
     ).lower()
-    ctx_tokens = set(re.findall(r"[a-zà-ú0-9]{4,}", context_txt))
+    ctx_tokens = set(re.findall(r"[a-z0-9]{4,}", _norm_swipe(context_txt)))
     b2b_bonus_terms = (
         "decis", "gest", "controle", "risco", "prevenc", "estrutur", "processo",
         "negoci", "empres", "autoridade", "contraste", "metodo", "sistema", "dois homens",
     )
+    b2b_consultative_signals = (
+        "wall street journal", "economist", "rolls-royce", "ogilvy", "bob bly",
+        "american express", "b2b", "corporativ", "especificidade", "profissionais",
+        "decisoes", "dois homens", "branding", "estrateg",
+    )
+    off_model_terms = (
+        "dutch auction", "name your own price", "inventory liquidation", "liquidacao",
+        "empiricus", "renda fixa", "acoes", "dividendos", "cripto", "trader",
+        "sobrevivencialismo", "tabaco", "pesca", "carne", "grapefruit", "gourmet",
+        "medo", "promessa",
+    )
+    off_model_categories = ("medo", "promessa", "oferta", "carta de vendas", "sistema")
 
     best_entry: Dict[str, Any] = catalog[0]
-    best_score = -1.0
+    best_score = -1000.0
     for entry in catalog:
         if not isinstance(entry, dict):
             continue
-        hay = " ".join(
+        hay = _norm_swipe(" ".join(
             str(entry.get(k) or "")
             for k in ("title", "category", "niche", "framework", "big_idea", "reusable_big_idea", "unique_mechanism", "hook")
-        ).lower()
-        entry_tokens = set(re.findall(r"[a-zà-ú0-9]{4,}", hay))
+        ))
+        cat_norm = _norm_swipe(entry.get("category"))
+        entry_tokens = set(re.findall(r"[a-z0-9]{4,}", hay))
         overlap = len(ctx_tokens & entry_tokens)
         b2b_hits = sum(2.0 for t in b2b_bonus_terms if t in hay)
-        cat_bonus = 3.0 if "hall da fama" in str(entry.get("category") or "").lower() else 0.0
+        consult_hits = min(30.0, sum(6.0 for t in b2b_consultative_signals if t in hay))
+        off_penalty = -50.0 if (any(t in hay for t in off_model_terms) or cat_norm in off_model_categories or cat_norm.startswith("financas pessoais")) else 0.0
+        cat_bonus = 3.0 if "hall da fama" in cat_norm else 0.0
         curated_bonus = 2.0 if entry.get("has_curated_study") else 0.0
         stages_bonus = 1.5 if entry.get("framework_stages") else 0.0
-        score = overlap * 1.2 + b2b_hits + cat_bonus + curated_bonus + stages_bonus
+        score = overlap * 1.2 + b2b_hits + consult_hits + off_penalty + cat_bonus + curated_bonus + stages_bonus
         if score > best_score:
             best_score = score
             best_entry = entry
@@ -108,7 +130,7 @@ def select_best_swipe_letter_for_study(
         "unique_mechanism": best_entry.get("unique_mechanism") or "",
         "framework_stages": list(best_entry.get("framework_stages") or [])[:6],
         "key_lessons": list(best_entry.get("key_lessons") or [])[:5],
-        "fit_reason": f"Selecionada entre {len(catalog)} cartas curadas (score={best_score:.1f}) por alinhamento com contraste operacional, decisão B2B e prevenção de risco.",
+        "fit_reason": f"Selecionada entre {len(catalog)} cartas curadas (score={best_score:.1f}) por alinhamento B2B consultivo (autoridade, contraste operacional e prevenção de risco, excluindo leilão/urgência varejista).",
     }
 
 
@@ -219,8 +241,9 @@ def build_executive_playbook_content(
             '"ads_pack": [{"ad_id": str, "channel": str, "target_role": str, "hook": str, "primary_text": str, "cta": str, "primary_metric": str}]}\n'
             "Exigências:\n"
             "- 10 hooks (variando Inconsciente/Problema/Solução/Produto), 6 temas editoriais, 8 peças no calendário (4 semanas), 7 etapas na linha argumentativa, 5 anúncios B2B completos.\n"
-            "- O roteiro de VSL e a estrutura da LSL devem seguir explicitamente os estágios e a Big Idea da CARTA-MODELO DO SWIPE FILE adaptados à realidade de PMEs B2B.\n"
-            "- PROIBIDO inventar estudos de caso de terceiros como se fossem da VRTICE, prometer 'migração sem riscos' ou prometer prazo de '48h'.\n"
+            "- O roteiro de VSL deve ter parágrafos falados completos por seção (mínimo 40 palavras por bloco, nunca esqueletos de 1 linha), e a LSL deve seguir explicitamente os estágios e a Big Idea da CARTA-MODELO DO SWIPE FILE adaptados à realidade de PMEs B2B.\n"
+            "- Como o estudo está em gate exploratório (`G0_BLOCKED` ou `G1_EXPLORATORY`), trate toda a copy como hipótese para teste qualitativo pós-entrevistas Classe A e pilotos pagos Classe B.\n"
+            "- PROIBIDO atacar planilhas ('pare de usar planilhas', 'abandone as planilhas'), inventar estudos de caso de terceiros como se fossem da VRTICE, prometer 'migração sem riscos' ou prometer prazo de '48h'.\n"
             f"CARTA-MODELO DO SWIPE FILE:\n{json.dumps(swipe_letter, ensure_ascii=False)}\n\n"
             f"RESUMO MÓDULOS 1..6:\n{json.dumps(part1, ensure_ascii=False)[:10000]}"
         )

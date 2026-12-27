@@ -152,7 +152,7 @@ def test_auditor_16_checks_in_summary_and_decisions():
     }
     rep = audit_cross_chapter_coherence(out, BUNDLE, quality_gate=QG, corpus_manifest={"selected_by_platform": {"g2": 1}})
     codes = {e["code"] for e in rep["errors"]}
-    assert rep["checks_run"] == 20 and not rep["passed"]
+    assert rep["checks_run"] == 23 and not rep["passed"]
     assert {"GOVERNANCE_GATE_CLAIM_DIVERGENCE", "GOVERNANCE_SAMPLE_SIZE_DIVERGENCE", "VALIDATED_WITHOUT_PRIMARY_EVIDENCE"} <= codes
 
 
@@ -239,16 +239,68 @@ def test_swipe_selector_and_executive_renderer_svgs(monkeypatch):
 
     letter = select_best_swipe_letter_for_study({"oferta": "Arquitetura Operacional Assistida para PME", "dor_principal": "processos e risco"}, [{"statement": "controle operacional"}])
     assert letter.get("title") and letter.get("framework")
+    title_l = letter["title"].lower()
+    assert "dutch auction" not in title_l and "jay abraham" not in title_l and "empiricus" not in title_l
+    assert any(k in title_l for k in ("wall street journal", "rolls-royce", "economist", "bob bly", "american express"))
     monkeypatch.setattr(er, "_render_playwright_pdf_bytes", lambda html_doc: b"%PDF-exec")
+    pb_payload = {
+        "swipe_letter": letter,
+        "executive_summary": "Resumo executivo.",
+        "modules": [{"module_id": "M4", "title": "Concorrentes", "markdown": "Texto."}, {"module_id": "M5", "title": "Oferta", "markdown": "4 fases."}],
+        "module_7": {"hooks": [], "editorial_themes": [], "editorial_calendar_4_weeks": [], "argumentative_line": ["Passo 1"], "vsl_script": {"title": "V", "sections": []}, "lsl_blueprint": {}, "ads_pack": []},
+    }
     md, pdf = er.render_executive_playbook_md_and_pdf(
         study_id=299,
-        playbook={
-            "swipe_letter": letter,
-            "executive_summary": "Resumo executivo.",
-            "modules": [{"module_id": "M4", "title": "Concorrentes", "markdown": "Texto."}, {"module_id": "M5", "title": "Oferta", "markdown": "4 fases."}],
-            "module_7": {"hooks": [], "editorial_themes": [], "editorial_calendar_4_weeks": [], "argumentative_line": ["Passo 1"], "vsl_script": {"title": "V", "sections": []}, "lsl_blueprint": {}, "ads_pack": []},
-        },
-        quality_gate={"gate_level": "G1_EXPLORATORY", "three_progressions": {}},
+        playbook=pb_payload,
+        quality_gate={"gate_level": "G1_EXPLORATORY", "three_progressions": {"commercial_validation": {"has_class_b": False}}},
         corpus_manifest={"selected_by_platform": {"reclame_aqui": 12}},
     )
     assert md.count("<svg") == 3 and "dossiê" not in md.lower() and "dossie" not in md.lower() and pdf.startswith(b"%PDF")
+    assert "[BLOQUEIO COMERCIAL — G1_EXPLORATORY]" in md
+    md_g3, _ = er.render_executive_playbook_md_and_pdf(
+        study_id=299,
+        playbook=pb_payload,
+        quality_gate={"gate_level": "G3_VALIDATED", "three_progressions": {"commercial_validation": {"has_class_b": True}}},
+        corpus_manifest={"selected_by_platform": {"reclame_aqui": 12}},
+    )
+    assert "[BLOQUEIO COMERCIAL" not in md_g3
+
+
+def test_coherence_checks_21_to_23_language_spreadsheets_and_coverage():
+    big_bundle = {
+        "evidence_records": [
+            {"evidence_id": f"E-{i:03d}", "source_name": "reclame_aqui", "relevance_to_study": "DIRECT"}
+            for i in range(1, 106)
+        ]
+    }
+    shallow_out = {
+        "findings": [
+            {"finding_id": f"C-0{i}", "statement": "Achado.", "epistemic_class": "E1_OBSERVED", "evidence_ids": [f"E-00{i}"]}
+            for i in range(1, 5)
+        ],
+        "decisions": [],
+        "sections": [
+            {
+                "section_id": "S11",
+                "status": "READY",
+                "content_markdown": "This blueprint addresses the transition from informal management with their team and between these stages must focus on growth.",
+            },
+            {
+                "section_id": "S09",
+                "status": "READY",
+                "content_markdown": "Pare de usar planilhas soltas na sua operacao diaria.",
+            },
+        ],
+    }
+    rep = audit_cross_chapter_coherence(shallow_out, big_bundle, quality_gate=QG, corpus_manifest={"selected_by_platform": {"reclame_aqui": 105}})
+    codes = {e["code"] for e in rep["errors"]}
+    assert {"NON_PORTUGUESE_SECTION", "ANTI_SPREADSHEET_ATTACK", "SHALLOW_FINDINGS_COVERAGE"} <= codes
+
+    small_bundle = {"evidence_records": big_bundle["evidence_records"][:10]}
+    rep_small = audit_cross_chapter_coherence(
+        {"findings": shallow_out["findings"], "decisions": [], "sections": [{"section_id": "S09", "status": "READY", "content_markdown": "Texto em portugues sobre limites de escala."}]},
+        small_bundle,
+        quality_gate=QG,
+        corpus_manifest={"selected_by_platform": {"reclame_aqui": 10}},
+    )
+    assert "SHALLOW_FINDINGS_COVERAGE" not in {e["code"] for e in rep_small["errors"]}
