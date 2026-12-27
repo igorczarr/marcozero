@@ -3,8 +3,8 @@
 
 ## 1. Identidade e Tese do Produto
 - **Projeto:** orion-social-suite
-- **Nicho / Vertical:** Strategic Market Intelligence & Growth Engineering (PRISMA / Marco Zero — um produto VRTICE)
-- **Proposta de Valor Central:** PRISMA — Strategic Market Intelligence: departamento de inteligencia estrategica que investiga mercados, decodifica comportamentos, constroi conhecimento fundamentado no Evidence Graph e transforma evidencias em estrategias de crescimento.
+- **Nicho / Vertical:** Marketing Strategy, Copy & Growth Engineering (Marco Zero — um produto VRTICE; motor PRISMA aposentado/isolado via ADR-13)
+- **Proposta de Valor Central:** Marco Zero — plataforma estrategica de negocio, conteudo e copywriting (`Meu Negocio`, `Estudio`, `Olavo`, `Swipe File`, `Raio-X`, `Biblioteca`, `Consultoria`), operando sem dependencia do motor PRISMA (`PRISMA_ENABLED=false`).
 
 ## 2. Arquitetura Raiz
 - **Stack:** Python (PRISMA, DuckDB, Parquet, ChromaDB, Scrapers/Apify, Playwright) | Frontend Marco Zero (Next.js)
@@ -23,6 +23,7 @@
 - [ADR-10] **PRISMA 2.1 · Separacao Estrita Data Plane -> Analytical Intelligence -> AI Synthesis & Avaliacao Independente:** A IA sintetizadora nunca recebe registros brutos de 10k+ diretamente nem aprova seu proprio trabalho; consome apenas `StudyBundleV21` auditado e estratificado (com quarentena legal por fonte no `SOURCE_PERMISSION_REGISTRY`, filtro B2B 4 tiers, boilerplate/off-topic excluido e `E2_corroborated` exigindo `>= 2` fontes `DIRECT` fora de app reviews adjacentes), passa por Quality Gate nao-compensatorio (`G0–G3`) e é validada por suite deterministica (`prisma-eval`) + juiz semantico de modelo independente.
 - [ADR-11] **Governanca Deterministica v2 & Progressao Multidimensional:** alpha, `n` amostral, % por plataforma, gates, status de aprovacao e rotulos `Validado` sao fatos do `GovernanceFactsRegistry` (`governance_facts.py`); `normalize_sections_and_findings` aplica enforcement unico e `coherence_auditor` (20 checks) bloqueia divergencias, "4 fases" canonicas, rotulacao epistêmica em nível de plataforma, prova social de terceiros e promessa de "migracao sem riscos". `Validado` exige evidencia primaria Classe A/B e as progressões `Maturidade Metodologica`, `Validacao de Mercado` e `Validacao Comercial` são avaliadas de forma independente.
 - [ADR-12] **PRISMA 2.4 · Entrega em Duas Pecas & Separacao Cross-Geracao:** Toda entrega estrategica gera duas pecas distintas e coerentes com o mesmo Evidence Graph: (1) *Playbook Estrategico Executivo* (texto corrido nos 6 alvos + 3 SVGs nativos VRTICE + Modulo 7 com ganchos, calendario, VSL, LSL e anuncios modelados em carta real do `swipefile_catalog.json`) e (2) *Livro de Auditoria & Evidencias* (Tabela 0A exaustiva, 0C progressões, warnings `prisma-eval` explícitos, 20 checks e rastreabilidade). Sintese e revisao independente usam geracoes distintas de modelo.
+- [ADR-13] **Aposentadoria & Isolamento Nao-Destrutivo do PRISMA (`PRISMA_ENABLED=false`):** Motor PRISMA e Research Core (`modules/prisma_engine/`, `routers/prisma_*.py`, tabelas `rc_*`/`prisma_*` no Neon e componentes visuais `Prisma*` em `frontend/`) preservados intactos em disco/banco, porem **100% desativados por padrao** (`PRISMA_ENABLED=false`). Rotas `/api/prisma/*` e `/api/persona/*` nao sobem no `main.py`, endpoints legados de sugestoes/dossie retornam `410 Gone`, boot recovery nao roda, e o frontend nao exibe mencoes nem dispara chamadas ao PRISMA — com Estúdio/Olavo desbloqueados diretamente via Dados do Negocio (`Meu Negocio`).
 
 ## 4. Invariantes Inegociaveis
 - Fronteira fisica entre codigo-fonte e Data Lake/caches (isolados em `.antigravityignore`).

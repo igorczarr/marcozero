@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, Compass } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, ChevronUp, Compass } from "lucide-react";
 import { Badge, Panel, SectionHead } from "./ui";
 
 export interface UnifiedActionStep {
@@ -20,7 +20,40 @@ interface NextBusinessStepsCardProps {
 
 export function NextBusinessStepsCard({ steps }: NextBusinessStepsCardProps) {
   const completedCount = steps.filter((s) => s.done).length;
+  const allDone = steps.length > 0 && completedCount === steps.length;
+  const [expanded, setExpanded] = useState(false);
   const currentAction = steps.find((s) => !s.done) || steps[steps.length - 1];
+
+  if (allDone && !expanded) {
+    return (
+      <Panel variant="subtle" className="!py-4 !px-5 border border-[var(--mz-rule)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="w-7 h-7 rounded-full bg-[var(--mz-gold-soft)] text-[var(--mz-gold-text)] flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-bold text-[var(--mz-text)]">
+                Base inicial concluída ({completedCount}/{steps.length})
+              </p>
+              <p className="text-[11px] text-[var(--mz-muted)] truncate">
+                Estudo, página de links e ritmo semanal estruturados.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="mz-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
+          >
+            <span>Revisar etapas</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[var(--mz-gold-text)]" />
+          </button>
+        </div>
+      </Panel>
+    );
+  }
 
   return (
     <Panel variant="default">
@@ -29,25 +62,30 @@ export function NextBusinessStepsCard({ steps }: NextBusinessStepsCardProps) {
         title="Próximos Passos do Negócio"
         subtitle="Etapas principais para organizar seus estudos, sua página e seus conteúdos."
         right={
-          <Badge tone={completedCount === steps.length ? "gold" : "muted"}>
-            {completedCount} de {steps.length} concluídos
-          </Badge>
+          <div className="flex items-center gap-2">
+            <Badge tone={allDone ? "gold" : "muted"}>
+              {completedCount} de {steps.length} concluídos
+            </Badge>
+            {allDone && (
+              <button
+                type="button"
+                onClick={() => setExpanded(false)}
+                className="mz-btn-secondary inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold cursor-pointer"
+              >
+                <span>Recolher</span>
+                <ChevronUp className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         }
       />
 
-      {currentAction && (
+      {currentAction && !allDone && (
         <div className="p-5 rounded-2xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--mz-gold-text)]">
-                <Compass className="w-3 h-3" /> Prioridade Agora
-              </span>
-              {currentAction.done && (
-                <span className="text-[10px] text-[var(--mz-muted)]">
-                  · Etapas iniciais concluídas
-                </span>
-              )}
-            </div>
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--mz-gold-text)]">
+              <Compass className="w-3 h-3" /> Prioridade Agora
+            </span>
             <h3 className="font-abhaya text-xl sm:text-2xl font-bold text-[var(--mz-text)] leading-snug">
               {currentAction.title}
             </h3>

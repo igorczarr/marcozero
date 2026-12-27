@@ -81,7 +81,7 @@ export default function PlanHorizonsView({
           Comece por uma Meta, nunca por uma peça solta
         </h2>
         <p className="text-xs sm:text-sm text-[var(--mz-muted)] max-w-xl mx-auto">
-          Responda 5 perguntas rápidas para cruzar seu Estudo PRISMA com o Calendário Comercial e o Swipe File, gerando seu Plano de 12, 6, 3 e 1 mês.
+          Responda 5 perguntas rápidas para cruzar o DNA do seu Negócio com o Calendário Comercial e o Swipe File, gerando seu Plano de 12, 6, 3 e 1 mês.
         </p>
         <button
           type="button"
@@ -467,7 +467,7 @@ export default function PlanHorizonsView({
 
           <div className="space-y-2 pt-1">
             <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[var(--mz-muted)] block">
-              Category Entry Points (PRISMA) Ancorados no Plano:
+              Category Entry Points (Negócio) Ancorados no Plano:
             </span>
             <div className="space-y-1.5 max-h-56 overflow-y-auto custom-scrollbar pr-1">
               {(currentPlan.cep_targets || []).map((c) => (

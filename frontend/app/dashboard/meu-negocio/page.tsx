@@ -3,7 +3,7 @@ import { MeuNegocioTabs } from "@/components/dashboard/marco-zero/MeuNegocioTabs
 
 export const metadata = {
   title: "Meu Negócio",
-  description: "Execução por etapa, dossiê estratégico em 5 volumes, ativos e telemetria real.",
+  description: "Execução por etapa, estudo estratégico em 5 volumes, ativos e telemetria real.",
 };
 
 export default function BusinessMemoryPage() {

@@ -43,6 +43,11 @@ from routers.business_memory import (
 ROOT_DIR = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(autouse=True)
+def _enable_prisma_for_s0_legacy_suite(monkeypatch):
+    monkeypatch.setenv("PRISMA_ENABLED", "true")
+
+
 @pytest.fixture
 def db_session() -> Generator[Session, None, None]:
     Base.metadata.create_all(bind=engine, tables=[PrismaEvidence.__table__, PrismaCollectorRun.__table__])

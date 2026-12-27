@@ -30,5 +30,10 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "components/dashboard/prisma-complete/**",
+    "components/dashboard/marco-zero/PrismaStudyPanel.tsx",
+    "components/dashboard/marco-zero/PrismaSuggestionsBanner.tsx"
+  ]
 }

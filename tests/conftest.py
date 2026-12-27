@@ -38,6 +38,8 @@ def _create_test_schema():
     import database.marco_zero_models  # noqa: F401
     import database.marco_zero_2_models  # noqa: F401
     import database.studio_v3_models  # noqa: F401
+    import database.research_core_models  # noqa: F401
+    import database.research_core_decision_models  # noqa: F401
     from database.connection import SessionLocal, engine
     from database.models import Base
 
@@ -136,13 +138,28 @@ def _seed_isolated_library_and_checkup(session_factory) -> None:
 
 @pytest.fixture(autouse=True)
 def _isolate_lake_and_caches(monkeypatch, tmp_path):
-    """Redireciona Data Lake, snapshots Gold, cache de nicho e cache de coletores para um tmp_path por teste."""
+    """Redireciona Data Lake, snapshots Gold, caches e escritores em data/ para um tmp_path por teste."""
+    from modules.consultoria import cohort_store, meeting_store
+    from modules.conversion import attribution_loop, proof_vault
     from modules.persona_engine import niche_cache
     from modules.prisma_engine import lake, subniche_memory
     from modules.prisma_engine.collectors import base
+    from modules.scale import pmf_survey
+    from modules.triangulation import style_memory
+    from routers import market_xray, public_simulator
 
     monkeypatch.setattr(lake, "DEFAULT_LAKE_DIR", tmp_path / "lake")
     monkeypatch.setattr(subniche_memory, "GOLD_LAKE_DIR", tmp_path / "lake" / "gold")
     monkeypatch.setattr(niche_cache, "DEFAULT_CACHE_DIR", str(tmp_path / "niche_cache"))
     monkeypatch.setattr(base, "DEFAULT_COLLECTOR_CACHE_DIR", tmp_path / "collector_cache")
+
+    tmp_data = tmp_path / "data"
+    monkeypatch.setattr(cohort_store, "DEFAULT_COHORT_PATH", tmp_data / "consultoria_cohort" / "cohort_piloto.json")
+    monkeypatch.setattr(meeting_store, "MEETINGS_DIR", tmp_data / "consultoria_meetings")
+    monkeypatch.setattr(attribution_loop, "DEFAULT_OUTCOMES_DIR", str(tmp_data / "piece_outcomes"))
+    monkeypatch.setattr(proof_vault, "DEFAULT_VAULT_DIR", str(tmp_data / "proof_vault"))
+    monkeypatch.setattr(pmf_survey, "DEFAULT_PMF_PATH", str(tmp_data / "pmf_surveys" / "responses.json"))
+    monkeypatch.setattr(style_memory, "DEFAULT_MEMORY_DIR", str(tmp_data / "style_memory"))
+    monkeypatch.setattr(market_xray, "XRAY_LEADS_JSON", tmp_data / "leads" / "xray_leads.json")
+    monkeypatch.setattr(public_simulator, "LEADS_FILE_PATH", tmp_data / "leads" / "simulator_leads.json")
     yield

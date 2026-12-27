@@ -42,14 +42,11 @@ export function NorthStarAndDiffPanel() {
 
     Promise.allSettled([
       fetch(`${API_URL}/api/attribution/north-star`, { headers }),
-      fetch(`${API_URL}/api/prisma/studies/diff`, { headers }),
-    ]).then(async ([nsmRes, diffRes]) => {
+    ]).then(async ([nsmRes]) => {
       if (nsmRes.status === "fulfilled" && nsmRes.value.ok) {
         setNsm(await nsmRes.value.json());
       }
-      if (diffRes.status === "fulfilled" && diffRes.value.ok) {
-        setDiff(await diffRes.value.json());
-      }
+      setDiff(null);
     });
   }, [API_URL]);
 

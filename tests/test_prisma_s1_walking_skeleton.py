@@ -212,11 +212,12 @@ def _run_mocked_prisma_study(db_session: Session, tenant: Tenant) -> PersonaStud
     return study
 
 
-def test_s1_end_to_end_walking_skeleton(db_session: Session, s1_workspace):
+def test_s1_end_to_end_walking_skeleton(db_session: Session, s1_workspace, monkeypatch):
     """
     Executa o Walking Skeleton completo do S1 em um único workspace:
     PRISMA Shadow -> Claim Ledger -> Meu Negócio (`prisma_accepted`) -> Estúdio + Swipe Explicado -> Telemetria -> Confiança do Claim.
     """
+    monkeypatch.setenv("PRISMA_ENABLED", "true")
     user, tenant = s1_workspace
 
     # ------------------------------------------------------------------

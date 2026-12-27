@@ -557,7 +557,7 @@ export default function PlanWizardModal({
             <div className="space-y-5">
               <div>
                 <h3 className="font-abhaya text-2xl font-bold text-[var(--mz-text)]">
-                  5. Confira as Datas Comerciais do seu Nicho e os CEPs do PRISMA
+                  5. Confira as Datas Comerciais do seu Nicho e os CEPs do Negócio
                 </h3>
                 <p className="text-xs text-[var(--mz-muted)] mt-1">
                   Desmarque qualquer data que não faça sentido para a sua marca ou adicione seu próprio evento/lançamento.
@@ -634,7 +634,7 @@ export default function PlanWizardModal({
 
                 <div className="p-4 rounded-2xl bg-[var(--mz-surface)] border border-[var(--mz-rule)] space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--mz-gold-text)] block">
-                    Gatilhos de Situação (CEPs do PRISMA · {wizardContext?.ceps?.length || 0})
+                    Gatilhos de Situação (CEPs do Negócio · {wizardContext?.ceps?.length || 0})
                   </span>
                   {(wizardContext?.ceps || []).map((c) => (
                     <div

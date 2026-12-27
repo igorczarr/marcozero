@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useActiveClient } from "@/contexts/ActiveClientContext";
 import { apiFetch } from "./api";
+import { BrandHealthTwoLayerPanel } from "./BrandHealthTwoLayerPanel";
 import {
   Award,
   BarChart3,
@@ -258,6 +259,8 @@ export function ConversionLoopHub() {
           Voltar ao Estúdio
         </Link>
       </header>
+
+      <BrandHealthTwoLayerPanel />
 
       {/* Tabs do Hub */}
       <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] overflow-x-auto no-scrollbar w-fit max-w-full">

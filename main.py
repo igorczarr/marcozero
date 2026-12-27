@@ -13,14 +13,15 @@ from dotenv import load_dotenv
 load_dotenv()
 # 🛡️ Ajuste Sênior de PATH absoluto para evitar Crash no Render (ModuleNotFoundError)
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import text 
 from contextlib import asynccontextmanager
 
 # Imports Fundacionais do Banco de Dados
 from database.connection import init_db, engine
+from modules.prisma_engine.flags import is_prisma_enabled
 
 # 🔌 Importação de Todos os Módulos (A Arquitetura Desacoplada e Completa)
 from routers import (
@@ -61,6 +62,7 @@ from routers import (
     instagram,
     community,
     prisma_study,
+    prisma_research_core,
     copywriter_agent,
     conversion,
     scale,
@@ -95,16 +97,17 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         print(f"[INIT] Falha ao sincronizar tabelas/check-up: {e}")
 
-    try:
-        from modules.prisma_engine.queue_manager import recover_orphaned_prisma_studies
-        with SessionLocal() as prisma_db:
-            rec = recover_orphaned_prisma_studies(
-                prisma_db,
-                start_worker="PYTEST_CURRENT_TEST" not in os.environ,
-            )
-        print(f"[INIT] PRISMA boot recovery: {rec}")
-    except Exception as prisma_exc:
-        print(f"[INIT] Aviso na recuperacao de fila PRISMA: {prisma_exc}")
+    if is_prisma_enabled():
+        try:
+            from modules.prisma_engine.queue_manager import recover_orphaned_prisma_studies
+            with SessionLocal() as prisma_db:
+                rec = recover_orphaned_prisma_studies(
+                    prisma_db,
+                    start_worker="PYTEST_CURRENT_TEST" not in os.environ,
+                )
+            print(f"[INIT] PRISMA boot recovery: {rec}")
+        except Exception as prisma_exc:
+            print(f"[INIT] Aviso na recuperacao de fila PRISMA: {prisma_exc}")
 
     print("[INIT] Executando diagnostico de colunas no PostgreSQL da Nuvem...")
     try:
@@ -324,6 +327,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def _retired_prisma_endpoints_guard(request: Request, call_next):
+    if not is_prisma_enabled():
+        p = request.url.path
+        if p.startswith("/api/business-memory/prisma-suggestions") or p.startswith("/api/studio/dossier/prisma"):
+            return JSONResponse(status_code=410, content={"detail": "Módulo desativado."})
+    return await call_next(request)
+
+
 @app.exception_handler(Exception)
 async def _unhandled_exception_with_cors(request, exc):
     import logging
@@ -351,7 +363,8 @@ app.include_router(scout.router)      # Scout, Persona & Inteligência Competiti
 app.include_router(branding.router)   # Brand Equity (DNA da Marca)
 app.include_router(campaigns.router)  # Campanhas e Metas Institucionais
 app.include_router(campaign_architect.router) # Campaign Architect (Briefing e Campanhas)
-app.include_router(persona_engine.router) # Fachada depreciada RFC 8594 -> PRISMA v3
+if is_prisma_enabled():
+    app.include_router(persona_engine.router) # Fachada depreciada RFC 8594 -> PRISMA v3
 app.include_router(checkup.router)        # Check-up Honesto de Presença Digital (D1)
 
 # P0.5: Routers legados desativados por padrão em produção (ative via ENABLE_LEGACY_ROUTERS=true se necessário)
@@ -387,7 +400,9 @@ app.include_router(copilot_v2.router)       # Marco Zero 2.0: Copilot Contextual
 app.include_router(integrations.router)   # Marco Zero: Auditoria de Conexoes & Integracoes
 app.include_router(instagram.router)      # Marco Zero: Metricas & Sincronizacao Direta Apify
 app.include_router(community.router)      # Marco Zero: Comunidade Exclusiva & Market de Networking
-app.include_router(prisma_study.router)   # Marco Zero: Motor PRISMA (Inteligencia de Mercado e Diferenciacao)
+if is_prisma_enabled():
+    app.include_router(prisma_study.router)   # Marco Zero: Motor PRISMA (Inteligencia de Mercado e Diferenciacao)
+    app.include_router(prisma_research_core.router)  # PRISMA Research Core v1.1 (Etapa 3+: Ingestao Primaria & LGPD)
 app.include_router(copywriter_agent.router) # Marco Zero Fase 3: Copywriter Dedicado por Cliente
 app.include_router(conversion.router)     # Marco Zero: Conversao Pragmatica, Cofre de Provas & Relatorio Assinatura
 app.include_router(scale.router)          # Marco Zero: Modo Partner White-Label, PMF Sean Ellis & Benchmarks LGPD

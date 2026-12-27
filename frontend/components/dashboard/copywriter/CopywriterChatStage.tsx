@@ -152,7 +152,7 @@ export function CopywriterChatStage({
               Peças geradas dentro da realidade de {clientName} (Padrão Estúdio 50/50)
             </p>
             <p className="text-xs text-[var(--mz-muted)] leading-relaxed">
-              O agente já carregou o PRISMA, perfil do Instagram, Big Idea e memória de estilo. Escolha um
+              O agente já carregou o briefing do negócio, perfil do Instagram, Big Idea e memória de estilo. Escolha um
               atalho abaixo ou descreva a campanha/peça desejada:
             </p>
             <div className="grid grid-cols-1 gap-2">
@@ -405,7 +405,7 @@ export function CopywriterChatStage({
               handleSend();
             }
           }}
-          placeholder={`Peça um ${selectedFormat.toUpperCase()} para ${clientName} com base no PRISMA...`}
+          placeholder={`Peça um ${selectedFormat.toUpperCase()} para ${clientName} com base no briefing do negócio...`}
           className="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border border-[var(--mz-rule)] text-xs sm:text-sm text-[var(--mz-text)] focus:outline-none focus:border-[#C7A86F] resize-none"
         />
         <button

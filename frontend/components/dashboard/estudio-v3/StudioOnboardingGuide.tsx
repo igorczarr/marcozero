@@ -37,7 +37,7 @@ export default function StudioOnboardingGuide({
     {
       id: "step-plan",
       title: "1. Plano em 4 Horizontes",
-      desc: "Defina objetivo, cadência e ciclo comercial para gerar 12, 6, 3 e 1 mês ancorados no PRISMA.",
+      desc: "Defina objetivo, cadência e ciclo comercial para gerar 12, 6, 3 e 1 mês ancorados no seu negócio.",
       done: hasPlan,
       actionLabel: hasPlan ? "Ver Plano" : "Criar Plano",
       onAction: () => (hasPlan ? onNavigateTab("plan") : onOpenWizard()),

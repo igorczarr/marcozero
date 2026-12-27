@@ -33,6 +33,7 @@ from database.studio_v3_models import (
     StudioPlanItem,
 )
 from modules.billing.access import resolve_access
+from modules.prisma_engine.flags import is_prisma_enabled
 from modules.studio.calendar_engine import (
     add_months,
     build_commercial_calendar_window,
@@ -249,22 +250,31 @@ def extract_prisma_planning_inputs(
 ) -> Dict[str, Any]:
     """Carrega e valida todos os insumos do Estudo PRISMA necessários para o Motor de Planejamento."""
     gate_and_dna = extract_study_dna_and_gate(db, tenant, current_user)
+    prisma_active = is_prisma_enabled()
     if not gate_and_dna.get("prisma_ready"):
         msg = (
             (gate_and_dna.get("prerequisites") or {}).get("missing_message")
-            or "O Estudo PRISMA precisa estar concluído antes de gerar o planejamento estratégico."
+            or (
+                "Preencha os Dados do Negócio em 'Meu Negócio' antes de gerar o planejamento estratégico."
+                if not prisma_active
+                else "O Estudo PRISMA precisa estar concluído antes de gerar o planejamento estratégico."
+            )
         )
         raise PrismaPrerequisiteError(msg)
 
-    from modules.prisma_engine.claims import serialize_claims_for_study
-    from modules.prisma_engine.dossier_store import get_dossier_view, get_latest_dossier
-
-    latest_study = get_latest_dossier(db, tenant.id, only_completed=True)
     briefing = db.query(ClientBriefing).filter(ClientBriefing.tenant_id == tenant.id).first()
-    study_result = get_dossier_view(latest_study, version="v2") if latest_study else {}
     dna = dict(gate_and_dna["dna"])
-    if latest_study:
-        dna["_active_claims"] = serialize_claims_for_study(db, latest_study.id)
+    if prisma_active:
+        from modules.prisma_engine.claims import serialize_claims_for_study
+        from modules.prisma_engine.dossier_store import get_dossier_view, get_latest_dossier
+
+        latest_study = get_latest_dossier(db, tenant.id, only_completed=True)
+        study_result = get_dossier_view(latest_study, version="v2") if latest_study else {}
+        if latest_study:
+            dna["_active_claims"] = serialize_claims_for_study(db, latest_study.id)
+    else:
+        latest_study = None
+        study_result = {}
     b_summary = study_result.get("briefing_summary") or {}
 
     billing_subject = current_user

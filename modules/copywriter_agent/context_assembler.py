@@ -14,6 +14,7 @@ from database.models import BrandEquity, ClientBriefing, PersonaStudy, Tenant, U
 from database.studio_v3_models import StudioPlan
 from modules.conversion.attribution_loop import OutcomeStore
 from modules.prisma_engine.complete_study_adapter import build_prisma_complete_modules
+from modules.prisma_engine.flags import is_prisma_enabled
 from modules.prisma_engine.xray_validators import is_regulated_niche
 from modules.studio.instagram_analytics import build_deep_instagram_profile
 from modules.studio.live_metrics import compute_persona_performance_learnings
@@ -65,6 +66,24 @@ def _extract_ig_summary(db: Session, tenant: Tenant, user: Optional[User]) -> Di
 
 
 def _extract_prisma_summary(db: Session, tenant: Tenant) -> Dict[str, Any]:
+    if not is_prisma_enabled():
+        regulated = is_regulated_niche(tenant.niche or "", "")
+        return {
+            "has_study": False,
+            "study_id": None,
+            "macro_niche_slug": "",
+            "subniche_slug": "",
+            "subniche_name": tenant.niche or "",
+            "big_idea": "",
+            "unique_mechanism": "",
+            "commercial_bottleneck": "",
+            "ceps": [],
+            "competitors": [],
+            "voice_quotes": [],
+            "valid_evidence_codes": [],
+            "is_regulated": regulated,
+        }
+
     study = (
         db.query(PersonaStudy)
         .filter(PersonaStudy.tenant_id == tenant.id)
@@ -320,7 +339,7 @@ def assemble_client_context(
     context_hash = hashlib.sha256(system_prompt_prefix.encode("utf-8")).hexdigest()[:16]
 
     warnings: List[str] = []
-    if not prisma_data["has_study"]:
+    if is_prisma_enabled() and not prisma_data["has_study"]:
         warnings.append("Estudo PRISMA ainda não gerado para este cliente: execute na aba PRISMA para aprofundar provas e Big Idea.")
     if ig["sync_status"] != "synced":
         warnings.append("Perfil do Instagram ainda não sincronizado com dados reais da conta.")

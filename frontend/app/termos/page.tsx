@@ -13,7 +13,7 @@ const SECTIONS = [
     icon: FileText,
     title: "1. Objeto e Natureza da Plataforma",
     content:
-      "O Marco Zero é uma plataforma de inteligência estratégica, pesquisa de público por evidências públicas verificáveis (Motor PRISMA v3), monitoramento de mercado (Radar Vivo 24h e Radar Internacional) e estúdio de moldagem autoral sobre acervo de resposta direta (Swipe File). O software entrega inteligência, estruturação e rastreamento comercial; a execução final e a assinatura autoral permanecem sob controle e responsabilidade do cliente.",
+      "O Marco Zero é uma plataforma de inteligência estratégica, análise de mercado (Radar Vivo 24h e Radar Internacional) e estúdio de moldagem autoral sobre acervo de resposta direta (Swipe File). O software entrega inteligência, estruturação e rastreamento comercial; a execução final e a assinatura autoral permanecem sob controle e responsabilidade do cliente.",
   },
   {
     code: "02 · TESTE & GARANTIA",
@@ -34,7 +34,7 @@ const SECTIONS = [
     icon: Lock,
     title: "4. Governança de Fontes Públicas, Privacidade e LGPD",
     content:
-      "As pesquisas do Motor PRISMA v3 utilizam exclusivamente sinais públicos indexados e APIs oficiais/licenciadas, com remoção automática de dados pessoais identificáveis (nomes, perfis e e-mails) antes de qualquer armazenamento em cache de subnicho, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Todos os estudos, posicionamentos e estratégias do seu negócio ficam isolados por workspace (multi-tenant) e nunca são compartilhados com concorrentes.",
+      "As análises de mercado do Marco Zero utilizam exclusivamente sinais públicos indexados e APIs oficiais/licenciadas, com remoção automática de dados pessoais identificáveis (nomes, perfis e e-mails) antes de qualquer armazenamento, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Todos os estudos, posicionamentos e estratégias do seu negócio ficam isolados por workspace (multi-tenant) e nunca são compartilhados com concorrentes.",
   },
   {
     code: "05 · CONSELHOS & ÉTICA",

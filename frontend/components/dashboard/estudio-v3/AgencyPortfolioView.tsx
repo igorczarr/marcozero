@@ -342,7 +342,7 @@ export default function AgencyPortfolioView({
       if (!res.ok) {
         setFeedback({
           type: "err",
-          text: data.detail || "Não foi possível aplicar o modelo (verifique se o cliente já concluiu o PRISMA).",
+          text: data.detail || "Não foi possível aplicar o modelo (verifique se o cliente já preencheu os Dados do Negócio).",
         });
         return;
       }
@@ -841,7 +841,7 @@ export default function AgencyPortfolioView({
               Padronize Metodologias Entre Clientes
             </h3>
             <p className="text-xs sm:text-sm text-[var(--mz-muted)]">
-              Salve a calibragem de horizontes, cadência, mix Marca/Ativação e metas de um plano validado para aplicá-la em segundos a novos clientes da agência (adaptada automaticamente ao PRISMA e ao Swipe File de cada marca).
+              Salve a calibragem de horizontes, cadência, mix Marca/Ativação e metas de um plano validado para aplicá-la em segundos a novos clientes da agência (adaptada automaticamente ao DNA do Negócio e ao Swipe File de cada marca).
             </p>
           </div>
 

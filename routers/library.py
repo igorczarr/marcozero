@@ -300,13 +300,15 @@ def list_library_items(
 
     if tenant_id:
         try:
-            from modules.prisma_engine.swipe_selector import compute_library_study_fit
-            items_res = compute_library_study_fit(db, tenant_id=tenant_id, serialized_items=items_res)
-            if sort_by == "study_fit":
-                items_res.sort(
-                    key=lambda x: int((x.get("study_fit") or {}).get("fit_score_pct") or 0),
-                    reverse=True,
-                )
+            from modules.prisma_engine.flags import is_prisma_enabled
+            if is_prisma_enabled():
+                from modules.prisma_engine.swipe_selector import compute_library_study_fit
+                items_res = compute_library_study_fit(db, tenant_id=tenant_id, serialized_items=items_res)
+                if sort_by == "study_fit":
+                    items_res.sort(
+                        key=lambda x: int((x.get("study_fit") or {}).get("fit_score_pct") or 0),
+                        reverse=True,
+                    )
         except Exception:
             pass
 
@@ -368,10 +370,12 @@ def get_library_item_details(
     )
     if tenant_id:
         try:
-            from modules.prisma_engine.swipe_selector import compute_library_study_fit
-            enriched = compute_library_study_fit(db, tenant_id=tenant_id, serialized_items=[serialized])
-            if enriched:
-                serialized = enriched[0]
+            from modules.prisma_engine.flags import is_prisma_enabled
+            if is_prisma_enabled():
+                from modules.prisma_engine.swipe_selector import compute_library_study_fit
+                enriched = compute_library_study_fit(db, tenant_id=tenant_id, serialized_items=[serialized])
+                if enriched:
+                    serialized = enriched[0]
         except Exception:
             pass
     assets = (
@@ -538,8 +542,12 @@ def clone_library_item(
                 ),
             )
 
-    from modules.prisma_engine.claims import select_claims_for_studio_piece
-    cloned_claims = select_claims_for_studio_piece(db, tenant.id, pillar=item.category or "", topic_hint=item.title or "")
+    from modules.prisma_engine.flags import is_prisma_enabled
+    if is_prisma_enabled():
+        from modules.prisma_engine.claims import select_claims_for_studio_piece
+        cloned_claims = select_claims_for_studio_piece(db, tenant.id, pillar=item.category or "", topic_hint=item.title or "")
+    else:
+        cloned_claims = []
 
     created_id = None
     created_type = payload.destination_type

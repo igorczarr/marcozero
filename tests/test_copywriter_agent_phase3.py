@@ -5,6 +5,7 @@ import json
 import secrets
 from datetime import date, datetime, timedelta, timezone
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -25,6 +26,11 @@ def _make_client() -> TestClient:
     app = FastAPI()
     app.include_router(copywriter_router)
     return TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _enable_prisma_for_legacy_copywriter_suite(monkeypatch):
+    monkeypatch.setenv("PRISMA_ENABLED", "true")
 
 
 def _seed_workspace(db):

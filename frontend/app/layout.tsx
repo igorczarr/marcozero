@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     "Marco Zero",
     "Inteligência de Mercado",
     "Raio-X de Mercado",
-    "Motor PRISMA",
     "Swipe File",
     "Posicionamento Estratégico",
     "Resposta Direta",

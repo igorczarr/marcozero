@@ -15,7 +15,9 @@ database/chroma_db/
 output/
 data/prisma_lake/
 data/prisma_chroma/
+storage/rc_vault/
 *.mp4
 *.mov
 *.avi
 *.mkv
+/prisma/

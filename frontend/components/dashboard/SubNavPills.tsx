@@ -31,22 +31,15 @@ type PillarGroup = {
 
 const GROUPS: PillarGroup[] = [
   {
-    id: "prisma",
-    label: "PRISMA",
+    id: "negocio",
+    label: "Meu Negócio",
     matchPrefixes: [
-      "/dashboard/prisma",
       "/dashboard/meu-negocio",
-      "/dashboard/persona",
       "/dashboard/estrategia",
       "/dashboard/radar",
       "/dashboard/pagina",
     ],
     items: [
-      {
-        name: "Estudo PRISMA Completo",
-        href: "/dashboard/prisma",
-        icon: Layers,
-      },
       {
         name: "Dados do Negócio",
         href: "/dashboard/meu-negocio",
@@ -128,6 +121,9 @@ export function SubNavPills() {
   return (
     <div className="mz-shell pt-4">
       <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[var(--mz-subtle)] border border-[var(--mz-rule)] overflow-x-auto no-scrollbar max-w-full">
+        <span className="hidden sm:inline-flex items-center pl-3 pr-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--mz-gold-text)] border-r border-[var(--mz-rule)] shrink-0">
+          {activeGroup.label}
+        </span>
         {activeGroup.items.map((item) => {
           const Icon = item.icon;
           const isActive =

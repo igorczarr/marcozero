@@ -40,6 +40,8 @@ import LiveMetricsView from "@/components/dashboard/estudio-v3/LiveMetricsView";
 import ExportsAndApprovalsView from "@/components/dashboard/estudio-v3/ExportsAndApprovalsView";
 import AgencyPortfolioView from "@/components/dashboard/estudio-v3/AgencyPortfolioView";
 import StudioOnboardingGuide from "@/components/dashboard/estudio-v3/StudioOnboardingGuide";
+import { StudioDecisionContextRibbon } from "@/components/dashboard/estudio-v3/StudioDecisionContextRibbon";
+import type { BrandDecisionItem } from "@/components/dashboard/marco-zero/cockpit/types";
 import {
   AccessibleWorkspacesSummary,
   CalendarWindowResponse,
@@ -196,6 +198,7 @@ function StudioMarcoZeroV3App() {
   const initialPauta = searchParams.get("pauta") || "";
   const initialLetterId = searchParams.get("letter_id") || searchParams.get("ref_id") || "";
   const initialFormatParam = searchParams.get("format") || "";
+  const initialDecisionId = Number(searchParams.get("decision_id") || "") || null;
   const rawTabParam = searchParams.get("tab") || "";
 
   const resolvedInitialTab: StudioMainTab =
@@ -966,14 +969,14 @@ function StudioMarcoZeroV3App() {
               <Lock className="w-3 h-3" /> Protocolo de Integração Marco Zero
             </span>
             <h1 className="font-abhaya text-3xl sm:text-4xl font-bold text-[var(--mz-text)] leading-tight">
-              O Planejamento Estratégico nasce do seu Estudo PRISMA
+              O Planejamento Estratégico nasce dos Dados do seu Negócio
             </h1>
             <p className="text-xs sm:text-sm text-[var(--mz-muted)] leading-relaxed">
-              Para construir seus planos de <strong className="text-[var(--mz-text)]">12, 6, 3 e 1 mês</strong> cruzando CEPs reais, sazonalidade e as cartas clássicas do <strong className="text-[var(--mz-text)]">Swipe File</strong>, conclua as duas etapas abaixo:
+              Para construir seus planos de <strong className="text-[var(--mz-text)]">12, 6, 3 e 1 mês</strong> cruzando CEPs reais, sazonalidade e as cartas clássicas do <strong className="text-[var(--mz-text)]">Swipe File</strong>, preencha o diagnóstico inicial abaixo:
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 max-w-2xl">
             <div
               className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
                 prerequisites.form_completed
@@ -984,7 +987,7 @@ function StudioMarcoZeroV3App() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--mz-gold-text)]">
-                    PRÉ-REQUISITO 01
+                    PRÉ-REQUISITO ÚNICO
                   </span>
                   {prerequisites.form_completed ? (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
@@ -995,7 +998,7 @@ function StudioMarcoZeroV3App() {
                   )}
                 </div>
                 <h3 className="font-abhaya text-xl font-bold text-[var(--mz-text)]">
-                  Formulário de Diagnóstico do Negócio
+                  Diagnóstico &amp; Dados do Negócio
                 </h3>
                 <p className="text-xs text-[var(--mz-muted)] leading-relaxed">
                   Mapeia sua oferta, mecanismo único, concorrentes, inimigo em comum e voz da marca.
@@ -1005,45 +1008,7 @@ function StudioMarcoZeroV3App() {
                 href="/dashboard/meu-negocio"
                 className="mz-btn-primary px-4 py-2.5 text-xs font-bold inline-flex items-center justify-center gap-2"
               >
-                <span>{prerequisites.form_completed ? "Revisar em Meu Negócio" : "Preencher Formulário"}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div
-              className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
-                prerequisites.study_delivered
-                  ? "bg-emerald-500/5 border-emerald-500/30"
-                  : "bg-[var(--mz-subtle)] border-[var(--mz-rule)]"
-              }`}
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--mz-gold-text)]">
-                    PRÉ-REQUISITO 02
-                  </span>
-                  {prerequisites.study_delivered ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Entregue
-                    </span>
-                  ) : (
-                    <span className="text-[11px] font-semibold text-[var(--mz-muted)]">
-                      Status: {prerequisites.study_status === "not_started" ? "Não iniciado" : prerequisites.study_status}
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-abhaya text-xl font-bold text-[var(--mz-text)]">
-                  Estudo PRISMA (Persona, Mercado, Branding &amp; Estratégia)
-                </h3>
-                <p className="text-xs text-[var(--mz-muted)] leading-relaxed">
-                  Extrai os CEPs, dores reais (VoC), argumentos de Schwartz e territórios editoriais.
-                </p>
-              </div>
-              <Link
-                href="/dashboard/persona"
-                className="mz-btn-secondary px-4 py-2.5 text-xs font-bold inline-flex items-center justify-center gap-2"
-              >
-                <span>Gerar / Acompanhar Estudo PRISMA</span>
+                <span>{prerequisites.form_completed ? "Revisar em Meu Negócio" : "Preencher Dados do Negócio"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1126,15 +1091,16 @@ function StudioMarcoZeroV3App() {
         <div className="space-y-1.5 max-w-3xl">
           <div className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--mz-gold-text)]">
             <Compass className="w-3.5 h-3.5" />
-            ESTÚDIO MARCO ZERO V3 · PLANEJAMENTO EM 4 HORIZONTES, CALENDÁRIO E SWIPE FILE
+            ESTÚDIO MARCO ZERO · OLAVO 50/50 AUTORAL, 4 HORIZONTES &amp; SWIPE FILE
           </div>
           <h1 className="font-abhaya text-3xl sm:text-5xl font-bold text-[var(--mz-text)] tracking-tight leading-none">
             Estúdio Estratégico
           </h1>
           <p className="text-xs sm:text-sm text-[var(--mz-muted)] leading-relaxed">
-            Planeje em <strong className="text-[var(--mz-text)]">12, 6, 3 e 1 mês</strong> respeitando sazonalidade, ciclos de venda e CEPs do seu{" "}
-            <strong className="text-[var(--mz-text)]">Estudo PRISMA</strong>, produza peça por peça com o{" "}
-            <strong className="text-[var(--mz-text)]">Swipe File</strong> e valide o avanço pelas métricas reais.
+            Planeje em <strong className="text-[var(--mz-text)]">12, 6, 3 e 1 mês</strong>, escreva com o{" "}
+            <strong className="text-[var(--mz-text)]">Olavo 50/50</strong> combinando o DNA do seu{" "}
+            <strong className="text-[var(--mz-text)]">Negócio</strong> e o{" "}
+            <strong className="text-[var(--mz-text)]">Swipe File</strong>, e acompanhe a resposta real de cada peça.
           </p>
         </div>
 
@@ -1195,6 +1161,18 @@ function StudioMarcoZeroV3App() {
         </nav>
       </header>
 
+      <StudioDecisionContextRibbon
+        tenantId={selectedTenantId}
+        initialDecisionId={initialDecisionId}
+        onApplyDecisionToOlavo={(decision: BrandDecisionItem) => {
+          setPieceTitle(decision.title);
+          setPieceObjective(decision.objective || decision.success_criteria || "Gerar alcance qualificado e conversas comerciais");
+          setPieceRationale(decision.rationale || "");
+          setMainTab("production");
+          setProductionMode("standalone");
+        }}
+      />
+
       {/* GUIA RÁPIDO CONTEXTUAL NO PRODUTO (AUTÔNOMO VS. AGÊNCIA — FASE 8) */}
       {mainTab !== "agency" && (
         <StudioOnboardingGuide
@@ -1221,7 +1199,7 @@ function StudioMarcoZeroV3App() {
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[var(--mz-gold-text)]" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--mz-gold-text)]">
-                DNA DO ESTUDO PRISMA ({studyDna.brand_name} · {studyDna.niche}) — CONSULTAR PILARES
+                DNA DO NEGÓCIO ({studyDna.brand_name} · {studyDna.niche}) — CONSULTAR PILARES
               </span>
             </div>
             <button
@@ -1744,7 +1722,7 @@ function StudioMarcoZeroV3App() {
                             0{idx + 1} · {block.tag}
                           </span>
                           <span className="font-mono text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-[var(--mz-surface)] border border-[var(--mz-rule)] text-[var(--mz-gold-text)]">
-                            {isIdentity50 ? "Moldagem PRISMA" : "Estrutura Swipe File"}
+                            {isIdentity50 ? "Moldagem Editorial" : "Estrutura Swipe File"}
                           </span>
                         </div>
 

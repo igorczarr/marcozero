@@ -25,6 +25,7 @@ from modules.prisma_engine.dossier_store import (
     get_latest_dossier,
     get_latest_study_attempt,
 )
+from modules.prisma_engine.flags import is_prisma_enabled
 from modules.prisma_engine.provenance import (
     extract_non_default_business_profile,
     is_any_stock_string,
@@ -205,8 +206,9 @@ def extract_study_dna_and_gate(
         .filter(ClientBriefing.tenant_id == tenant.id)
         .first()
     )
-    latest_completed = get_latest_dossier(db, tenant.id, only_completed=True)
-    latest_attempt = get_latest_study_attempt(db, tenant.id)
+    prisma_active = is_prisma_enabled()
+    latest_completed = get_latest_dossier(db, tenant.id, only_completed=True) if prisma_active else None
+    latest_attempt = get_latest_study_attempt(db, tenant.id) if prisma_active else None
     latest_study = latest_completed or latest_attempt
     opportunities = (
         db.query(Opportunity)
@@ -299,23 +301,27 @@ def extract_study_dna_and_gate(
         )
     )
 
-    study_result = get_dossier_view(latest_completed, version="v2") if latest_completed else {}
-    study_status = (
-        latest_attempt.status
-        if (latest_attempt and latest_completed is None)
-        else ("complete" if latest_completed else "not_started")
-    )
-    study_delivered = bool(
-        (latest_completed is not None and bool(study_result))
-        or (
-            tenant.map_status == "ready"
-            and form_completed
-            and (tenant.falsa_crenca or tenant.transformacao_desejada)
+    if prisma_active:
+        study_result = get_dossier_view(latest_completed, version="v2") if latest_completed else {}
+        study_status = (
+            latest_attempt.status
+            if (latest_attempt and latest_completed is None)
+            else ("complete" if latest_completed else "not_started")
         )
-    )
-
-    # O Motor de Transposição (Swipe x PRISMA) exige que o Estudo PRISMA esteja pronto (form_completed + study_delivered)
-    prisma_ready = bool(form_completed and study_delivered)
+        study_delivered = bool(
+            (latest_completed is not None and bool(study_result))
+            or (
+                tenant.map_status == "ready"
+                and form_completed
+                and (tenant.falsa_crenca or tenant.transformacao_desejada)
+            )
+        )
+        prisma_ready = bool(form_completed and study_delivered)
+    else:
+        study_result = {}
+        study_status = "ready" if form_completed else "not_started"
+        study_delivered = bool(form_completed)
+        prisma_ready = bool(form_completed)
     studio_unlocked = bool(prisma_ready)
 
     # Extração estruturada dos 4 pilares (PRISMA + Briefing + Tenant) com Proveniência Explícita (B10)
@@ -681,9 +687,13 @@ def extract_study_dna_and_gate(
                 None
                 if prisma_ready
                 else (
-                    "Preencha o Formulário do Negócio em 'Meu Negócio' e conclua seu Estudo PRISMA (Persona, Mercado, Branding & Estratégia) para alimentar o Motor de Transposição e liberar o Estúdio."
-                    if not form_completed
-                    else "Seu Estudo PRISMA (Persona, Mercado, Branding & Estratégia) precisa estar pronto para alimentar a conversão das cartas do Swipe File e liberar o Estúdio."
+                    "Preencha os Dados do Negócio em 'Meu Negócio' para liberar o Estúdio e o Planejamento."
+                    if not prisma_active
+                    else (
+                        "Preencha o Formulário do Negócio em 'Meu Negócio' e conclua seu Estudo PRISMA (Persona, Mercado, Branding & Estratégia) para alimentar o Motor de Transposição e liberar o Estúdio."
+                        if not form_completed
+                        else "Seu Estudo PRISMA (Persona, Mercado, Branding & Estratégia) precisa estar pronto para alimentar a conversão das cartas do Swipe File e liberar o Estúdio."
+                    )
                 )
             ),
         },

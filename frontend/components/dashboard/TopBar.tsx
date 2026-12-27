@@ -27,6 +27,7 @@ import {
   UserSearch,
   Radar,
   Briefcase,
+  TrendingUp,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
@@ -143,22 +144,22 @@ export function TopBar() {
       badge: "Consultoria",
     },
     {
-      id: "nav-persona",
-      title: "PRISMA · Estudo Completo",
-      subtitle: "Pesquisa de Público, Mercado, Concorrentes, Posicionamento e Plano em 6 Módulos",
+      id: "nav-negocio",
+      title: "Meu Negócio · Briefing e Posicionamento",
+      subtitle: "Identidade da marca, oferta, público-alvo e configuração de canais",
       category: "Navegação",
       icon: UserSearch,
-      href: "/dashboard/prisma",
-      badge: "PRISMA",
+      href: "/dashboard/meu-negocio",
+      badge: "Meu Negócio",
     },
     {
-      id: "nav-copywriter",
-      title: "Copywriter · Agente por Cliente",
-      subtitle: "Espaço de criação por cliente com contexto do PRISMA, @Instagram e Swipe File",
+      id: "nav-resultados",
+      title: "Resultados & Provas",
+      subtitle: "Evolução da marca, atribuição comercial, metas Dual-Horizon e provas reais",
       category: "Navegação",
-      icon: PenTool,
-      href: "/dashboard/copywriter",
-      badge: "Copywriter",
+      icon: TrendingUp,
+      href: "/dashboard/resultados",
+      badge: "Resultados",
     },
     {
       id: "nav-comunidade",
@@ -171,8 +172,8 @@ export function TopBar() {
     },
     {
       id: "nav-studio",
-      title: "Estúdio de Conteúdo",
-      subtitle: "Escreva roteiros e legendas usando sua linha editorial e o Swipe File",
+      title: "Estúdio de Conteúdo · Olavo",
+      subtitle: "Crie roteiros e legendas 50/50 com o Olavo usando sua tese e o Swipe File",
       category: "Navegação",
       icon: PenTool,
       href: "/dashboard/conteudo",
@@ -404,23 +405,20 @@ export function TopBar() {
   const getSectionTitle = () => {
     if (pathname === "/dashboard") return "Início";
     if (
-      pathname.startsWith("/dashboard/prisma") ||
-      pathname.startsWith("/dashboard/persona") ||
       pathname.startsWith("/dashboard/radar") ||
       pathname.startsWith("/dashboard/meu-negocio") ||
       pathname.startsWith("/dashboard/estrategia") ||
       pathname.startsWith("/dashboard/pagina")
     ) {
-      return "PRISMA";
-    }
-    if (pathname.startsWith("/dashboard/copywriter") || pathname.startsWith("/dashboard/biblioteca")) {
-      return "Copywriter";
+      return "Meu Negócio";
     }
     if (
       pathname.startsWith("/dashboard/conteudo") ||
       pathname.startsWith("/dashboard/plano") ||
       pathname.startsWith("/dashboard/mapa") ||
-      pathname.startsWith("/dashboard/projetos")
+      pathname.startsWith("/dashboard/projetos") ||
+      pathname.startsWith("/dashboard/copywriter") ||
+      pathname.startsWith("/dashboard/biblioteca")
     ) {
       return "Plano & Calendário";
     }

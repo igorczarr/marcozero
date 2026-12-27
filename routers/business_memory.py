@@ -21,6 +21,7 @@ from database.models import (
 from database.checkup_models import CheckupSession, CheckupResult
 from modules.central import map_engine, plan_engine
 from modules.billing.access import require_feature, require_active_access
+from modules.prisma_engine.flags import is_prisma_enabled
 from modules.studio.instagram_analytics import resolve_authorized_tenant
 
 router = APIRouter(prefix="/api/business-memory", tags=["Memória Estratégica & Meu Negócio"], dependencies=[Depends(require_active_access)])
@@ -273,7 +274,11 @@ def get_business_memory(
         # Diagnóstico e Auditoria
         "diagnostic": diagnostic_summary,
         "strategic_map_summary": map_summary,
-        "prisma": __import__("modules.prisma_engine.suggestions", fromlist=["get_tenant_prisma_memory_status"]).get_tenant_prisma_memory_status(db, tenant),
+        "prisma": (
+            __import__("modules.prisma_engine.suggestions", fromlist=["get_tenant_prisma_memory_status"]).get_tenant_prisma_memory_status(db, tenant)
+            if __import__("modules.prisma_engine.flags", fromlist=["is_prisma_enabled"]).is_prisma_enabled()
+            else {"enabled": False, "status": "retired"}
+        ),
     }
 
 
@@ -1005,11 +1010,8 @@ def get_business_profile(
             import urllib.parse
             ig_pic = f"/api/instagram/avatar-proxy?url={urllib.parse.quote(ig_pic, safe='')}"
 
+    from modules.prisma_engine.flags import is_prisma_enabled
     from modules.prisma_engine.provenance import resolve_business_profile_with_provenance
-    from modules.prisma_engine.suggestions import (
-        get_tenant_prisma_memory_status,
-        list_prisma_suggestions,
-    )
 
     profile_values, profile_meta = resolve_business_profile_with_provenance(
         tenant=tenant,
@@ -1018,11 +1020,22 @@ def get_business_profile(
         linkpage_data=lp if isinstance(lp, dict) else {},
     )
 
+    if is_prisma_enabled():
+        from modules.prisma_engine.suggestions import (
+            get_tenant_prisma_memory_status,
+            list_prisma_suggestions,
+        )
+        prisma_status = get_tenant_prisma_memory_status(db, tenant)
+        prisma_sugs = list_prisma_suggestions(db, tenant.id, status_filter="pending")
+    else:
+        prisma_status = {"enabled": False, "status": "retired"}
+        prisma_sugs = []
+
     return {
         **profile_values,
         "business_profile_meta": profile_meta,
-        "prisma": get_tenant_prisma_memory_status(db, tenant),
-        "prisma_suggestions": list_prisma_suggestions(db, tenant.id, status_filter="pending"),
+        "prisma": prisma_status,
+        "prisma_suggestions": prisma_sugs,
         # Telemetria Real do Instagram
         "instagram_real": {
             "handle": ig_real.get("handle") or (f"@{clean_ig}" if clean_ig else ""),
@@ -1097,9 +1110,12 @@ def update_business_profile(
         tenant.niche = str(profile_dict["niche"]).strip()
         raw["niche"] = tenant.niche
     if (
-        _is_non_default("macro_niche_slug")
-        or _is_non_default("subniche_slug")
-        or _is_non_default("custom_niche_label")
+        is_prisma_enabled()
+        and (
+            _is_non_default("macro_niche_slug")
+            or _is_non_default("subniche_slug")
+            or _is_non_default("custom_niche_label")
+        )
     ):
         try:
             from modules.prisma_engine.subniche_memory import load_subniche_pre_study

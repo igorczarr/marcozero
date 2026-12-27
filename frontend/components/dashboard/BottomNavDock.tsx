@@ -29,15 +29,13 @@ const DOCK_ITEMS: DockItem[] = [
     matchPrefixes: ["/dashboard"],
   },
   {
-    id: "prisma",
-    label: "PRISMA",
-    title: "PRISMA · Briefing, Estudo Completo e Concorrentes",
-    href: "/dashboard/prisma",
+    id: "negocio",
+    label: "Meu Negócio",
+    title: "Meu Negócio · Briefing, Identidade e Página de Links",
+    href: "/dashboard/meu-negocio",
     icon: Layers,
     matchPrefixes: [
-      "/dashboard/prisma",
       "/dashboard/meu-negocio",
-      "/dashboard/persona",
       "/dashboard/estrategia",
       "/dashboard/radar",
       "/dashboard/pagina",
@@ -109,7 +107,7 @@ export function BottomNavDock() {
               className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-300 select-none cursor-pointer ${
                 active
                   ? "px-4 py-2 text-[#090909] font-bold"
-                  : "p-2.5 text-[#FAF8F4]/75 hover:text-[#FAF8F4] hover:bg-white/5 font-medium"
+                  : "p-2.5 sm:px-3.5 sm:py-2 text-[#FAF8F4]/75 hover:text-[#FAF8F4] hover:bg-white/5 font-medium"
               }`}
             >
               {active && (
@@ -124,8 +122,8 @@ export function BottomNavDock() {
                   active ? "text-[#090909] scale-105" : "text-[#C7A96F]/80"
                 }`}
               />
-              <AnimatePresence initial={false}>
-                {active && (
+              {active ? (
+                <AnimatePresence initial={false}>
                   <motion.span
                     initial={{ opacity: 0, width: 0, marginLeft: 0 }}
                     animate={{ opacity: 1, width: "auto", marginLeft: 8 }}
@@ -135,8 +133,12 @@ export function BottomNavDock() {
                   >
                     {item.label}
                   </motion.span>
-                )}
-              </AnimatePresence>
+                </AnimatePresence>
+              ) : (
+                <span className="hidden sm:inline text-xs tracking-wide whitespace-nowrap ml-2 pointer-events-none">
+                  {item.label}
+                </span>
+              )}
             </Link>
           );
         })}

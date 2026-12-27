@@ -35,10 +35,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { apiFetch } from "./api";
 import { useActiveClient } from "@/contexts/ActiveClientContext";
 import { EmptyState, shortDate } from "./ui";
-import { StudyFormModal } from "./StudyFormModal";
 import { LinkPageBriefingModal } from "./LinkPageBriefingModal";
-import { PrismaStudyPanel } from "./PrismaStudyPanel";
-import { PrismaSuggestionsBanner } from "./PrismaSuggestionsBanner";
+import { BrandIdentityCurationBanner } from "./BrandIdentityCurationBanner";
 
 type ActiveSection = "missoes" | "dossie" | "canais" | "ativos";
 type ChannelFilter = "instagram" | "linkpage" | "funil";
@@ -355,7 +353,6 @@ export function MeuNegocioTabs() {
 
   // Subfiltros
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
-  const [dossieSubView, setDossieSubView] = useState<"prisma" | "volumes">("prisma");
   const [activeVolumeRoman, setActiveVolumeRoman] = useState<string>("I");
   const [channelFilter, setChannelFilter] =
     useState<ChannelFilter>("instagram");
@@ -371,8 +368,7 @@ export function MeuNegocioTabs() {
   const [igPosts, setIgPosts] = useState<any[]>([]);
   const [lpData, setLpData] = useState<any>(null);
 
-  // Modais de Formulário (Estudo & Link Page)
-  const [studyModalOpen, setStudyModalOpen] = useState(false);
+  // Modal de Link Page
   const [linkPageModalOpen, setLinkPageModalOpen] = useState(false);
 
   // Estado da Missão em Evidência no Centro (e Semanas 1 a 4 na Barra Vertical)
@@ -397,7 +393,6 @@ export function MeuNegocioTabs() {
 
   useEffect(() => {
     const modal = searchParams?.get("modal");
-    if (modal === "estudo") setStudyModalOpen(true);
     if (modal === "linkpage") setLinkPageModalOpen(true);
   }, [searchParams]);
 
@@ -946,8 +941,7 @@ export function MeuNegocioTabs() {
         </div>
       </div>
 
-      {/* PROPOSTAS DO PRISMA PARA MEU NEGÓCIO */}
-      <PrismaSuggestionsBanner onUpdated={fetchAllData} />
+      <BrandIdentityCurationBanner onReviewed={fetchAllData} />
 
       {/* =====================================================================
           LINHA 2: MENU HORIZONTAL EM LINHA SEPARADA (IDÊNTICO À BIBLIOTECA)
@@ -1112,15 +1106,14 @@ export function MeuNegocioTabs() {
 
           {/* LADO DIREITO: BOTÕES DE FUNDAÇÃO */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setStudyModalOpen(true)}
+            <Link
+              href="/dashboard/configuracoes"
               className="mz-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0"
-              title="Preencher ou atualizar Formulário de Estudo"
+              title="Preencher ou atualizar Dados do Negócio"
             >
               <FileText className="w-3.5 h-3.5 text-[var(--mz-action-accent)]" />
-              <span>Estudo</span>
-            </button>
+              <span>Dados do Negócio</span>
+            </Link>
 
             <button
               type="button"
@@ -1788,49 +1781,24 @@ export function MeuNegocioTabs() {
         </div>
       ) : activeSection === "dossie" ? (
         /* =================================================================
-           SEÇÃO 2: DOSSIÊ ESTRATÉGICO · PRISMA & 5 VOLUMES (COCKPIT ZERO-SCROLL)
+           SEÇÃO 2: 5 VOLUMES ESTRATÉGICOS (COCKPIT ZERO-SCROLL)
            ================================================================= */
         <div className="flex-1 min-h-0 flex flex-col gap-2.5 items-stretch">
           <div className="flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[var(--mz-subtle)] border border-[var(--mz-rule-subtle)]">
-              <button
-                type="button"
-                onClick={() => setDossieSubView("prisma")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  dossieSubView === "prisma"
-                    ? "bg-[var(--mz-action-bg)] text-[var(--mz-action-text)] shadow-xs"
-                    : "text-[var(--mz-muted)] hover:text-[var(--mz-text)]"
-                }`}
-              >
-                Estudo de Público e Mercado (PRISMA)
-              </button>
-              <button
-                type="button"
-                onClick={() => setDossieSubView("volumes")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  dossieSubView === "volumes"
-                    ? "bg-[var(--mz-action-bg)] text-[var(--mz-action-text)] shadow-xs"
-                    : "text-[var(--mz-muted)] hover:text-[var(--mz-text)]"
-                }`}
-              >
-                5 Volumes do Negócio
-              </button>
+            <div className="px-3 py-1.5 rounded-full bg-[var(--mz-subtle)] border border-[var(--mz-rule-subtle)] text-xs font-semibold text-[var(--mz-text)]">
+              5 Volumes do Negócio
             </div>
 
-            <button
-              type="button"
-              onClick={() => setStudyModalOpen(true)}
+            <Link
+              href="/dashboard/configuracoes"
               className="mz-btn-secondary px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <FileText className="w-3.5 h-3.5 text-[var(--mz-gold-text)]" />
-              <span>Atualizar Questionário do Negócio</span>
-            </button>
+              <span>Atualizar Dados do Negócio</span>
+            </Link>
           </div>
 
-          {dossieSubView === "prisma" ? (
-            <PrismaStudyPanel onOpenBriefing={() => setStudyModalOpen(true)} />
-          ) : (
-            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+          <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
               {/* BARRA VERTICAL DOS 5 VOLUMES */}
               <aside className="lg:col-span-4 mz-stage p-4 flex flex-col justify-between min-h-0">
                 <div className="pb-2.5 border-b border-[var(--mz-rule-subtle)] flex items-center justify-between">
@@ -1886,14 +1854,13 @@ export function MeuNegocioTabs() {
                   })}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setStudyModalOpen(true)}
+                <Link
+                  href="/dashboard/configuracoes"
                   className="w-full mz-btn-secondary py-2 px-3 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
                 >
                   <FileText className="w-3.5 h-3.5 text-[var(--mz-gold-text)]" />
-                  <span>Atualizar Formulário de Estudo</span>
-                </button>
+                  <span>Atualizar Dados do Negócio</span>
+                </Link>
               </aside>
 
               {/* PALCO CENTRAL DO VOLUME EM EVIDÊNCIA */}
@@ -2009,8 +1976,7 @@ export function MeuNegocioTabs() {
                   </div>
                 </div>
               )}
-            </div>
-          )}
+          </div>
         </div>
       ) : activeSection === "canais" ? (
         /* =================================================================
@@ -2417,17 +2383,8 @@ export function MeuNegocioTabs() {
       )}
 
       {/* =====================================================================
-          MODAIS DE FORMULÁRIO (ESTUDO ESTRATÉGICO & BRIEFING LINK PAGE)
+          MODAL DE FORMULÁRIO (BRIEFING LINK PAGE)
           ===================================================================== */}
-      <StudyFormModal
-        isOpen={studyModalOpen}
-        onClose={() => setStudyModalOpen(false)}
-        onSuccess={(msg) => {
-          setStudyModalOpen(false);
-          setFeedbackBanner({ type: "success", text: msg });
-          fetchAllData();
-        }}
-      />
       <LinkPageBriefingModal
         isOpen={linkPageModalOpen}
         onClose={() => setLinkPageModalOpen(false)}

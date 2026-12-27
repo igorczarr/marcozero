@@ -14,6 +14,8 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import pytest
+
 
 from database.billing_models import AccountEntitlement
 from database.connection import SessionLocal, engine
@@ -71,6 +73,12 @@ from routers.prisma_study import (
     evaluate_study_brand_guard,
     evaluate_study_synthetic_persona_panel,
 )
+
+
+@pytest.fixture(autouse=True)
+def _enable_prisma_for_s6_legacy_suite(monkeypatch: pytest.MonkeyPatch):
+    """Opt-in PRISMA para validar o pipeline legado S6 mesmo com o modulo aposentado por default."""
+    monkeypatch.setenv("PRISMA_ENABLED", "true")
 
 
 class _DeterministicS6Collector(Collector):

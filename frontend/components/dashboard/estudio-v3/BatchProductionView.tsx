@@ -763,7 +763,7 @@ export default function BatchProductionView({
                               0{bIdx + 1} · {block.tag}
                             </span>
                             <span className="font-mono text-[9px] font-bold uppercase text-[var(--mz-gold-text)]">
-                              {isIdentity ? "Moldagem PRISMA" : "Estrutura Swipe File"}
+                              {isIdentity ? "Moldagem Editorial" : "Estrutura Swipe File"}
                             </span>
                           </div>
                           <textarea
@@ -780,7 +780,7 @@ export default function BatchProductionView({
                           {block.markers && block.markers.length > 0 && (
                             <details className="text-xs">
                               <summary className="font-mono text-[9.5px] font-bold uppercase text-[var(--mz-muted)] cursor-pointer inline-flex items-center gap-1">
-                                <Sliders className="w-3 h-3 text-[var(--mz-gold-text)]" /> Inserir elementos do PRISMA ({block.markers.length})
+                                <Sliders className="w-3 h-3 text-[var(--mz-gold-text)]" /> Inserir elementos do negócio ({block.markers.length})
                               </summary>
                               <div className="flex flex-wrap gap-1.5 mt-2">
                                 {block.markers.map((m, mIdx) => (

@@ -25,7 +25,6 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Panel, SectionHead, Badge, Skeleton } from "./ui";
-import { StudyFormModal } from "./StudyFormModal";
 import { LinkPageBriefingModal } from "./LinkPageBriefingModal";
 import { useBilling } from "@/components/dashboard/BillingGate";
 import { useActiveClient } from "@/contexts/ActiveClientContext";
@@ -55,7 +54,6 @@ export function StrategyHub() {
   const { activeTenantId } = useActiveClient();
   const [loading, setLoading] = useState(true);
 
-  const [studyModalOpen, setStudyModalOpen] = useState(false);
   const [linkPageModalOpen, setLinkPageModalOpen] = useState(false);
 
   const [evalFilter, setEvalFilter] = useState<EvalFilter>("instagram");
@@ -76,7 +74,6 @@ export function StrategyHub() {
 
   useEffect(() => {
     const modal = searchParams?.get("modal");
-    if (modal === "estudo") setStudyModalOpen(true);
     if (modal === "linkpage") setLinkPageModalOpen(true);
   }, [searchParams]);
 
@@ -435,18 +432,17 @@ export function StrategyHub() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setStudyModalOpen(true)}
+            <Link
+              href="/dashboard/configuracoes"
               className="mz-btn-primary inline-flex items-center gap-2.5 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
             >
               <FileText className="w-4 h-4 text-[var(--mz-action-accent)]" />
               <span>
                 {hasSubmittedStudyForm
-                  ? "Atualizar Questionário do Negócio"
-                  : "Preencher Questionário do Negócio"}
+                  ? "Atualizar Dados do Negócio"
+                  : "Preencher Dados do Negócio"}
               </span>
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -495,18 +491,17 @@ export function StrategyHub() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setStudyModalOpen(true)}
+            <Link
+              href="/dashboard/configuracoes"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mz-gold-text)] hover:text-[var(--mz-text)] transition-colors w-fit cursor-pointer"
             >
               <span>
                 {hasSubmittedStudyForm
-                  ? "Editar respostas do estudo"
-                  : "Preencher formulário agora"}
+                  ? "Editar dados do negócio"
+                  : "Preencher dados agora"}
               </span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
           </div>
 
           {/* Estação 02 */}
@@ -1036,15 +1031,14 @@ export function StrategyHub() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setStudyModalOpen(true)}
+            <Link
+              href="/dashboard/configuracoes"
               className="mz-btn-primary shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
             >
               <FileText className="w-4 h-4 text-[var(--mz-action-accent)]" />
-              <span>Preencher Formulário Agora</span>
+              <span>Preencher Dados Agora</span>
               <ArrowRight className="w-4 h-4 text-[var(--mz-action-accent)]" />
-            </button>
+            </Link>
           </div>
         ) : !hasCompletedStudy ? (
           <div className="py-10 px-7 rounded-[24px] bg-[var(--mz-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -1061,13 +1055,12 @@ export function StrategyHub() {
                 execução.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setStudyModalOpen(true)}
+            <Link
+              href="/dashboard/configuracoes"
               className="mz-btn-secondary shrink-0 px-5 py-2.5 text-xs font-semibold cursor-pointer"
             >
-              Revisar respostas enviadas
-            </button>
+              Revisar dados do negócio
+            </Link>
           </div>
         ) : (
           <div className="space-y-8">
@@ -1206,22 +1199,7 @@ export function StrategyHub() {
         )}
       </Panel>
 
-      {/* POPUP 1: FORMULÁRIO DE ESTUDO */}
-      <StudyFormModal
-        isOpen={studyModalOpen}
-        onClose={() => setStudyModalOpen(false)}
-        onSuccess={() => {
-          const updated = { ...(studyForm || {}), submitted: true };
-          setStudyForm(updated);
-          if (typeof window !== "undefined") {
-            localStorage.setItem(
-              "marco_zero_study_form_v1",
-              JSON.stringify(updated)
-            );
-          }
-          fetchAllBusinessData();
-        }}
-      />
+      {/* MODAL DE LINK PAGE */}
 
       {/* POPUP 2: BRIEFING & MATERIAIS DA LINK PAGE */}
       <LinkPageBriefingModal

@@ -289,7 +289,7 @@ export default function LiveMetricsView({
             </div>
             <div className="p-3 rounded-xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)]">
               <span className="font-mono text-[9px] uppercase text-[var(--mz-muted)] block">
-                CEPs Executados (PRISMA)
+                CEPs Executados (Negócio)
               </span>
               <span className="font-bold text-[var(--mz-gold-text)]">
                 {dashboard.cep_execution.executed_coverage_pct}% ({dashboard.cep_execution.covered_count} gatilhos ativos)

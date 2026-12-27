@@ -77,8 +77,7 @@ function MarketXRayContent() {
               01 · ZERO IMPROVISO
             </div>
             <p className="text-xs text-[#56463A] leading-relaxed">
-              Na plataforma completa, o Motor PRISMA v3 minera 9 fontes públicas ao vivo e ancora
-              cada tese em evidências clicáveis <code className="text-[#261810]">[E001]</code>.
+              Na plataforma completa, o Marco Zero cruza sinais públicos do setor e transforma o diagnóstico em plano executável.
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#3E2B1E]/12 space-y-1">

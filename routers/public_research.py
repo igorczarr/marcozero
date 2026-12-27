@@ -87,11 +87,13 @@ def get_public_research_report(slug: str, db: Session = Depends(get_db)):
 
     pre_study: Dict[str, Any] = {}
     try:
-        from modules.prisma_engine.subniche_memory import load_subniche_pre_study
+        from modules.prisma_engine.flags import is_prisma_enabled
+        if is_prisma_enabled():
+            from modules.prisma_engine.subniche_memory import load_subniche_pre_study
 
-        loaded = load_subniche_pre_study(db, subniche_slug=clean_slug)
-        if isinstance(loaded, dict):
-            pre_study = loaded
+            loaded = load_subniche_pre_study(db, subniche_slug=clean_slug)
+            if isinstance(loaded, dict):
+                pre_study = loaded
     except Exception:
         pre_study = {}
 

@@ -70,6 +70,12 @@ from routers.prisma_study import (
 )
 
 
+@pytest.fixture(autouse=True)
+def _enable_prisma_for_s3_legacy_suite(monkeypatch: pytest.MonkeyPatch):
+    """Opt-in PRISMA para validar o pipeline legado S3 mesmo com o modulo aposentado por default."""
+    monkeypatch.setenv("PRISMA_ENABLED", "true")
+
+
 def _odontologia_corpus() -> List[Dict[str, Any]]:
     base = [
         ("google_autocomplete", "demanda", "desejo", 'Como as pessoas buscam ativamente: "lente de contato dental sem desgaste dentário funciona"'),

@@ -11,6 +11,11 @@ from sqlalchemy.orm import Session
 # Janela oficial de retenção da projeção retrocompatível `project_to_v1` após a virada S8
 V1_COMPAT_RETENTION_RELEASES: int = 2
 
+
+def is_prisma_enabled() -> bool:
+    """Retorna True somente se PRISMA_ENABLED estiver explicitamente ativo no ambiente (aposentado por padrao)."""
+    return os.getenv("PRISMA_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+
 DEFAULT_FLAGS: Dict[str, bool] = {
     "PRISMA_V3_SHADOW": True,        # Executa Claim Ledger + Confidence Report sem quebrar consumidores v1
     "PRISMA_V3_COLLECTORS": True,    # Ativa os 9 coletores unificados + Data Lake Bronze/Silver + Chroma (S2)

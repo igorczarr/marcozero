@@ -274,7 +274,7 @@ def start_market_xray_job(req: MarketXRayRequest):
         _XRAY_JOBS[job_id] = {
             "job_id": job_id,
             "status": "running",
-            "stage": "Iniciando motores PRISMA…",
+            "stage": "Iniciando análise de mercado…",
             "pct": 5,
             "result": None,
             "error": None,

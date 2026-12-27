@@ -681,10 +681,10 @@ def apply_studio_template(
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=gate_and_dna["prerequisites"]["missing_message"]
-            or "Complete o Formulário do Negócio e aguarde a entrega do Estudo PRISMA para usar o Estúdio.",
+            or "Complete os Dados do Negócio em 'Meu Negócio' para liberar o Estúdio.",
         )
 
-    from modules.prisma_engine.claims import select_claims_for_studio_piece
+    from modules.prisma_engine.flags import is_prisma_enabled
     from modules.prisma_engine.swipe_selector import select_swipe
 
     dna = gate_and_dna["dna"]
@@ -699,12 +699,16 @@ def apply_studio_template(
     elif ranked_swipes:
         swipe_override = ranked_swipes[0]
 
-    tested_claims = select_claims_for_studio_piece(
-        db,
-        tenant.id,
-        pillar=payload.pillar,
-        topic_hint=payload.title,
-    )
+    if is_prisma_enabled():
+        from modules.prisma_engine.claims import select_claims_for_studio_piece
+        tested_claims = select_claims_for_studio_piece(
+            db,
+            tenant.id,
+            pillar=payload.pillar,
+            topic_hint=payload.title,
+        )
+    else:
+        tested_claims = []
 
     content_rendered = render_content_template_blocks(
         template_id=payload.content_template_id,
@@ -775,7 +779,7 @@ def mark_content_ready_and_watch(
     )
 
     from database.marco_zero_models import LibraryUsageRecord
-    from modules.prisma_engine.claims import select_claims_for_studio_piece
+    from modules.prisma_engine.flags import is_prisma_enabled
 
     linked_item = None
     if payload.plan_item_id is not None:
@@ -786,10 +790,15 @@ def mark_content_ready_and_watch(
             .first()
         )
 
+    fallback_claims = []
+    if is_prisma_enabled() and not (payload.claim_ids or (linked_item and linked_item.claim_ids)):
+        from modules.prisma_engine.claims import select_claims_for_studio_piece
+        fallback_claims = select_claims_for_studio_piece(db, tenant.id, pillar=payload.pillar, topic_hint=payload.title)
+
     resolved_claims = list(
         payload.claim_ids
         or (linked_item.claim_ids if linked_item and linked_item.claim_ids else [])
-        or select_claims_for_studio_piece(db, tenant.id, pillar=payload.pillar, topic_hint=payload.title)
+        or fallback_claims
     )
     resolved_cep = payload.cep_code or (linked_item.cep_code if linked_item else None)
     resolved_swipe_id = (

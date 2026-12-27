@@ -87,7 +87,7 @@ export function LiveContextDrawer({ context, loading }: LiveContextDrawerProps) 
       <div className="p-3 rounded-xl bg-[var(--mz-subtle)] border border-[var(--mz-rule)] space-y-1.5">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] font-bold uppercase text-[var(--mz-gold-text)]">
-            Estudo PRISMA
+            DNA do Negócio
           </span>
           <Layers className="w-3.5 h-3.5 text-[#C7A86F]" />
         </div>
@@ -100,10 +100,10 @@ export function LiveContextDrawer({ context, loading }: LiveContextDrawerProps) 
           </p>
         ) : (
           <Link
-            href="/dashboard/prisma"
+            href="/dashboard/meu-negocio"
             className="text-[11px] font-bold text-[var(--mz-gold-text)] underline block"
           >
-            Gerar Estudo PRISMA Completo
+            Completar Briefing do Negócio
           </Link>
         )}
         <p className="text-[10px] font-mono text-[var(--mz-muted)]">

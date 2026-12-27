@@ -269,33 +269,33 @@ export function SwipeDossierModal({
                   <div className="py-20 flex flex-col items-center justify-center gap-3">
                     <RotateCw className="w-6 h-6 text-[var(--mz-gold)] animate-spin" />
                     <p className="text-xs text-[var(--mz-muted)]">
-                      Consultando seu Estudo PRISMA (Mercado, Persona, Branding e Estratégia)...
+                      Consultando os dados do seu negócio (Mercado, Persona, Branding e Estratégia)...
                     </p>
                   </div>
                 ) : !transposition || !transposition.prisma_ready ? (
-                  /* GATE DO ESTUDO PRISMA: EXIGE QUE O ESTUDO PRISMA ESTEJA PRONTO */
+                  /* GATE DE BRIEFING DO NEGOCIO */
                   <div className="p-8 rounded-3xl bg-[var(--mz-card)] border-2 border-[var(--mz-gold)]/45 space-y-6 max-w-4xl">
                     <div className="space-y-2">
                       <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--mz-gold)]/15 border border-[var(--mz-gold)]/35 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--mz-gold-text)]">
-                        <Lock className="w-3 h-3" /> Pré-Requisito · Motor Alimentado pelo Estudo PRISMA
+                        <Lock className="w-3 h-3" /> Pré-Requisito · Dados do Negócio
                       </span>
                       <h4 className="font-abhaya text-3xl font-bold text-[var(--mz-text)] leading-tight">
-                        O Estudo PRISMA deve estar pronto para converter esta carta para o seu negócio
+                        Preencha o Diagnóstico em Meu Negócio para converter esta carta
                       </h4>
                       <p className="text-xs sm:text-sm text-[var(--mz-muted)] leading-relaxed">
                         A conversão da{" "}
                         <strong className="text-[var(--mz-text)]">
                           Linha Editorial (8 Pilares), das 24 Pautas e dos 5 Ganchos
                         </strong>{" "}
-                        desta carta não é feita com frases genéricas — ela é abastecida diretamente pelos{" "}
+                        desta carta usa diretamente os{" "}
                         <strong className="text-[var(--mz-text)]">
-                          4 Pilares do seu Estudo PRISMA (Mercado, Persona VoC, Branding/Inimigo em Comum e Estratégia 60/40)
+                          4 Pilares de Meu Negócio (Mercado, Persona, Branding e Estratégia 60/40)
                         </strong>
                         .
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 max-w-xl">
                       <div
                         className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
                           transposition?.prerequisites?.form_completed
@@ -306,7 +306,7 @@ export function SwipeDossierModal({
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between">
                             <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--mz-gold-text)]">
-                              ETAPA 01 · MEU NEGÓCIO
+                              ETAPA ÚNICA · MEU NEGÓCIO
                             </span>
                             {transposition?.prerequisites?.form_completed ? (
                               <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
@@ -327,7 +327,7 @@ export function SwipeDossierModal({
                         </div>
                         <Link
                           href="/dashboard/meu-negocio"
-                          className="mz-btn-secondary px-4 py-2.5 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                          className="mz-btn-primary px-4 py-2.5 text-xs font-bold inline-flex items-center justify-center gap-1.5"
                         >
                           <span>
                             {transposition?.prerequisites?.form_completed
@@ -337,49 +337,16 @@ export function SwipeDossierModal({
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
-
-                      <div
-                        className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 ${
-                          transposition?.prerequisites?.study_delivered
-                            ? "bg-emerald-500/5 border-emerald-500/30"
-                            : "bg-[var(--mz-subtle)] border-[var(--mz-gold)]/45"
-                        }`}
-                      >
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--mz-gold-text)]">
-                              ETAPA 02 · ESTUDO PRISMA
-                            </span>
-                            <span className="text-xs font-semibold text-[var(--mz-gold-text)]">
-                              Status: {transposition?.prerequisites?.study_status || "Não iniciado"}
-                            </span>
-                          </div>
-                          <h5 className="font-abhaya text-xl font-bold text-[var(--mz-text)]">
-                            Estudo PRISMA (Mercado, Persona, Branding &amp; Estratégia)
-                          </h5>
-                          <p className="text-xs text-[var(--mz-muted)]">
-                            Extrai as evidências reais (VoC), dores, desejos, tese e territórios editoriais que alimentam este motor.
-                          </p>
-                        </div>
-                        <Link
-                          href="/dashboard/persona"
-                          className="mz-btn-primary px-4 py-2.5 text-xs font-bold inline-flex items-center justify-center gap-1.5"
-                        >
-                          <span>Gerar / Concluir Estudo PRISMA</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
                     </div>
                   </div>
                 ) : (
-                  /* TRANSPOSIÇÃO PRISMA ATIVA E COMPLETA */
+                  /* TRANSPOSICAO ATIVA E COMPLETA */
                   <>
-                    {/* CABEÇALHO DO LINK SWIPE x PRISMA */}
                     <div className="p-5 rounded-2xl bg-[var(--mz-card)] border-2 border-[var(--mz-gold)]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1">
                         <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--mz-gold-text)]">
                           <ShieldCheck className="w-3.5 h-3.5" />
-                          MOTOR DE TRANSPOSIÇÃO PRISMA ATIVO · {transposition.study_dna_summary?.brand_name} ({transposition.study_dna_summary?.niche})
+                          TRANSPOSIÇÃO EDITORIAL ATIVA · {transposition.study_dna_summary?.brand_name} ({transposition.study_dna_summary?.niche})
                         </div>
                         <h4 className="font-abhaya text-2xl font-bold text-[var(--mz-text)]">
                           Como esta carta se converte para Mercado, Persona, Branding e Estratégia da sua marca

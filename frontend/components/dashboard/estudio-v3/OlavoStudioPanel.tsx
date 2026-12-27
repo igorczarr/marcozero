@@ -102,7 +102,7 @@ export default function OlavoStudioPanel({
               Olavo · Copywriter Sênior do Estúdio
             </p>
             <p className="text-[11px] text-[var(--mz-muted)]">
-              Calibrado com PRISMA, Debriefing, Resultados Regressos e Memória de Voz
+              Calibrado com Briefing do Negócio, Debriefing, Resultados Regressos e Memória de Voz
             </p>
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function OlavoStudioPanel({
           </p>
           {formula.prisma_thesis && (
             <p className="text-[var(--mz-muted)]">
-              <strong>Tese PRISMA:</strong> {formula.prisma_thesis}
+              <strong>Tese Estratégica:</strong> {formula.prisma_thesis}
             </p>
           )}
           {formula.cited_evidences && formula.cited_evidences.length > 0 && (

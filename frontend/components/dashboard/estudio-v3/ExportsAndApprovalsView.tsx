@@ -443,7 +443,7 @@ export default function ExportsAndApprovalsView({
                 PDF do Plano Completo &amp; Métricas Realizadas
               </h3>
               <p className="text-xs sm:text-sm text-[var(--mz-muted)] leading-relaxed mt-1.5">
-                Capa executiva, diagnóstico PRISMA, arquitetura encadeada dos 4 horizontes, semáforo de metas planejadas x realizadas, campanhas, CEPs, recomendações do Plano Vivo e calendário peça a peça.
+                Capa executiva, diagnóstico do negócio, arquitetura encadeada dos 4 horizontes, semáforo de metas planejadas x realizadas, campanhas, CEPs, recomendações do Plano Vivo e calendário peça a peça.
               </p>
             </div>
 

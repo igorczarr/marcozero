@@ -573,7 +573,7 @@ export function InlineMarketXRay({
           {loading && (
             <div className="rounded-xl bg-[#FFFFFF] border border-[#8A6832]/30 p-4 space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#261810]">
-                <span>{progressStage || "Processando coleta pública e motores PRISMA…"}</span>
+                <span>{progressStage || "Processando coleta pública e análise de mercado…"}</span>
                 <span className="font-mono text-[#8A6832]">{progressPct}%</span>
               </div>
               <div className="w-full h-2 rounded-full bg-[#FAF8F4] overflow-hidden border border-[#3E2B1E]/10">

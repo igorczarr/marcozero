@@ -31,7 +31,6 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { useMarcoZeroTheme } from "@/components/dashboard/ThemeContext";
 import { getSafeAvatarUrl } from "@/lib/avatar";
-import { PrismaSuggestionsBanner } from "@/components/dashboard/marco-zero/PrismaSuggestionsBanner";
 import { useActiveClient } from "@/contexts/ActiveClientContext";
 import { apiFetch } from "@/components/dashboard/marco-zero/api";
 
@@ -210,20 +209,6 @@ export default function ConfiguracoesPage() {
   const [canonicalSubCount, setCanonicalSubCount] = useState<number>(148);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/prisma/taxonomy`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data && Array.isArray(data.macros)) {
-          setTaxonomyMacros(data.macros);
-          if (typeof data.canonical_subniche_count === "number") {
-            setCanonicalSubCount(data.canonical_subniche_count);
-          }
-        }
-      })
-      .catch(() => {});
-  }, [API_URL]);
 
   const getToken = () => {
     if (typeof window === "undefined") return null;
@@ -494,12 +479,7 @@ export default function ConfiguracoesPage() {
         </div>
       )}
 
-      {/* PAINEL O PRISMA DESCOBRIU (PROPOSTAS AUDITÁVEIS SEM SOBRESCRITA) */}
-      <PrismaSuggestionsBanner onUpdated={loadProfile} />
-
-      {/* =====================================================================
-          2. NAVEGAÇÃO ENTRE ABAS ESTRATÉGICAS (ESTÉTICA MINIMALISTA & NOBRE)
-          ===================================================================== */}
+      {/* 2. NAVEGAÇÃO ENTRE ABAS ESTRATÉGICAS */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none border-b border-[var(--mz-rule-subtle)]">
         {tabs.map((tab) => {
           const Icon = tab.icon;

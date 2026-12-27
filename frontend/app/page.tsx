@@ -106,7 +106,7 @@ const MarcoZeroMark = ({
 
 const ENGINEERING_ENGINES = [
   {
-    code: "01 / PESQUISA PRISMA",
+    code: "01 / INTELIGÊNCIA DE MERCADO",
     icon: Database,
     title: "Pesquisa real em 9 fontes públicas. Zero achismo.",
     description:
@@ -1005,9 +1005,8 @@ export default function MarcoZeroLandingPage() {
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#C7A96F] shrink-0 mt-0.5" />
                     <span>
-                      Antes de sugerir uma única linha, o <strong>Motor PRISMA v3</strong> mapeia
-                      seu Público, Concorrência, Posicionamento e Linha Editorial com evidências
-                      clicáveis <code className="text-[#C7A96F]">[E001]</code>.
+                      Antes de sugerir uma única linha, o <strong>Marco Zero</strong> mapeia
+                      seu Público, Concorrência, Posicionamento e Linha Editorial com base no seu negócio.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
