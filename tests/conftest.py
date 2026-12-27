@@ -155,7 +155,12 @@ def _isolate_lake_and_caches(monkeypatch, tmp_path):
 
     tmp_data = tmp_path / "data"
     monkeypatch.setattr(cohort_store, "DEFAULT_COHORT_PATH", tmp_data / "consultoria_cohort" / "cohort_piloto.json")
-    monkeypatch.setattr(meeting_store, "MEETINGS_DIR", tmp_data / "consultoria_meetings")
+    meetings_tmp = tmp_data / "consultoria_meetings"
+    meetings_tmp.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(meeting_store, "MEETINGS_DIR", meetings_tmp)
+    from routers import consultoria as consultoria_router
+
+    monkeypatch.setattr(consultoria_router.meeting_store, "base_dir", meetings_tmp)
     monkeypatch.setattr(attribution_loop, "DEFAULT_OUTCOMES_DIR", str(tmp_data / "piece_outcomes"))
     monkeypatch.setattr(proof_vault, "DEFAULT_VAULT_DIR", str(tmp_data / "proof_vault"))
     monkeypatch.setattr(pmf_survey, "DEFAULT_PMF_PATH", str(tmp_data / "pmf_surveys" / "responses.json"))
