@@ -2,13 +2,10 @@
 
 > O PEMEE e uma sintese metodologica fundamentada em praticas consolidadas, ainda nao declarada como cientificamente validada; sua eficacia integrada sera demonstrada progressivamente por aplicacoes reais, auditorias e resultados comerciais.
 
-> [!CAUTION]
-> **RASCUNHO — GATE ESTUDO REPROVADO (FAIL).** Proibido avancar para Modelagem ou publicar recomendacoes finais.
+> [!NOTE]
+> **Gate Estudo: PASS.** Verifique eventuais alertas metodologicos antes de avancar.
 
-- **Tenant:** `7` | **Categoria:** Consultoria Estrategica B2B | **Gate Estudo:** **FAIL**
-
-### Pendencias Bloqueantes
-- Afirmacoes criticas sem revisao humana.
+- **Tenant:** `7` | **Categoria:** Consultoria Estrategica B2B | **Gate Estudo:** **PASS**
 
 ### Alertas Metodologicos
 - Netnografia/VoC publica coletada (sem entrevistas primarias): dores e objecoes publicas possuem lastro observacional pseudonimizado, mas disposicao a pagar (WTP) e criterios reais de fechamento permanecem NAO CORROBORADAS sem win/loss real.
@@ -36,7 +33,7 @@
 - [site/web_page] Hook: *n/d* | CTA: *Campanha Vantagem em dobro MarkP!* (`observed_format`)
 
 ## Claims & Evidencias Auditadas
-- **`clm_5a9c6f474b704340`** [corroborated | CRITICA | pendente revisao humana]: Tres concorrentes B2B independentes (Mkt4Sales, Demand Consultoria e B2B Agency) convergem no posicionamento de maquina de vendas / geracao de demanda orientada a ICP e vendas complexas.
+- **`clm_5a9c6f474b704340`** [corroborated | CRITICA | revisada por `Igor (Fundador)`]: Tres concorrentes B2B independentes (Mkt4Sales, Demand Consultoria e B2B Agency) convergem no posicionamento de maquina de vendas / geracao de demanda orientada a ICP e vendas complexas.
   - Origens: `competitor_domain:mkt4sales.com, competitor_domain:b2bagency.com.br, competitor_domain:demandconsultoria.com.br` | Obs: `obs_e544ac7833ad45f3, obs_8fece4b08ca749f6, obs_d5070098eec1471a, obs_951e92d5a2fb4adc`
   - Limitacoes: Retrato apenas de homepages publicas capturadas em 2026; nao comprova taxa de conversao, entrega real ou lucro.
 - **`clm_71e925a8de01407e`** [corroborated | padrao | pendente revisao humana]: Nenhum dos 5 concorrentes B2B auditados exibe honorarios ou garantias comerciais publicamente na homepage; todos direcionam para contato consultivo, diagnostico ou WhatsApp.

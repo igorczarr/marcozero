@@ -15,6 +15,25 @@ _SOCIAL_VOC_CATALOG_IDS = frozenset({
     "youtube_public_voc", "x_social_licensed", "instagram_social_licensed", "public_reviews_voc",
 })
 _MULTI_PART_TLDS = (".com.br", ".org.br", ".net.br", ".gov.br", ".edu.br", ".co.uk")
+_VOC_PROMO_TERMS = (
+    "curso", "mentoria", "palestra", "entre agora", "faça sua aplicação",
+    "faca sua aplicacao", "link na bio", "cupom", "inscrição", "inscricao", "clique aqui",
+)
+_LAUGH_RE = re.compile(r"(?:k{3,}|rsrs+|ha(?:ha)+)", re.IGNORECASE)
+_BIZ_NOISE_EXEMPT_TERMS = ("agencia", "agência", "cliente", "lead", "venda", "icp", "b2b", "roi", "preco", "preço")
+
+
+def is_voc_spam_or_noise(text: str) -> bool:
+    """Identifica spam promocional com URL ou ruido/risada curta sem valor analitico de VoC."""
+    clean = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(clean) < 35:
+        return True
+    low = clean.lower()
+    if ("http://" in low or "https://" in low) and any(t in low for t in _VOC_PROMO_TERMS):
+        return True
+    if len(clean) < 60 and _LAUGH_RE.search(low) and not any(t in low for t in _BIZ_NOISE_EXEMPT_TERMS):
+        return True
+    return False
 
 _CODING_RULES: Tuple[Tuple[str, str, Tuple[str, ...], str], ...] = (
     ("market_structure", "solo_digital_operation", ("uma única pessoa", "uma unica pessoa", "faz tudo sozinho", "59,2%", "76,2%"), "Operacao digital concentrada em 1 pessoa."),

@@ -10,7 +10,7 @@ from modules.pemee.constitution import (
     EPISTEMIC_DISCLAIMER, DeliverableId, KnowledgeState, StudyGateInput, evaluate_study_gate,
 )
 from modules.pemee.repository import save_gate_evaluation
-from modules.pemee.study_coder import analyze_claim_origin_independence
+from modules.pemee.study_coder import analyze_claim_origin_independence, is_voc_spam_or_noise
 from modules.pemee.study_repository import load_study_bundle
 
 _SOCIAL_VOC_SOURCE_IDS = frozenset({
@@ -184,7 +184,28 @@ def render_study_deliverables_markdown(db: Session, *, tenant_id: int, project_i
     if voc_rows:
         plat_counts = Counter(src.catalog_source_id for _, src in voc_rows)
         d1.append("- Contagem por plataforma: " + ", ".join(f"`{k}`: **{v}**" for k, v in sorted(plat_counts.items())))
-        for obs, src in voc_rows[:10]:
+        rel_codes = Counter(co.observation_id for co in bundle["coded_observations"] if co.code_label not in {"social_voc_signal", "contextual_evidence"})
+        by_plat: Dict[str, List[tuple[Any, Any]]] = {}
+        for item in voc_rows:
+            if not is_voc_spam_or_noise(item[0].excerpt):
+                by_plat.setdefault(item[1].catalog_source_id, []).append(item)
+        for items in by_plat.values():
+            items.sort(key=lambda pair: (-rel_codes.get(pair[0].id, 0), -len(pair[0].excerpt), pair[0].id))
+        selected: List[tuple[Any, Any]] = []
+        plats = sorted(by_plat.keys())
+        idx = 0
+        while len(selected) < 10 and plats:
+            added = False
+            for plat in plats:
+                if idx < len(by_plat[plat]):
+                    selected.append(by_plat[plat][idx])
+                    added = True
+                    if len(selected) >= 10:
+                        break
+            if not added:
+                break
+            idx += 1
+        for obs, src in selected:
             d1.append(f"- `{src.catalog_source_id}` [{obs.source_id} / `{obs.pseudonymized_author or 'anon'}`]: {obs.excerpt[:260]}")
     else:
         d1.append("- Nenhuma coleta VoC/netnografia registrada ate o momento.")

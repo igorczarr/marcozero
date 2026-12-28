@@ -31,6 +31,7 @@ from modules.pemee import (
     scrub_voc_pii,
 )
 from modules.pemee.public_fetcher import fetch_public_url
+from modules.pemee.study_coder import is_voc_spam_or_noise
 from modules.pemee.study_repository import load_study_bundle
 from modules.pemee.voc_collectors import collect_x_voc_apify
 from modules.pemee.voc_service import ingest_voc_signals
@@ -98,15 +99,26 @@ def _youtube_mock_client() -> httpx.Client:
         if request.url.path.endswith("/commentThreads"):
             vid = request.url.params.get("videoId")
             return httpx.Response(200, json={
-                "items": [{
-                    "id": f"th_{vid}",
-                    "snippet": {"topLevelComment": {"snippet": {
-                        "authorDisplayName": f"Joao Silva {vid}",
-                        "textDisplay": f"Contratei agencia (@agencia_{vid}), email joao@corp.com.br, CPF 123.456.789-00 e tel (11) 98888-7777, mas nao deu resultado e achei caro demais.",
-                        "publishedAt": "2026-10-01T12:00:00Z",
-                        "likeCount": 14,
-                    }}},
-                }]
+                "items": [
+                    {
+                        "id": f"th_spam_{vid}",
+                        "snippet": {"topLevelComment": {"snippet": {
+                            "authorDisplayName": "Spam Promo",
+                            "textDisplay": "Entre agora para o curso de vendas consultivas https://curso.example.com/inscricao e clique aqui!",
+                            "publishedAt": "2026-10-01T11:00:00Z",
+                            "likeCount": 0,
+                        }}},
+                    },
+                    {
+                        "id": f"th_{vid}",
+                        "snippet": {"topLevelComment": {"snippet": {
+                            "authorDisplayName": f"Joao Silva {vid}",
+                            "textDisplay": f"Contratei agencia (@agencia_{vid}), email joao@corp.com.br, CPF 123.456.789-00 e tel (11) 98888-7777, mas nao deu resultado e achei caro demais.",
+                            "publishedAt": "2026-10-01T12:00:00Z",
+                            "likeCount": 14,
+                        }}},
+                    },
+                ]
             })
         return httpx.Response(404)
 
@@ -126,6 +138,9 @@ def test_pseudonymization_pii_scrubbing_and_reddit_block():
     assert "joao@empresa" not in clean
     assert "123.456.789-01" not in clean
     assert "98765-4321" not in clean
+    assert is_voc_spam_or_noise("Entre agora para o curso https://spam.example.com") is True
+    assert is_voc_spam_or_noise("Fumaram um antes de gravar? Kkkkkkkk") is True
+    assert is_voc_spam_or_noise("Contratei agencia e nao gerou vendas nem ICP qualificado.") is False
 
     db = SessionLocal()
     try:
@@ -251,6 +266,8 @@ def test_youtube_x_instagram_reviews_voc_and_platform_independence(monkeypatch):
         assert "WTP E DECISAO DE COMPRA NAO CORROBORADAS" in d1
         assert "youtube_public_voc" in d1
         assert "x_social_licensed" in d1
+        assert "Spam Promo" not in d1
+        assert "curso de vendas consultivas" not in d1.lower()
     finally:
         db.close()
 

@@ -2,13 +2,10 @@
 
 > O PEMEE e uma sintese metodologica fundamentada em praticas consolidadas, ainda nao declarada como cientificamente validada; sua eficacia integrada sera demonstrada progressivamente por aplicacoes reais, auditorias e resultados comerciais.
 
-> [!CAUTION]
-> **RASCUNHO — GATE ESTUDO REPROVADO (FAIL).** Proibido avancar para Modelagem ou publicar recomendacoes finais.
+> [!NOTE]
+> **Gate Estudo: PASS.** Verifique eventuais alertas metodologicos antes de avancar.
 
-- **Tenant:** `7` | **Categoria:** Consultoria Estrategica B2B | **Gate Estudo:** **FAIL**
-
-### Pendencias Bloqueantes
-- Afirmacoes criticas sem revisao humana.
+- **Tenant:** `7` | **Categoria:** Consultoria Estrategica B2B | **Gate Estudo:** **PASS**
 
 ### Alertas Metodologicos
 - Netnografia/VoC publica coletada (sem entrevistas primarias): dores e objecoes publicas possuem lastro observacional pseudonimizado, mas disposicao a pagar (WTP) e criterios reais de fechamento permanecem NAO CORROBORADAS sem win/loss real.
@@ -21,17 +18,17 @@
 - Nenhum participante entrevistado ate o momento.
 
 ## Voz do Mercado & Netnografia (VoC Publico / Pseudonimizado)
-- Contagem por plataforma: `x_social_licensed`: **10**, `youtube_public_voc`: **18**
-- `youtube_public_voc` [src_b11cb87a25394dec / `yt_2d35fd51f9`]: Fumaram um antes de gravar? Kkkkkkkk
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_57da2da956`]: 💲Entre agora mesmo para o curso Neuronegociação: a nova inteligência em vendas consultivas https://neurocienciadasvendas.com.br 🚀Contrate nossas Palestras e Treinamentos: https://rejianovedovatto.com.br 🧠Faça sua aplicação para o Programa de Mentoria Neurociên
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_4f89a03efa`]: Nada como ver um vídeo de um vendedor que sabe se vender como especialista. Maravilhoso. Eu poderia te assistir por horas.
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_f9d0900230`]: Você sabe passar o conteúdo de forma boa, sem precisar ficar colocando seu ego ou graduação como a maioria faz, obrigado pelas dicas e te desejo muito sucesso!
+- Contagem por plataforma: `instagram_social_licensed`: **6**, `x_social_licensed`: **10**, `youtube_public_voc`: **18**
+- `instagram_social_licensed` [src_8f86a2a40f554800 / `ig_c7326e9b17`]: Vendas B2B estão mudando rápido. E não é só por causa da IA. Primeiro dia de Fórum de Vendas B2B: boas conversas, troca de experiências e muita discussão sobre o que realmente está mudando nas operações comerciais. #Mkt4Sales #VendasB2B #RevOps
+- `x_social_licensed` [src_575ca35f87214c91 / `x_50198b56b4`]: OS DOIS MUNDOS DO MARKETING existe uma confusão enorme no mercado quando o assunto é marketing. quero trazer aqui uma divisão simples, mas que pode mudar o que você pensa sobre onde colocar energia existem dois mundos dentro do marketing, e eles funcionam com 
 - `youtube_public_voc` [src_832656e4877f4a25 / `yt_013ed42276`]: A comissão é menor no B2B? Como assim? Vendas B2C Comissão 10% em cima da venda no valor de R$ 5.000,00 OU seja R$ 500,00 de comissão. Nos negócios corporativos B2B a comissão 5% em cima do contrato de R$ 500.000,00 Comissão de R$ 25.000,00! Nas empresas que a
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_6b29cabba1`]: Estou iniciando como Account Manager em uma consultoria de TI. Estudando bastante para começar com tudo!
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_45c3ee062e`]: Muito bom mesmo sou B2B do Cartão de Todos e tô iniciando agora mas vai dar certo
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_83b7fb19b9`]: Fez muito sentido professor,sua aula.Porque para mim foi uma aula de conhecimento.
-- `youtube_public_voc` [src_832656e4877f4a25 / `yt_5897e97611`]: Pensei nisso hoje e achei você muito bom já deu uns gatilhos bom, tenho uma coisa que é persistência.
-- `youtube_public_voc` [src_ad428ac041ae472a / `yt_57da2da956`]: 💲Entre agora mesmo para o curso Neuronegociação: a nova inteligência em vendas consultivas https://neurocienciadasvendas.com.br
+- `instagram_social_licensed` [src_28987b0505d94afd / `ig_c7326e9b17`]: Agent Hub: a IA está deixando de ser um recurso isolado para virar parte da operação comercial. Mostramos onde agentes podem apoiar pesquisa, priorização, preparação e execução sem substituir processo, contexto e governança. Sua operação já está preparada para
+- `x_social_licensed` [src_e430f894d2024c57 / `x_50198b56b4`]: Até quantos R$ por mês vale a pena gastar no orgânico? "Contratei uma agência de marketing, mas ela só me enrola. Até gera uns likes, mas cliente que é bom, nada Como eu posso metrificar esse trabalho? Olhando alcance? Novos seguidores? Envios no direct? Cliqu
+- `youtube_public_voc` [src_ad428ac041ae472a / `yt_f7239951da`]: Obrigado ... Vamos adaptar à nossa solução para o varejo. Somos uma empresa de "Comunicação Digital para o Varejo" ... -Oferecemos Monitor Profissional ( Samsung ) de diversos tamanhos; -Instalamos fisicamente os monitores; -Criamos os conteúdos ( apresentação
+- `instagram_social_licensed` [src_7eccc42ac1064e96 / `ig_c7326e9b17`]: Um pipeline grande pode transmitir segurança e, ainda assim, produzir um forecast frágil. Volume não substitui evidência. Uma oportunidade confiável tem decisor mapeado, próximo passo datado e critérios objetivos de avanço. Salve o conteúdo e revise seu pipeli
+- `x_social_licensed` [src_a42b5249d82f4696 / `x_5c3193b17f`]: A frase que mais escutei de guru esse ano foi: > para cada US$ 1 gasto em software, as empresas gastam cerca de US$ 6 em serviços Decidi testar essa semana se é real e faz sentido ou se é apenas um bom gancho engajar. Já dando spoiler: É verdade, com alguns po
+- `youtube_public_voc` [src_3351315702244a3e / `yt_89b4a76b89`]: Excelente conteúdo. Muito objetivo didático, direto. Estou pra te falar que esse é um dos melhores conteúdos que vi no YouTube sobre o assunto. Parabéns Amigo e obrigado por compartilhar algo tão valioso.
+- `instagram_social_licensed` [src_f42ad9ce16e3417c / `ig_c7326e9b17`]: Forecast não deveria ser um exercício de adivinhação. Mesmo assim, muitas empresas possuem pipelines cheios e pouca previsibilidade sobre os resultados que realmente vão acontecer. Esse será o tema da palestra que nosso CEO, Carlos Campos, apresentará no Fórum
 
 ## Segmentos Delimitados
 - **Industrias e Empresas de Tecnologia (Vendas Complexas)** (`competitor_surface`)
@@ -58,14 +55,14 @@
   - Obs: `obs_4be9a2bf59be47f7, obs_e544ac7833ad45f3, obs_c74637e634c94f54`
 
 ## Claims & Evidencias Auditadas
-- **`clm_2aad4eb89ff64dbe`** [observed | CRITICA | pendente revisao humana]: Baseline interna da VRTICE registra segmento B2B de consultoria/servicos (3-5 anos), ticket medio historico de R$ 500, programa anterior declarado em R$ 5.000 e meta de R$ 10.000 para a consultoria completa PEMEE.
+- **`clm_2aad4eb89ff64dbe`** [observed | CRITICA | revisada por `Igor (Fundador)`]: Baseline interna da VRTICE registra segmento B2B de consultoria/servicos (3-5 anos), ticket medio historico de R$ 500, programa anterior declarado em R$ 5.000 e meta de R$ 10.000 para a consultoria completa PEMEE.
   - Origens: `first_party:client_self_report` | Obs: `obs_7da890b9899b4ff0, obs_fd09e0c7469f4b7e, obs_3946ee8269294a4d`
   - Limitacoes: Origem restrita a autodeclaracao 1P (ClientBriefing #198); exige reconciliacao com vendas reais e entrevistas independentes.
   - *Counterclaim* `ccl_62a1cff2bcf84de4` (ticket_mismatch, severidade `high`, obs `obs_fd09e0c7469f4b7e`): Salto entre ticket medio historico (R$ 500) / programa anterior (R$ 5.000) e meta PEMEE (R$ 10.000) exige prova concreta, escopo demonstravel e validacao Win/Loss real antes de escalar precificacao.
-- **`clm_1f075459d303468c`** [hypothesis | CRITICA | pendente revisao humana]: Disposicao a pagar R$ 10.000, objecoes reais de compra e gatilhos de decisao do publico-alvo B2B permanecem hipoteses em aberto ate a realizacao de 3-5 entrevistas JTBD/Win-Loss.
+- **`clm_1f075459d303468c`** [hypothesis | CRITICA | revisada por `Igor (Fundador)`]: Disposicao a pagar R$ 10.000, objecoes reais de compra e gatilhos de decisao do publico-alvo B2B permanecem hipoteses em aberto ate a realizacao de 3-5 entrevistas JTBD/Win-Loss.
   - Origens: `first_party:client_self_report` | Obs: `obs_3946ee8269294a4d, obs_5ba5ddf2314744da`
   - Limitacoes: Ausencia total de pesquisa primaria humana (0 participantes) e de registro formal de win/loss. Origem restrita a autodeclaracao 1P (client_first_party_crm); nao corroborada por compradores independentes.
-- **`clm_3b118c0223004439`** [corroborated | CRITICA | pendente revisao humana]: Sinais publicos no X, no YouTube e em paginas B2B convergem em dois atritos centrais: desconfianca de agencias focadas em metricas de vaidade (likes/lista fria sem cliente) e demanda por imersao no negocio e definicao de ICP antes de prospectar ou anunciar.
+- **`clm_3b118c0223004439`** [corroborated | CRITICA | revisada por `Igor (Fundador)`]: Sinais publicos no X, no YouTube e em paginas B2B convergem em dois atritos centrais: desconfianca de agencias focadas em metricas de vaidade (likes/lista fria sem cliente) e demanda por imersao no negocio e definicao de ICP antes de prospectar ou anunciar.
   - Origens: `social_voc:x_social_licensed, social_voc:youtube_public_voc, competitor_domain:demandconsultoria.com.br` | Obs: `obs_981b433f9c504978, obs_d1a7e86b8a744983, obs_3c948333fb0b470a, obs_75cbe2265c294f4c, obs_71fbdf2080b84af2`
   - Limitacoes: Netnografia publica pseudonimizada (X n=10 via Apify Free, YouTube n=18 em 5 videos); corrobora vocabulario e dores publicas, mas NAO comprova disposicao a pagar R$ 10.000 nem representatividade estatistica.
   - *Counterclaim* `ccl_6fae8c6ffbce41aa` (voc_audience_bias, severidade `high`, obs `obs_44897f7aa5984a74`): Parte relevante dos comentarios no YouTube vem de iniciantes em vendas ou autopromocao de cursos/ferramentas (ex.: pedido de curso gratis), e nao de socios B2B com orcamento de R$ 10.000. Nunca inferir WTP ou decisao executiva apenas por comentarios de rede.

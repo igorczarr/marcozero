@@ -2,24 +2,22 @@
 <!-- Teto rigoroso: 40 linhas | Sobrescreva a cada handoff -->
 
 ## Foco Atual
-- **PEMEE Etapa 3.1 (Netnografia Etica & VoC Social — Opcoes A + B) concluida e verificada** em `vrtice-piloto-2026` no Neon (`fase21_pemee_study_engine_core (head)`). Rascunhos `01–03` atualizados com **28 observacoes VoC reais pseudonimizadas** (YouTube `18`, X `10`).
+- **Etapa 3.1 do PEMEE fechada e sincronizada em `origin/main`:** `vrtice-piloto-2026` (`tenant_id=7`, `fase21` no Neon) esta com **`Gate Pesquisa = PASS`** e **`Gate Estudo = PASS`** (6/6 criterios, 6/6 claims criticas revisadas por `Igor (Fundador)`, com warnings de WTP/VoC preservados). Pronto para abrir a **Etapa 4 (Modelagem — Passo 03)** em chat limpo via `.agents/memory/NEXT_PROMPT.md`.
 
-## Feito Nesta Sessao
-- Adicionadas 4 fontes no `source_catalog.py` (`youtube_public_voc`, `public_reviews_voc`, `x_social_licensed`, `instagram_social_licensed`), mantendo `reddit_data_api` como `BLOCKED_COMMERCIAL`.
-- Criados `modules/pemee/voc_collectors.py` (294L, zero bare `except: pass`, pseudonimizacao SHA-256 + scrubbing PII) e `modules/pemee/voc_service.py` (251L, SHA-256 idempotente).
-- Atualizados `study_coder.py` (138L, 1 origem por plataforma + 3 regras VoC), `study_audit.py` (245L, warning WTP + secao *Voz do Mercado & Netnografia*), `study_cli.py` (211L, 4 subcomandos `collect-*-voc`/`collect-reviews-url`) e `__init__.py` (182L).
-- Criado `tests/test_pemee_voc_netnography.py` (corrigido `_get_apify_client` para nao recarregar `.env` quando `apify_token=""`).
-- Coleta real em `vrtice-piloto-2026` (`tenant_id=7`): **YouTube** (`YOUTUBE_API_KEY`, 18 obs / 5 videos) + **X** (`APIFY_TOKEN` via `apidojo/tweet-scraper`, 10 obs, cap Free 10 itens/run).
-- Curadas 2 novas claims (`clm_3b118c0223004439` `corroborated`/`critical` por X + YouTube + Demand Consultoria; `clm_ce9aea8878874ab1` `observed`) e 2 counterclaims (`voc_audience_bias`, `bilateral_blame_nuance`).
-- Gates reavaliados (`Gate Pesquisa = PASS`, `Gate Estudo = FAIL` intencional apenas em `critical_claims_human_reviewed=false`) e relatorios em `docs/pemee/` regenerados e varridos (0 PII, 0 segredos, 0 termo legado/`dossie`).
+## Feito Nesta Sessao (Fechamento)
+- Adicionado filtro anti-spam `is_voc_spam_or_noise()` em `study_coder.py` (157L) e integrado em `voc_collectors.py` (290L) e `study_audit.py` (266L, round-robin por densidade de codigos).
+- Atualizado `tests/test_pemee_voc_netnography.py` cobrindo anti-spam YouTube e amostra limpa em `01_consumer_intelligence.md`.
+- Coletado **Instagram VoC real** (`mkt4sales`, 6 obs; `b2bagency` 0 posts publicos) e rodado `auto-code` (`148` codigos em `75` obs).
+- Registrada revisao humana autorizada (`Igor (Fundador)`) nas **6 claims criticas** de `vrtice-piloto-2026`.
+- Gates reavaliados: `Gate Pesquisa = PASS` (`RC=0`) e `Gate Estudo = PASS` (`RC=0`, warnings WTP/1P mantidos).
+- Regenerados `PILOTO_VRTICE_PESQUISA_AUDIT.md` e `docs/pemee/piloto_vrtice/01–03*.md` (varredura: 0 PII, 0 segredos, 0 termo legado/`dossie`).
+- Commit explicito e `git push origin main` publicados.
 
 ## Status de Verificacao
-- Ruff: `All checks passed!`
-- `agy-audit --changed --strict`: `ERRORS=0 | WARNS=0 [PASS]`.
+- Ruff: `All checks passed!` | `agy-audit --changed --strict`: `ERRORS=0 | WARNS=0 [PASS]`.
 - Pytest (5 suites PEMEE/PRISMA): `24 passed`.
-- `vrtice-piloto-2026`: 23 fontes, 23 snapshots, 69 obs (28 VoC), 138 codigos, 9 claims (4 `corroborated`, 6 `critical`, 0 `human_reviewed`), 5 counterclaims.
+- Neon: `alembic current = fase21_pemee_study_engine_core (head)`; 15 tabelas com `FORCE RLS`.
+- `vrtice-piloto-2026`: 29 fontes, 29 snapshots, 75 obs (34 VoC), 148 codigos, 9 claims (4 `corroborated`, 6/6 criticas revisadas), 5 counterclaims; **Ambos os Gates = PASS** (com warnings WTP).
 
 ## Proximo Passo Atomico
-1. Voce revisar `docs/pemee/piloto_vrtice/01–03*.md` e aprovar/ajustar as **6 claims criticas** via `review-claim`.
-2. Se desejar, coletar `collect-instagram-voc` (ex.: perfis B2B publicos) e/ou filtrar spam/promo na amostra YouTube antes da Etapa 4 (Modelagem — Passo 03).
-3. Publicar `74084b5` + commit desta Etapa 3.1 em `origin/main` quando quiser.
+- Abrir chat limpo e colar `.agents/memory/NEXT_PROMPT.md` (`/plan /grill-me`) para projetar e executar a **Etapa 4 do PEMEE (Modelagem — Passo 03: Entregaveis 04–06, `fase22` RLS e `Gate Modelagem`)**.

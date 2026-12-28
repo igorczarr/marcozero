@@ -12,12 +12,8 @@ import httpx
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-from modules.pemee.public_fetcher import (
-    PublicFetchResult,
-    extract_funnel_signals,
-    fetch_public_url,
-    segment_raw_text,
-)
+from modules.pemee.public_fetcher import PublicFetchResult, extract_funnel_signals, fetch_public_url, segment_raw_text
+from modules.pemee.study_coder import is_voc_spam_or_noise
 
 _YT_BASE = "https://www.googleapis.com/youtube/v3"
 _logger = logging.getLogger(__name__)
@@ -147,7 +143,7 @@ def collect_youtube_voc(
                     for thread in (cr.json().get("items") or []):
                         snip = ((thread.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
                         clean_text = scrub_voc_pii(str(snip.get("textDisplay") or snip.get("textOriginal") or ""))
-                        if len(clean_text) < 35:
+                        if len(clean_text) < 35 or is_voc_spam_or_noise(clean_text):
                             continue
                         raw_auth = str(snip.get("authorDisplayName") or thread.get("id") or "anon")
                         signals.append(VocSignal(

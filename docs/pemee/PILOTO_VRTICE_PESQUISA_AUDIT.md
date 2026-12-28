@@ -31,6 +31,12 @@
 | `x_social_licensed` | https://x.com/toninhodocall/status/1949879860270420118 | `authorized_licensed` | `e9fdd1e30e4f08e1` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
 | `x_social_licensed` | https://x.com/berwerneck/status/2127757077401551032 | `authorized_licensed` | `41f9a1e363f9372b` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
 | `x_social_licensed` | https://x.com/ojedabtc/status/1767814618276069681 | `authorized_licensed` | `bd977b7b07935eb8` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `instagram_social_licensed` | https://www.instagram.com/p/DZIaufhnNX3/ | `authorized_licensed` | `0a459b99b277f113` | `redes_sociais` | Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem. |
+| `instagram_social_licensed` | https://www.instagram.com/p/Ddki_dwuqNL/ | `authorized_licensed` | `513e3ccfb502c81e` | `redes_sociais` | Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem. |
+| `instagram_social_licensed` | https://www.instagram.com/p/DWXRa_FCG7h/ | `authorized_licensed` | `88591ef502811e8b` | `redes_sociais` | Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem. |
+| `instagram_social_licensed` | https://www.instagram.com/p/DbnnvyKExRg/ | `authorized_licensed` | `35d8c3fb1b47ec8d` | `redes_sociais` | Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem. |
+| `instagram_social_licensed` | https://www.instagram.com/p/DbsxVhRG3Nm/ | `authorized_licensed` | `a1274edd0a626997` | `redes_sociais` | Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem. |
+| `instagram_social_licensed` | https://www.instagram.com/p/DcPQ9xWGyFX/ | `authorized_licensed` | `59475c29b786058e` | `redes_sociais` | Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem. |
 
 ## Concorrentes & Superficies Auditadas
 - **B2B Agency** — superficies: `site` | precos: R$ 4 mil; R$ 7 mil; R$ 10 mil; R$ 20 mil
