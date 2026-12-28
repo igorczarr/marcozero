@@ -19,6 +19,12 @@ from modules.pemee.study_service import (
     register_participant,
     review_claim_human,
 )
+from modules.pemee.voc_service import (
+    collect_and_ingest_instagram_voc,
+    collect_and_ingest_public_reviews,
+    collect_and_ingest_x_voc,
+    collect_and_ingest_youtube_voc,
+)
 
 
 def register_study_subcommands(sub: argparse._SubParsersAction) -> None:
@@ -66,6 +72,39 @@ def register_study_subcommands(sub: argparse._SubParsersAction) -> None:
     p_del.add_argument("--tenant-id", type=int, required=True)
     p_del.add_argument("--project-id", required=True)
     p_del.add_argument("--out-dir", required=True)
+
+    p_yt = sub.add_parser("collect-youtube-voc", help="Coleta VoC via YouTube Data API v3 oficial (LGPD).")
+    p_yt.add_argument("--tenant-id", type=int, required=True)
+    p_yt.add_argument("--project-id", required=True)
+    p_yt.add_argument("--query", action="append", required=True)
+    p_yt.add_argument("--max-videos", type=int, default=4)
+    p_yt.add_argument("--max-comments", type=int, default=15)
+    p_yt.add_argument("--include-transcripts", action="store_true")
+    p_yt.add_argument("--limitations", default="")
+
+    p_xv = sub.add_parser("collect-x-voc", help="Coleta VoC publico no X via provedor licenciado Apify.")
+    p_xv.add_argument("--tenant-id", type=int, required=True)
+    p_xv.add_argument("--project-id", required=True)
+    p_xv.add_argument("--query", action="append", required=True)
+    p_xv.add_argument("--max-items", type=int, default=25)
+    p_xv.add_argument("--lang", default="pt")
+    p_xv.add_argument("--actor-id", default=None)
+    p_xv.add_argument("--limitations", default="")
+
+    p_ig = sub.add_parser("collect-instagram-voc", help="Coleta VoC publico no Instagram via Apify licenciado.")
+    p_ig.add_argument("--tenant-id", type=int, required=True)
+    p_ig.add_argument("--project-id", required=True)
+    p_ig.add_argument("--target", action="append", required=True)
+    p_ig.add_argument("--max-items", type=int, default=15)
+    p_ig.add_argument("--actor-id", default=None)
+    p_ig.add_argument("--limitations", default="")
+
+    p_rv = sub.add_parser("collect-reviews-url", help="Coleta avaliacoes/reclamacoes publicas respeitando robots.txt.")
+    p_rv.add_argument("--tenant-id", type=int, required=True)
+    p_rv.add_argument("--project-id", required=True)
+    p_rv.add_argument("--url", required=True)
+    p_rv.add_argument("--source-id", default="public_reviews_voc")
+    p_rv.add_argument("--limitations", default="")
 
 
 def dispatch_study_command(
@@ -135,6 +174,38 @@ def dispatch_study_command(
             target.write_text(content, encoding="utf-8")
             written[filename] = len(content.encode("utf-8"))
         print_json({"out_dir": str(out_dir), "files": written})
+        return 0
+
+    if args.command == "collect-youtube-voc":
+        print_json(collect_and_ingest_youtube_voc(
+            db, tenant_id=args.tenant_id, project_id=args.project_id,
+            queries=args.query, max_videos_per_query=args.max_videos,
+            max_comments_per_video=args.max_comments,
+            include_transcripts=args.include_transcripts, limitations=args.limitations,
+        ))
+        return 0
+
+    if args.command == "collect-x-voc":
+        print_json(collect_and_ingest_x_voc(
+            db, tenant_id=args.tenant_id, project_id=args.project_id,
+            queries=args.query, max_items=args.max_items, lang=args.lang,
+            actor_id=args.actor_id, limitations=args.limitations,
+        ))
+        return 0
+
+    if args.command == "collect-instagram-voc":
+        print_json(collect_and_ingest_instagram_voc(
+            db, tenant_id=args.tenant_id, project_id=args.project_id,
+            targets=args.target, max_items=args.max_items,
+            actor_id=args.actor_id, limitations=args.limitations,
+        ))
+        return 0
+
+    if args.command == "collect-reviews-url":
+        print_json(collect_and_ingest_public_reviews(
+            db, tenant_id=args.tenant_id, project_id=args.project_id,
+            url=args.url, catalog_source_id=args.source_id, limitations=args.limitations,
+        ))
         return 0
 
     return None

@@ -11,7 +11,7 @@
 - Afirmacoes criticas sem revisao humana.
 
 ### Alertas Metodologicos
-- Ausencia de pesquisa primaria humana (0 participantes/entrevistas JTBD ou Win/Loss): dores de compra, objecoes e disposicao a pagar permanecem NAO CORROBORADAS por compradores reais.
+- Netnografia/VoC publica coletada (sem entrevistas primarias): dores e objecoes publicas possuem lastro observacional pseudonimizado, mas disposicao a pagar (WTP) e criterios reais de fechamento permanecem NAO CORROBORADAS sem win/loss real.
 - Dados de primeira parte (client_first_party_crm) refletem autodeclaracao interna e nao substituem entrevistas independentes de clientes/nao-clientes.
 
 ## Escopo & Populacao
@@ -25,20 +25,24 @@
 - `sebrae` | https://sebraepr.com.br/impulsiona/pesquisa-maturidade-digital-dos-pequenos-negocios-2026/ | hash `a5ced26bc04acd19` | limitacoes: Recortes metodologicos variam por estudo; conferir data e universo.
 
 ## Mapa de Codificacao Deterministica
-- `competitive_positioning` / `abm_demand_gen`: **3** observacao(oes)
+- `competitive_positioning` / `abm_demand_gen`: **5** observacao(oes)
 - `competitive_positioning` / `ai_tech_ecosystem`: **4** observacao(oes)
-- `competitive_positioning` / `b2b_sales_consulting`: **5** observacao(oes)
+- `competitive_positioning` / `b2b_sales_consulting`: **16** observacao(oes)
 - `competitive_positioning` / `competitor_surface_context`: **14** observacao(oes)
+- `consumer_pain_and_jtbd` / `agency_burnout_distrust`: **18** observacao(oes)
+- `consumer_pain_and_jtbd` / `diy_overload_pain`: **2** observacao(oes)
 - `consumer_pain_and_jtbd` / `founder_self_report_baseline`: **6** observacao(oes)
 - `consumer_pain_and_jtbd` / `lead_quality_gap`: **3** observacao(oes)
 - `consumer_pain_and_jtbd` / `operational_bottleneck`: **2** observacao(oes)
+- `consumer_pain_and_jtbd` / `social_voc_signal`: **28** observacao(oes)
 - `market_structure` / `channel_concentration`: **1** observacao(oes)
 - `market_structure` / `contextual_evidence`: **2** observacao(oes)
-- `market_structure` / `macro_smb_digital_maturity`: **8** observacao(oes)
+- `market_structure` / `macro_smb_digital_maturity`: **14** observacao(oes)
 - `market_structure` / `solo_digital_operation`: **3** observacao(oes)
-- `pricing_and_offer` / `diagnostic_cta_funnel`: **2** observacao(oes)
-- `pricing_and_offer` / `explicit_price_mention`: **3** observacao(oes)
+- `pricing_and_offer` / `diagnostic_cta_funnel`: **4** observacao(oes)
+- `pricing_and_offer` / `explicit_price_mention`: **8** observacao(oes)
 - `pricing_and_offer` / `guarantee_signal`: **1** observacao(oes)
+- `pricing_and_offer` / `pricing_objection_signal`: **7** observacao(oes)
 
 ## Claims & Evidencias Auditadas
 - **`clm_b978054c6fcc4d3c`** [observed | CRITICA | pendente revisao humana]: No estudo Radar Mercado Digital 2026 (Sebrae/E-Commerce Brasil, n=3.081), 59,2% dos pequenos negocios operam o digital com 1 unica pessoa (76,2% MEI, 42,2% ME, 28,9% EPP) e 78,8% atuam em apenas 1 ou 2 canais.

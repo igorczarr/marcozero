@@ -225,6 +225,38 @@ SOURCE_CATALOG: Dict[str, SourceCatalogEntry] = {
         "Consentimento informado LGPD obrigatorio e pseudonimizacao de participantes.",
         ["entrevistas", "pesquisa_quantitativa", "win_loss"],
     ),
+    "youtube_public_voc": _s(
+        "youtube_public_voc", "YouTube — Comentarios e Transcricoes Publicas (VoC)", "social_voc",
+        SourceAccessPolicy.AUTHORIZED_PUBLIC,
+        "Vocabulario real, dores, frustracoes e objecoes publicas em videos B2B/marketing via API oficial.",
+        "Amostra autosselecionada; util para VoC/dores, nao representa decisores B2B nem prova WTP.",
+        "YouTube Data API v3 oficial (YOUTUBE_API_KEY) + pseudonimizacao LGPD obrigatoria de autores.",
+        ["comentarios", "transcricoes", "comunidades"],
+    ),
+    "public_reviews_voc": _s(
+        "public_reviews_voc", "Avaliacoes e Reclamacoes Publicas (VoC)", "social_voc",
+        SourceAccessPolicy.AUTHORIZED_PUBLIC,
+        "Avaliacoes e reclamacoes publicas abertas complementando consumidor_gov_br.",
+        "Vies de extremos (muito satisfeitos/insatisfeitos); nao representa todo o universo comprador.",
+        "Coleta publica respeitando robots.txt, sem bypass anti-bot/login e com pseudonimizacao LGPD.",
+        ["reviews", "comentarios"],
+    ),
+    "x_social_licensed": _s(
+        "x_social_licensed", "X (Twitter) — Discussoes Publicas (Licenciado)", "social_voc",
+        SourceAccessPolicy.AUTHORIZED_LICENSED,
+        "Discussoes publicas, dores e objecoes no X via API oficial ou provedor licenciado (APIFY_TOKEN).",
+        "Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP.",
+        "Exige licenca/token ativo (APIFY_TOKEN/API oficial); proibido login burner; pseudonimizacao LGPD.",
+        ["comentarios", "comunidades"],
+    ),
+    "instagram_social_licensed": _s(
+        "instagram_social_licensed", "Instagram — Legendas e Comentarios Publicos (Licenciado)", "social_voc",
+        SourceAccessPolicy.AUTHORIZED_LICENSED,
+        "Legendas e comentarios publicos do Instagram via provedor licenciado (APIFY_TOKEN).",
+        "Amostra enviesada para audiencia engajada em rede social; nao comprova vendas ou margem.",
+        "Exige licenca/token ativo (APIFY_TOKEN); sem contorno de login privado; pseudonimizacao LGPD.",
+        ["comentarios", "redes_sociais"],
+    ),
 }
 
 

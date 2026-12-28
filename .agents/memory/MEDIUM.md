@@ -2,28 +2,28 @@
 <!-- Teto rigoroso: 60 linhas | Poda obrigatoria: mantenha apenas os ultimos 5-8 marcos -->
 
 ## 1. Foco do Ciclo Atual
-- **PEMEE Etapa 3 Concluida (`fase21` no Neon):** Passo 01 saneado (`b2bagency.com.br` e `markp.com.br` capturados eticamente; 5 concorrentes B2B sem Sebrae), **15 tabelas `pemee_*` com `FORCE RLS` provado** (`pemee_app_rw`), Motor de Estudo deterministico (zero LLM), entrevistas LGPD via CLI, `Gate Estudo` nao-compensatorio e rascunhos `01–03` gerados em `docs/pemee/piloto_vrtice/` (aguardando revisao humana via `review-claim` e 3–5 entrevistas reais JTBD/Win-Loss).
+- **PEMEE Etapa 3.1 Concluida (`fase21` no Neon + Netnografia Etica A+B):** Coletores VoC eticos ativos (**YouTube Data API v3** oficial, **Reviews Publicos**, **X** e **Instagram** via `APIFY_TOKEN` licenciado; **Reddit** segue `BLOCKED_COMMERCIAL`), `vrtice-piloto-2026` enriquecido com **28 observacoes VoC reais pseudonimizadas** (YouTube `18`, X `10`), `Gate Pesquisa = PASS` (23 fontes, 69 obs), `Gate Estudo = FAIL` intencional aguardando revisao humana via `review-claim`.
 
 ## 2. Marcos e Sprints Concluidos Recentemente
 - [Etapa 0 · Isolamento PRISMA + Higiene (`9bebe9e`)] `ADR-13` `PRISMA_ENABLED=false`, `data/` isolado em `conftest.py`, `Prisma*` excluidos do `tsconfig.json`.
 - [PEMEE Etapa 1 (`8ca27e5`, `ADR-14`)] Constituicao Metodologica, `KB-01`, catalogo de fontes, 4 Stage Gates e 18 schemas.
-- [PEMEE Etapa 2 + Higiene (`619e2d1`)] `fase20_pemee_research_funnel_core` no Neon (9 tabelas `pemee_*`, `FORCE RLS`, `pemee_app_rw`, trigger append-only), `public_fetcher.py`, `repository.py`, `research_service.py`, `research_audit.py`, `cli.py`.
-- [Piloto Real VRTICE — Passo 01 (`009a4f4`)] `vrtice-piloto-2026` (`tenant_id=7`) no Neon, pushed para `origin/main` (`8ca27e5..009a4f4`).
-- [PEMEE Etapa 3 · Saneamento Passo 01 + Motor de Estudo Passo 02]
-  - **Saneamento Passo 01:** `public_fetcher.py` (preco com unidade `mil/milhoes/bilhoes`, limpeza `<nav>/<footer>/<aside>` + blocklist UI, diferenciacao etica `g-recaptcha` em `<form>` vs. challenge gate, `segment_raw_text`) e `research_service.py` (fontes institucionais fora de `competitors`/`offers`/`creative_assets`, sem truncar `raw_text[:500]`).
-  - **Neon `fase21_pemee_study_engine_core`:** `uq_pemee_observations_scope` + 6 novas tabelas `FORCE RLS` (`pemee_participants`, `pemee_coded_observations`, `pemee_claims`, `pemee_counterclaims`, `pemee_segments`, `pemee_jtbds`). Isolamento real provado nas **15 tabelas** (`pemee_app_rw`: `0` rows cross-tenant e cross-project).
-  - **Motor Deterministico + CLI:** `study_repository.py`, `study_coder.py` (independencia real de origens), `study_service.py`, `study_audit.py`, `study_cli.py` (7 novos subcomandos incluindo `add-participant` / `ingest-interview`), `docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`.
-  - **Piloto Real `vrtice-piloto-2026`:** 8 fontes, 8 snapshots intactos, 41 observacoes, 5 concorrentes B2B (`Mkt4Sales`, `Demand Consultoria`, `MktPass`, `B2B Agency`, `MarkP`), 57 codigos deterministicos, 2 segmentos, 2 JTBDs, 7 claims (3 `corroborated`, 5 `critical`, 0 `human_reviewed`), 3 counterclaims. `Gate Pesquisa = PASS`; `Gate Estudo = FAIL` intencional (`critical_claims_human_reviewed=false` + warnings de 0 entrevistas). Rascunhos `01–03` em `docs/pemee/piloto_vrtice/`.
+- [PEMEE Etapa 2 (`619e2d1`)] `fase20_pemee_research_funnel_core` no Neon (9 tabelas `FORCE RLS`, `pemee_app_rw`, trigger append-only).
+- [Piloto VRTICE Passo 01 (`009a4f4`)] `vrtice-piloto-2026` (`tenant_id=7`), pushed para `origin/main` (`8ca27e5..009a4f4`).
+- [PEMEE Etapa 3 (`74084b5`)] Saneamento Passo 01, `fase21` no Neon (15 tabelas `FORCE RLS` provadas), Motor de Estudo deterministico (zero LLM), CLI + roteiro LGPD, piloto `01–03`.
+- [PEMEE Etapa 3.1 · Netnografia Etica & VoC Social (Opcoes A + B)]
+  - **Catalogo + Coletores:** `youtube_public_voc`, `public_reviews_voc`, `x_social_licensed`, `instagram_social_licensed` em `source_catalog.py`; novos `voc_collectors.py` (pseudonimizacao SHA-256 + PII scrubbing LGPD) e `voc_service.py` (SHA-256 idempotente + guard `expire_on_commit`). `reddit_data_api` mantido `BLOCKED_COMMERCIAL`.
+  - **Motor & CLI:** independencia por plataforma em `study_coder.py` (`social_voc:<plataforma>` = 1 origem), 3 novas regras VoC, avisos/banner WTP e secao *Voz do Mercado & Netnografia* em `study_audit.py`, 4 subcomandos em `study_cli.py` (`collect-youtube-voc`, `collect-x-voc`, `collect-instagram-voc`, `collect-reviews-url`).
+  - **Piloto Real `vrtice-piloto-2026`:** `YouTube` (18 obs, 5 videos) + `X` via `APIFY_TOKEN` (10 obs, plano Free cap 10 itens/run). Totais: 23 fontes, 23 snapshots, 69 obs (28 VoC), 138 codigos, 9 claims (4 `corroborated`, 6 `critical`, 0 `human_reviewed`), 5 counterclaims.
 
 ## 3. Dividas Tecnicas Abertas (Priorizadas)
-- [PEMEE Revisao Humana P0] Inspecionar `docs/pemee/piloto_vrtice/01–03*.md` e revisar as 5 claims criticas via `review-claim` (nunca auto-aprovar por IA).
-- [PEMEE Pesquisa Primaria P0] Conduzir 3–5 entrevistas reais JTBD/Win-Loss (`ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`) e ingerir via `ingest-interview` antes de cobrar R$ 10.000.
-- [VRTICE Infra P1] Dominio `https://www.vrtice.com.br/` falhou DNS (`getaddrinfo failed`) durante captura baseline.
-- [ORM Higiene P2] `database/pemee_models.py` esta em 311 linhas (warn `SLOP-002` do `agy-audit`, teto 300).
+- [PEMEE Revisao Humana P0] Revisar `docs/pemee/piloto_vrtice/01–03*.md` e aprovar/ajustar as **6 claims criticas** via `review-claim`.
+- [PEMEE WTP Real P0] Decisao do usuario: **nao fazer entrevistas formais agendadas** (baixa aderencia), substituindo por VoC social. **Lacuna mantida explicita:** VoC corrobora dores/vocabulario, mas WTP de **R$ 10.000** segue hipotese ate win/loss passivo de propostas reais.
+- [VoC Filtro Anti-Spam P1] YouTube trouxe comentarios promocionais (`curso... https://...`) e ruido curto/piada na amostra top-10 de `01_consumer_intelligence.md`; filtrar spam/promocao e ordenar amostra por densidade de codigo em proximo ciclo.
+- [VRTICE Infra P1] Dominio `https://www.vrtice.com.br/` falhou DNS (`getaddrinfo failed`).
+- [ORM Higiene P2] `database/pemee_models.py` em 311 linhas (`SLOP-002` warn pre-existente).
 - [Providers LLM P2] `OPENAI_API_KEY` em `429` sem saldo; Gemini 3.5-lite oscila `503` em payloads >20KB.
-- [Higiene Residual P2] `test_s6_ltr_lightgbm_backtest_auc_and_mmr_swipe_selection` sensivel a ordem com `s0+s3`.
 
 ## 4. Licoes Aprendidas & Bugs Recorrentes Resolvidos
-- **Regex de preco != honorario:** em `b2bagency.com.br`, `R$ 4 mil..R$ 20 mil/mes` era faixa de verba no formulario de contato, e em `markp.com.br`, `US$ 4/US$ 1` era citacao ESG de blog — sempre conferir contexto no snapshot antes de classificar como preco.
-- **RLS + `expire_on_commit`:** montar dicts de retorno ou `db.expunge(row)` antes de `db.commit()` com `FORCE ROW LEVEL SECURITY`.
-- **Operacao Windows:** PowerShell 5.1 exige `;` e scripts scratch para Python multi-linha; nunca usar `git add .` por causa do harness local.
+- **Offline tests x `load_dotenv()`:** `_get_apify_client` agora so chama `load_dotenv()` quando `apify_token is None`, impedindo testes com `apify_token=""` de consumir creditos reais.
+- **Apify Free Plan:** `apidojo/tweet-scraper` funciona no `APIFY_TOKEN` atual, com cap automatico de 10 itens/execucao.
+- **Operacao Windows:** PowerShell 5.1 exige `;` e nunca usar `git add .` por causa do harness local.

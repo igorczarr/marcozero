@@ -11,6 +11,9 @@ FIRST_PARTY_ORIGIN_KEY = "first_party:client_self_report"
 
 _FIRST_PARTY_CATALOG_IDS = frozenset({"client_first_party_crm", "google_search_console"})
 _DOMAIN_CATALOG_IDS = frozenset({"competitor_public_web", "authorized_funnel_material"})
+_SOCIAL_VOC_CATALOG_IDS = frozenset({
+    "youtube_public_voc", "x_social_licensed", "instagram_social_licensed", "public_reviews_voc",
+})
 _MULTI_PART_TLDS = (".com.br", ".org.br", ".net.br", ".gov.br", ".edu.br", ".co.uk")
 
 _CODING_RULES: Tuple[Tuple[str, str, Tuple[str, ...], str], ...] = (
@@ -25,6 +28,9 @@ _CODING_RULES: Tuple[Tuple[str, str, Tuple[str, ...], str], ...] = (
     ("pricing_and_offer", "guarantee_signal", ("garantia", "reembolso", "incondicional", "devolução", "devolucao"), "Mencao a garantia ou reversao de risco."),
     ("consumer_pain_and_jtbd", "lead_quality_gap", ("leads chegam", "não geram vendas", "nao geram vendas", "qualidade dos leads", "perdendo oportunidades"), "Dor declarada de leads sem conversao em vendas."),
     ("consumer_pain_and_jtbd", "operational_bottleneck", ("gargalos operacionais", "gargalo", "não dá conta", "nao da conta", "sobrecarga"), "Gargalo operacional para executar marketing/vendas."),
+    ("consumer_pain_and_jtbd", "agency_burnout_distrust", ("agência", "agencia", "prometeram", "não deu resultado", "nao deu resultado", "dinheiro jogado fora", "enganação", "enganacao", "tráfego sem venda", "trafego sem venda"), "Frustracao ou desconfianca relatada com agencias/consultorias."),
+    ("pricing_and_offer", "pricing_objection_signal", ("caro", "muito caro", "preço", "preco", "orçamento", "orcamento", "roi", "retorno", "vale a pena"), "Sinal de objecao ou avaliacao de retorno sobre investimento."),
+    ("consumer_pain_and_jtbd", "diy_overload_pain", ("faço tudo", "faco tudo", "sem tempo", "sozinho", "equipe pequena", "time enxuto"), "Sobrecarga operacional para executar marketing/vendas internamente."),
 )
 
 
@@ -60,6 +66,8 @@ def resolve_independent_origin_key(source: Any, observation: Optional[Any] = Non
         return f"human_participant:{token}"
     if cat_id in _DOMAIN_CATALOG_IDS:
         return f"competitor_domain:{extract_root_domain(url_or_ref)}"
+    if cat_id in _SOCIAL_VOC_CATALOG_IDS:
+        return f"social_voc:{cat_id}"
     return f"institutional:{cat_id or 'unknown'}"
 
 
@@ -113,6 +121,9 @@ def auto_code_observation(observation: Any, source: Any) -> List[Tuple[str, str,
     elif cat_id == "primary_human_research":
         matches.append(("consumer_pain_and_jtbd", "buyer_interview_signal", "Sinal de pesquisa primaria humana pseudonimizada."))
         seen.add(("consumer_pain_and_jtbd", "buyer_interview_signal"))
+    elif cat_id in _SOCIAL_VOC_CATALOG_IDS or cat_id == "consumidor_gov_br":
+        matches.append(("consumer_pain_and_jtbd", "social_voc_signal", "Sinal de netnografia/VoC publica (pseudonimizada); nao comprova WTP."))
+        seen.add(("consumer_pain_and_jtbd", "social_voc_signal"))
 
     for dim, code, keywords, note in _CODING_RULES:
         if any(kw in text_l for kw in keywords) and (dim, code) not in seen:

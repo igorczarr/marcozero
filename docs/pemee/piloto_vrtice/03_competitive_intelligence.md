@@ -11,7 +11,7 @@
 - Afirmacoes criticas sem revisao humana.
 
 ### Alertas Metodologicos
-- Ausencia de pesquisa primaria humana (0 participantes/entrevistas JTBD ou Win/Loss): dores de compra, objecoes e disposicao a pagar permanecem NAO CORROBORADAS por compradores reais.
+- Netnografia/VoC publica coletada (sem entrevistas primarias): dores e objecoes publicas possuem lastro observacional pseudonimizado, mas disposicao a pagar (WTP) e criterios reais de fechamento permanecem NAO CORROBORADAS sem win/loss real.
 - Dados de primeira parte (client_first_party_crm) refletem autodeclaracao interna e nao substituem entrevistas independentes de clientes/nao-clientes.
 
 ## Concorrentes Auditados

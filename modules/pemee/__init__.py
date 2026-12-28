@@ -63,6 +63,13 @@ from modules.pemee.study_service import (
     register_segment,
     review_claim_human,
 )
+from modules.pemee.voc_collectors import VocSignal, pseudonymize_author, scrub_voc_pii
+from modules.pemee.voc_service import (
+    collect_and_ingest_instagram_voc,
+    collect_and_ingest_public_reviews,
+    collect_and_ingest_x_voc,
+    collect_and_ingest_youtube_voc,
+)
 from modules.pemee.schemas import (
     Claim,
     CodedObservation,
@@ -134,11 +141,16 @@ __all__ = [
     "SpecialistRoleId",
     "StrategicOption",
     "StudyGateInput",
+    "VocSignal",
     "assert_source_allowed",
     "auto_code_observation",
     "auto_code_project_observations",
     "analyze_claim_origin_independence",
     "capture_public_funnel_url",
+    "collect_and_ingest_instagram_voc",
+    "collect_and_ingest_public_reviews",
+    "collect_and_ingest_x_voc",
+    "collect_and_ingest_youtube_voc",
     "compute_content_sha256",
     "evaluate_execution_gate",
     "evaluate_modeling_gate",
@@ -154,6 +166,7 @@ __all__ = [
     "ingest_manual_capture",
     "init_research_project",
     "list_funnel_audit_sources",
+    "pseudonymize_author",
     "register_claim",
     "register_counterclaim",
     "register_jtbd",
@@ -163,6 +176,7 @@ __all__ = [
     "render_study_deliverables_markdown",
     "resolve_independent_origin_key",
     "review_claim_human",
+    "scrub_voc_pii",
     "segment_raw_text",
     "select_methods_for_question",
 ]

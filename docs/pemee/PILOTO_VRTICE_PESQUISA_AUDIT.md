@@ -16,6 +16,21 @@
 | `competitor_public_web` | https://mktpass.com/ | `authorized_public` | `b4e149a2678796df` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
 | `competitor_public_web` | https://b2bagency.com.br/ | `authorized_public` | `459963c7c14f197b` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
 | `competitor_public_web` | https://www.markp.com.br/ | `authorized_public` | `9fcc413abf64191b` | `site` | Retrata apenas a superficie publica capturada na data; nao prova taxa de conversao nem receita. |
+| `youtube_public_voc` | https://www.youtube.com/watch?v=oVR0EGqHT2Y | `authorized_public` | `34f4baa643abeb23` | `comentarios` | Amostra autosselecionada; util para VoC/dores, nao representa decisores B2B nem prova WTP. |
+| `youtube_public_voc` | https://www.youtube.com/watch?v=OzMFxXWYIoE | `authorized_public` | `7e71837baf278a80` | `comentarios` | Amostra autosselecionada; util para VoC/dores, nao representa decisores B2B nem prova WTP. |
+| `youtube_public_voc` | https://www.youtube.com/watch?v=kADMMHVJqL0 | `authorized_public` | `b5103531f1666cb3` | `comentarios` | Amostra autosselecionada; util para VoC/dores, nao representa decisores B2B nem prova WTP. |
+| `youtube_public_voc` | https://www.youtube.com/watch?v=uidXCZUiQss | `authorized_public` | `87c554a279293698` | `comentarios` | Amostra autosselecionada; util para VoC/dores, nao representa decisores B2B nem prova WTP. |
+| `youtube_public_voc` | https://www.youtube.com/watch?v=N0hQgHpf4A8 | `authorized_public` | `1dc7c52967397f70` | `comentarios` | Amostra autosselecionada; util para VoC/dores, nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/matheusmouramkt/status/2131020190678700380 | `authorized_licensed` | `8796947ed83eac1a` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/berwerneck/status/2100547818918449195 | `authorized_licensed` | `0fd6868a21f380df` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/drogarthas/status/2135368377019269292 | `authorized_licensed` | `28b9e7a2211f5075` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/fabioricotta/status/2118809495228813506 | `authorized_licensed` | `83b4b50ed7c8c735` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/renancaixeiro/status/2127397783384559937 | `authorized_licensed` | `632416e922ed09d8` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/zackerfelipe/status/2125688221187117472 | `authorized_licensed` | `7a205c345124a65d` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/odanielscott/status/2085758485661118639 | `authorized_licensed` | `a8caf37e2f0d8de3` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/toninhodocall/status/1949879860270420118 | `authorized_licensed` | `e9fdd1e30e4f08e1` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/berwerneck/status/2127757077401551032 | `authorized_licensed` | `41f9a1e363f9372b` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
+| `x_social_licensed` | https://x.com/ojedabtc/status/1767814618276069681 | `authorized_licensed` | `bd977b7b07935eb8` | `comentarios` | Vies de usuarios ativos/vocalizadores no X; nao representa decisores B2B nem prova WTP. |
 
 ## Concorrentes & Superficies Auditadas
 - **B2B Agency** — superficies: `site` | precos: R$ 4 mil; R$ 7 mil; R$ 10 mil; R$ 20 mil

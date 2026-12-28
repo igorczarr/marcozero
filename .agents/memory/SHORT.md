@@ -2,25 +2,24 @@
 <!-- Teto rigoroso: 40 linhas | Sobrescreva a cada handoff -->
 
 ## Foco Atual
-- **PEMEE Etapa 3 concluida e auditada** em `vrtice-piloto-2026` no Neon (`fase21_pemee_study_engine_core (head)`, 15 tabelas `FORCE RLS` provadas). Rascunhos `01–03` gerados em `docs/pemee/piloto_vrtice/` com `Gate Estudo = FAIL` **intencional** (aguardando revisao humana via `review-claim`).
+- **PEMEE Etapa 3.1 (Netnografia Etica & VoC Social — Opcoes A + B) concluida e verificada** em `vrtice-piloto-2026` no Neon (`fase21_pemee_study_engine_core (head)`). Rascunhos `01–03` atualizados com **28 observacoes VoC reais pseudonimizadas** (YouTube `18`, X `10`).
 
 ## Feito Nesta Sessao
-- `git push origin main` publicou `619e2d1` e `009a4f4` (`8ca27e5..009a4f4`).
-- Saneados os 5 ruidos do Passo 01 em `public_fetcher.py` (282L) e `research_service.py` (285L) + limpeza cirurgica em `vrtice-piloto-2026` (sem tocar em `pemee_source_snapshots`).
-- Capturadas eticamente `b2bagency.com.br` e `markp.com.br` (`RC=0`, ambas eram paginas HTTP 200 publicas com `g-recaptcha` apenas em `<form>`).
-- Criados `database/pemee_study_models.py` e `alembic/versions/fase21_pemee_study_engine_core.py`, aplicada no Neon com prova real `pemee_app_rw` nas **15 tabelas** (`0` rows cross-tenant e cross-project).
-- Implementados `study_repository.py`, `study_coder.py`, `study_service.py` (258L), `study_audit.py`, `study_cli.py`, extensao em `schemas.py`/`cli.py`/`__init__.py` e `docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`.
-- Executado Passo 02 real no Neon: `auto-code` (57 codigos), `import-study` (2 segmentos, 2 JTBDs, 7 claims, 3 counterclaims), `evaluate-study-gate` (`FAIL`, `RC=2`, unicamente `critical_claims_human_reviewed=false` + warnings de 0 entrevistas), `render-deliverables` (`01–03` em `docs/pemee/piloto_vrtice/`).
-- Escrito `tests/test_pemee_study_engine_slice.py`; `docs/pemee/` inteiro varrido (0 PII, 0 segredos, 0 termo legado/`dossie`).
+- Adicionadas 4 fontes no `source_catalog.py` (`youtube_public_voc`, `public_reviews_voc`, `x_social_licensed`, `instagram_social_licensed`), mantendo `reddit_data_api` como `BLOCKED_COMMERCIAL`.
+- Criados `modules/pemee/voc_collectors.py` (294L, zero bare `except: pass`, pseudonimizacao SHA-256 + scrubbing PII) e `modules/pemee/voc_service.py` (251L, SHA-256 idempotente).
+- Atualizados `study_coder.py` (138L, 1 origem por plataforma + 3 regras VoC), `study_audit.py` (245L, warning WTP + secao *Voz do Mercado & Netnografia*), `study_cli.py` (211L, 4 subcomandos `collect-*-voc`/`collect-reviews-url`) e `__init__.py` (182L).
+- Criado `tests/test_pemee_voc_netnography.py` (corrigido `_get_apify_client` para nao recarregar `.env` quando `apify_token=""`).
+- Coleta real em `vrtice-piloto-2026` (`tenant_id=7`): **YouTube** (`YOUTUBE_API_KEY`, 18 obs / 5 videos) + **X** (`APIFY_TOKEN` via `apidojo/tweet-scraper`, 10 obs, cap Free 10 itens/run).
+- Curadas 2 novas claims (`clm_3b118c0223004439` `corroborated`/`critical` por X + YouTube + Demand Consultoria; `clm_ce9aea8878874ab1` `observed`) e 2 counterclaims (`voc_audience_bias`, `bilateral_blame_nuance`).
+- Gates reavaliados (`Gate Pesquisa = PASS`, `Gate Estudo = FAIL` intencional apenas em `critical_claims_human_reviewed=false`) e relatorios em `docs/pemee/` regenerados e varridos (0 PII, 0 segredos, 0 termo legado/`dossie`).
 
 ## Status de Verificacao
 - Ruff: `All checks passed!`
-- Pytest (4 suites PEMEE/PRISMA): `21 passed`.
-- `agy-audit --changed --strict`: `ERRORS=0 | WARNS=1` (`database/pemee_models.py` com 311L).
-- Neon: `alembic current = fase21_pemee_study_engine_core (head)`; 15 tabelas com `RLS + FORCE RLS`.
-- `vrtice-piloto-2026`: `Gate Pesquisa = PASS` (8 fontes, 41 obs, 5 concorrentes B2B); `Gate Estudo = FAIL` (intencional, aguardando revisao humana).
+- `agy-audit --changed --strict`: `ERRORS=0 | WARNS=0 [PASS]`.
+- Pytest (5 suites PEMEE/PRISMA): `24 passed`.
+- `vrtice-piloto-2026`: 23 fontes, 23 snapshots, 69 obs (28 VoC), 138 codigos, 9 claims (4 `corroborated`, 6 `critical`, 0 `human_reviewed`), 5 counterclaims.
 
 ## Proximo Passo Atomico
-1. Voce revisar os 3 rascunhos em `docs/pemee/piloto_vrtice/` e rodar `review-claim` nas 5 claims criticas (so depois reavaliar `Gate Estudo`).
-2. Conduzir 3–5 entrevistas reais JTBD/Win-Loss (`docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`) e ingerir via `ingest-interview`.
-3. Planejar Etapa 4 (Modelagem — Passo 03, entregaveis 04–06) apos o `Gate Estudo` do piloto.
+1. Voce revisar `docs/pemee/piloto_vrtice/01–03*.md` e aprovar/ajustar as **6 claims criticas** via `review-claim`.
+2. Se desejar, coletar `collect-instagram-voc` (ex.: perfis B2B publicos) e/ou filtrar spam/promo na amostra YouTube antes da Etapa 4 (Modelagem — Passo 03).
+3. Publicar `74084b5` + commit desta Etapa 3.1 em `origin/main` quando quiser.

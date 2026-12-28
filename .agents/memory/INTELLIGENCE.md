@@ -2,24 +2,22 @@
 <!-- Teto rigoroso: 70 linhas | Sem elogios vazios; atualize com sinais reais via handoff ou @project-pulse -->
 
 ## 1. Coerencia Produto x Codigo
-- O PEMEE tem **Passo 01 saneado + Passo 02 deterministico funcionando em producao no Neon** (`vrtice-piloto-2026`, `tenant_id=7`, 15 tabelas `FORCE RLS`, 8 fontes, 41 observacoes, 57 codigos, 7 claims, 3 counterclaims).
-- Evidencia competitiva ampliada (**5 players B2B BR**: `Mkt4Sales`, `Demand Consultoria`, `MktPass`, `B2B Agency`, `MarkP`): **nenhum** exibe honorarios nem garantias publicas na homepage; todos convertem via diagnostico/contato/WhatsApp.
-- Convergencia `corroborated` (3–5 origens externas distintas): gargalo digital -> pipeline de vendas (Sebrae + 3 players B2B) e posicionamento *"maquina de vendas" / vendas complexas / ICP*.
-- PRISMA segue 100% isolado (`PRISMA_ENABLED=false`).
+- O PEMEE agora opera **Passo 01 saneado + Passo 02 deterministico + Netnografia Etica/VoC (Opcoes A + B)** no Neon (`vrtice-piloto-2026`, 15 tabelas `FORCE RLS`, 23 fontes, 69 observacoes sendo 28 VoC pseudonimizadas, 138 codigos, 9 claims, 5 counterclaims).
+- Convergencia `corroborated` real entre **3 origens distintas** (`social_voc:x_social_licensed`, `social_voc:youtube_public_voc`, `competitor_domain:demandconsultoria.com.br`): desconfianca de agencias focadas em metricas de vaidade (likes/lista fria sem venda) e exigencia de imersao no negocio + ICP antes de anunciar/prospectar.
+- `reddit_data_api` permanece `BLOCKED_COMMERCIAL`; PRISMA segue isolado (`PRISMA_ENABLED=false`).
 
 ## 2. Pontos Cegos, Riscos & Armadilhas Tecnicas
-- **Falso sinal de preco desmascarado manualmente:** em `b2bagency.com.br`, `R$ 4 mil..R$ 20 mil/mes` era dropdown de **verba de marketing do lead** no formulario de contato (nao honorario); em `markp.com.br`, `US$ 4/US$ 1` era citacao ESG de Cornell em post de blog. Mantido como `counterclaim` explicito no piloto.
-- **Lacuna comercial critica:** `0` entrevistas primarias humanas (JTBD/Win-Loss) e `vrtice.com.br` fora do ar (DNS `getaddrinfo failed`). **Nenhum** dado de dor de compra, objecao ou disposicao a pagar **R$ 10.000** esta corroborado ainda.
-- **Descompasso de universo (Sebrae x B2B complexo):** o estudo Sebrae (`n=3.081`) pesa MEI/ME/EPP (76,2% MEI solo), enquanto Mkt4Sales/B2B Agency vendem para times comerciais complexos. Registrado como `counterclaim` `high`.
-- **Contratos automaticos:** todo `modules/pemee/*.py` deve ter `<= 300` linhas (maior hoje: `research_service.py` com 285L; `public_fetcher.py` 282L; `study_repository.py` 276L; `study_audit.py` 274L; `study_service.py` 258L). `database/pemee_models.py` esta em 311L (`SLOP-002` warn).
-- **Harness local fora do git:** `.antigravityignore`, `AGENTS.md`, `.agents/CLAUDE_FLASH_PROTOCOL.md`, `.agents/CODE_SKELETON.md`, `.agents/workflows/*` e `.agents/memory/NEXT_PROMPT.md` sao apenas locais (nunca usar `git add .`).
-- **Providers LLM:** `OPENAI_API_KEY` em `429` sem saldo; Gemini 3.5-lite oscila `503` em payloads >20KB.
+- **Ruido promocional no YouTube VoC:** dos 18 comentarios coletados, alguns sao spam/autopromocao de cursos (`https://...`) ou piada/iniciante pedindo curso gratis (`obs_44897f7aa5984a74`), alem de o X trazer relatos de criadores promovendo ferramentas de IA. Registrado como `counterclaim` `voc_audience_bias` (`high`) e `bilateral_blame_nuance` (`medium`).
+- **Teto do Apify Free Plan:** `apidojo/tweet-scraper` funciona com `APIFY_TOKEN`, porem limita a **10 itens/execucao** no plano gratuito.
+- **Lacuna comercial critica:** `vrtice.com.br` fora do ar (DNS `getaddrinfo failed`) e **zero win/loss real** — nenhuma fonte publica prova disposicao a pagar **R$ 10.000**.
+- **Contratos automaticos:** todos `modules/pemee/*.py` estao `<= 300` linhas (maiores: `source_catalog.py` 294L, `voc_collectors.py` 294L, `study_service.py` 290L, `research_service.py` 285L, `public_fetcher.py` 282L). `database/pemee_models.py` segue em 311L (`SLOP-002` warn).
+- **Harness local fora do git:** `.antigravityignore`, `AGENTS.md`, `.agents/CLAUDE_FLASH_PROTOCOL.md`, `.agents/CODE_SKELETON.md`, `.agents/workflows/*`, `.agents/logs/` e `.agents/memory/NEXT_PROMPT.md` (nunca usar `git add .`).
 
 ## 3. Trade-offs & Dissonancias
-- Executar o Passo 02 100% deterministico (zero LLM) eliminou fragilidade de API e alucinacao de citacoes; o custo e curadoria humana/JSON explicita nas claims e counterclaims.
-- Permitir `Gate Estudo = PASS` sem entrevistas (com `warning` obrigatorio + banner `NAO CORROBORADO` em `01_consumer_intelligence.md`) cria risco psicologico de tratar `PASS` tecnico como validacao comercial — mitigado por manter a revisao humana obrigatoria (`FAIL` intencional no piloto real).
-- `ClientBriefing #198` (ticket historico R$ 500, programa anterior R$ 5.000 -> meta R$ 10.000) segue carimbado como autodeclaracao 1P (`client_first_party_crm`), incapaz de corroborar sozinho.
+- **Trade-off decidido pelo usuario (substituir entrevistas formais por VoC social):** reduz atrito de agenda/baixa aderencia, mas **nao** substitui evidencia comercial de compra. Mitigado no codigo: `Gate Estudo` e `01_consumer_intelligence.md` exibem warning/banner obrigatorio deixando explicito que WTP (R$ 10.000) permanece hipotese ate win/loss passivo de propostas reais.
+- Executar o Passo 02 sem LLM evita fragilidade de API (`OPENAI_API_KEY` em `429`; Gemini 3.5-lite oscila `503`), ao custo de curadoria JSON explicita e filtros deterministicos simples.
+- **Nuance descoberta no X (`obs_469fae3230ec4867`):** parte do fracasso de agencias/consultorias e atribuida a falta de clareza/diretoria do proprio cliente — oportuno incluir criterios de governanca/compromisso na oferta PEMEE.
 
 ## 4. Alavancas 80/20
-- **Antes de abrir Etapa 4 (Modelagem):** (1) corrigir DNS de `vrtice.com.br`; (2) realizar 3–5 entrevistas reais JTBD/Win-Loss usando `docs/pemee/ROTEIRO_ENTREVISTA_JTBD_WINLOSS.md`; (3) revisar as 5 claims criticas via `review-claim`.
-- No extrator futuro, considerar excluir `<form>` e snippets de blog da lista de `price_mentions` para reduzir falsos positivos.
+- **Proximo refinamento VoC barato:** filtrar links promocionais/spam e ordenar os 10 exemplos exibidos em `01_consumer_intelligence.md` pela quantidade de codigos relevantes (`agency_burnout_distrust`, `pricing_objection_signal`, `lead_quality_gap`) em vez de ordem de insercao.
+- **Antes de cobrar R$ 10.000 / Etapa 4:** (1) corrigir DNS de `vrtice.com.br`; (2) revisar as 6 claims criticas via `review-claim`; (3) registrar win/loss passivo das proximas calls/DMs reais via `ingest-interview` quando ocorrerem.
